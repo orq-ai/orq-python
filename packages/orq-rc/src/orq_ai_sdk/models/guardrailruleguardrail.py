@@ -9,8 +9,16 @@ from orq_ai_sdk.types import (
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Optional
+from typing import Literal, Optional
 from typing_extensions import NotRequired, TypedDict
+
+
+ExecuteOn = Literal[
+    "input",
+    "output",
+    "both",
+]
+r"""When the guardrail runs: `input`, `output`, or `both`."""
 
 
 class OptionsTypedDict(TypedDict):
@@ -23,7 +31,8 @@ class Options(BaseModel):
 
 class GuardrailRuleGuardrailTypedDict(TypedDict):
     id: str
-    execute_on: str
+    execute_on: ExecuteOn
+    r"""When the guardrail runs: `input`, `output`, or `both`."""
     sample_rate: NotRequired[float]
     is_guardrail: NotRequired[bool]
     options: NotRequired[OptionsTypedDict]
@@ -32,7 +41,8 @@ class GuardrailRuleGuardrailTypedDict(TypedDict):
 class GuardrailRuleGuardrail(BaseModel):
     id: str
 
-    execute_on: str
+    execute_on: ExecuteOn
+    r"""When the guardrail runs: `input`, `output`, or `both`."""
 
     sample_rate: Optional[float] = None
 

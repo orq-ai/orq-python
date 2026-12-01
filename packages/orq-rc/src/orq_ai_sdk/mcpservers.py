@@ -31,7 +31,9 @@ class McpServers(BaseSDK):
         :param starting_after: Cursor for the page after the given item id. Mutually exclusive with `ending_before`.
         :param ending_before: Cursor for the page before the given item id. Mutually exclusive with `starting_after`.
         :param search: Case-insensitive match against the server key and display name.
-        :param all_accessible_projects: Spans every project the caller belongs to instead of the active one.
+        :param all_accessible_projects: Spans every project the caller belongs to instead of a single active
+            project. An API key uses its `project_scope`, not a header; a key created
+            without one reaches every project.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -157,7 +159,9 @@ class McpServers(BaseSDK):
         :param starting_after: Cursor for the page after the given item id. Mutually exclusive with `ending_before`.
         :param ending_before: Cursor for the page before the given item id. Mutually exclusive with `starting_after`.
         :param search: Case-insensitive match against the server key and display name.
-        :param all_accessible_projects: Spans every project the caller belongs to instead of the active one.
+        :param all_accessible_projects: Spans every project the caller belongs to instead of a single active
+            project. An API key uses its `project_scope`, not a header; a key created
+            without one reaches every project.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

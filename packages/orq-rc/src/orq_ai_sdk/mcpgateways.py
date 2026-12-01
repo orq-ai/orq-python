@@ -31,7 +31,9 @@ class McpGateways(BaseSDK):
         :param starting_after: Cursor for the page after the given item id. Mutually exclusive with `ending_before`.
         :param ending_before: Cursor for the page before the given item id. Mutually exclusive with `starting_after`.
         :param search: Case-insensitive match against the gateway key and display name.
-        :param all_accessible_projects: Spans every project the caller belongs to instead of the active one.
+        :param all_accessible_projects: Spans every project the caller belongs to instead of a single active
+            project. An API key uses its `project_scope`, not a header; a key created
+            without one reaches every project.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -157,7 +159,9 @@ class McpGateways(BaseSDK):
         :param starting_after: Cursor for the page after the given item id. Mutually exclusive with `ending_before`.
         :param ending_before: Cursor for the page before the given item id. Mutually exclusive with `starting_after`.
         :param search: Case-insensitive match against the gateway key and display name.
-        :param all_accessible_projects: Spans every project the caller belongs to instead of the active one.
+        :param all_accessible_projects: Spans every project the caller belongs to instead of a single active
+            project. An API key uses its `project_scope`, not a header; a key created
+            without one reaches every project.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1383,13 +1387,16 @@ class McpGateways(BaseSDK):
         :param mode:
         :param sharing: Which projects in the workspace may use this gateway. Defaults to every project.
         :param clear_server_links: Set true to remove every link; cannot be combined with `server_links`.
-        :param plugins: Plugins run on every tool call this gateway serves.
+        :param plugins: Plugins run on every tool call this gateway serves. An omitted field leaves
+            the list unchanged; an explicit empty array removes every plugin.
         :param skill_ids: Replaces the served workspace skills. An empty array is treated as no change; use `clear_skill_ids` to remove them all.
         :param clear_skill_ids: Set true to stop serving every workspace skill; cannot be combined with `skill_ids`.
         :param icons: Replaces the advertised icons when nonempty or when replace_icons is true.
         :param replace_icons: Set true with an empty icons list to restore default ORQ branding.
         :param website_url: Empty restores the default ORQ documentation website.
-        :param guardrails: Guardrails run on the arguments and result of every tool call this gateway serves.
+        :param guardrails: Guardrails run on the arguments and result of every tool call this gateway
+            serves. An omitted field leaves the list unchanged; an explicit empty array
+            removes every guardrail.
         :param expected_updated: Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1581,13 +1588,16 @@ class McpGateways(BaseSDK):
         :param mode:
         :param sharing: Which projects in the workspace may use this gateway. Defaults to every project.
         :param clear_server_links: Set true to remove every link; cannot be combined with `server_links`.
-        :param plugins: Plugins run on every tool call this gateway serves.
+        :param plugins: Plugins run on every tool call this gateway serves. An omitted field leaves
+            the list unchanged; an explicit empty array removes every plugin.
         :param skill_ids: Replaces the served workspace skills. An empty array is treated as no change; use `clear_skill_ids` to remove them all.
         :param clear_skill_ids: Set true to stop serving every workspace skill; cannot be combined with `skill_ids`.
         :param icons: Replaces the advertised icons when nonempty or when replace_icons is true.
         :param replace_icons: Set true with an empty icons list to restore default ORQ branding.
         :param website_url: Empty restores the default ORQ documentation website.
-        :param guardrails: Guardrails run on the arguments and result of every tool call this gateway serves.
+        :param guardrails: Guardrails run on the arguments and result of every tool call this gateway
+            serves. An omitted field leaves the list unchanged; an explicit empty array
+            removes every guardrail.
         :param expected_updated: Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method

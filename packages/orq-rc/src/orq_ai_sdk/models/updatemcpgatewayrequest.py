@@ -42,7 +42,9 @@ class UpdateMcpGatewayRequestTypedDict(TypedDict):
     clear_server_links: NotRequired[bool]
     r"""Set true to remove every link; cannot be combined with `server_links`."""
     plugins: NotRequired[List[McpGatewayPluginTypedDict]]
-    r"""Plugins run on every tool call this gateway serves."""
+    r"""Plugins run on every tool call this gateway serves. An omitted field leaves
+    the list unchanged; an explicit empty array removes every plugin.
+    """
     skill_ids: NotRequired[List[str]]
     r"""Replaces the served workspace skills. An empty array is treated as no change; use `clear_skill_ids` to remove them all."""
     clear_skill_ids: NotRequired[bool]
@@ -54,7 +56,10 @@ class UpdateMcpGatewayRequestTypedDict(TypedDict):
     website_url: NotRequired[str]
     r"""Empty restores the default ORQ documentation website."""
     guardrails: NotRequired[List[GuardrailRuleGuardrailTypedDict]]
-    r"""Guardrails run on the arguments and result of every tool call this gateway serves."""
+    r"""Guardrails run on the arguments and result of every tool call this gateway
+    serves. An omitted field leaves the list unchanged; an explicit empty array
+    removes every guardrail.
+    """
     expected_updated: NotRequired[str]
     r"""Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources."""
 
@@ -86,7 +91,9 @@ class UpdateMcpGatewayRequest(BaseModel):
     r"""Set true to remove every link; cannot be combined with `server_links`."""
 
     plugins: Optional[List[McpGatewayPlugin]] = None
-    r"""Plugins run on every tool call this gateway serves."""
+    r"""Plugins run on every tool call this gateway serves. An omitted field leaves
+    the list unchanged; an explicit empty array removes every plugin.
+    """
 
     skill_ids: Optional[List[str]] = None
     r"""Replaces the served workspace skills. An empty array is treated as no change; use `clear_skill_ids` to remove them all."""
@@ -104,7 +111,10 @@ class UpdateMcpGatewayRequest(BaseModel):
     r"""Empty restores the default ORQ documentation website."""
 
     guardrails: Optional[List[GuardrailRuleGuardrail]] = None
-    r"""Guardrails run on the arguments and result of every tool call this gateway serves."""
+    r"""Guardrails run on the arguments and result of every tool call this gateway
+    serves. An omitted field leaves the list unchanged; an explicit empty array
+    removes every guardrail.
+    """
 
     expected_updated: Optional[str] = None
     r"""Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources."""

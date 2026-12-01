@@ -24,7 +24,10 @@ class McpServerListRequestTypedDict(TypedDict):
     search: NotRequired[str]
     r"""Case-insensitive match against the server key and display name."""
     all_accessible_projects: NotRequired[bool]
-    r"""Spans every project the caller belongs to instead of the active one."""
+    r"""Spans every project the caller belongs to instead of a single active
+    project. An API key uses its `project_scope`, not a header; a key created
+    without one reaches every project.
+    """
 
 
 class McpServerListRequest(BaseModel):
@@ -56,7 +59,10 @@ class McpServerListRequest(BaseModel):
         Optional[bool],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Spans every project the caller belongs to instead of the active one."""
+    r"""Spans every project the caller belongs to instead of a single active
+    project. An API key uses its `project_scope`, not a header; a key created
+    without one reaches every project.
+    """
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

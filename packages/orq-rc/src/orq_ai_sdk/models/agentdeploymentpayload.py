@@ -3,6 +3,9 @@
 from __future__ import annotations
 from orq_ai_sdk.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -32,20 +35,20 @@ class AgentDeploymentPayloadMetadata(BaseModel):
 class AgentDeploymentPayloadTypedDict(TypedDict):
     input: NotRequired[Any]
     r"""Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values."""
-    variables: NotRequired[VariablesTypedDict]
+    variables: NotRequired[Nullable[VariablesTypedDict]]
     memory_entity_id: NotRequired[str]
-    metadata: NotRequired[AgentDeploymentPayloadMetadataTypedDict]
+    metadata: NotRequired[Nullable[AgentDeploymentPayloadMetadataTypedDict]]
 
 
 class AgentDeploymentPayload(BaseModel):
     input: Optional[Any] = None
     r"""Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values."""
 
-    variables: Optional[Variables] = None
+    variables: OptionalNullable[Variables] = UNSET
 
     memory_entity_id: Optional[str] = None
 
-    metadata: Optional[AgentDeploymentPayloadMetadata] = None
+    metadata: OptionalNullable[AgentDeploymentPayloadMetadata] = UNSET
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -53,6 +56,7 @@ class AgentDeploymentPayload(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(["input", "variables", "memory_entity_id", "metadata"])
+        nullable_fields = set(["variables", "metadata"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -63,9 +67,17 @@ class AgentDeploymentPayload(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

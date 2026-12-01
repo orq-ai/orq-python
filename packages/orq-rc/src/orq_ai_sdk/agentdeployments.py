@@ -381,7 +381,7 @@ class AgentDeployments(BaseSDK):
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.agentDeployments.create({ agentKey: "my-agent", displayName: "Daily summary", trigger: { schedule: { expression: "0 0 9 * * *", timezone: "Europe/Amsterdam" } } });\n',
+                            "source": 'await orq.agentDeployments.create({ agentKey: "my-agent", createAgentDeploymentRequest: { displayName: "Daily summary", trigger: { schedule: { expression: "0 0 9 * * *", timezone: "Europe/Amsterdam" } }, payload: { input: "Summarize yesterday\'s activity." } } });\n',
                         }
                     ],
                 },
@@ -547,7 +547,7 @@ class AgentDeployments(BaseSDK):
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.agentDeployments.create({ agentKey: "my-agent", displayName: "Daily summary", trigger: { schedule: { expression: "0 0 9 * * *", timezone: "Europe/Amsterdam" } } });\n',
+                            "source": 'await orq.agentDeployments.create({ agentKey: "my-agent", createAgentDeploymentRequest: { displayName: "Daily summary", trigger: { schedule: { expression: "0 0 9 * * *", timezone: "Europe/Amsterdam" } }, payload: { input: "Summarize yesterday\'s activity." } } });\n',
                         }
                     ],
                 },
@@ -1137,7 +1137,7 @@ class AgentDeployments(BaseSDK):
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.agentDeployments.update({ agentKey: "my-agent", deploymentId: "01JD6KJ7B5K4YCS6QYGQBK6CTT", status: "AGENT_DEPLOYMENT_STATUS_PAUSED" });\n',
+                            "source": 'await orq.agentDeployments.update({ agentKey: "my-agent", deploymentId: "01JD6KJ7B5K4YCS6QYGQBK6CTT", updateAgentDeploymentRequest: { status: "AGENT_DEPLOYMENT_STATUS_PAUSED" } });\n',
                         }
                     ],
                 },
@@ -1303,7 +1303,7 @@ class AgentDeployments(BaseSDK):
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.agentDeployments.update({ agentKey: "my-agent", deploymentId: "01JD6KJ7B5K4YCS6QYGQBK6CTT", status: "AGENT_DEPLOYMENT_STATUS_PAUSED" });\n',
+                            "source": 'await orq.agentDeployments.update({ agentKey: "my-agent", deploymentId: "01JD6KJ7B5K4YCS6QYGQBK6CTT", updateAgentDeploymentRequest: { status: "AGENT_DEPLOYMENT_STATUS_PAUSED" } });\n',
                         }
                     ],
                 },
@@ -1877,7 +1877,7 @@ class AgentDeployments(BaseSDK):
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.agentDeployments.run({ agentKey: "my-agent", deploymentId: "01JD6KJ7B5K4YCS6QYGQBK6CTT" });\n',
+                            "source": 'await orq.agentDeployments.run({ agentKey: "my-agent", deploymentId: "01JD6KJ7B5K4YCS6QYGQBK6CTT", runAgentDeploymentRequest: {} });\n',
                         }
                     ],
                 },
@@ -1888,7 +1888,7 @@ class AgentDeployments(BaseSDK):
         )
 
         response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
+        if utils.match_response(http_res, "202", "application/json"):
             return unmarshal_json_response(models.RunAgentDeploymentResponse, http_res)
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
@@ -1997,7 +1997,7 @@ class AgentDeployments(BaseSDK):
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.agentDeployments.run({ agentKey: "my-agent", deploymentId: "01JD6KJ7B5K4YCS6QYGQBK6CTT" });\n',
+                            "source": 'await orq.agentDeployments.run({ agentKey: "my-agent", deploymentId: "01JD6KJ7B5K4YCS6QYGQBK6CTT", runAgentDeploymentRequest: {} });\n',
                         }
                     ],
                 },
@@ -2008,7 +2008,7 @@ class AgentDeployments(BaseSDK):
         )
 
         response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
+        if utils.match_response(http_res, "202", "application/json"):
             return unmarshal_json_response(models.RunAgentDeploymentResponse, http_res)
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)

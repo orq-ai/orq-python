@@ -10,6 +10,9 @@ from .agentdeploymenttriggercontext import (
 from datetime import datetime
 from orq_ai_sdk.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -30,11 +33,12 @@ class AgentDeploymentRunTypedDict(TypedDict):
     agent_version: NotRequired[str]
     trigger_context: NotRequired[AgentDeploymentTriggerContextTypedDict]
     status: NotRequired[AgentDeploymentRunStatus]
-    error: NotRequired[AgentDeploymentErrorTypedDict]
+    error: NotRequired[Nullable[AgentDeploymentErrorTypedDict]]
+    r"""Null unless the run failed or was skipped."""
     response_id: NotRequired[str]
     trace_id: NotRequired[str]
-    started_at: NotRequired[datetime]
-    ended_at: NotRequired[datetime]
+    started_at: NotRequired[Nullable[datetime]]
+    ended_at: NotRequired[Nullable[datetime]]
     created: NotRequired[datetime]
 
 
@@ -55,15 +59,16 @@ class AgentDeploymentRun(BaseModel):
 
     status: Optional[AgentDeploymentRunStatus] = None
 
-    error: Optional[AgentDeploymentError] = None
+    error: OptionalNullable[AgentDeploymentError] = UNSET
+    r"""Null unless the run failed or was skipped."""
 
     response_id: Optional[str] = None
 
     trace_id: Optional[str] = None
 
-    started_at: Optional[datetime] = None
+    started_at: OptionalNullable[datetime] = UNSET
 
-    ended_at: Optional[datetime] = None
+    ended_at: OptionalNullable[datetime] = UNSET
 
     created: Optional[datetime] = None
 
@@ -89,6 +94,7 @@ class AgentDeploymentRun(BaseModel):
                 "created",
             ]
         )
+        nullable_fields = set(["error", "started_at", "ended_at"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -99,9 +105,17 @@ class AgentDeploymentRun(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

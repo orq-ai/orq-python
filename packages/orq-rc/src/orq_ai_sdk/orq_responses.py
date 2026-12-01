@@ -543,6 +543,23 @@ class OrqResponses(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "getResponse",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/agents/support_agent/responses/task_01JQ9W6M5GJ4K8N2P3R7T9V1X0' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nresponse = client.agents.responses.get(\n    agent_key="support_agent",\n    task_id="task_01JQ9W6M5GJ4K8N2P3R7T9V1X0",\n)\n\nprint(response.status, response.output)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst response = await client.agents.responses.get({\n  agentKey: 'support_agent',\n  taskId: 'task_01JQ9W6M5GJ4K8N2P3R7T9V1X0',\n});\n\nconsole.log(response.status, response.output);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -647,6 +664,23 @@ class OrqResponses(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "getResponse",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/agents/support_agent/responses/task_01JQ9W6M5GJ4K8N2P3R7T9V1X0' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nresponse = client.agents.responses.get(\n    agent_key="support_agent",\n    task_id="task_01JQ9W6M5GJ4K8N2P3R7T9V1X0",\n)\n\nprint(response.status, response.output)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst response = await client.agents.responses.get({\n  agentKey: 'support_agent',\n  taskId: 'task_01JQ9W6M5GJ4K8N2P3R7T9V1X0',\n});\n\nconsole.log(response.status, response.output);\n",
+                        },
+                    ],
                 },
             ),
             request=req,

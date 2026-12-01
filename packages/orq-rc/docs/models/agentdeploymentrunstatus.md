@@ -4,12 +4,13 @@
 
 ```python
 from orq_ai_sdk.models import AgentDeploymentRunStatus
-value: AgentDeploymentRunStatus = "AGENT_DEPLOYMENT_RUN_STATUS_QUEUED"
+value: AgentDeploymentRunStatus = "AGENT_DEPLOYMENT_RUN_STATUS_UNSPECIFIED"
 ```
 
 
 ## Values
 
+- `"AGENT_DEPLOYMENT_RUN_STATUS_UNSPECIFIED"`
 - `"AGENT_DEPLOYMENT_RUN_STATUS_QUEUED"`
 - `"AGENT_DEPLOYMENT_RUN_STATUS_RUNNING"`
 - `"AGENT_DEPLOYMENT_RUN_STATUS_COMPLETED"`

@@ -4314,7 +4314,7 @@ if TYPE_CHECKING:
         EvaluatorDecisionQuestionTypedDict,
     )
     from .evaluatorfilter import EvaluatorFilter, EvaluatorFilterTypedDict
-    from .evaluatorref import EvaluatorRef, EvaluatorRefTypedDict, ExecuteOn
+    from .evaluatorref import EvaluatorRef, EvaluatorRefExecuteOn, EvaluatorRefTypedDict
     from .evaluatorresponsefunction import (
         Eight,
         EightTypedDict,
@@ -5746,6 +5746,7 @@ if TYPE_CHECKING:
         GuardrailRuleGetRequestTypedDict,
     )
     from .guardrailruleguardrail import (
+        ExecuteOn,
         GuardrailRuleGuardrail,
         GuardrailRuleGuardrailTypedDict,
         Options,
@@ -14465,6 +14466,7 @@ __all__ = [
     "EvaluatorFilter",
     "EvaluatorFilterTypedDict",
     "EvaluatorRef",
+    "EvaluatorRefExecuteOn",
     "EvaluatorRefTypedDict",
     "EvaluatorResponseFunction",
     "EvaluatorResponseFunctionFunctionParams10Type",
@@ -24431,8 +24433,8 @@ _dynamic_imports: dict[str, str] = {
     "EvaluatorFilter": ".evaluatorfilter",
     "EvaluatorFilterTypedDict": ".evaluatorfilter",
     "EvaluatorRef": ".evaluatorref",
+    "EvaluatorRefExecuteOn": ".evaluatorref",
     "EvaluatorRefTypedDict": ".evaluatorref",
-    "ExecuteOn": ".evaluatorref",
     "Eight": ".evaluatorresponsefunction",
     "EightTypedDict": ".evaluatorresponsefunction",
     "Eighteen": ".evaluatorresponsefunction",
@@ -25705,6 +25707,7 @@ _dynamic_imports: dict[str, str] = {
     "GuardrailRuleExpressionTypedDict": ".guardrailruleexpression",
     "GuardrailRuleGetRequest": ".guardrailrulegetop",
     "GuardrailRuleGetRequestTypedDict": ".guardrailrulegetop",
+    "ExecuteOn": ".guardrailruleguardrail",
     "GuardrailRuleGuardrail": ".guardrailruleguardrail",
     "GuardrailRuleGuardrailTypedDict": ".guardrailruleguardrail",
     "Options": ".guardrailruleguardrail",

@@ -9,6 +9,9 @@ from .agentdeploymentrunsummary import (
 from datetime import datetime
 from orq_ai_sdk.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -20,18 +23,18 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class AgentDeploymentStatsTypedDict(TypedDict):
-    last_run_at: NotRequired[datetime]
+    last_run_at: NotRequired[Nullable[datetime]]
     last_run_status: NotRequired[AgentDeploymentRunStatus]
     run_count: NotRequired[str]
     period_cost: NotRequired[float]
-    next_run_at: NotRequired[datetime]
+    next_run_at: NotRequired[Nullable[datetime]]
     upcoming_runs_at: NotRequired[List[datetime]]
     recent_runs: NotRequired[List[AgentDeploymentRunSummaryTypedDict]]
     r"""Output only: the latest settled runs, oldest first, capped at 30."""
 
 
 class AgentDeploymentStats(BaseModel):
-    last_run_at: Optional[datetime] = None
+    last_run_at: OptionalNullable[datetime] = UNSET
 
     last_run_status: Optional[AgentDeploymentRunStatus] = None
 
@@ -39,7 +42,7 @@ class AgentDeploymentStats(BaseModel):
 
     period_cost: Optional[float] = None
 
-    next_run_at: Optional[datetime] = None
+    next_run_at: OptionalNullable[datetime] = UNSET
 
     upcoming_runs_at: Optional[List[datetime]] = None
 
@@ -62,6 +65,7 @@ class AgentDeploymentStats(BaseModel):
                 "recent_runs",
             ]
         )
+        nullable_fields = set(["last_run_at", "next_run_at"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -72,9 +76,17 @@ class AgentDeploymentStats(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

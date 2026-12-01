@@ -181,6 +181,23 @@ class Agents(BaseSDK):
                     "x-cli-group": "agents",
                     "x-cli-help-section": "Managed agents",
                     "x-cli-name": "create",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/agents\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "key": "support_agent",\n    "role": "Support Agent",\n    "description": "Answers customer support questions",\n    "instructions": "Be helpful and concise.",\n    "path": "Default/agents",\n    "model": {\n      "id": "openai/gpt-5.6-sol",\n      "parameters": { "temperature": 1 }\n    },\n    "settings": {\n      "max_iterations": 5,\n      "max_execution_time": 300,\n      "tools": []\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nagent = client.agents.create(\n    key="support_agent",\n    role="Support Agent",\n    description="Answers customer support questions",\n    instructions="Be helpful and concise.",\n    path="Default/agents",\n    model={\n        "id": "openai/gpt-5.6-sol",\n        "parameters": {"temperature": 1},\n    },\n    settings={\n        "max_iterations": 5,\n        "max_execution_time": 300,\n        "tools": [],\n    },\n)\n\nprint(agent.key, agent.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst agent = await client.agents.create({\n  key: 'support_agent',\n  role: 'Support Agent',\n  description: 'Answers customer support questions',\n  instructions: 'Be helpful and concise.',\n  path: 'Default/agents',\n  model: {\n    id: 'openai/gpt-5.6-sol',\n    parameters: { temperature: 1 },\n  },\n  settings: {\n    maxIterations: 5,\n    maxExecutionTime: 300,\n    tools: [],\n  },\n});\n\nconsole.log(agent.key, agent.status);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -352,6 +369,23 @@ class Agents(BaseSDK):
                     "x-cli-group": "agents",
                     "x-cli-help-section": "Managed agents",
                     "x-cli-name": "create",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/agents\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "key": "support_agent",\n    "role": "Support Agent",\n    "description": "Answers customer support questions",\n    "instructions": "Be helpful and concise.",\n    "path": "Default/agents",\n    "model": {\n      "id": "openai/gpt-5.6-sol",\n      "parameters": { "temperature": 1 }\n    },\n    "settings": {\n      "max_iterations": 5,\n      "max_execution_time": 300,\n      "tools": []\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nagent = client.agents.create(\n    key="support_agent",\n    role="Support Agent",\n    description="Answers customer support questions",\n    instructions="Be helpful and concise.",\n    path="Default/agents",\n    model={\n        "id": "openai/gpt-5.6-sol",\n        "parameters": {"temperature": 1},\n    },\n    settings={\n        "max_iterations": 5,\n        "max_execution_time": 300,\n        "tools": [],\n    },\n)\n\nprint(agent.key, agent.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst agent = await client.agents.create({\n  key: 'support_agent',\n  role: 'Support Agent',\n  description: 'Answers customer support questions',\n  instructions: 'Be helpful and concise.',\n  path: 'Default/agents',\n  model: {\n    id: 'openai/gpt-5.6-sol',\n    parameters: { temperature: 1 },\n  },\n  settings: {\n    maxIterations: 5,\n    maxExecutionTime: 300,\n    tools: [],\n  },\n});\n\nconsole.log(agent.key, agent.status);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -463,6 +497,23 @@ class Agents(BaseSDK):
                         "updated",
                     ],
                     "x-cli-name": "list",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/agents' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'limit=10'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.agents.list(\n    limit=10,\n)\n\nfor agent in page.data:\n    print(agent.key, agent.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.agents.list(10);\n\nfor (const agent of page.data) {\n  console.log(agent.key, agent.status);\n}\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -572,6 +623,23 @@ class Agents(BaseSDK):
                         "updated",
                     ],
                     "x-cli-name": "list",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/agents' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'limit=10'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.agents.list(\n    limit=10,\n)\n\nfor agent in page.data:\n    print(agent.key, agent.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.agents.list(10);\n\nfor (const agent of page.data) {\n  console.log(agent.key, agent.status);\n}\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -668,6 +736,23 @@ class Agents(BaseSDK):
                     "x-cli-group": "agents",
                     "x-cli-help-section": "Managed agents",
                     "x-cli-name": "delete",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/agents/support_agent' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nclient.agents.delete(\n    agent_key="support_agent",\n)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nawait client.agents.delete('support_agent');\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -775,6 +860,23 @@ class Agents(BaseSDK):
                     "x-cli-group": "agents",
                     "x-cli-help-section": "Managed agents",
                     "x-cli-name": "delete",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/agents/support_agent' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nclient.agents.delete(\n    agent_key="support_agent",\n)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nawait client.agents.delete('support_agent');\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -879,6 +981,23 @@ class Agents(BaseSDK):
                     "x-cli-group": "agents",
                     "x-cli-help-section": "Managed agents",
                     "x-cli-name": "retrieve",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/agents/support_agent' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nagent = client.agents.retrieve(\n    agent_key="support_agent",\n)\n\nprint(agent.key, agent.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst agent = await client.agents.retrieve('support_agent');\n\nconsole.log(agent.key, agent.status);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -980,6 +1099,23 @@ class Agents(BaseSDK):
                     "x-cli-group": "agents",
                     "x-cli-help-section": "Managed agents",
                     "x-cli-name": "retrieve",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/agents/support_agent' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nagent = client.agents.retrieve(\n    agent_key="support_agent",\n)\n\nprint(agent.key, agent.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst agent = await client.agents.retrieve('support_agent');\n\nconsole.log(agent.key, agent.status);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1191,6 +1327,23 @@ class Agents(BaseSDK):
                     "x-cli-group": "agents",
                     "x-cli-help-section": "Managed agents",
                     "x-cli-name": "update",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/agents/support_agent' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"description\": \"Answers billing and account questions\"\n  }'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nagent = client.agents.update(\n    agent_key="support_agent",\n    description="Answers billing and account questions",\n)\n\nprint(agent.key, agent.version)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst agent = await client.agents.update(\n  {\n    description: 'Answers billing and account questions',\n  },\n  'support_agent',\n);\n\nconsole.log(agent.key, agent.version);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1400,6 +1553,23 @@ class Agents(BaseSDK):
                     "x-cli-group": "agents",
                     "x-cli-help-section": "Managed agents",
                     "x-cli-name": "update",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/agents/support_agent' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"description\": \"Answers billing and account questions\"\n  }'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nagent = client.agents.update(\n    agent_key="support_agent",\n    description="Answers billing and account questions",\n)\n\nprint(agent.key, agent.version)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst agent = await client.agents.update(\n  {\n    description: 'Answers billing and account questions',\n  },\n  'support_agent',\n);\n\nconsole.log(agent.key, agent.version);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1567,6 +1737,23 @@ class Agents(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "invoke",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/agents/support_agent/task\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "message": {\n      "role": "user",\n      "parts": [\n        { "kind": "text", "text": "How do I reset my password?" }\n      ]\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\ntask = client.agents.invoke(\n    key="support_agent",\n    message={\n        "role": "user",\n        "parts": [\n            {"kind": "text", "text": "How do I reset my password?"},\n        ],\n    },\n)\n\nprint(task.id, task.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst task = await client.agents.invoke('support_agent', {\n  message: {\n    role: 'user',\n    parts: [{ kind: 'text', text: 'How do I reset my password?' }],\n  },\n});\n\nconsole.log(task.id, task.status);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1732,6 +1919,23 @@ class Agents(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "invoke",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/agents/support_agent/task\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "message": {\n      "role": "user",\n      "parts": [\n        { "kind": "text", "text": "How do I reset my password?" }\n      ]\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\ntask = client.agents.invoke(\n    key="support_agent",\n    message={\n        "role": "user",\n        "parts": [\n            {"kind": "text", "text": "How do I reset my password?"},\n        ],\n    },\n)\n\nprint(task.id, task.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst task = await client.agents.invoke('support_agent', {\n  message: {\n    role: 'user',\n    parts: [{ kind: 'text', text: 'How do I reset my password?' }],\n  },\n});\n\nconsole.log(task.id, task.status);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1935,6 +2139,23 @@ class Agents(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "run",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/agents/run\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "key": "support_agent",\n    "model": "openai/gpt-5.6-sol",\n    "role": "Support Agent",\n    "instructions": "Be helpful and concise.",\n    "path": "Default/agents",\n    "settings": {},\n    "message": {\n      "role": "user",\n      "parts": [\n        { "kind": "text", "text": "How do I reset my password?" }\n      ]\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\ntask = client.agents.run(\n    key="support_agent",\n    model="openai/gpt-5.6-sol",\n    role="Support Agent",\n    instructions="Be helpful and concise.",\n    path="Default/agents",\n    settings={},\n    message={\n        "role": "user",\n        "parts": [\n            {"kind": "text", "text": "How do I reset my password?"},\n        ],\n    },\n)\n\nprint(task.id, task.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst task = await client.agents.run({\n  key: 'support_agent',\n  model: 'openai/gpt-5.6-sol',\n  role: 'Support Agent',\n  instructions: 'Be helpful and concise.',\n  path: 'Default/agents',\n  settings: {},\n  message: {\n    role: 'user',\n    parts: [{ kind: 'text', text: 'How do I reset my password?' }],\n  },\n});\n\nconsole.log(task.id, task.status);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2138,6 +2359,23 @@ class Agents(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "run",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/agents/run\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "key": "support_agent",\n    "model": "openai/gpt-5.6-sol",\n    "role": "Support Agent",\n    "instructions": "Be helpful and concise.",\n    "path": "Default/agents",\n    "settings": {},\n    "message": {\n      "role": "user",\n      "parts": [\n        { "kind": "text", "text": "How do I reset my password?" }\n      ]\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\ntask = client.agents.run(\n    key="support_agent",\n    model="openai/gpt-5.6-sol",\n    role="Support Agent",\n    instructions="Be helpful and concise.",\n    path="Default/agents",\n    settings={},\n    message={\n        "role": "user",\n        "parts": [\n            {"kind": "text", "text": "How do I reset my password?"},\n        ],\n    },\n)\n\nprint(task.id, task.status)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst task = await client.agents.run({\n  key: 'support_agent',\n  model: 'openai/gpt-5.6-sol',\n  role: 'Support Agent',\n  instructions: 'Be helpful and concise.',\n  path: 'Default/agents',\n  settings: {},\n  message: {\n    role: 'user',\n    parts: [{ kind: 'text', text: 'How do I reset my password?' }],\n  },\n});\n\nconsole.log(task.id, task.status);\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2356,6 +2594,23 @@ class Agents(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "streamRun",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --no-buffer --request POST \\\n  --url \'https://my.orq.ai/v2/agents/stream-run\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --header \'Accept: text/event-stream\' \\\n  --data \'{\n    "key": "support_agent",\n    "model": "openai/gpt-5.6-sol",\n    "role": "Support Agent",\n    "instructions": "Be helpful and concise.",\n    "path": "Default/agents",\n    "settings": {},\n    "message": {\n      "role": "user",\n      "parts": [\n        { "kind": "text", "text": "How do I reset my password?" }\n      ]\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nstream = client.agents.stream_run(\n    key="support_agent",\n    model="openai/gpt-5.6-sol",\n    role="Support Agent",\n    instructions="Be helpful and concise.",\n    path="Default/agents",\n    settings={},\n    message={\n        "role": "user",\n        "parts": [\n            {"kind": "text", "text": "How do I reset my password?"},\n        ],\n    },\n)\n\nwith stream as events:\n    for event in events:\n        print(event)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst stream = await client.agents.streamRun({\n  key: 'support_agent',\n  model: 'openai/gpt-5.6-sol',\n  role: 'Support Agent',\n  instructions: 'Be helpful and concise.',\n  path: 'Default/agents',\n  settings: {},\n  message: {\n    role: 'user',\n    parts: [{ kind: 'text', text: 'How do I reset my password?' }],\n  },\n});\n\nfor await (const event of stream) {\n  console.log(event);\n}\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2590,6 +2845,23 @@ class Agents(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "streamRun",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --no-buffer --request POST \\\n  --url \'https://my.orq.ai/v2/agents/stream-run\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --header \'Accept: text/event-stream\' \\\n  --data \'{\n    "key": "support_agent",\n    "model": "openai/gpt-5.6-sol",\n    "role": "Support Agent",\n    "instructions": "Be helpful and concise.",\n    "path": "Default/agents",\n    "settings": {},\n    "message": {\n      "role": "user",\n      "parts": [\n        { "kind": "text", "text": "How do I reset my password?" }\n      ]\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nstream = client.agents.stream_run(\n    key="support_agent",\n    model="openai/gpt-5.6-sol",\n    role="Support Agent",\n    instructions="Be helpful and concise.",\n    path="Default/agents",\n    settings={},\n    message={\n        "role": "user",\n        "parts": [\n            {"kind": "text", "text": "How do I reset my password?"},\n        ],\n    },\n)\n\nwith stream as events:\n    for event in events:\n        print(event)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst stream = await client.agents.streamRun({\n  key: 'support_agent',\n  model: 'openai/gpt-5.6-sol',\n  role: 'Support Agent',\n  instructions: 'Be helpful and concise.',\n  path: 'Default/agents',\n  settings: {},\n  message: {\n    role: 'user',\n    parts: [{ kind: 'text', text: 'How do I reset my password?' }],\n  },\n});\n\nfor await (const event of stream) {\n  console.log(event);\n}\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2774,6 +3046,23 @@ class Agents(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "stream",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --no-buffer --request POST \\\n  --url \'https://my.orq.ai/v2/agents/support_agent/stream-task\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --header \'Accept: text/event-stream\' \\\n  --data \'{\n    "message": {\n      "role": "user",\n      "parts": [\n        { "kind": "text", "text": "How do I reset my password?" }\n      ]\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nstream = client.agents.stream(\n    key="support_agent",\n    message={\n        "role": "user",\n        "parts": [\n            {"kind": "text", "text": "How do I reset my password?"},\n        ],\n    },\n)\n\nwith stream as events:\n    for event in events:\n        print(event)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst stream = await client.agents.stream(\n  {\n    message: {\n      role: 'user',\n      parts: [{ kind: 'text', text: 'How do I reset my password?' }],\n    },\n  },\n  'support_agent',\n);\n\nfor await (const event of stream) {\n  console.log(event);\n}\n",
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2958,6 +3247,23 @@ class Agents(BaseSDK):
                     "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "stream",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --no-buffer --request POST \\\n  --url \'https://my.orq.ai/v2/agents/support_agent/stream-task\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --header \'Accept: text/event-stream\' \\\n  --data \'{\n    "message": {\n      "role": "user",\n      "parts": [\n        { "kind": "text", "text": "How do I reset my password?" }\n      ]\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nstream = client.agents.stream(\n    key="support_agent",\n    message={\n        "role": "user",\n        "parts": [\n            {"kind": "text", "text": "How do I reset my password?"},\n        ],\n    },\n)\n\nwith stream as events:\n    for event in events:\n        print(event)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst stream = await client.agents.stream(\n  {\n    message: {\n      role: 'user',\n      parts: [{ kind: 'text', text: 'How do I reset my password?' }],\n    },\n  },\n  'support_agent',\n);\n\nfor await (const event of stream) {\n  console.log(event);\n}\n",
+                        },
+                    ],
                 },
             ),
             request=req,

@@ -6,6 +6,9 @@ from .agentdeploymentpausetype import AgentDeploymentPauseType
 from datetime import datetime
 from orq_ai_sdk.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -18,14 +21,16 @@ from typing_extensions import NotRequired, TypedDict
 
 class AgentDeploymentPausedReasonTypedDict(TypedDict):
     type: NotRequired[AgentDeploymentPauseType]
-    error: NotRequired[AgentDeploymentErrorTypedDict]
+    error: NotRequired[Nullable[AgentDeploymentErrorTypedDict]]
+    r"""Null unless the deployment was paused by a failure."""
     at: NotRequired[datetime]
 
 
 class AgentDeploymentPausedReason(BaseModel):
     type: Optional[AgentDeploymentPauseType] = None
 
-    error: Optional[AgentDeploymentError] = None
+    error: OptionalNullable[AgentDeploymentError] = UNSET
+    r"""Null unless the deployment was paused by a failure."""
 
     at: Optional[datetime] = None
 
@@ -35,6 +40,7 @@ class AgentDeploymentPausedReason(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(["type", "error", "at"])
+        nullable_fields = set(["error"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -45,9 +51,17 @@ class AgentDeploymentPausedReason(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

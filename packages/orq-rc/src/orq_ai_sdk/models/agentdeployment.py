@@ -20,6 +20,9 @@ from .agentdeploymenttrigger import (
 from datetime import datetime
 from orq_ai_sdk.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -48,13 +51,16 @@ class AgentDeploymentTypedDict(TypedDict):
     display_name: NotRequired[str]
     description: NotRequired[str]
     status: NotRequired[AgentDeploymentStatus]
-    paused_reason: NotRequired[AgentDeploymentPausedReasonTypedDict]
+    paused_reason: NotRequired[Nullable[AgentDeploymentPausedReasonTypedDict]]
+    r"""Null unless the deployment is paused."""
     trigger: NotRequired[AgentDeploymentTriggerTypedDict]
     payload: NotRequired[AgentDeploymentPayloadTypedDict]
-    budget: NotRequired[AgentDeploymentBudgetTypedDict]
-    limits: NotRequired[AgentDeploymentLimitsTypedDict]
+    budget: NotRequired[Nullable[AgentDeploymentBudgetTypedDict]]
+    r"""Null when the deployment has no budget."""
+    limits: NotRequired[Nullable[AgentDeploymentLimitsTypedDict]]
+    r"""Null on deployments migrated from legacy schedules until they are updated."""
     stats: NotRequired[AgentDeploymentStatsTypedDict]
-    metadata: NotRequired[AgentDeploymentMetadataTypedDict]
+    metadata: NotRequired[Nullable[AgentDeploymentMetadataTypedDict]]
     created_by_id: NotRequired[str]
     updated_by_id: NotRequired[str]
     created: NotRequired[datetime]
@@ -82,19 +88,22 @@ class AgentDeployment(BaseModel):
 
     status: Optional[AgentDeploymentStatus] = None
 
-    paused_reason: Optional[AgentDeploymentPausedReason] = None
+    paused_reason: OptionalNullable[AgentDeploymentPausedReason] = UNSET
+    r"""Null unless the deployment is paused."""
 
     trigger: Optional[AgentDeploymentTrigger] = None
 
     payload: Optional[AgentDeploymentPayload] = None
 
-    budget: Optional[AgentDeploymentBudget] = None
+    budget: OptionalNullable[AgentDeploymentBudget] = UNSET
+    r"""Null when the deployment has no budget."""
 
-    limits: Optional[AgentDeploymentLimits] = None
+    limits: OptionalNullable[AgentDeploymentLimits] = UNSET
+    r"""Null on deployments migrated from legacy schedules until they are updated."""
 
     stats: Optional[AgentDeploymentStats] = None
 
-    metadata: Optional[AgentDeploymentMetadata] = None
+    metadata: OptionalNullable[AgentDeploymentMetadata] = UNSET
 
     created_by_id: Optional[str] = None
 
@@ -137,6 +146,7 @@ class AgentDeployment(BaseModel):
                 "key",
             ]
         )
+        nullable_fields = set(["paused_reason", "budget", "limits", "metadata"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -147,9 +157,17 @@ class AgentDeployment(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

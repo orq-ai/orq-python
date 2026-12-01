@@ -13,7 +13,7 @@ from typing import Any, Dict, Literal, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-ExecuteOn = Literal[
+EvaluatorRefExecuteOn = Literal[
     "input",
     "output",
     "both",
@@ -21,7 +21,7 @@ ExecuteOn = Literal[
 
 
 class EvaluatorRefTypedDict(TypedDict):
-    execute_on: ExecuteOn
+    execute_on: EvaluatorRefExecuteOn
     id: str
     is_guardrail: NotRequired[bool]
     options: NotRequired[Dict[str, Any]]
@@ -30,7 +30,7 @@ class EvaluatorRefTypedDict(TypedDict):
 
 
 class EvaluatorRef(BaseModel):
-    execute_on: ExecuteOn
+    execute_on: EvaluatorRefExecuteOn
 
     id: str
 
