@@ -33,6 +33,7 @@ python:
   version: 4.20.0-rc.23
   additionalDependencies:
     dev:
+      aiohttp: '>=3.9.0,<4.0.0'
       httpx2: '>=2.0.0,<3.0.0'
       langchain-core: '>=0.3.0,<2.0.0'
       openai-agents: ==0.4.0
