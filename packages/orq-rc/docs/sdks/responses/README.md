@@ -6,6 +6,7 @@
 
 * [compact](#compact) - Compact response
 * [create](#create) - Create response
+* [delete](#delete) - Delete response
 * [get](#get) - Retrieve response
 * [list_input_items](#list_input_items) - List response input items
 
@@ -157,6 +158,49 @@ with Orq(
 | ----------------------- | ----------------------- | ----------------------- |
 | models.APIErrorResponse | 400, 401                | application/json        |
 | models.APIDefaultError  | 4XX, 5XX                | \*/\*                   |
+
+## delete
+
+Deletes a stored response by its ID.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="delete-response" method="delete" path="/v3/router/responses/{response_id}" -->
+```python
+from orq_ai_sdk import Orq
+import os
+
+
+with Orq(
+    api_key=os.getenv("ORQ_API_KEY"),
+) as orq:
+
+    res = orq.responses.delete(response_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `response_id`                                                       | *str*                                                               | :heavy_check_mark:                                                  | The ID of the response to retrieve                                  |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.DeleteResponseResponseBody](../../models/deleteresponseresponsebody.md)**
+
+### Errors
+
+| Error Type                                            | Status Code                                           | Content Type                                          |
+| ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| models.DeleteResponseResponsesResponseBody            | 401                                                   | application/json                                      |
+| models.DeleteResponseResponsesResponseResponseBody    | 403                                                   | application/json                                      |
+| models.DeleteResponseResponsesResponse404ResponseBody | 404                                                   | application/json                                      |
+| models.APIDefaultError                                | 4XX, 5XX                                              | \*/\*                                                 |
 
 ## get
 

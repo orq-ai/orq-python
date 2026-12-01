@@ -20,6 +20,7 @@
 * [enable](#enable) - Enable model for workspace
 * [disable](#disable) - Disable model for workspace
 * [list](#list) - List models
+* [retrieve](#retrieve) - Retrieve model
 
 ## create
 
@@ -840,3 +841,44 @@ with Orq(
 | ----------------------- | ----------------------- | ----------------------- |
 | models.APIErrorResponse | 401                     | application/json        |
 | models.APIDefaultError  | 4XX, 5XX                | \*/\*                   |
+
+## retrieve
+
+Retrieves a single model available through the AI Router by its ID.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="retrieve-model" method="get" path="/v3/router/models/{model_id}" -->
+```python
+from orq_ai_sdk import Orq
+import os
+
+
+with Orq(
+    api_key=os.getenv("ORQ_API_KEY"),
+) as orq:
+
+    res = orq.models.retrieve(model_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `model_id`                                                          | *str*                                                               | :heavy_check_mark:                                                  | The model identifier in provider/model format (e.g. openai/gpt-4o). |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.RetrieveModelResponseBody](../../models/retrievemodelresponsebody.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| models.RetrieveModelModelsResponseBody | 404                                    | application/json                       |
+| models.APIDefaultError                 | 4XX, 5XX                               | \*/\*                                  |
