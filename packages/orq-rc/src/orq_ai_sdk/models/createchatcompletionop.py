@@ -52,13 +52,7 @@ from orq_ai_sdk.utils import eventstreaming, get_discriminator
 import pydantic
 from pydantic import Discriminator, Tag, model_serializer
 from typing import Any, Dict, List, Literal, Optional, Union
-from typing_extensions import (
-    Annotated,
-    NotRequired,
-    TypeAliasType,
-    TypedDict,
-    deprecated,
-)
+from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
 CreateChatCompletionMessagesRouterChatCompletionsRequestRequestBody5Role = Literal[
@@ -1419,7 +1413,7 @@ class CreateChatCompletionRetryTypedDict(TypedDict):
     r"""Retry configuration for the request"""
 
     count: NotRequired[float]
-    r"""Number of retry attempts (1-5)"""
+    r"""Number of retries per model after the initial attempt (0-5). Defaults to 0 when a retry object is sent; omit retry to use the gateway default of two."""
     on_codes: NotRequired[List[float]]
     r"""HTTP status codes that trigger retry logic"""
 
@@ -1427,8 +1421,8 @@ class CreateChatCompletionRetryTypedDict(TypedDict):
 class CreateChatCompletionRetry(BaseModel):
     r"""Retry configuration for the request"""
 
-    count: Optional[float] = 3.0
-    r"""Number of retry attempts (1-5)"""
+    count: Optional[float] = 0.0
+    r"""Number of retries per model after the initial attempt (0-5). Defaults to 0 when a retry object is sent; omit retry to use the gateway default of two."""
 
     on_codes: Optional[List[float]] = None
     r"""HTTP status codes that trigger retry logic"""
@@ -1649,7 +1643,7 @@ class CreateChatCompletionRouterChatCompletionsRetryTypedDict(TypedDict):
     r"""Retry configuration for the request"""
 
     count: NotRequired[float]
-    r"""Number of retry attempts (1-5)"""
+    r"""Number of retries per model after the initial attempt (0-5). Defaults to 0 when a retry object is sent; omit retry to use the gateway default of two."""
     on_codes: NotRequired[List[float]]
     r"""HTTP status codes that trigger retry logic"""
 
@@ -1657,8 +1651,8 @@ class CreateChatCompletionRouterChatCompletionsRetryTypedDict(TypedDict):
 class CreateChatCompletionRouterChatCompletionsRetry(BaseModel):
     r"""Retry configuration for the request"""
 
-    count: Optional[float] = 3.0
-    r"""Number of retry attempts (1-5)"""
+    count: Optional[float] = 0.0
+    r"""Number of retries per model after the initial attempt (0-5). Defaults to 0 when a retry object is sent; omit retry to use the gateway default of two."""
 
     on_codes: Optional[List[float]] = None
     r"""HTTP status codes that trigger retry logic"""
@@ -2695,9 +2689,6 @@ class CreateChatCompletionRouterChatCompletionsTimeout(BaseModel):
     r"""Timeout value in milliseconds"""
 
 
-@deprecated(
-    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
-)
 class CreateChatCompletionOrqTypedDict(TypedDict):
     r"""Leverage Orq's intelligent routing capabilities to enhance your AI application with enterprise-grade reliability and observability. Orq provides automatic request management including retries on failures, model fallbacks for high availability, identity-level analytics tracking, conversation threading, and dynamic prompt templating with variable substitution."""
 
@@ -2732,9 +2723,6 @@ class CreateChatCompletionOrqTypedDict(TypedDict):
     r"""Timeout configuration to apply to the request. If the request exceeds the timeout, it will be retried or fallback to the next model if configured."""
 
 
-@deprecated(
-    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
-)
 class CreateChatCompletionOrq(BaseModel):
     r"""Leverage Orq's intelligent routing capabilities to enhance your AI application with enterprise-grade reliability and observability. Orq provides automatic request management including retries on failures, model fallbacks for high availability, identity-level analytics tracking, conversation threading, and dynamic prompt templating with variable substitution."""
 
@@ -3040,12 +3028,7 @@ class CreateChatCompletionRequestBody(BaseModel):
     prompt_cache_key: Optional[str] = None
     r"""Used by OpenAI to cache responses for similar requests to optimize your cache hit rates. Replaces the legacy `user` field for prompt caching."""
 
-    orq: Annotated[
-        Optional[CreateChatCompletionOrq],
-        pydantic.Field(
-            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
-        ),
-    ] = None
+    orq: Optional[CreateChatCompletionOrq] = None
     r"""Leverage Orq's intelligent routing capabilities to enhance your AI application with enterprise-grade reliability and observability. Orq provides automatic request management including retries on failures, model fallbacks for high availability, identity-level analytics tracking, conversation threading, and dynamic prompt templating with variable substitution."""
 
     stream: Optional[bool] = False

@@ -11,6 +11,18 @@ A content part within a message.
 value: models.CreateRouterResponse2Text = /* values here */
 ```
 
+### `models.TwoOutputText`
+
+```python
+value: models.TwoOutputText = /* values here */
+```
+
+### `models.TwoReasoningText`
+
+```python
+value: models.TwoReasoningText = /* values here */
+```
+
 ### `models.CreateRouterResponse2Image`
 
 ```python

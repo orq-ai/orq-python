@@ -1,0 +1,13 @@
+# PublicAnthropicEffortCapability
+
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `high`                                                                     | [models.PublicAnthropicCapability](../models/publicanthropiccapability.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `low`                                                                      | [models.PublicAnthropicCapability](../models/publicanthropiccapability.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `max`                                                                      | [models.PublicAnthropicCapability](../models/publicanthropiccapability.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `medium`                                                                   | [models.PublicAnthropicCapability](../models/publicanthropiccapability.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `supported`                                                                | *bool*                                                                     | :heavy_check_mark:                                                         | Whether the model supports effort control.                                 |
+| `xhigh`                                                                    | [models.PublicAnthropicCapability](../models/publicanthropiccapability.md) | :heavy_check_mark:                                                         | N/A                                                                        |

@@ -22,7 +22,7 @@ EvaluatorResponseRagasType = Literal["ragas",]
 
 EvaluatorResponseRagasOutputType = Literal[
     "boolean",
-    "categorical",
+    "decision",
     "number",
     "string",
 ]

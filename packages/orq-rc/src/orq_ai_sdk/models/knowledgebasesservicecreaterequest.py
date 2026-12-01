@@ -176,7 +176,7 @@ class KnowledgeBasesServiceCreateRequestAgenticRagConfig(BaseModel):
 
 
 class KnowledgeBasesServiceCreateRequestRetrievalSettingsTypedDict(TypedDict):
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     retrieval_type: NotRequired[KnowledgeBasesServiceCreateRequestRetrievalType]
     r"""The retrieval type to use for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
@@ -195,7 +195,7 @@ class KnowledgeBasesServiceCreateRequestRetrievalSettingsTypedDict(TypedDict):
 
 
 class KnowledgeBasesServiceCreateRequestRetrievalSettings(BaseModel):
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     retrieval_type: Optional[KnowledgeBasesServiceCreateRequestRetrievalType] = (
         "hybrid_search"
@@ -275,7 +275,7 @@ class KnowledgeBasesServiceCreateRequest1TypedDict(TypedDict):
     retrieval_settings: NotRequired[
         KnowledgeBasesServiceCreateRequestRetrievalSettingsTypedDict
     ]
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
 
 class KnowledgeBasesServiceCreateRequest1(BaseModel):
@@ -299,7 +299,7 @@ class KnowledgeBasesServiceCreateRequest1(BaseModel):
     retrieval_settings: Optional[
         KnowledgeBasesServiceCreateRequestRetrievalSettings
     ] = None
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

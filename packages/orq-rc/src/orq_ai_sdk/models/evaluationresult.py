@@ -18,12 +18,15 @@ class EvaluationResultTypedDict(TypedDict):
 
     type: NotRequired[str]
     r"""Discriminator for the verdict shape: \"string\", \"number\", \"boolean\",
-    \"string_array\", \"rouge_n\", \"bert_score\", \"llm_evaluator\", \"http_eval\".
+    \"string_array\", \"rouge_n\", \"bert_score\", \"llm_evaluator\", \"decision\",
+    \"http_eval\".
     """
     value: NotRequired[Any]
-    r"""The verdict. Dynamic by design — a boolean pass, a numeric score, a
-    categorical label, a list of labels and the nested rouge_n object all
-    arrive here.
+    r"""The verdict. Dynamic by design — a boolean pass, a numeric score, a list
+    of labels, the nested rouge_n object and a decision evaluator's answers
+    all arrive here. A decision evaluator returns one entry per question,
+    keyed by its name: the answer (noul, choice or score), its probabilities
+    and confidence, and whether its pass condition held (passed).
     """
     trace_id: NotRequired[str]
     r"""Trace reference of the evaluator's own span. Optional so an absent
@@ -57,13 +60,16 @@ class EvaluationResult(BaseModel):
 
     type: Optional[str] = None
     r"""Discriminator for the verdict shape: \"string\", \"number\", \"boolean\",
-    \"string_array\", \"rouge_n\", \"bert_score\", \"llm_evaluator\", \"http_eval\".
+    \"string_array\", \"rouge_n\", \"bert_score\", \"llm_evaluator\", \"decision\",
+    \"http_eval\".
     """
 
     value: Optional[Any] = None
-    r"""The verdict. Dynamic by design — a boolean pass, a numeric score, a
-    categorical label, a list of labels and the nested rouge_n object all
-    arrive here.
+    r"""The verdict. Dynamic by design — a boolean pass, a numeric score, a list
+    of labels, the nested rouge_n object and a decision evaluator's answers
+    all arrive here. A decision evaluator returns one entry per question,
+    keyed by its name: the answer (noul, choice or score), its probabilities
+    and confidence, and whether its pass condition held (passed).
     """
 
     trace_id: Optional[str] = None

@@ -3,10 +3,15 @@
 from __future__ import annotations
 from .conversationparam import ConversationParam, ConversationParamTypedDict
 from .incompletedetails import IncompleteDetails, IncompleteDetailsTypedDict
+from .inputtransformation import InputTransformation, InputTransformationTypedDict
 from .memoryparam import MemoryParam, MemoryParamTypedDict
 from .openaipromptcacheoptions import (
     OpenAIPromptCacheOptions,
     OpenAIPromptCacheOptionsTypedDict,
+)
+from .promptcachediagnostics import (
+    PromptCacheDiagnostics,
+    PromptCacheDiagnosticsTypedDict,
 )
 from .publicusage import PublicUsage, PublicUsageTypedDict
 from .reasoning import Reasoning, ReasoningTypedDict
@@ -16,6 +21,8 @@ from .responsetelemetry import ResponseTelemetry, ResponseTelemetryTypedDict
 from orq_ai_sdk.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -96,9 +103,22 @@ class PublicResponseResourceTypedDict(TypedDict):
     truncation: Truncation
     usage: Nullable[PublicUsageTypedDict]
     user: Nullable[str]
+    access_programs: NotRequired[Any]
+    r"""Access program metadata returned by OpenAI."""
+    billing: NotRequired[Any]
+    r"""Billing metadata returned by OpenAI."""
     conversation: NotRequired[ConversationParamTypedDict]
+    image: NotRequired[Any]
+    r"""Image metadata returned by OpenAI."""
+    input_transformations: NotRequired[Nullable[List[InputTransformationTypedDict]]]
+    r"""Reasoning items removed by OpenAI and the reason for each removal, in input order."""
     memory: NotRequired[MemoryParamTypedDict]
+    moderation: NotRequired[Any]
+    r"""Moderation results returned by OpenAI."""
+    prompt_cache_diagnostics: NotRequired[PromptCacheDiagnosticsTypedDict]
     telemetry: NotRequired[ResponseTelemetryTypedDict]
+    tool_usage: NotRequired[Any]
+    r"""Tool usage metadata returned by OpenAI."""
     top_k: NotRequired[int]
     r"""Only sample from the top K options for each subsequent token. Present only when set on the request."""
     variables: NotRequired[Dict[str, Any]]
@@ -182,11 +202,31 @@ class PublicResponseResource(BaseModel):
 
     user: Nullable[str]
 
+    access_programs: Optional[Any] = None
+    r"""Access program metadata returned by OpenAI."""
+
+    billing: Optional[Any] = None
+    r"""Billing metadata returned by OpenAI."""
+
     conversation: Optional[ConversationParam] = None
+
+    image: Optional[Any] = None
+    r"""Image metadata returned by OpenAI."""
+
+    input_transformations: OptionalNullable[List[InputTransformation]] = UNSET
+    r"""Reasoning items removed by OpenAI and the reason for each removal, in input order."""
 
     memory: Optional[MemoryParam] = None
 
+    moderation: Optional[Any] = None
+    r"""Moderation results returned by OpenAI."""
+
+    prompt_cache_diagnostics: Optional[PromptCacheDiagnostics] = None
+
     telemetry: Optional[ResponseTelemetry] = None
+
+    tool_usage: Optional[Any] = None
+    r"""Tool usage metadata returned by OpenAI."""
 
     top_k: Optional[int] = None
     r"""Only sample from the top K options for each subsequent token. Present only when set on the request."""
@@ -199,7 +239,20 @@ class PublicResponseResource(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["conversation", "memory", "telemetry", "top_k", "variables"]
+            [
+                "access_programs",
+                "billing",
+                "conversation",
+                "image",
+                "input_transformations",
+                "memory",
+                "moderation",
+                "prompt_cache_diagnostics",
+                "telemetry",
+                "tool_usage",
+                "top_k",
+                "variables",
+            ]
         )
         nullable_fields = set(
             [
@@ -207,6 +260,7 @@ class PublicResponseResource(BaseModel):
                 "error",
                 "incomplete_details",
                 "input",
+                "input_transformations",
                 "instructions",
                 "max_output_tokens",
                 "max_tool_calls",

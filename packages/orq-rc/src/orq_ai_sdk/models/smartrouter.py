@@ -36,6 +36,8 @@ class SmartRouterTypedDict(TypedDict):
     updated_at: datetime
     r"""Date and time when the Smart Router was last updated."""
     session_affinity: NotRequired[SmartRouterSessionAffinityTypedDict]
+    default_model: NotRequired[str]
+    r"""Pool model that serves the request when the routing decision is unavailable. Uses `provider/model` format."""
 
 
 class SmartRouter(BaseModel):
@@ -64,12 +66,15 @@ class SmartRouter(BaseModel):
 
     session_affinity: Optional[SmartRouterSessionAffinity] = None
 
+    default_model: Optional[str] = None
+    r"""Pool model that serves the request when the routing decision is unavailable. Uses `provider/model` format."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["session_affinity"])
+        optional_fields = set(["session_affinity", "default_model"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

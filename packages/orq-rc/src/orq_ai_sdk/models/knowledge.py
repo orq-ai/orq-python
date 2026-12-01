@@ -352,7 +352,7 @@ class KnowledgeAgenticRagConfig(BaseModel):
 
 
 class RetrievalSettingsTypedDict(TypedDict):
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     retrieval_type: NotRequired[RetrievalType]
     r"""The retrieval type to use for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
@@ -367,7 +367,7 @@ class RetrievalSettingsTypedDict(TypedDict):
 
 
 class RetrievalSettings(BaseModel):
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     retrieval_type: Optional[RetrievalType] = "hybrid_search"
     r"""The retrieval type to use for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
@@ -451,7 +451,7 @@ class Knowledge1TypedDict(TypedDict):
     updated_by_id: NotRequired[Nullable[str]]
     type: NotRequired[KnowledgeType]
     retrieval_settings: NotRequired[RetrievalSettingsTypedDict]
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
     settings: NotRequired[KnowledgeSettingsTypedDict]
     r"""Settings for the knowledge base: embedding model, retrieval configuration, and agentic RAG configuration."""
     metadata: NotRequired[KnowledgeMetadataTypedDict]
@@ -494,7 +494,7 @@ class Knowledge1(BaseModel):
     type: Optional[KnowledgeType] = "internal"
 
     retrieval_settings: Optional[RetrievalSettings] = None
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     settings: Optional[KnowledgeSettings] = None
     r"""Settings for the knowledge base: embedding model, retrieval configuration, and agentic RAG configuration."""

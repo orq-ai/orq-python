@@ -23,6 +23,7 @@ class Budgets(BaseSDK):
         period: Optional[Iterable[models.BudgetPeriod]] = None,
         query: Optional[str] = None,
         sort_by: Optional[models.BudgetSortField] = None,
+        is_profile: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -46,6 +47,7 @@ class Budgets(BaseSDK):
         :param query: Optional free-text query matched against a budget's scope target
             name and id.
         :param sort_by: Field used to order the list. Unset orders by most-recently-updated.
+        :param is_profile: True lists budget profiles, false lists individual/workspace/custom budgets.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -76,6 +78,7 @@ class Budgets(BaseSDK):
             period=utils.unmarshal(period, Optional[List[models.BudgetPeriod]]),
             query=query,
             sort_by=sort_by,
+            is_profile=is_profile,
         )
 
         req = self._build_request(
@@ -113,7 +116,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "list"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "list",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/budgets' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": "orq.budgets.list()\n",
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "await orq.budgets.list();\n",
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -147,6 +171,7 @@ class Budgets(BaseSDK):
         period: Optional[Iterable[models.BudgetPeriod]] = None,
         query: Optional[str] = None,
         sort_by: Optional[models.BudgetSortField] = None,
+        is_profile: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -170,6 +195,7 @@ class Budgets(BaseSDK):
         :param query: Optional free-text query matched against a budget's scope target
             name and id.
         :param sort_by: Field used to order the list. Unset orders by most-recently-updated.
+        :param is_profile: True lists budget profiles, false lists individual/workspace/custom budgets.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -200,6 +226,7 @@ class Budgets(BaseSDK):
             period=utils.unmarshal(period, Optional[List[models.BudgetPeriod]]),
             query=query,
             sort_by=sort_by,
+            is_profile=is_profile,
         )
 
         req = self._build_request_async(
@@ -237,7 +264,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "list"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "list",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/budgets' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": "orq.budgets.list()\n",
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": "await orq.budgets.list();\n",
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -280,10 +328,10 @@ class Budgets(BaseSDK):
     ) -> models.CreateBudgetResponse:
         r"""Create a new budget
 
-        Creates a new budget in the workspace. Exactly one scope variant must be set (workspace / project / identity / api_key / provider / model). At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
+        Creates a new budget in the workspace. Set either one scope variant (workspace / project / identity / api_key / provider / model / factory_scope / category), or `match` for a dynamic budget, but not both. A category default applies independently to every entity of that category, including future entities; active individual budgets override the default. Category defaults do not support the one-time period. At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
 
         :param scope: Structured scope. Mutually exclusive with `match`: provide a scope
-            for the six canonical kinds (the server derives the matching CEL),
+            for the canonical kinds (the server derives the matching CEL),
             or provide `match` for a dynamic budget. Exactly one of the two
             must be set.
         :param match: Raw CEL matching expression for dynamic budgets (e.g.
@@ -366,12 +414,18 @@ class Budgets(BaseSDK):
                 tags=["Budgets"],
                 extensions={
                     "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
                             "label": "cURL",
                             "lang": "curl",
                             "source": 'curl -X POST \'https://my.orq.ai/v2/budgets\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "scope": { "workspace": {} },\n    "limits": { "period": "BUDGET_PERIOD_MONTHLY", "amount": 1000 }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.create(scope={"workspace": {}}, limits={"period": "BUDGET_PERIOD_MONTHLY", "amount": 1000})\n',
                         },
                         {
                             "label": "Node.js",
@@ -389,7 +443,7 @@ class Budgets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CreateBudgetResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "409"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -422,10 +476,10 @@ class Budgets(BaseSDK):
     ) -> models.CreateBudgetResponse:
         r"""Create a new budget
 
-        Creates a new budget in the workspace. Exactly one scope variant must be set (workspace / project / identity / api_key / provider / model). At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
+        Creates a new budget in the workspace. Set either one scope variant (workspace / project / identity / api_key / provider / model / factory_scope / category), or `match` for a dynamic budget, but not both. A category default applies independently to every entity of that category, including future entities; active individual budgets override the default. Category defaults do not support the one-time period. At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
 
         :param scope: Structured scope. Mutually exclusive with `match`: provide a scope
-            for the six canonical kinds (the server derives the matching CEL),
+            for the canonical kinds (the server derives the matching CEL),
             or provide `match` for a dynamic budget. Exactly one of the two
             must be set.
         :param match: Raw CEL matching expression for dynamic budgets (e.g.
@@ -508,12 +562,18 @@ class Budgets(BaseSDK):
                 tags=["Budgets"],
                 extensions={
                     "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
                             "label": "cURL",
                             "lang": "curl",
                             "source": 'curl -X POST \'https://my.orq.ai/v2/budgets\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "scope": { "workspace": {} },\n    "limits": { "period": "BUDGET_PERIOD_MONTHLY", "amount": 1000 }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.create(scope={"workspace": {}}, limits={"period": "BUDGET_PERIOD_MONTHLY", "amount": 1000})\n',
                         },
                         {
                             "label": "Node.js",
@@ -531,7 +591,7 @@ class Budgets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CreateBudgetResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "409"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -614,7 +674,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "get"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "get",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.get(budget_id="<budget_id>")\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'await orq.budgets.get({ budgetId: "<budget_id>" });\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -707,7 +788,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "get"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "get",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.get(budget_id="<budget_id>")\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'await orq.budgets.get({ budgetId: "<budget_id>" });\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -800,7 +902,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "delete"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "delete",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl -X DELETE 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.delete(budget_id="<budget_id>")\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'await orq.budgets.delete({ budgetId: "<budget_id>" });\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -893,7 +1016,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "delete"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "delete",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl -X DELETE 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.delete(budget_id="<budget_id>")\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'await orq.budgets.delete({ budgetId: "<budget_id>" });\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1031,7 +1175,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "update"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "update",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl -X PATCH 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{ \"is_active\": false }'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.update(budget_id="<budget_id>", is_active=False)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'await orq.budgets.update({ budgetId: "<budget_id>", updateBudgetRequest: { isActive: false } });\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1041,7 +1206,7 @@ class Budgets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.UpdateBudgetResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1169,7 +1334,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "update"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "update",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl -X PATCH 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{ \"is_active\": false }'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.update(budget_id="<budget_id>", is_active=False)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'await orq.budgets.update({ budgetId: "<budget_id>", updateBudgetRequest: { isActive: false } });\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1179,7 +1365,7 @@ class Budgets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.UpdateBudgetResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1195,10 +1381,7 @@ class Budgets(BaseSDK):
         self,
         *,
         budget_id: str,
-        reset_budget_consumption_request: Union[
-            models.ResetBudgetConsumptionRequest,
-            models.ResetBudgetConsumptionRequestTypedDict,
-        ],
+        scope_target_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1206,10 +1389,10 @@ class Budgets(BaseSDK):
     ) -> models.ResetBudgetConsumptionResponse:
         r"""Reset budget consumption
 
-        Clears the current-period cost, token, and request counters for the budget. The budget record itself is preserved. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
+        Clears the current-period cost, token, and request counters for the budget. For a category default, omit scope_target_id to reset every entity, or supply it to reset only that entity. The budget configuration is preserved. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
 
         :param budget_id: Budget id whose current-period counters should be cleared.
-        :param reset_budget_consumption_request:
+        :param scope_target_id: Category entity target; omit on reset to reset every entity.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1230,8 +1413,8 @@ class Budgets(BaseSDK):
 
         request = models.BudgetResetConsumptionRequest(
             budget_id=budget_id,
-            reset_budget_consumption_request=utils.get_pydantic_model(
-                reset_budget_consumption_request, models.ResetBudgetConsumptionRequest
+            reset_budget_consumption_request=models.ResetBudgetConsumptionRequest(
+                scope_target_id=scope_target_id,
             ),
         )
 
@@ -1277,7 +1460,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "resetConsumption"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "resetConsumption",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl -X POST 'https://my.orq.ai/v2/budgets/<budget_id>/reset-consumption' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{ \"scope_target_id\": \"<api_key_id>\" }'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.reset_consumption(budget_id="<budget_id>", reset_budget_consumption_request={})\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'await orq.budgets.resetConsumption({ budgetId: "<budget_id>", resetBudgetConsumptionRequest: {} });\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1305,10 +1509,7 @@ class Budgets(BaseSDK):
         self,
         *,
         budget_id: str,
-        reset_budget_consumption_request: Union[
-            models.ResetBudgetConsumptionRequest,
-            models.ResetBudgetConsumptionRequestTypedDict,
-        ],
+        scope_target_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1316,10 +1517,10 @@ class Budgets(BaseSDK):
     ) -> models.ResetBudgetConsumptionResponse:
         r"""Reset budget consumption
 
-        Clears the current-period cost, token, and request counters for the budget. The budget record itself is preserved. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
+        Clears the current-period cost, token, and request counters for the budget. For a category default, omit scope_target_id to reset every entity, or supply it to reset only that entity. The budget configuration is preserved. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
 
         :param budget_id: Budget id whose current-period counters should be cleared.
-        :param reset_budget_consumption_request:
+        :param scope_target_id: Category entity target; omit on reset to reset every entity.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1340,8 +1541,8 @@ class Budgets(BaseSDK):
 
         request = models.BudgetResetConsumptionRequest(
             budget_id=budget_id,
-            reset_budget_consumption_request=utils.get_pydantic_model(
-                reset_budget_consumption_request, models.ResetBudgetConsumptionRequest
+            reset_budget_consumption_request=models.ResetBudgetConsumptionRequest(
+                scope_target_id=scope_target_id,
             ),
         )
 
@@ -1387,7 +1588,28 @@ class Budgets(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Budgets"],
-                extensions={"x-cli-group": "budgets", "x-cli-name": "resetConsumption"},
+                extensions={
+                    "x-cli-group": "budgets",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "resetConsumption",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl -X POST 'https://my.orq.ai/v2/budgets/<budget_id>/reset-consumption' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{ \"scope_target_id\": \"<api_key_id>\" }'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'orq.budgets.reset_consumption(budget_id="<budget_id>", reset_budget_consumption_request={})\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'await orq.budgets.resetConsumption({ budgetId: "<budget_id>", resetBudgetConsumptionRequest: {} });\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),

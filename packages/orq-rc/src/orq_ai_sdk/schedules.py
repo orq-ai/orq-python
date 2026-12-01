@@ -7,9 +7,13 @@ from orq_ai_sdk.types import OptionalNullable, UNSET
 from orq_ai_sdk.utils import get_security_from_env
 from orq_ai_sdk.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Any, Mapping, Optional, Union
+from typing_extensions import deprecated
 
 
 class Schedules(BaseSDK):
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def list(
         self,
         *,
@@ -21,7 +25,7 @@ class Schedules(BaseSDK):
     ) -> models.ListAgentSchedulesResponseBody:
         r"""List schedules
 
-        Lists all schedules attached to the specified agent, most recent first.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Lists all schedules attached to the specified agent, most recent first.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param retries: Override the default retry configuration for this method
@@ -83,6 +87,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "list",
                     "x-orq-gateway-group": True,
                 },
@@ -114,6 +120,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def list_async(
         self,
         *,
@@ -125,7 +134,7 @@ class Schedules(BaseSDK):
     ) -> models.ListAgentSchedulesResponseBody:
         r"""List schedules
 
-        Lists all schedules attached to the specified agent, most recent first.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Lists all schedules attached to the specified agent, most recent first.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param retries: Override the default retry configuration for this method
@@ -187,6 +196,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "list",
                     "x-orq-gateway-group": True,
                 },
@@ -218,6 +229,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def create(
         self,
         *,
@@ -236,7 +250,7 @@ class Schedules(BaseSDK):
     ) -> models.CreateAgentScheduleResponseBody:
         r"""Create schedule
 
-        Creates a schedule that runs the agent on a cron cadence. Only `cron` is accepted, as a 6-field expression firing at most once per hour: hourly `0 0 * * * *`, daily `0 0 9 * * *`, or weekly `0 0 9 * * 1`.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Creates a schedule that runs the agent on a cron cadence. Only `cron` is accepted, as a 6-field expression firing at most once per hour: hourly `0 0 * * * *`, daily `0 0 9 * * *`, or weekly `0 0 9 * * 1`.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param display_name: Human-readable name of the schedule.
@@ -317,6 +331,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "create",
                     "x-orq-gateway-group": True,
                 },
@@ -354,6 +370,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def create_async(
         self,
         *,
@@ -372,7 +391,7 @@ class Schedules(BaseSDK):
     ) -> models.CreateAgentScheduleResponseBody:
         r"""Create schedule
 
-        Creates a schedule that runs the agent on a cron cadence. Only `cron` is accepted, as a 6-field expression firing at most once per hour: hourly `0 0 * * * *`, daily `0 0 9 * * *`, or weekly `0 0 9 * * 1`.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Creates a schedule that runs the agent on a cron cadence. Only `cron` is accepted, as a 6-field expression firing at most once per hour: hourly `0 0 * * * *`, daily `0 0 9 * * *`, or weekly `0 0 9 * * 1`.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param display_name: Human-readable name of the schedule.
@@ -453,6 +472,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "create",
                     "x-orq-gateway-group": True,
                 },
@@ -490,6 +511,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def delete(
         self,
         *,
@@ -502,7 +526,7 @@ class Schedules(BaseSDK):
     ):
         r"""Delete schedule
 
-        Permanently removes the schedule. It will not run again.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Permanently removes the schedule. It will not run again.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param schedule_id: The schedule's ULID, as returned from create.
@@ -566,6 +590,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "delete",
                     "x-orq-gateway-group": True,
                 },
@@ -592,6 +618,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def delete_async(
         self,
         *,
@@ -604,7 +633,7 @@ class Schedules(BaseSDK):
     ):
         r"""Delete schedule
 
-        Permanently removes the schedule. It will not run again.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Permanently removes the schedule. It will not run again.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param schedule_id: The schedule's ULID, as returned from create.
@@ -668,6 +697,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "delete",
                     "x-orq-gateway-group": True,
                 },
@@ -694,6 +725,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def retrieve(
         self,
         *,
@@ -706,7 +740,7 @@ class Schedules(BaseSDK):
     ) -> models.RetrieveAgentScheduleResponseBody:
         r"""Retrieve schedule
 
-        Retrieves a single schedule by ID.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Retrieves a single schedule by ID.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param schedule_id: The schedule's ULID, as returned from create.
@@ -770,6 +804,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "retrieve",
                     "x-orq-gateway-group": True,
                 },
@@ -800,6 +836,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def retrieve_async(
         self,
         *,
@@ -812,7 +851,7 @@ class Schedules(BaseSDK):
     ) -> models.RetrieveAgentScheduleResponseBody:
         r"""Retrieve schedule
 
-        Retrieves a single schedule by ID.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Retrieves a single schedule by ID.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param schedule_id: The schedule's ULID, as returned from create.
@@ -876,6 +915,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "retrieve",
                     "x-orq-gateway-group": True,
                 },
@@ -906,6 +947,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def update(
         self,
         *,
@@ -926,7 +970,7 @@ class Schedules(BaseSDK):
     ) -> models.UpdateAgentScheduleResponseBody:
         r"""Update schedule
 
-        Partially updates a schedule. Any omitted field is left unchanged. Changing `expression` or `type` (or reactivating from inactive) reschedules the next run and bumps `generation`; payload-only and `agent_tag`-only changes leave the firing cadence in place.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Partially updates a schedule. Any omitted field is left unchanged. Changing `expression` or `type` (or reactivating from inactive) reschedules the next run and bumps `generation`; payload-only and `agent_tag`-only changes leave the firing cadence in place.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param schedule_id: The schedule's ULID, as returned from create.
@@ -1013,6 +1057,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "update",
                     "x-orq-gateway-group": True,
                 },
@@ -1050,6 +1096,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def update_async(
         self,
         *,
@@ -1070,7 +1119,7 @@ class Schedules(BaseSDK):
     ) -> models.UpdateAgentScheduleResponseBody:
         r"""Update schedule
 
-        Partially updates a schedule. Any omitted field is left unchanged. Changing `expression` or `type` (or reactivating from inactive) reschedules the next run and bumps `generation`; payload-only and `agent_tag`-only changes leave the firing cadence in place.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Partially updates a schedule. Any omitted field is left unchanged. Changing `expression` or `type` (or reactivating from inactive) reschedules the next run and bumps `generation`; payload-only and `agent_tag`-only changes leave the firing cadence in place.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param schedule_id: The schedule's ULID, as returned from create.
@@ -1157,6 +1206,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "update",
                     "x-orq-gateway-group": True,
                 },
@@ -1194,6 +1245,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def trigger(
         self,
         *,
@@ -1206,7 +1260,7 @@ class Schedules(BaseSDK):
     ) -> models.TriggerAgentScheduleResponseBody:
         r"""Trigger schedule execution
 
-        Runs the schedule's payload immediately (approximately 10 seconds after the request). The schedule's regular cadence is unaffected. Inactive schedules return 400.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Queues the deployment's payload for immediate background execution. The schedule's regular cadence is unaffected. Inactive schedules return 400.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param schedule_id: The schedule's ULID, as returned from create.
@@ -1270,6 +1324,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "trigger",
                     "x-orq-gateway-group": True,
                 },
@@ -1307,6 +1363,9 @@ class Schedules(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def trigger_async(
         self,
         *,
@@ -1319,7 +1378,7 @@ class Schedules(BaseSDK):
     ) -> models.TriggerAgentScheduleResponseBody:
         r"""Trigger schedule execution
 
-        Runs the schedule's payload immediately (approximately 10 seconds after the request). The schedule's regular cadence is unaffected. Inactive schedules return 400.
+        Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Queues the deployment's payload for immediate background execution. The schedule's regular cadence is unaffected. Inactive schedules return 400.
 
         :param agent_key: The unique routing key of the agent the schedule belongs to.
         :param schedule_id: The schedule's ULID, as returned from create.
@@ -1383,6 +1442,8 @@ class Schedules(BaseSDK):
                 tags=["Agent Schedules"],
                 extensions={
                     "x-cli-group": "schedules",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-hidden": True,
                     "x-cli-name": "trigger",
                     "x-orq-gateway-group": True,
                 },

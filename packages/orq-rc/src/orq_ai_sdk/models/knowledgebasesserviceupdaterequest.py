@@ -90,7 +90,7 @@ class KnowledgeBasesServiceUpdateRequest2AgenticRagConfig(BaseModel):
 
 
 class KnowledgeBasesServiceUpdateRequest2RetrievalSettingsTypedDict(TypedDict):
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     retrieval_type: NotRequired[KnowledgeBasesServiceUpdateRequestRetrievalType]
     r"""The retrieval type to use for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
@@ -109,7 +109,7 @@ class KnowledgeBasesServiceUpdateRequest2RetrievalSettingsTypedDict(TypedDict):
 
 
 class KnowledgeBasesServiceUpdateRequest2RetrievalSettings(BaseModel):
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     retrieval_type: Optional[KnowledgeBasesServiceUpdateRequestRetrievalType] = (
         "hybrid_search"
@@ -191,7 +191,7 @@ class KnowledgeBasesServiceUpdateRequest2TypedDict(TypedDict):
     retrieval_settings: NotRequired[
         KnowledgeBasesServiceUpdateRequest2RetrievalSettingsTypedDict
     ]
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
     type: NotRequired[KnowledgeBasesServiceUpdateRequest2Type]
     settings: NotRequired[KnowledgeUpdateSettingsTypedDict]
     domain_id: NotRequired[str]
@@ -215,7 +215,7 @@ class KnowledgeBasesServiceUpdateRequest2(BaseModel):
     retrieval_settings: Optional[
         KnowledgeBasesServiceUpdateRequest2RetrievalSettings
     ] = None
-    r"""The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."""
+    r"""The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."""
 
     type: Optional[KnowledgeBasesServiceUpdateRequest2Type] = "internal"
 

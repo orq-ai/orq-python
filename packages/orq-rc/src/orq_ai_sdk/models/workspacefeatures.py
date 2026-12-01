@@ -30,6 +30,7 @@ class WorkspaceFeaturesTypedDict(TypedDict):
     r"""Days traces and spans, and the logs and threads built from them, are kept: the plan limit or the lower workspace setting."""
     audit_retention_period: NotRequired[int]
     r"""Days audit log entries are kept."""
+    prompt_caching: NotRequired[bool]
 
 
 class WorkspaceFeatures(BaseModel):
@@ -63,6 +64,8 @@ class WorkspaceFeatures(BaseModel):
     audit_retention_period: Optional[int] = None
     r"""Days audit log entries are kept."""
 
+    prompt_caching: Optional[bool] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -84,6 +87,7 @@ class WorkspaceFeatures(BaseModel):
                 "file_systems_enabled",
                 "retention_period",
                 "audit_retention_period",
+                "prompt_caching",
             ]
         )
         exclude_none = current_exclude_none()

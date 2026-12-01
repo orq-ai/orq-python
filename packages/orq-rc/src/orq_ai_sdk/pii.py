@@ -74,7 +74,28 @@ class Pii(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=None,
-                extensions={"x-cli-group": "pii", "x-cli-name": "capabilities"},
+                extensions={
+                    "x-cli-group": "pii",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "capabilities",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Get PII capabilities",
+                            "lang": "curl",
+                            "source": "curl 'https://my.orq.ai/v2/pii/capabilities' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Node.js - Get PII capabilities",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst capabilities = await orq.pii.capabilities();\n\nconsole.log(capabilities.allEntities);\n",
+                        },
+                        {
+                            "label": "Python - Get PII capabilities",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\ncapabilities = client.pii.capabilities()\n\nprint(capabilities.all_entities)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -160,7 +181,28 @@ class Pii(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=None,
-                extensions={"x-cli-group": "pii", "x-cli-name": "capabilities"},
+                extensions={
+                    "x-cli-group": "pii",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "capabilities",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Get PII capabilities",
+                            "lang": "curl",
+                            "source": "curl 'https://my.orq.ai/v2/pii/capabilities' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Node.js - Get PII capabilities",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst capabilities = await orq.pii.capabilities();\n\nconsole.log(capabilities.allEntities);\n",
+                        },
+                        {
+                            "label": "Python - Get PII capabilities",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\ncapabilities = client.pii.capabilities()\n\nprint(capabilities.all_entities)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -301,6 +343,7 @@ class Pii(BaseSDK):
                 tags=None,
                 extensions={
                     "x-cli-group": "pii",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "detect",
                     "x-code-samples": [
                         {
@@ -450,6 +493,7 @@ class Pii(BaseSDK):
                 tags=None,
                 extensions={
                     "x-cli-group": "pii",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "detect",
                     "x-code-samples": [
                         {
@@ -596,6 +640,7 @@ class Pii(BaseSDK):
                 tags=None,
                 extensions={
                     "x-cli-group": "pii",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "redact",
                     "x-code-samples": [
                         {
@@ -742,6 +787,7 @@ class Pii(BaseSDK):
                 tags=None,
                 extensions={
                     "x-cli-group": "pii",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "redact",
                     "x-code-samples": [
                         {
@@ -849,7 +895,28 @@ class Pii(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=None,
-                extensions={"x-cli-group": "pii", "x-cli-name": "restore"},
+                extensions={
+                    "x-cli-group": "pii",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "restore",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Restore redacted text",
+                            "lang": "curl",
+                            "source": 'curl --request POST \'https://my.orq.ai/v2/pii/restore\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "redacted_text": "Contact [PERSON_1].",\n    "mappings": { "[PERSON_1]": "Jane Doe" }\n  }\'\n',
+                        },
+                        {
+                            "label": "Node.js - Restore redacted text",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst restored = await orq.pii.restore({\n  redactedText: 'Contact [PERSON_1].',\n  mappings: { '[PERSON_1]': 'Jane Doe' },\n});\n\nconsole.log(restored.originalText);\n",
+                        },
+                        {
+                            "label": "Python - Restore redacted text",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrestored = client.pii.restore(\n    redacted_text="Contact [PERSON_1].",\n    mappings={"[PERSON_1]": "Jane Doe"},\n)\n\nprint(restored.original_text)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -948,7 +1015,28 @@ class Pii(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=None,
-                extensions={"x-cli-group": "pii", "x-cli-name": "restore"},
+                extensions={
+                    "x-cli-group": "pii",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "restore",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Restore redacted text",
+                            "lang": "curl",
+                            "source": 'curl --request POST \'https://my.orq.ai/v2/pii/restore\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "redacted_text": "Contact [PERSON_1].",\n    "mappings": { "[PERSON_1]": "Jane Doe" }\n  }\'\n',
+                        },
+                        {
+                            "label": "Node.js - Restore redacted text",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst restored = await orq.pii.restore({\n  redactedText: 'Contact [PERSON_1].',\n  mappings: { '[PERSON_1]': 'Jane Doe' },\n});\n\nconsole.log(restored.originalText);\n",
+                        },
+                        {
+                            "label": "Python - Restore redacted text",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrestored = client.pii.restore(\n    redacted_text="Contact [PERSON_1].",\n    mappings={"[PERSON_1]": "Jane Doe"},\n)\n\nprint(restored.original_text)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),

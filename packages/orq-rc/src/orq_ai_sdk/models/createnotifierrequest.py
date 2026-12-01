@@ -286,7 +286,7 @@ CreateNotifierRequestTypedDict = TypeAliasType(
         GenericWebhookNotifierCreateRequestTypedDict,
     ],
 )
-r"""Create notifier request. `project_id`, `display_name`, and `type` are always required. The destination field required by `type` is captured in `oneOf`."""
+r"""Create notifier request. `display_name` and `type` are always required. The destination field required by `type` is captured in `oneOf`."""
 
 
 CreateNotifierRequest = TypeAliasType(
@@ -297,4 +297,4 @@ CreateNotifierRequest = TypeAliasType(
         GenericWebhookNotifierCreateRequest,
     ],
 )
-r"""Create notifier request. `project_id`, `display_name`, and `type` are always required. The destination field required by `type` is captured in `oneOf`."""
+r"""Create notifier request. `display_name` and `type` are always required. The destination field required by `type` is captured in `oneOf`."""

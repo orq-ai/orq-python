@@ -1,0 +1,11 @@
+# CreateAnthropicMessageAnthropicResponse429ResponseBody
+
+Rate limit reached.
+
+
+## Fields
+
+| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `error`                                                                                                              | [models.PublicAnthropicErrorBody](../models/publicanthropicerrorbody.md)                                             | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `type`                                                                                                               | [models.CreateAnthropicMessageAnthropicResponse429Type](../models/createanthropicmessageanthropicresponse429type.md) | :heavy_check_mark:                                                                                                   | Envelope type.                                                                                                       |

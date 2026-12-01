@@ -95,6 +95,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -220,6 +221,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -375,6 +377,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -530,6 +533,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -643,6 +647,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "retrieve",
                     "x-code-samples": [
                         {
@@ -756,6 +761,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "retrieve",
                     "x-code-samples": [
                         {
@@ -869,6 +875,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -897,7 +904,7 @@ class McpServers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.DeleteMcpServerResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -982,6 +989,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1010,7 +1018,7 @@ class McpServers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.DeleteMcpServerResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1154,6 +1162,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1169,7 +1178,7 @@ class McpServers(BaseSDK):
                         {
                             "label": "Node.js - Update an MCP server",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// The key is immutable; sending a different one is rejected.\nconst result = await client.mcpServers.update({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  displayName: 'GitHub (read only)',\n  defaultToolExposure: {\n    mode: 'MCP_TOOL_EXPOSURE_MODE_ALL',\n    readOnly: true,\n  },\n});\n\nconsole.log(result.mcpServer.displayName);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// The key is immutable; sending a different one is rejected.\nconst result = await client.mcpServers.update({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  updateMcpServerRequest: {\n    displayName: 'GitHub (read only)',\n    defaultToolExposure: {\n      mode: 'MCP_TOOL_EXPOSURE_MODE_ALL',\n      readOnly: true,\n    },\n  },\n});\n\nconsole.log(result.mcpServer.displayName);\n",
                         },
                     ],
                 },
@@ -1328,6 +1337,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1343,7 +1353,7 @@ class McpServers(BaseSDK):
                         {
                             "label": "Node.js - Update an MCP server",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// The key is immutable; sending a different one is rejected.\nconst result = await client.mcpServers.update({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  displayName: 'GitHub (read only)',\n  defaultToolExposure: {\n    mode: 'MCP_TOOL_EXPOSURE_MODE_ALL',\n    readOnly: true,\n  },\n});\n\nconsole.log(result.mcpServer.displayName);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// The key is immutable; sending a different one is rejected.\nconst result = await client.mcpServers.update({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  updateMcpServerRequest: {\n    displayName: 'GitHub (read only)',\n    defaultToolExposure: {\n      mode: 'MCP_TOOL_EXPOSURE_MODE_ALL',\n      readOnly: true,\n    },\n  },\n});\n\nconsole.log(result.mcpServer.displayName);\n",
                         },
                     ],
                 },
@@ -1465,6 +1475,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "testTool",
                     "x-code-samples": [
                         {
@@ -1480,7 +1491,7 @@ class McpServers(BaseSDK):
                         {
                             "label": "Node.js - Test a single tool",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// toolName is the upstream name, not a gateway's namespaced exposedName.\nconst { result } = await client.mcpServers.testTool({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  toolName: 'search_issues',\n  arguments: { query: 'repo:orq-ai/orq-cli is:open label:bug' },\n});\n\nconsole.log(result.ok, result.latencyMs);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// toolName is the upstream name, not a gateway's namespaced exposedName.\nconst { result } = await client.mcpServers.testTool({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  testMcpServerToolRequest: {\n    toolName: 'search_issues',\n    arguments: { query: 'repo:orq-ai/orq-cli is:open label:bug' },\n  },\n});\n\nconsole.log(result.ok, result.latencyMs);\n",
                         },
                     ],
                 },
@@ -1493,7 +1504,7 @@ class McpServers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.TestMcpServerToolResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1600,6 +1611,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "testTool",
                     "x-code-samples": [
                         {
@@ -1615,7 +1627,7 @@ class McpServers(BaseSDK):
                         {
                             "label": "Node.js - Test a single tool",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// toolName is the upstream name, not a gateway's namespaced exposedName.\nconst { result } = await client.mcpServers.testTool({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  toolName: 'search_issues',\n  arguments: { query: 'repo:orq-ai/orq-cli is:open label:bug' },\n});\n\nconsole.log(result.ok, result.latencyMs);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// toolName is the upstream name, not a gateway's namespaced exposedName.\nconst { result } = await client.mcpServers.testTool({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  testMcpServerToolRequest: {\n    toolName: 'search_issues',\n    arguments: { query: 'repo:orq-ai/orq-cli is:open label:bug' },\n  },\n});\n\nconsole.log(result.ok, result.latencyMs);\n",
                         },
                     ],
                 },
@@ -1628,7 +1640,7 @@ class McpServers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.TestMcpServerToolResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1727,6 +1739,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "sync",
                     "x-code-samples": [
                         {
@@ -1747,7 +1760,7 @@ class McpServers(BaseSDK):
                         {
                             "label": "Node.js - Sync the tool catalog",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpServers.sync({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nconst state = result.mcpServer.syncState;\n// A sync that discovers nothing still reports SYNCED with toolsTotal 0.\nconsole.log(state.status, state.toolsAdded, state.toolsRemoved);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpServers.sync({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  syncMcpServerRequest: {},\n});\n\nconst state = result.mcpServer.syncState;\n// A sync that discovers nothing still reports SYNCED with toolsTotal 0.\nconsole.log(state.status, state.toolsAdded, state.toolsRemoved);\n",
                         },
                     ],
                 },
@@ -1861,6 +1874,7 @@ class McpServers(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpServers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "sync",
                     "x-code-samples": [
                         {
@@ -1881,7 +1895,7 @@ class McpServers(BaseSDK):
                         {
                             "label": "Node.js - Sync the tool catalog",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpServers.sync({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nconst state = result.mcpServer.syncState;\n// A sync that discovers nothing still reports SYNCED with toolsTotal 0.\nconsole.log(state.status, state.toolsAdded, state.toolsRemoved);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpServers.sync({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  syncMcpServerRequest: {},\n});\n\nconst state = result.mcpServer.syncState;\n// A sync that discovers nothing still reports SYNCED with toolsTotal 0.\nconsole.log(state.status, state.toolsAdded, state.toolsRemoved);\n",
                         },
                     ],
                 },

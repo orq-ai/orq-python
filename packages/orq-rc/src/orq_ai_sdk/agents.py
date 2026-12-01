@@ -177,7 +177,11 @@ class Agents(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Agents"],
-                extensions={"x-cli-group": "agents", "x-cli-name": "create"},
+                extensions={
+                    "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-name": "create",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -344,7 +348,11 @@ class Agents(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Agents"],
-                extensions={"x-cli-group": "agents", "x-cli-name": "create"},
+                extensions={
+                    "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-name": "create",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -446,6 +454,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-list-fields": [
                         "key",
                         "model.id",
@@ -554,6 +563,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-list-fields": [
                         "key",
                         "model.id",
@@ -584,6 +594,7 @@ class Agents(BaseSDK):
         self,
         *,
         agent_key: str,
+        force: Optional[models.Force] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -594,6 +605,7 @@ class Agents(BaseSDK):
         Permanently remove an agent and all associated configuration from the workspace. Terminate active sessions and the key becomes reusable.
 
         :param agent_key: The unique key of the agent to delete
+        :param force: Delete even when deployments are active or have runs in progress.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -614,6 +626,7 @@ class Agents(BaseSDK):
 
         request = models.DeleteAgentRequest(
             agent_key=agent_key,
+            force=force,
         )
 
         req = self._build_request(
@@ -651,7 +664,11 @@ class Agents(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Agents"],
-                extensions={"x-cli-group": "agents", "x-cli-name": "delete"},
+                extensions={
+                    "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-name": "delete",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -666,6 +683,11 @@ class Agents(BaseSDK):
                 models.DeleteAgentResponseBodyData, http_res
             )
             raise models.DeleteAgentResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                models.DeleteAgentAgentsResponseBodyData, http_res
+            )
+            raise models.DeleteAgentAgentsResponseBody(response_data, http_res)
         if utils.match_response(http_res, ["401", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise models.APIDefaultError("API error occurred", http_res, http_res_text)
@@ -679,6 +701,7 @@ class Agents(BaseSDK):
         self,
         *,
         agent_key: str,
+        force: Optional[models.Force] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -689,6 +712,7 @@ class Agents(BaseSDK):
         Permanently remove an agent and all associated configuration from the workspace. Terminate active sessions and the key becomes reusable.
 
         :param agent_key: The unique key of the agent to delete
+        :param force: Delete even when deployments are active or have runs in progress.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -709,6 +733,7 @@ class Agents(BaseSDK):
 
         request = models.DeleteAgentRequest(
             agent_key=agent_key,
+            force=force,
         )
 
         req = self._build_request_async(
@@ -746,7 +771,11 @@ class Agents(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Agents"],
-                extensions={"x-cli-group": "agents", "x-cli-name": "delete"},
+                extensions={
+                    "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-name": "delete",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -761,6 +790,11 @@ class Agents(BaseSDK):
                 models.DeleteAgentResponseBodyData, http_res
             )
             raise models.DeleteAgentResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                models.DeleteAgentAgentsResponseBodyData, http_res
+            )
+            raise models.DeleteAgentAgentsResponseBody(response_data, http_res)
         if utils.match_response(http_res, ["401", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise models.APIDefaultError("API error occurred", http_res, http_res_text)
@@ -841,7 +875,11 @@ class Agents(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Agents"],
-                extensions={"x-cli-group": "agents", "x-cli-name": "retrieve"},
+                extensions={
+                    "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-name": "retrieve",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -938,7 +976,11 @@ class Agents(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Agents"],
-                extensions={"x-cli-group": "agents", "x-cli-name": "retrieve"},
+                extensions={
+                    "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-name": "retrieve",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1145,7 +1187,11 @@ class Agents(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Agents"],
-                extensions={"x-cli-group": "agents", "x-cli-name": "update"},
+                extensions={
+                    "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-name": "update",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1350,7 +1396,11 @@ class Agents(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Agents"],
-                extensions={"x-cli-group": "agents", "x-cli-name": "update"},
+                extensions={
+                    "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
+                    "x-cli-name": "update",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1514,6 +1564,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "invoke",
                 },
@@ -1678,6 +1729,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "invoke",
                 },
@@ -1880,6 +1932,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "run",
                 },
@@ -2082,6 +2135,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "run",
                 },
@@ -2299,6 +2353,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "streamRun",
                 },
@@ -2532,6 +2587,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "streamRun",
                 },
@@ -2715,6 +2771,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "stream",
                 },
@@ -2898,6 +2955,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-cli-group": "agents",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-hidden": True,
                     "x-cli-name": "stream",
                 },

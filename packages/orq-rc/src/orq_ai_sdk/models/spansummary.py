@@ -52,6 +52,7 @@ class SpanSummaryTypedDict(TypedDict):
     finish_reasons: NotRequired[List[str]]
     r"""Why the span's generation stopped, for example stop, length or content_filter."""
     rule_attributes: NotRequired[RuleAttributesTypedDict]
+    agent_name: NotRequired[str]
 
 
 class SpanSummary(BaseModel):
@@ -105,6 +106,8 @@ class SpanSummary(BaseModel):
 
     rule_attributes: Optional[RuleAttributes] = None
 
+    agent_name: Optional[str] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -135,6 +138,7 @@ class SpanSummary(BaseModel):
                 "guardrail_enabled",
                 "finish_reasons",
                 "rule_attributes",
+                "agent_name",
             ]
         )
         exclude_none = current_exclude_none()

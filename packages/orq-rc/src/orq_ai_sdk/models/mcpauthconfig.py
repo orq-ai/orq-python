@@ -90,6 +90,8 @@ class McpAuthConfigTypedDict(TypedDict):
     r"""OAuth client for the upstream authorization server; set when type is OAUTH_CLIENT_CREDENTIALS, PER_USER_OAUTH or ENTERPRISE_MANAGED."""
     enterprise: NotRequired[EnterpriseTypedDict]
     r"""Superseded by `oauth` for ENTERPRISE_MANAGED; accepted on write and mirrored on read."""
+    outbound_connection_id: NotRequired[str]
+    r"""Outbound workload federation connection that supplies the bearer token; set when type is WORKLOAD_FEDERATION."""
 
 
 class McpAuthConfig(BaseModel):
@@ -109,12 +111,17 @@ class McpAuthConfig(BaseModel):
     ] = None
     r"""Superseded by `oauth` for ENTERPRISE_MANAGED; accepted on write and mirrored on read."""
 
+    outbound_connection_id: Optional[str] = None
+    r"""Outbound workload federation connection that supplies the bearer token; set when type is WORKLOAD_FEDERATION."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["static_headers", "oauth", "enterprise"])
+        optional_fields = set(
+            ["static_headers", "oauth", "enterprise", "outbound_connection_id"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

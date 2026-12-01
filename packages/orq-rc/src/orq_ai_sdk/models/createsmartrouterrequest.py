@@ -25,6 +25,8 @@ class CreateSmartRouterRequestTypedDict(TypedDict):
     r"""Pool of 2 to 50 distinct eligible models. Each value uses `provider/model` format."""
     profile: SmartRouterProfile
     session_affinity: NotRequired[SmartRouterSessionAffinityTypedDict]
+    default_model: NotRequired[str]
+    r"""Pool model that serves the request when the routing decision is unavailable. Must be one of `models`. Omit to use the first model."""
 
 
 class CreateSmartRouterRequest(BaseModel):
@@ -38,12 +40,15 @@ class CreateSmartRouterRequest(BaseModel):
 
     session_affinity: Optional[SmartRouterSessionAffinity] = None
 
+    default_model: Optional[str] = None
+    r"""Pool model that serves the request when the routing decision is unavailable. Must be one of `models`. Omit to use the first model."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["session_affinity"])
+        optional_fields = set(["session_affinity", "default_model"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

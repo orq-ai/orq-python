@@ -1,25 +1,11 @@
 # QuestionsCriteria
 
-The option description, or null.
+Optional descriptions of what true and false mean.
 
 
-## Supported Types
+## Fields
 
-### `str`
-
-```python
-value: str = /* values here */
-```
-
-### `Dict[str, Any]`
-
-```python
-value: Dict[str, Any] = /* values here */
-```
-
-### `List[Any]`
-
-```python
-value: List[Any] = /* values here */
-```
-
+| Field                                              | Type                                               | Required                                           | Description                                        |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `false`                                            | [Optional[models.FalseT]](../models/falset.md)     | :heavy_minus_sign:                                 | What false means. A string, an object or an array. |
+| `true`                                             | [Optional[models.TrueT]](../models/truet.md)       | :heavy_minus_sign:                                 | What true means. A string, an object or an array.  |

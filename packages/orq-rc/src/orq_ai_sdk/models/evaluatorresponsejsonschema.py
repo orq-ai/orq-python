@@ -22,7 +22,7 @@ EvaluatorResponseJSONSchemaType = Literal["json_schema",]
 
 EvaluatorResponseJSONSchemaOutputType = Literal[
     "boolean",
-    "categorical",
+    "decision",
     "number",
     "string",
 ]

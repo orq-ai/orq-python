@@ -29,6 +29,8 @@ class ModelConfigurationResponseTypedDict(TypedDict):
     is_tuned_model: NotRequired[bool]
     location: NotRequired[str]
     model_id: NotRequired[str]
+    outbound_connection_id: NotRequired[str]
+    r"""Outbound workload federation connection that issues the bearer token when auth_mode is workload_federation."""
     project_id: NotRequired[str]
     region: NotRequired[str]
     should_use_beta_features: NotRequired[bool]
@@ -66,6 +68,9 @@ class ModelConfigurationResponse(BaseModel):
 
     model_id: Optional[str] = None
 
+    outbound_connection_id: Optional[str] = None
+    r"""Outbound workload federation connection that issues the bearer token when auth_mode is workload_federation."""
+
     project_id: Optional[str] = None
 
     region: Optional[str] = None
@@ -96,6 +101,7 @@ class ModelConfigurationResponse(BaseModel):
                 "is_tuned_model",
                 "location",
                 "model_id",
+                "outbound_connection_id",
                 "project_id",
                 "region",
                 "should_use_beta_features",

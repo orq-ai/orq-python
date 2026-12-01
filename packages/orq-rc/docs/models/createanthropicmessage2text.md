@@ -1,0 +1,13 @@
+# CreateAnthropicMessage2Text
+
+Text content.
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `cache_control`                                                                                          | [Optional[models.CreateAnthropicMessage2CacheControl]](../models/createanthropicmessage2cachecontrol.md) | :heavy_minus_sign:                                                                                       | Prompt-cache marker. Placed on the last block whose prefix should be cached.                             |
+| `citations`                                                                                              | Dict[str, *Any*]                                                                                         | :heavy_minus_sign:                                                                                       | Source citations attached to the block.                                                                  |
+| `text`                                                                                                   | *str*                                                                                                    | :heavy_check_mark:                                                                                       | Text to send.                                                                                            |
+| `type`                                                                                                   | [models.CreateAnthropicMessage2AnthropicType](../models/createanthropicmessage2anthropictype.md)         | :heavy_check_mark:                                                                                       | Block type.                                                                                              |

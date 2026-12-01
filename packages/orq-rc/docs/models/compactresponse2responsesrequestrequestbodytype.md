@@ -4,10 +4,10 @@
 
 ```python
 from orq_ai_sdk.models import CompactResponse2ResponsesRequestRequestBodyType
-value: CompactResponse2ResponsesRequestRequestBodyType = "input_image"
+value: CompactResponse2ResponsesRequestRequestBodyType = "output_text"
 ```
 
 
 ## Values
 
-- `"input_image"`
+- `"output_text"`

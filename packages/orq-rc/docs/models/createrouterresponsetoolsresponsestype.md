@@ -4,10 +4,10 @@
 
 ```python
 from orq_ai_sdk.models import CreateRouterResponseToolsResponsesType
-value: CreateRouterResponseToolsResponsesType = "custom"
+value: CreateRouterResponseToolsResponsesType = "function"
 ```
 
 
 ## Values
 
-- `"custom"`
+- `"function"`

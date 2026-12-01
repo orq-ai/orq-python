@@ -87,6 +87,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -199,6 +200,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -340,6 +342,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -496,6 +499,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -613,6 +617,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "listCapabilities",
                     "x-code-samples": [
                         {
@@ -717,6 +722,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "listCapabilities",
                     "x-code-samples": [
                         {
@@ -828,6 +834,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -937,6 +944,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1046,6 +1054,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -1155,6 +1164,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -1302,6 +1312,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1317,7 +1328,7 @@ class APIKeys(BaseSDK):
                         {
                             "label": "Node.js - Disable a key",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.apiKeys.update({\n  apiKeyId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  status: 'disabled',\n});\n\nconsole.log(result.status);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.apiKeys.update({\n  apiKeyId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  requestBody: {\n    status: 'disabled',\n  },\n});\n\nconsole.log(result.status);\n",
                         },
                     ],
                 },
@@ -1451,6 +1462,7 @@ class APIKeys(BaseSDK):
                 tags=["API keys"],
                 extensions={
                     "x-cli-group": "apiKeys",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1466,7 +1478,7 @@ class APIKeys(BaseSDK):
                         {
                             "label": "Node.js - Disable a key",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.apiKeys.update({\n  apiKeyId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  status: 'disabled',\n});\n\nconsole.log(result.status);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.apiKeys.update({\n  apiKeyId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  requestBody: {\n    status: 'disabled',\n  },\n});\n\nconsole.log(result.status);\n",
                         },
                     ],
                 },

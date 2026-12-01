@@ -133,6 +133,7 @@ class ModelCatalog(BaseSDK):
                 tags=["Model Catalog"],
                 extensions={
                     "x-cli-group": "model-catalog",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -148,7 +149,7 @@ class ModelCatalog(BaseSDK):
                         {
                             "label": "Node.js - List the model catalog",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.modelCatalog.list({\n  provider: 'openai',\n  limit: 10,\n});\n\nfor (const model of page.data) {\n  console.log(model.id, model.name);\n}\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.modelCatalog.list({\n  provider: ['openai'],\n  limit: 10,\n});\n\nfor (const model of page.data) {\n  console.log(model.id, model.name);\n}\n",
                         },
                     ],
                     "x-mint": {"metadata": {"sidebarTitle": "List catalog models"}},
@@ -293,6 +294,7 @@ class ModelCatalog(BaseSDK):
                 tags=["Model Catalog"],
                 extensions={
                     "x-cli-group": "model-catalog",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -308,7 +310,7 @@ class ModelCatalog(BaseSDK):
                         {
                             "label": "Node.js - List the model catalog",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.modelCatalog.list({\n  provider: 'openai',\n  limit: 10,\n});\n\nfor (const model of page.data) {\n  console.log(model.id, model.name);\n}\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.modelCatalog.list({\n  provider: ['openai'],\n  limit: 10,\n});\n\nfor (const model of page.data) {\n  console.log(model.id, model.name);\n}\n",
                         },
                     ],
                     "x-mint": {"metadata": {"sidebarTitle": "List catalog models"}},
@@ -454,6 +456,7 @@ class ModelCatalog(BaseSDK):
                 tags=["Model Catalog"],
                 extensions={
                     "x-cli-group": "model-catalog",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "listOfferings",
                     "x-code-samples": [
                         {
@@ -617,6 +620,7 @@ class ModelCatalog(BaseSDK):
                 tags=["Model Catalog"],
                 extensions={
                     "x-cli-group": "model-catalog",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "listOfferings",
                     "x-code-samples": [
                         {
@@ -729,6 +733,7 @@ class ModelCatalog(BaseSDK):
                 tags=["Model Catalog"],
                 extensions={
                     "x-cli-group": "model-catalog",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -845,6 +850,7 @@ class ModelCatalog(BaseSDK):
                 tags=["Model Catalog"],
                 extensions={
                     "x-cli-group": "model-catalog",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {

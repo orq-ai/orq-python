@@ -296,6 +296,17 @@ with Orq(
 <details open>
 <summary>Available methods</summary>
 
+### [AgentDeployments](docs/sdks/agentdeployments/README.md)
+
+* [list](docs/sdks/agentdeployments/README.md#list) - ListAgentDeployments
+* [create](docs/sdks/agentdeployments/README.md#create) - CreateAgentDeployment
+* [retrieve](docs/sdks/agentdeployments/README.md#retrieve) - GetAgentDeployment
+* [delete](docs/sdks/agentdeployments/README.md#delete) - DeleteAgentDeployment
+* [update](docs/sdks/agentdeployments/README.md#update) - UpdateAgentDeployment
+* [list_runs](docs/sdks/agentdeployments/README.md#list_runs) - ListAgentDeploymentRuns
+* [retrieve_run](docs/sdks/agentdeployments/README.md#retrieve_run) - GetAgentDeploymentRun
+* [run](docs/sdks/agentdeployments/README.md#run) - RunAgentDeployment
+
 ### [Agents](docs/sdks/agents/README.md)
 
 * [create](docs/sdks/agents/README.md#create) - Create agent
@@ -350,6 +361,13 @@ with Orq(
 
 * [create](docs/sdks/annotations/README.md#create) - Annotate a span
 * [delete](docs/sdks/annotations/README.md#delete) - Remove an annotation from a span
+
+### [Anthropic](docs/sdks/anthropic/README.md)
+
+* [create](docs/sdks/anthropic/README.md#create) - Create a message
+* [count_tokens](docs/sdks/anthropic/README.md#count_tokens) - Count message tokens
+* [list](docs/sdks/anthropic/README.md#list) - List models
+* [retrieve](docs/sdks/anthropic/README.md#retrieve) - Retrieve a model
 
 ### [ApiKeys](docs/sdks/apikeys/README.md)
 
@@ -545,6 +563,10 @@ with Orq(
 * [search](docs/sdks/knowledgesdk/README.md#search) - Search knowledge base
 * [retrieve_file_url](docs/sdks/knowledgesdk/README.md#retrieve_file_url) - Retrieve a file upload URL
 
+### [Live](docs/sdks/live/README.md)
+
+* [create_session](docs/sdks/live/README.md#create_session) - Create a Live WebRTC session
+
 ### [Logs](docs/sdks/logs/README.md)
 
 * [aggregate](docs/sdks/logs/README.md#aggregate) - Aggregate logs
@@ -689,6 +711,7 @@ with Orq(
 * [compact](docs/sdks/responses/README.md#compact) - Compact response
 * [create](docs/sdks/responses/README.md#create) - Create response
 * [get](docs/sdks/responses/README.md#get) - Retrieve response
+* [list_input_items](docs/sdks/responses/README.md#list_input_items) - List response input items
 
 ### [Router](docs/sdks/router/README.md)
 
@@ -755,14 +778,14 @@ with Orq(
 * [delete](docs/sdks/routingrules/README.md#delete) - Delete a routing rule
 * [update](docs/sdks/routingrules/README.md#update) - Update a routing rule
 
-### [Schedules](docs/sdks/schedules/README.md)
+### [~~Schedules~~](docs/sdks/schedules/README.md)
 
-* [list](docs/sdks/schedules/README.md#list) - List schedules
-* [create](docs/sdks/schedules/README.md#create) - Create schedule
-* [delete](docs/sdks/schedules/README.md#delete) - Delete schedule
-* [retrieve](docs/sdks/schedules/README.md#retrieve) - Retrieve schedule
-* [update](docs/sdks/schedules/README.md#update) - Update schedule
-* [trigger](docs/sdks/schedules/README.md#trigger) - Trigger schedule execution
+* [~~list~~](docs/sdks/schedules/README.md#list) - List schedules :warning: **Deprecated**
+* [~~create~~](docs/sdks/schedules/README.md#create) - Create schedule :warning: **Deprecated**
+* [~~delete~~](docs/sdks/schedules/README.md#delete) - Delete schedule :warning: **Deprecated**
+* [~~retrieve~~](docs/sdks/schedules/README.md#retrieve) - Retrieve schedule :warning: **Deprecated**
+* [~~update~~](docs/sdks/schedules/README.md#update) - Update schedule :warning: **Deprecated**
+* [~~trigger~~](docs/sdks/schedules/README.md#trigger) - Trigger schedule execution :warning: **Deprecated**
 
 ### [Sessions](docs/sdks/sessions/README.md)
 
@@ -838,6 +861,7 @@ with Orq(
 * [get_conversation](docs/sdks/traces/README.md#get_conversation) - Get trace conversation
 * [list_spans](docs/sdks/traces/README.md#list_spans) - List trace spans
 * [get_span](docs/sdks/traces/README.md#get_span) - Get trace span
+* [evaluate_span](docs/sdks/traces/README.md#evaluate_span) - Evaluate a trace span
 
 ### [Users](docs/sdks/users/README.md)
 
@@ -854,6 +878,14 @@ with Orq(
 * [get](docs/sdks/views/README.md#get) - Retrieve a saved view
 * [delete](docs/sdks/views/README.md#delete) - Delete a saved view
 * [update](docs/sdks/views/README.md#update) - Update a saved view
+
+### [VirtualModels](docs/sdks/virtualmodels/README.md)
+
+* [list](docs/sdks/virtualmodels/README.md#list) - List virtual models
+* [create](docs/sdks/virtualmodels/README.md#create) - Create a virtual model
+* [get](docs/sdks/virtualmodels/README.md#get) - Get a virtual model
+* [delete](docs/sdks/virtualmodels/README.md#delete) - Delete a virtual model
+* [update](docs/sdks/virtualmodels/README.md#update) - Update a virtual model
 
 ### [Webhooks](docs/sdks/webhooks/README.md)
 
@@ -984,6 +1016,7 @@ with Orq(
         "word",
         "segment",
     ], retry={
+        "count": 3.0,
         "on_codes": [
             429.0,
             500.0,
@@ -1008,6 +1041,7 @@ with Orq(
             },
         ],
         "retry": {
+            "count": 3.0,
             "on_codes": [
                 429.0,
                 500.0,
@@ -1250,7 +1284,7 @@ with Orq(
 **Primary error:**
 * [`OrqError`](./src/orq_ai_sdk/models/orqerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (91)</summary>
+<details><summary>Less common errors (118)</summary>
 
 <br />
 
@@ -1261,92 +1295,119 @@ with Orq(
 
 
 **Inherit from [`OrqError`](./src/orq_ai_sdk/models/orqerror.py)**:
-* [`ErrorResponse`](./src/orq_ai_sdk/models/errorresponse.py): Applicable to 290 of 392 methods.*
-* [`APIErrorResponse`](./src/orq_ai_sdk/models/apierrorresponse.py): Applicable to 12 of 392 methods.*
-* [`HonoAPIError`](./src/orq_ai_sdk/models/honoapierror.py): Applicable to 5 of 392 methods.*
-* [`PostV2FeedbackFeedbackResponseBody`](./src/orq_ai_sdk/models/postv2feedbackfeedbackresponsebody.py): Bad Request. Status code `400`. Applicable to 1 of 392 methods.*
-* [`CompactResponseResponsesResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponsebody.py): Model is required or request is invalid. Status code `400`. Applicable to 1 of 392 methods.*
-* [`CreateAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/createagentscheduleschedulesresponsebody.py): Invalid schedule type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 392 methods.*
-* [`UpdateAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/updateagentscheduleschedulesresponsebody.py): Invalid type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 392 methods.*
-* [`TriggerAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/triggeragentscheduleschedulesresponsebody.py): Schedule is inactive. Status code `400`. Applicable to 1 of 392 methods.*
-* [`ListBatchesBatchesResponseBody`](./src/orq_ai_sdk/models/listbatchesbatchesresponsebody.py): Invalid limit, conflicting cursors, or an unknown status or endpoint filter. Status code `400`. Applicable to 1 of 392 methods.*
-* [`CreateBatchBatchesResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponsebody.py): Invalid body, unsupported endpoint, completion window other than 24h, or an input file that is missing the batch purpose. Status code `400`. Applicable to 1 of 392 methods.*
-* [`RetrieveBatchBatchesResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponsebody.py): The batch id is missing from the path. Status code `400`. Applicable to 1 of 392 methods.*
-* [`CancelBatchBatchesResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponsebody.py): The batch id is missing from the path. Status code `400`. Applicable to 1 of 392 methods.*
-* [`DownloadBatchResultsResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsresponsebody.py): The batch id is missing, or `file` is neither output nor errors. Status code `400`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponsebody.py): Invalid request, unusable workspace integration, or a blocking guardrail. Check the request fields and workspace integration settings. Status code `400`. Applicable to 1 of 392 methods.*
-* [`CreateModerationRouterModerationsResponseBody`](./src/orq_ai_sdk/models/createmoderationroutermoderationsresponsebody.py): Returns validation error. Status code `400`. Applicable to 1 of 392 methods.*
-* [`CreateClassifyRouterClassifyResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponsebody.py): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 392 methods.*
-* [`CreateDecisionsRouterDecisionsResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponsebody.py): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 392 methods.*
-* [`CompactResponseResponsesResponseResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponseresponsebody.py): Unauthorized. Status code `401`. Applicable to 1 of 392 methods.*
-* [`ListBatchesBatchesResponseResponseBody`](./src/orq_ai_sdk/models/listbatchesbatchesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 392 methods.*
-* [`CreateBatchBatchesResponseResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 392 methods.*
-* [`RetrieveBatchBatchesResponseResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 392 methods.*
-* [`CancelBatchBatchesResponseResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 392 methods.*
-* [`DownloadBatchResultsBatchesResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponseResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponseresponsebody.py): Missing or invalid API key. Send a valid API key in the Authorization header. Status code `401`. Applicable to 1 of 392 methods.*
-* [`CreateClassifyRouterClassifyResponseResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 392 methods.*
-* [`CreateDecisionsRouterDecisionsResponseResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse402ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse402responsebody.py): Managed search requires a positive platform credit balance. Add credits before retrying. BYOK does not require platform credits. Status code `402`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse403ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse403responsebody.py): The API key lacks websearch.execute permission. Status code `403`. Applicable to 1 of 392 methods.*
-* [`CreateClassifyRouterClassifyResponse403ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse403responsebody.py): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 392 methods.*
-* [`CreateDecisionsRouterDecisionsResponse403ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse403responsebody.py): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 392 methods.*
-* [`DeleteAgentResponseBody`](./src/orq_ai_sdk/models/deleteagentresponsebody.py): Agent not found. The specified agent key does not exist in the workspace or has already been deleted. Status code `404`. Applicable to 1 of 392 methods.*
-* [`RetrieveAgentRequestAgentsResponseBody`](./src/orq_ai_sdk/models/retrieveagentrequestagentsresponsebody.py): Agent not found. The specified agent key does not exist in the workspace or you do not have permission to access it. Status code `404`. Applicable to 1 of 392 methods.*
-* [`UpdateAgentAgentsResponseBody`](./src/orq_ai_sdk/models/updateagentagentsresponsebody.py): Agent not found. The specified agent key does not exist in the workspace or you do not have permission to modify it. Status code `404`. Applicable to 1 of 392 methods.*
-* [`StreamRunAgentAgentsResponseBody`](./src/orq_ai_sdk/models/streamrunagentagentsresponsebody.py): Model not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`StreamAgentAgentsResponseBody`](./src/orq_ai_sdk/models/streamagentagentsresponsebody.py): Agent not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`UpdatePromptResponseBody`](./src/orq_ai_sdk/models/updatepromptresponsebody.py): Prompt not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`DeletePromptResponseBody`](./src/orq_ai_sdk/models/deletepromptresponsebody.py): Prompt not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`GetPromptVersionPromptsResponseBody`](./src/orq_ai_sdk/models/getpromptversionpromptsresponsebody.py): Not Found - The prompt or prompt version does not exist. Status code `404`. Applicable to 1 of 392 methods.*
-* [`UpdateToolToolsResponseBody`](./src/orq_ai_sdk/models/updatetooltoolsresponsebody.py): Tool not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`GetV2ToolsToolIDVersionsToolsResponseBody`](./src/orq_ai_sdk/models/getv2toolstoolidversionstoolsresponsebody.py): Tool not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`GetV2ToolsToolIDVersionsVersionIDToolsResponseBody`](./src/orq_ai_sdk/models/getv2toolstoolidversionsversionidtoolsresponsebody.py): Tool or version not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`GetEvalsEvalsResponseBody`](./src/orq_ai_sdk/models/getevalsevalsresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 392 methods.*
-* [`CreateEvalEvalsResponseBody`](./src/orq_ai_sdk/models/createevalevalsresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 392 methods.*
-* [`GetEvalEvalsResponseBody`](./src/orq_ai_sdk/models/getevalevalsresponsebody.py): No evaluator with this id exists in the authenticated workspace, or the request carries no workspace. Status code `404`. Applicable to 1 of 392 methods.*
-* [`DeleteEvalResponseBody`](./src/orq_ai_sdk/models/deleteevalresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 392 methods.*
-* [`UpdateEvalEvalsResponseBody`](./src/orq_ai_sdk/models/updateevalevalsresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 392 methods.*
-* [`PostV2FeedbackFeedbackResponseResponseBody`](./src/orq_ai_sdk/models/postv2feedbackfeedbackresponseresponsebody.py): Workspace, trace, or feedback property was not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`PostV2FeedbackRemoveFeedbackResponseBody`](./src/orq_ai_sdk/models/postv2feedbackremovefeedbackresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 392 methods.*
-* [`RetrieveResponseResponsesResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponsebody.py): Response not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`CreateAgentScheduleSchedulesResponseResponseBody`](./src/orq_ai_sdk/models/createagentscheduleschedulesresponseresponsebody.py): Agent (or agent version, when agent_tag is set) not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`DeleteAgentScheduleResponseBody`](./src/orq_ai_sdk/models/deleteagentscheduleresponsebody.py): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 392 methods.*
-* [`RetrieveAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/retrieveagentscheduleschedulesresponsebody.py): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 392 methods.*
-* [`UpdateAgentScheduleSchedulesResponseResponseBody`](./src/orq_ai_sdk/models/updateagentscheduleschedulesresponseresponsebody.py): Schedule or agent version not found. Status code `404`. Applicable to 1 of 392 methods.*
-* [`TriggerAgentScheduleSchedulesResponseResponseBody`](./src/orq_ai_sdk/models/triggeragentscheduleschedulesresponseresponsebody.py): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 392 methods.*
-* [`CreateBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponse404responsebody.py): The input file does not exist in the caller's projects. Status code `404`. Applicable to 1 of 392 methods.*
-* [`RetrieveBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponse404responsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 392 methods.*
-* [`CancelBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponse404responsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 392 methods.*
-* [`DownloadBatchResultsBatchesResponseResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponseresponsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 392 methods.*
-* [`CreateClassifyRouterClassifyResponse408ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse408responsebody.py): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 392 methods.*
-* [`CreateDecisionsRouterDecisionsResponse408ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse408responsebody.py): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 392 methods.*
-* [`DeleteEvalEvalsResponseBody`](./src/orq_ai_sdk/models/deleteevalevalsresponsebody.py): The evaluator is still referenced as an evaluator or guardrail by one or more deployments. Status code `409`. Applicable to 1 of 392 methods.*
-* [`DownloadBatchResultsBatchesResponse409ResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponse409responsebody.py): The batch has not reached a terminal status yet (`invalid_request`), or it has no result file (`output_unavailable` for a missing error or output file). Status code `409`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse415ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse415responsebody.py): Unsupported or missing Content-Type. Send application/json; an optional charset parameter is accepted. Status code `415`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse422ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse422responsebody.py): A configured guardrail evaluator could not complete its evaluation. Status code `422`. Applicable to 1 of 392 methods.*
-* [`CreateClassifyRouterClassifyResponse422ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse422responsebody.py): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 392 methods.*
-* [`CreateDecisionsRouterDecisionsResponse422ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse422responsebody.py): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 392 methods.*
-* [`CreateTranscriptionRouterAudioTranscriptionsResponseBody`](./src/orq_ai_sdk/models/createtranscriptionrouteraudiotranscriptionsresponsebody.py): Returns validation error. Status code `422`. Applicable to 1 of 392 methods.*
-* [`CreateTranslationRouterAudioTranslationsResponseBody`](./src/orq_ai_sdk/models/createtranslationrouteraudiotranslationsresponsebody.py): Returns validation error. Status code `422`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse429ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse429responsebody.py): A workspace or provider rate limit, or a matching budget, was reached. Wait before retrying or raise the budget. Status code `429`. Applicable to 1 of 392 methods.*
-* [`CreateClassifyRouterClassifyResponse429ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse429responsebody.py): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 392 methods.*
-* [`CreateDecisionsRouterDecisionsResponse429ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse429responsebody.py): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 392 methods.*
-* [`KnowledgeAPIError`](./src/orq_ai_sdk/models/knowledgeapierror.py): An error has occured. Status code `500`. Applicable to 1 of 392 methods.*
-* [`ListBatchesBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/listbatchesbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 392 methods.*
-* [`CreateBatchBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 392 methods.*
-* [`RetrieveBatchBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 392 methods.*
-* [`CancelBatchBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 392 methods.*
-* [`DownloadBatchResultsBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse500ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse500responsebody.py): Unexpected gateway error. Include the trace ID, if available, when reporting the failure. Status code `500`. Applicable to 1 of 392 methods.*
-* [`CreateClassifyRouterClassifyResponse500ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse500responsebody.py): An internal model-resolution error occurred. Status code `500`. Applicable to 1 of 392 methods.*
-* [`CreateDecisionsRouterDecisionsResponse500ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse500responsebody.py): An internal model-resolution error occurred. Status code `500`. Applicable to 1 of 392 methods.*
-* [`CompactResponseResponsesResponse502ResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponse502responsebody.py): Failed to compact conversation. Status code `502`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse502ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse502responsebody.py): The search provider, PII detector, or guardrail service failed. Invalid upstream credentials can also produce this response. Status code `502`. Applicable to 1 of 392 methods.*
-* [`CreateClassifyRouterClassifyResponse502ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse502responsebody.py): The upstream provider failed or returned an invalid classification response. Status code `502`. Applicable to 1 of 392 methods.*
-* [`CreateDecisionsRouterDecisionsResponse502ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse502responsebody.py): The upstream provider failed or returned an invalid classification response. Status code `502`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse503ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse503responsebody.py): The gateway could not load workspace integrations. Retry when the credential store is available. Status code `503`. Applicable to 1 of 392 methods.*
-* [`SearchWebWebsearchResponse504ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse504responsebody.py): The provider request timed out or was cancelled. Status code `504`. Applicable to 1 of 392 methods.*
+* [`ErrorResponse`](./src/orq_ai_sdk/models/errorresponse.py): Applicable to 304 of 412 methods.*
+* [`APIErrorResponse`](./src/orq_ai_sdk/models/apierrorresponse.py): Applicable to 12 of 412 methods.*
+* [`HonoAPIError`](./src/orq_ai_sdk/models/honoapierror.py): Applicable to 5 of 412 methods.*
+* [`PostV2FeedbackFeedbackResponseBody`](./src/orq_ai_sdk/models/postv2feedbackfeedbackresponsebody.py): Bad Request. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CompactResponseResponsesResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponsebody.py): Model is required or request is invalid. Status code `400`. Applicable to 1 of 412 methods.*
+* [`RetrieveResponseResponsesResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponsebody.py): Invalid include value. Status code `400`. Applicable to 1 of 412 methods.*
+* [`ListResponseInputItemsResponsesResponseBody`](./src/orq_ai_sdk/models/listresponseinputitemsresponsesresponsebody.py): Invalid limit, order, after or include value. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CreateAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/createagentscheduleschedulesresponsebody.py): Invalid schedule type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 412 methods.*
+* [`UpdateAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/updateagentscheduleschedulesresponsebody.py): Invalid type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 412 methods.*
+* [`TriggerAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/triggeragentscheduleschedulesresponsebody.py): Schedule is inactive. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CreateAnthropicMessageAnthropicResponseBody`](./src/orq_ai_sdk/models/createanthropicmessageanthropicresponsebody.py): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CountAnthropicMessageTokensAnthropicResponseBody`](./src/orq_ai_sdk/models/countanthropicmessagetokensanthropicresponsebody.py): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 412 methods.*
+* [`ListAnthropicModelsAnthropicResponseBody`](./src/orq_ai_sdk/models/listanthropicmodelsanthropicresponsebody.py): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 412 methods.*
+* [`RetrieveAnthropicModelAnthropicResponseBody`](./src/orq_ai_sdk/models/retrieveanthropicmodelanthropicresponsebody.py): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 412 methods.*
+* [`ListBatchesBatchesResponseBody`](./src/orq_ai_sdk/models/listbatchesbatchesresponsebody.py): Invalid limit, conflicting cursors, or an unknown status or endpoint filter. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CreateBatchBatchesResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponsebody.py): Invalid body, unsupported endpoint, completion window other than 24h, or an input file that is missing the batch purpose. Status code `400`. Applicable to 1 of 412 methods.*
+* [`RetrieveBatchBatchesResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponsebody.py): The batch id is missing from the path. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CancelBatchBatchesResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponsebody.py): The batch id is missing from the path. Status code `400`. Applicable to 1 of 412 methods.*
+* [`DownloadBatchResultsResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsresponsebody.py): The batch id is missing, or `file` is neither output nor errors. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CreateLiveSessionLiveResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponsebody.py): Invalid session configuration, SDP offer, transport, or model. Status code `400`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponsebody.py): Invalid request, unusable workspace integration, or a blocking guardrail. Check the request fields and workspace integration settings. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CreateModerationRouterModerationsResponseBody`](./src/orq_ai_sdk/models/createmoderationroutermoderationsresponsebody.py): Returns validation error. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CreateClassifyRouterClassifyResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponsebody.py): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CreateDecisionsRouterDecisionsResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponsebody.py): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 412 methods.*
+* [`CompactResponseResponsesResponseResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponseresponsebody.py): Unauthorized. Status code `401`. Applicable to 1 of 412 methods.*
+* [`RetrieveResponseResponsesResponseResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`ListResponseInputItemsResponsesResponseResponseBody`](./src/orq_ai_sdk/models/listresponseinputitemsresponsesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`CreateAnthropicMessageAnthropicResponseResponseBody`](./src/orq_ai_sdk/models/createanthropicmessageanthropicresponseresponsebody.py): Missing or invalid API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`CountAnthropicMessageTokensAnthropicResponseResponseBody`](./src/orq_ai_sdk/models/countanthropicmessagetokensanthropicresponseresponsebody.py): Missing or invalid API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`ListAnthropicModelsAnthropicResponseResponseBody`](./src/orq_ai_sdk/models/listanthropicmodelsanthropicresponseresponsebody.py): Missing or invalid API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`RetrieveAnthropicModelAnthropicResponseResponseBody`](./src/orq_ai_sdk/models/retrieveanthropicmodelanthropicresponseresponsebody.py): Missing or invalid API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`ListBatchesBatchesResponseResponseBody`](./src/orq_ai_sdk/models/listbatchesbatchesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`CreateBatchBatchesResponseResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`RetrieveBatchBatchesResponseResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`CancelBatchBatchesResponseResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`DownloadBatchResultsBatchesResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`CreateLiveSessionLiveResponseResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponseresponsebody.py): Missing or invalid API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponseResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponseresponsebody.py): Missing or invalid API key. Send a valid API key in the Authorization header. Status code `401`. Applicable to 1 of 412 methods.*
+* [`CreateClassifyRouterClassifyResponseResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`CreateDecisionsRouterDecisionsResponseResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 412 methods.*
+* [`CreateLiveSessionLiveResponse402ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse402responsebody.py): Credits or a matching spending limit cannot cover the session. Status code `402`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse402ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse402responsebody.py): Managed search requires a positive platform credit balance. Add credits before retrying. BYOK does not require platform credits. Status code `402`. Applicable to 1 of 412 methods.*
+* [`RetrieveResponseResponsesResponse403ResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponse403responsebody.py): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 412 methods.*
+* [`ListResponseInputItemsResponsesResponse403ResponseBody`](./src/orq_ai_sdk/models/listresponseinputitemsresponsesresponse403responsebody.py): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 412 methods.*
+* [`CreateLiveSessionLiveResponse403ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse403responsebody.py): The API key lacks realtime.execute or cannot access the model. Status code `403`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse403ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse403responsebody.py): The API key lacks websearch.execute permission. Status code `403`. Applicable to 1 of 412 methods.*
+* [`CreateClassifyRouterClassifyResponse403ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse403responsebody.py): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 412 methods.*
+* [`CreateDecisionsRouterDecisionsResponse403ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse403responsebody.py): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 412 methods.*
+* [`DeleteAgentResponseBody`](./src/orq_ai_sdk/models/deleteagentresponsebody.py): Agent not found. The specified agent key does not exist in the workspace or has already been deleted. Status code `404`. Applicable to 1 of 412 methods.*
+* [`RetrieveAgentRequestAgentsResponseBody`](./src/orq_ai_sdk/models/retrieveagentrequestagentsresponsebody.py): Agent not found. The specified agent key does not exist in the workspace or you do not have permission to access it. Status code `404`. Applicable to 1 of 412 methods.*
+* [`UpdateAgentAgentsResponseBody`](./src/orq_ai_sdk/models/updateagentagentsresponsebody.py): Agent not found. The specified agent key does not exist in the workspace or you do not have permission to modify it. Status code `404`. Applicable to 1 of 412 methods.*
+* [`StreamRunAgentAgentsResponseBody`](./src/orq_ai_sdk/models/streamrunagentagentsresponsebody.py): Model not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`StreamAgentAgentsResponseBody`](./src/orq_ai_sdk/models/streamagentagentsresponsebody.py): Agent not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`UpdatePromptResponseBody`](./src/orq_ai_sdk/models/updatepromptresponsebody.py): Prompt not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`DeletePromptResponseBody`](./src/orq_ai_sdk/models/deletepromptresponsebody.py): Prompt not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`GetPromptVersionPromptsResponseBody`](./src/orq_ai_sdk/models/getpromptversionpromptsresponsebody.py): Not Found - The prompt or prompt version does not exist. Status code `404`. Applicable to 1 of 412 methods.*
+* [`UpdateToolToolsResponseBody`](./src/orq_ai_sdk/models/updatetooltoolsresponsebody.py): Tool not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`GetV2ToolsToolIDVersionsToolsResponseBody`](./src/orq_ai_sdk/models/getv2toolstoolidversionstoolsresponsebody.py): Tool not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`GetV2ToolsToolIDVersionsVersionIDToolsResponseBody`](./src/orq_ai_sdk/models/getv2toolstoolidversionsversionidtoolsresponsebody.py): Tool or version not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`GetEvalsEvalsResponseBody`](./src/orq_ai_sdk/models/getevalsevalsresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 412 methods.*
+* [`CreateEvalEvalsResponseBody`](./src/orq_ai_sdk/models/createevalevalsresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 412 methods.*
+* [`GetEvalEvalsResponseBody`](./src/orq_ai_sdk/models/getevalevalsresponsebody.py): No evaluator with this id exists in the authenticated workspace, or the request carries no workspace. Status code `404`. Applicable to 1 of 412 methods.*
+* [`DeleteEvalResponseBody`](./src/orq_ai_sdk/models/deleteevalresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 412 methods.*
+* [`UpdateEvalEvalsResponseBody`](./src/orq_ai_sdk/models/updateevalevalsresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 412 methods.*
+* [`PostV2FeedbackFeedbackResponseResponseBody`](./src/orq_ai_sdk/models/postv2feedbackfeedbackresponseresponsebody.py): Workspace, trace, or feedback property was not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`PostV2FeedbackRemoveFeedbackResponseBody`](./src/orq_ai_sdk/models/postv2feedbackremovefeedbackresponsebody.py): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 412 methods.*
+* [`RetrieveResponseResponsesResponse404ResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponse404responsebody.py): Response not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`ListResponseInputItemsResponsesResponse404ResponseBody`](./src/orq_ai_sdk/models/listresponseinputitemsresponsesresponse404responsebody.py): Response not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`CreateAgentScheduleSchedulesResponseResponseBody`](./src/orq_ai_sdk/models/createagentscheduleschedulesresponseresponsebody.py): Agent (or agent version, when agent_tag is set) not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`DeleteAgentScheduleResponseBody`](./src/orq_ai_sdk/models/deleteagentscheduleresponsebody.py): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 412 methods.*
+* [`RetrieveAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/retrieveagentscheduleschedulesresponsebody.py): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 412 methods.*
+* [`UpdateAgentScheduleSchedulesResponseResponseBody`](./src/orq_ai_sdk/models/updateagentscheduleschedulesresponseresponsebody.py): Schedule or agent version not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`TriggerAgentScheduleSchedulesResponseResponseBody`](./src/orq_ai_sdk/models/triggeragentscheduleschedulesresponseresponsebody.py): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 412 methods.*
+* [`RetrieveAnthropicModelAnthropicResponse404ResponseBody`](./src/orq_ai_sdk/models/retrieveanthropicmodelanthropicresponse404responsebody.py): Model not found. Status code `404`. Applicable to 1 of 412 methods.*
+* [`CreateBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponse404responsebody.py): The input file does not exist in the caller's projects. Status code `404`. Applicable to 1 of 412 methods.*
+* [`RetrieveBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponse404responsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 412 methods.*
+* [`CancelBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponse404responsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 412 methods.*
+* [`DownloadBatchResultsBatchesResponseResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponseresponsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 412 methods.*
+* [`CreateLiveSessionLiveResponse404ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse404responsebody.py): The requested model does not exist. Status code `404`. Applicable to 1 of 412 methods.*
+* [`CreateClassifyRouterClassifyResponse408ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse408responsebody.py): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 412 methods.*
+* [`CreateDecisionsRouterDecisionsResponse408ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse408responsebody.py): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 412 methods.*
+* [`DeleteAgentAgentsResponseBody`](./src/orq_ai_sdk/models/deleteagentagentsresponsebody.py): Agent has active deployments or runs in progress. Status code `409`. Applicable to 1 of 412 methods.*
+* [`DeleteEvalEvalsResponseBody`](./src/orq_ai_sdk/models/deleteevalevalsresponsebody.py): The evaluator is still referenced as an evaluator or guardrail by one or more deployments. Status code `409`. Applicable to 1 of 412 methods.*
+* [`DownloadBatchResultsBatchesResponse409ResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponse409responsebody.py): The batch has not reached a terminal status yet (`invalid_request`), or it has no result file (`output_unavailable` for a missing error or output file). Status code `409`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse415ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse415responsebody.py): Unsupported or missing Content-Type. Send application/json; an optional charset parameter is accepted. Status code `415`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse422ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse422responsebody.py): A configured guardrail evaluator could not complete its evaluation. Status code `422`. Applicable to 1 of 412 methods.*
+* [`CreateClassifyRouterClassifyResponse422ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse422responsebody.py): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 412 methods.*
+* [`CreateDecisionsRouterDecisionsResponse422ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse422responsebody.py): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 412 methods.*
+* [`CreateTranscriptionRouterAudioTranscriptionsResponseBody`](./src/orq_ai_sdk/models/createtranscriptionrouteraudiotranscriptionsresponsebody.py): Returns validation error. Status code `422`. Applicable to 1 of 412 methods.*
+* [`CreateTranslationRouterAudioTranslationsResponseBody`](./src/orq_ai_sdk/models/createtranslationrouteraudiotranslationsresponsebody.py): Returns validation error. Status code `422`. Applicable to 1 of 412 methods.*
+* [`CreateAnthropicMessageAnthropicResponse429ResponseBody`](./src/orq_ai_sdk/models/createanthropicmessageanthropicresponse429responsebody.py): Rate limit reached. Status code `429`. Applicable to 1 of 412 methods.*
+* [`CreateLiveSessionLiveResponse429ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse429responsebody.py): A rate limit or budget was reached. Status code `429`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse429ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse429responsebody.py): A workspace or provider rate limit, or a matching budget, was reached. Wait before retrying or raise the budget. Status code `429`. Applicable to 1 of 412 methods.*
+* [`CreateClassifyRouterClassifyResponse429ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse429responsebody.py): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 412 methods.*
+* [`CreateDecisionsRouterDecisionsResponse429ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse429responsebody.py): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 412 methods.*
+* [`KnowledgeAPIError`](./src/orq_ai_sdk/models/knowledgeapierror.py): An error has occured. Status code `500`. Applicable to 1 of 412 methods.*
+* [`ListBatchesBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/listbatchesbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 412 methods.*
+* [`CreateBatchBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 412 methods.*
+* [`RetrieveBatchBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 412 methods.*
+* [`CancelBatchBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 412 methods.*
+* [`DownloadBatchResultsBatchesResponse500ResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponse500responsebody.py): An internal error occurred. Status code `500`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse500ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse500responsebody.py): Unexpected gateway error. Include the trace ID, if available, when reporting the failure. Status code `500`. Applicable to 1 of 412 methods.*
+* [`CreateClassifyRouterClassifyResponse500ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse500responsebody.py): An internal model-resolution error occurred. Status code `500`. Applicable to 1 of 412 methods.*
+* [`CreateDecisionsRouterDecisionsResponse500ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse500responsebody.py): An internal model-resolution error occurred. Status code `500`. Applicable to 1 of 412 methods.*
+* [`CompactResponseResponsesResponse502ResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponse502responsebody.py): Failed to compact conversation. Status code `502`. Applicable to 1 of 412 methods.*
+* [`CreateLiveSessionLiveResponse502ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse502responsebody.py): OpenAI could not create the session or the gateway could not connect to its usage events. Status code `502`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse502ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse502responsebody.py): The search provider, PII detector, or guardrail service failed. Invalid upstream credentials can also produce this response. Status code `502`. Applicable to 1 of 412 methods.*
+* [`CreateClassifyRouterClassifyResponse502ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse502responsebody.py): The upstream provider failed or returned an invalid classification response. Status code `502`. Applicable to 1 of 412 methods.*
+* [`CreateDecisionsRouterDecisionsResponse502ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse502responsebody.py): The upstream provider failed or returned an invalid classification response. Status code `502`. Applicable to 1 of 412 methods.*
+* [`CreateAnthropicMessageAnthropicResponse503ResponseBody`](./src/orq_ai_sdk/models/createanthropicmessageanthropicresponse503responsebody.py): The upstream provider is overloaded. Status code `503`. Applicable to 1 of 412 methods.*
+* [`CreateLiveSessionLiveResponse503ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse503responsebody.py): Realtime usage accounting is unavailable. Status code `503`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse503ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse503responsebody.py): The gateway could not load workspace integrations. Retry when the credential store is available. Status code `503`. Applicable to 1 of 412 methods.*
+* [`SearchWebWebsearchResponse504ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse504responsebody.py): The provider request timed out or was cancelled. Status code `504`. Applicable to 1 of 412 methods.*
 * [`ResponseValidationError`](./src/orq_ai_sdk/models/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

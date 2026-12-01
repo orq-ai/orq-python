@@ -22,7 +22,7 @@ EvaluatorResponseHTTPType = Literal["http_eval",]
 
 EvaluatorResponseHTTPOutputType = Literal[
     "boolean",
-    "categorical",
+    "decision",
     "number",
     "string",
 ]

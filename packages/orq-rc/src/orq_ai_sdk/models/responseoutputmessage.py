@@ -65,6 +65,8 @@ class OutputTextTypedDict(TypedDict):
     r"""Annotations on the text, such as URL citations."""
     logprobs: NotRequired[List[Dict[str, Any]]]
     r"""Token log probabilities, when requested."""
+    thought_signature: NotRequired[str]
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
 
 
 class OutputText(BaseModel):
@@ -87,6 +89,9 @@ class OutputText(BaseModel):
     logprobs: Optional[List[Dict[str, Any]]] = None
     r"""Token log probabilities, when requested."""
 
+    thought_signature: Optional[str] = None
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
+
     @property
     def additional_properties(self):
         return self.__pydantic_extra__
@@ -100,7 +105,7 @@ class OutputText(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["annotations", "logprobs"])
+        optional_fields = set(["annotations", "logprobs", "thought_signature"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

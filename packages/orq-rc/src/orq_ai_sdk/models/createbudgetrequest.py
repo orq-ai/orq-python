@@ -22,7 +22,7 @@ from typing_extensions import NotRequired, TypedDict
 class CreateBudgetRequestTypedDict(TypedDict):
     scope: NotRequired[BudgetScopeTypedDict]
     r"""Structured scope. Mutually exclusive with `match`: provide a scope
-    for the six canonical kinds (the server derives the matching CEL),
+    for the canonical kinds (the server derives the matching CEL),
     or provide `match` for a dynamic budget. Exactly one of the two
     must be set.
     """
@@ -54,7 +54,7 @@ class CreateBudgetRequestTypedDict(TypedDict):
 class CreateBudgetRequest(BaseModel):
     scope: Optional[BudgetScope] = None
     r"""Structured scope. Mutually exclusive with `match`: provide a scope
-    for the six canonical kinds (the server derives the matching CEL),
+    for the canonical kinds (the server derives the matching CEL),
     or provide `match` for a dynamic budget. Exactly one of the two
     must be set.
     """

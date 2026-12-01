@@ -13,6 +13,6 @@ value: GetEvalResponseBodyEvalsResponse200ApplicationJSON7OutputType = "boolean"
 ## Values
 
 - `"boolean"`
-- `"categorical"`
+- `"decision"`
 - `"number"`
 - `"string"`

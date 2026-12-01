@@ -6,6 +6,7 @@ from .conversationparam import ConversationParam, ConversationParamTypedDict
 from .evaluatorref import EvaluatorRef, EvaluatorRefTypedDict
 from .fallbackconfig import FallbackConfig, FallbackConfigTypedDict
 from .incompletedetails import IncompleteDetails, IncompleteDetailsTypedDict
+from .inputtransformation import InputTransformation, InputTransformationTypedDict
 from .loadbalancerconfig import LoadBalancerConfig, LoadBalancerConfigTypedDict
 from .memoryparam import MemoryParam, MemoryParamTypedDict
 from .openaicontextmanagement import (
@@ -18,6 +19,10 @@ from .openaipromptcacheoptions import (
 )
 from .orqadvisortool import OrqAdvisorTool, OrqAdvisorToolTypedDict
 from .orqsidekicktool import OrqSidekickTool, OrqSidekickToolTypedDict
+from .promptcachediagnostics import (
+    PromptCacheDiagnostics,
+    PromptCacheDiagnosticsTypedDict,
+)
 from .publicplugin import PublicPlugin, PublicPluginTypedDict
 from .publicusage import PublicUsage, PublicUsageTypedDict
 from .reasoning import Reasoning, ReasoningTypedDict
@@ -49,7 +54,7 @@ from orq_ai_sdk.types import (
 from orq_ai_sdk.types.basemodel import current_filtered_dump
 from orq_ai_sdk.utils import eventstreaming, get_discriminator
 import pydantic
-from pydantic import Discriminator, Tag, model_serializer
+from pydantic import ConfigDict, Discriminator, Tag, model_serializer
 from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
@@ -123,6 +128,16 @@ class CreateRouterResponseCacheControl(BaseModel):
                     m[k] = val
 
         return m
+
+
+InputArgumentsTypedDict = TypeAliasType(
+    "InputArgumentsTypedDict", Union[str, Dict[str, Any]]
+)
+r"""A JSON string for function calls, or an object for OpenAI tool search calls."""
+
+
+InputArguments = TypeAliasType("InputArguments", Union[str, Dict[str, Any]])
+r"""A JSON string for function calls, or an object for OpenAI tool search calls."""
 
 
 CreateRouterResponse3ResponsesRequestRequestBodyInputType = Literal[
@@ -531,7 +546,7 @@ CreateRouterResponseContent3 = Annotated[
 r"""A content part within an agent_message item."""
 
 
-CreateRouterResponse2ResponsesRequestRequestBodyInputTTL = Literal[
+CreateRouterResponse2ResponsesRequestRequestBodyInput2TTL = Literal[
     "5m",
     "1h",
 ]
@@ -544,14 +559,16 @@ Defaults to `5m`. Only supported by Anthropic Claude models.
 """
 
 
-CreateRouterResponse2ResponsesRequestRequestBodyInputType = Literal["ephemeral",]
+CreateRouterResponse2ResponsesRequestRequestBodyInput2Content5Type = Literal[
+    "ephemeral",
+]
 r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
 
 
-class CreateRouterResponse2ResponsesRequestCacheControlTypedDict(TypedDict):
-    type: CreateRouterResponse2ResponsesRequestRequestBodyInputType
+class CreateRouterResponse2ResponsesRequestRequestBodyCacheControlTypedDict(TypedDict):
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2Content5Type
     r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
-    ttl: NotRequired[CreateRouterResponse2ResponsesRequestRequestBodyInputTTL]
+    ttl: NotRequired[CreateRouterResponse2ResponsesRequestRequestBodyInput2TTL]
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
     - `5m`: 5 minutes
@@ -561,11 +578,11 @@ class CreateRouterResponse2ResponsesRequestCacheControlTypedDict(TypedDict):
     """
 
 
-class CreateRouterResponse2ResponsesRequestCacheControl(BaseModel):
-    type: CreateRouterResponse2ResponsesRequestRequestBodyInputType
+class CreateRouterResponse2ResponsesRequestRequestBodyCacheControl(BaseModel):
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2Content5Type
     r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
 
-    ttl: Optional[CreateRouterResponse2ResponsesRequestRequestBodyInputTTL] = "5m"
+    ttl: Optional[CreateRouterResponse2ResponsesRequestRequestBodyInput2TTL] = "5m"
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
     - `5m`: 5 minutes
@@ -601,7 +618,7 @@ class CreateRouterResponse2ResponsesRequestCacheControl(BaseModel):
 CreateRouterResponse2ResponsesRequestMode = Literal["explicit",]
 
 
-CreateRouterResponse2ResponsesRequestRequestBodyInput2TTL = Literal[
+CreateRouterResponse2ResponsesRequestRequestBodyInput2ContentTTL = Literal[
     "30m",
     "12h",
 ]
@@ -611,7 +628,7 @@ class CreateRouterResponse2ResponsesRequestPromptCacheBreakpointTypedDict(TypedD
     r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
 
     mode: CreateRouterResponse2ResponsesRequestMode
-    ttl: NotRequired[CreateRouterResponse2ResponsesRequestRequestBodyInput2TTL]
+    ttl: NotRequired[CreateRouterResponse2ResponsesRequestRequestBodyInput2ContentTTL]
 
 
 class CreateRouterResponse2ResponsesRequestPromptCacheBreakpoint(BaseModel):
@@ -619,7 +636,9 @@ class CreateRouterResponse2ResponsesRequestPromptCacheBreakpoint(BaseModel):
 
     mode: CreateRouterResponse2ResponsesRequestMode
 
-    ttl: Optional[CreateRouterResponse2ResponsesRequestRequestBodyInput2TTL] = None
+    ttl: Optional[CreateRouterResponse2ResponsesRequestRequestBodyInput2ContentTTL] = (
+        None
+    )
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -645,15 +664,17 @@ class CreateRouterResponse2ResponsesRequestPromptCacheBreakpoint(BaseModel):
         return m
 
 
-CreateRouterResponse2ResponsesRequestRequestBodyInput2Type = Literal["input_file",]
+CreateRouterResponse2ResponsesRequestRequestBodyInput2Content5Type1 = Literal[
+    "input_file",
+]
 
 
 class CreateRouterResponse2FileTypedDict(TypedDict):
     r"""A file content part. Provide file_id, file_data (base64), or file_url."""
 
-    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2Type
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2Content5Type1
     cache_control: NotRequired[
-        CreateRouterResponse2ResponsesRequestCacheControlTypedDict
+        CreateRouterResponse2ResponsesRequestRequestBodyCacheControlTypedDict
     ]
     file_data: NotRequired[str]
     r"""Base64-encoded file content."""
@@ -674,9 +695,11 @@ class CreateRouterResponse2FileTypedDict(TypedDict):
 class CreateRouterResponse2File(BaseModel):
     r"""A file content part. Provide file_id, file_data (base64), or file_url."""
 
-    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2Type
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2Content5Type1
 
-    cache_control: Optional[CreateRouterResponse2ResponsesRequestCacheControl] = None
+    cache_control: Optional[
+        CreateRouterResponse2ResponsesRequestRequestBodyCacheControl
+    ] = None
 
     file_data: Optional[str] = None
     r"""Base64-encoded file content."""
@@ -730,6 +753,225 @@ class CreateRouterResponse2File(BaseModel):
                     m[k] = val
 
         return m
+
+
+CreateRouterResponse2ResponsesRequestRequestBodyTTL = Literal[
+    "5m",
+    "1h",
+]
+r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
+
+- `5m`: 5 minutes
+- `1h`: 1 hour
+
+Defaults to `5m`. Only supported by Anthropic Claude models.
+"""
+
+
+CreateRouterResponse2ResponsesRequestRequestBodyInput2Type = Literal["ephemeral",]
+r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
+
+
+class CreateRouterResponse2ResponsesRequestCacheControlTypedDict(TypedDict):
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2Type
+    r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
+    ttl: NotRequired[CreateRouterResponse2ResponsesRequestRequestBodyTTL]
+    r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
+
+    - `5m`: 5 minutes
+    - `1h`: 1 hour
+
+    Defaults to `5m`. Only supported by Anthropic Claude models.
+    """
+
+
+class CreateRouterResponse2ResponsesRequestCacheControl(BaseModel):
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2Type
+    r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
+
+    ttl: Optional[CreateRouterResponse2ResponsesRequestRequestBodyTTL] = "5m"
+    r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
+
+    - `5m`: 5 minutes
+    - `1h`: 1 hour
+
+    Defaults to `5m`. Only supported by Anthropic Claude models.
+    """
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["ttl"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponse2Detail = Literal[
+    "auto",
+    "low",
+    "high",
+]
+r"""The detail level for image understanding."""
+
+
+CreateRouterResponse2ResponsesMode = Literal["explicit",]
+
+
+CreateRouterResponse2ResponsesRequestRequestBodyInputTTL = Literal[
+    "30m",
+    "12h",
+]
+
+
+class CreateRouterResponse2ResponsesPromptCacheBreakpointTypedDict(TypedDict):
+    r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
+
+    mode: CreateRouterResponse2ResponsesMode
+    ttl: NotRequired[CreateRouterResponse2ResponsesRequestRequestBodyInputTTL]
+
+
+class CreateRouterResponse2ResponsesPromptCacheBreakpoint(BaseModel):
+    r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
+
+    mode: CreateRouterResponse2ResponsesMode
+
+    ttl: Optional[CreateRouterResponse2ResponsesRequestRequestBodyInputTTL] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["ttl"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponse2ResponsesRequestRequestBodyInput2ContentType = Literal[
+    "input_image",
+]
+
+
+class CreateRouterResponse2ImageTypedDict(TypedDict):
+    r"""An image content part."""
+
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2ContentType
+    cache_control: NotRequired[
+        CreateRouterResponse2ResponsesRequestCacheControlTypedDict
+    ]
+    detail: NotRequired[CreateRouterResponse2Detail]
+    r"""The detail level for image understanding."""
+    file_id: NotRequired[str]
+    r"""The ID of a previously uploaded file."""
+    image_url: NotRequired[str]
+    r"""The URL of the image."""
+    prompt_cache_breakpoint: NotRequired[
+        CreateRouterResponse2ResponsesPromptCacheBreakpointTypedDict
+    ]
+    r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
+
+
+class CreateRouterResponse2Image(BaseModel):
+    r"""An image content part."""
+
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInput2ContentType
+
+    cache_control: Optional[CreateRouterResponse2ResponsesRequestCacheControl] = None
+
+    detail: Optional[CreateRouterResponse2Detail] = None
+    r"""The detail level for image understanding."""
+
+    file_id: Optional[str] = None
+    r"""The ID of a previously uploaded file."""
+
+    image_url: Optional[str] = None
+    r"""The URL of the image."""
+
+    prompt_cache_breakpoint: Optional[
+        CreateRouterResponse2ResponsesPromptCacheBreakpoint
+    ] = None
+    r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(
+            [
+                "cache_control",
+                "detail",
+                "file_id",
+                "image_url",
+                "prompt_cache_breakpoint",
+            ]
+        )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponse2ResponsesRequestRequestBodyInputType = Literal["reasoning_text",]
+
+
+class TwoReasoningTextTypedDict(TypedDict):
+    r"""A piece of reasoning text on a replayed reasoning item."""
+
+    text: str
+    r"""The reasoning text."""
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInputType
+
+
+class TwoReasoningText(BaseModel):
+    r"""A piece of reasoning text on a replayed reasoning item."""
+
+    text: str
+    r"""The reasoning text."""
+
+    type: CreateRouterResponse2ResponsesRequestRequestBodyInputType
 
 
 CreateRouterResponse2ResponsesRequestTTL = Literal[
@@ -799,101 +1041,42 @@ class CreateRouterResponse2ResponsesCacheControl(BaseModel):
         return m
 
 
-CreateRouterResponse2Detail = Literal[
-    "auto",
-    "low",
-    "high",
-]
-r"""The detail level for image understanding."""
+CreateRouterResponse2ResponsesRequestRequestBodyType = Literal["output_text",]
 
 
-CreateRouterResponse2ResponsesMode = Literal["explicit",]
+class TwoOutputTextTypedDict(TypedDict):
+    r"""A model-generated text content part replayed in conversation history."""
 
-
-CreateRouterResponse2ResponsesRequestRequestBodyTTL = Literal[
-    "30m",
-    "12h",
-]
-
-
-class CreateRouterResponse2ResponsesPromptCacheBreakpointTypedDict(TypedDict):
-    r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
-
-    mode: CreateRouterResponse2ResponsesMode
-    ttl: NotRequired[CreateRouterResponse2ResponsesRequestRequestBodyTTL]
-
-
-class CreateRouterResponse2ResponsesPromptCacheBreakpoint(BaseModel):
-    r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
-
-    mode: CreateRouterResponse2ResponsesMode
-
-    ttl: Optional[CreateRouterResponse2ResponsesRequestRequestBodyTTL] = None
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(["ttl"])
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-CreateRouterResponse2ResponsesRequestRequestBodyType = Literal["input_image",]
-
-
-class CreateRouterResponse2ImageTypedDict(TypedDict):
-    r"""An image content part."""
-
+    text: str
+    r"""The text content."""
     type: CreateRouterResponse2ResponsesRequestRequestBodyType
+    annotations: NotRequired[List[Dict[str, Any]]]
+    r"""Annotations on the text, such as URL citations."""
     cache_control: NotRequired[CreateRouterResponse2ResponsesCacheControlTypedDict]
-    detail: NotRequired[CreateRouterResponse2Detail]
-    r"""The detail level for image understanding."""
-    file_id: NotRequired[str]
-    r"""The ID of a previously uploaded file."""
-    image_url: NotRequired[str]
-    r"""The URL of the image."""
-    prompt_cache_breakpoint: NotRequired[
-        CreateRouterResponse2ResponsesPromptCacheBreakpointTypedDict
-    ]
-    r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
+    logprobs: NotRequired[List[Dict[str, Any]]]
+    r"""Token log probabilities, when present."""
+    thought_signature: NotRequired[str]
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
 
 
-class CreateRouterResponse2Image(BaseModel):
-    r"""An image content part."""
+class TwoOutputText(BaseModel):
+    r"""A model-generated text content part replayed in conversation history."""
+
+    text: str
+    r"""The text content."""
 
     type: CreateRouterResponse2ResponsesRequestRequestBodyType
+
+    annotations: Optional[List[Dict[str, Any]]] = None
+    r"""Annotations on the text, such as URL citations."""
 
     cache_control: Optional[CreateRouterResponse2ResponsesCacheControl] = None
 
-    detail: Optional[CreateRouterResponse2Detail] = None
-    r"""The detail level for image understanding."""
+    logprobs: Optional[List[Dict[str, Any]]] = None
+    r"""Token log probabilities, when present."""
 
-    file_id: Optional[str] = None
-    r"""The ID of a previously uploaded file."""
-
-    image_url: Optional[str] = None
-    r"""The URL of the image."""
-
-    prompt_cache_breakpoint: Optional[
-        CreateRouterResponse2ResponsesPromptCacheBreakpoint
-    ] = None
-    r"""An explicit OpenAI cache boundary for GPT-5.6 and later. Omitted ttl inherits prompt_cache_options.ttl."""
+    thought_signature: Optional[str] = None
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -901,13 +1084,7 @@ class CreateRouterResponse2Image(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            [
-                "cache_control",
-                "detail",
-                "file_id",
-                "image_url",
-                "prompt_cache_breakpoint",
-            ]
+            ["annotations", "cache_control", "logprobs", "thought_signature"]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
@@ -1097,7 +1274,9 @@ class CreateRouterResponse2Text(BaseModel):
 CreateRouterResponseContent2TypedDict = TypeAliasType(
     "CreateRouterResponseContent2TypedDict",
     Union[
+        TwoReasoningTextTypedDict,
         CreateRouterResponse2TextTypedDict,
+        TwoOutputTextTypedDict,
         CreateRouterResponse2ImageTypedDict,
         CreateRouterResponse2FileTypedDict,
     ],
@@ -1108,6 +1287,8 @@ r"""A content part within a message."""
 CreateRouterResponseContent2 = Annotated[
     Union[
         Annotated[CreateRouterResponse2Text, Tag("input_text")],
+        Annotated[TwoOutputText, Tag("output_text")],
+        Annotated[TwoReasoningText, Tag("reasoning_text")],
         Annotated[CreateRouterResponse2Image, Tag("input_image")],
         Annotated[CreateRouterResponse2File, Tag("input_file")],
     ],
@@ -1132,6 +1313,13 @@ CreateRouterResponseInputContent = TypeAliasType(
     Union[str, List[CreateRouterResponseContent2], List[CreateRouterResponseContent3]],
 )
 r"""The content of the item: a string or an array of content parts."""
+
+
+Execution = Literal[
+    "server",
+    "client",
+]
+r"""Execution mode of a tool search item."""
 
 
 InputEffort = Literal[
@@ -1197,189 +1385,24 @@ InputStatus = Literal[
 r"""The status of a model-generated input item."""
 
 
-CreateRouterResponseInputType = Literal[
-    "message",
-    "function_call",
-    "function_call_output",
-    "item_reference",
-    "reasoning",
-    "custom_tool_call",
-    "custom_tool_call_output",
-    "computer_call",
-    "computer_call_output",
-    "local_shell_call",
-    "local_shell_call_output",
-    "shell_call",
-    "shell_call_output",
-    "apply_patch_call",
-    "apply_patch_call_output",
-    "tool_search_call",
-    "tool_search_output",
-    "additional_tools",
-    "compaction",
-    "program",
-    "program_output",
-    "mcp_call",
-    "mcp_list_tools",
-    "mcp_approval_request",
-    "mcp_approval_response",
-    "configuration_update",
-    "agent_message",
-]
-r"""The type of item."""
+CreateRouterResponseInputType = Literal["summary_text",]
 
 
-class CreateRouterResponseInput2TypedDict(TypedDict):
-    r"""An input item. The \"type\" field determines the item kind: \"message\", \"function_call\", \"function_call_output\", \"item_reference\", etc."""
+class InputSummaryTextTypedDict(TypedDict):
+    r"""A piece of reasoning summary text on a replayed reasoning item."""
 
-    arguments: NotRequired[str]
-    r"""The function arguments as a JSON string (for function_call items)."""
-    async_: NotRequired[bool]
-    r"""Whether a function or custom tool call runs asynchronously."""
-    author: NotRequired[str]
-    r"""The path of the agent that sent the message (for agent_message items)."""
-    call_id: NotRequired[str]
-    r"""The function call identifier (for function_call and function_call_output items)."""
-    content: NotRequired[CreateRouterResponseInputContentTypedDict]
-    r"""The content of the item: a string or an array of content parts."""
-    id: NotRequired[str]
-    r"""The ID of the item. For item_reference items, this identifies the referenced item."""
-    name: NotRequired[str]
-    r"""The name of the function that was called (for function_call items)."""
-    output: NotRequired[str]
-    r"""The output of the function call (for function_call_output type)."""
-    reasoning: NotRequired[InputReasoningTypedDict]
-    r"""Reasoning settings applied by a configuration_update item."""
-    recipient: NotRequired[str]
-    r"""The path of the agent the message is addressed to (for agent_message items)."""
-    role: NotRequired[CreateRouterResponseInputRole]
-    r"""The role of the message sender (for message items)."""
-    status: NotRequired[InputStatus]
-    r"""The status of a model-generated input item."""
-    type: NotRequired[CreateRouterResponseInputType]
-    r"""The type of item."""
+    text: str
+    r"""The reasoning summary text."""
+    type: CreateRouterResponseInputType
 
 
-class CreateRouterResponseInput2(BaseModel):
-    r"""An input item. The \"type\" field determines the item kind: \"message\", \"function_call\", \"function_call_output\", \"item_reference\", etc."""
+class InputSummaryText(BaseModel):
+    r"""A piece of reasoning summary text on a replayed reasoning item."""
 
-    arguments: Optional[str] = None
-    r"""The function arguments as a JSON string (for function_call items)."""
+    text: str
+    r"""The reasoning summary text."""
 
-    async_: Annotated[Optional[bool], pydantic.Field(alias="async")] = None
-    r"""Whether a function or custom tool call runs asynchronously."""
-
-    author: Optional[str] = None
-    r"""The path of the agent that sent the message (for agent_message items)."""
-
-    call_id: Optional[str] = None
-    r"""The function call identifier (for function_call and function_call_output items)."""
-
-    content: Optional[CreateRouterResponseInputContent] = None
-    r"""The content of the item: a string or an array of content parts."""
-
-    id: Optional[str] = None
-    r"""The ID of the item. For item_reference items, this identifies the referenced item."""
-
-    name: Optional[str] = None
-    r"""The name of the function that was called (for function_call items)."""
-
-    output: Optional[str] = None
-    r"""The output of the function call (for function_call_output type)."""
-
-    reasoning: Optional[InputReasoning] = None
-    r"""Reasoning settings applied by a configuration_update item."""
-
-    recipient: Optional[str] = None
-    r"""The path of the agent the message is addressed to (for agent_message items)."""
-
-    role: Optional[CreateRouterResponseInputRole] = None
-    r"""The role of the message sender (for message items)."""
-
-    status: Optional[InputStatus] = None
-    r"""The status of a model-generated input item."""
-
-    type: Optional[CreateRouterResponseInputType] = None
-    r"""The type of item."""
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(
-            [
-                "arguments",
-                "async",
-                "author",
-                "call_id",
-                "content",
-                "id",
-                "name",
-                "output",
-                "reasoning",
-                "recipient",
-                "role",
-                "status",
-                "type",
-            ]
-        )
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-CreateRouterResponseInputTypedDict = TypeAliasType(
-    "CreateRouterResponseInputTypedDict",
-    Union[str, List[CreateRouterResponseInput2TypedDict]],
-)
-r"""Input to the model: a string or an array of input items (messages, files, etc.)."""
-
-
-CreateRouterResponseInput = TypeAliasType(
-    "CreateRouterResponseInput", Union[str, List[CreateRouterResponseInput2]]
-)
-r"""Input to the model: a string or an array of input items (messages, files, etc.)."""
-
-
-CreateRouterResponseServiceTier = Literal[
-    "auto",
-    "default",
-    "flex",
-    "fast",
-    "ultrafast",
-    "scale",
-    "priority",
-]
-r"""Processing mode for the request. Ultrafast is available for GPT-6 Astra on US/global processing. Fast uses premium low-latency processing; priority remains a backward-compatible alias."""
-
-
-CreateRouterResponseSpeed = Literal[
-    "standard",
-    "fast",
-]
-r"""Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing."""
-
-
-TemplateEngine = Literal[
-    "text",
-    "jinja",
-    "mustache",
-]
-r"""Template engine for variable substitution in instructions. Defaults to the agent manifest's engine when invoking an agent, otherwise text."""
+    type: CreateRouterResponseInputType
 
 
 CreateRouterResponseFormatType = Literal["json_schema",]
@@ -1450,17 +1473,357 @@ class PlainText(BaseModel):
     type: FormatType
 
 
+InputFormatTypedDict = TypeAliasType(
+    "InputFormatTypedDict", Union[PlainTextTypedDict, FormatJSONSchemaTypedDict]
+)
+r"""The output format: plain text or structured JSON schema."""
+
+
+InputFormat = Annotated[
+    Union[
+        Annotated[PlainText, Tag("text")],
+        Annotated[FormatJSONSchema, Tag("json_schema")],
+    ],
+    Discriminator(lambda m: get_discriminator(m, "type", "type")),
+]
+r"""The output format: plain text or structured JSON schema."""
+
+
+class InputTextTypedDict(TypedDict):
+    r"""Response format applied by a configuration_update item."""
+
+    format_: InputFormatTypedDict
+    r"""The output format: plain text or structured JSON schema."""
+
+
+class InputText(BaseModel):
+    r"""Response format applied by a configuration_update item."""
+
+    format_: Annotated[InputFormat, pydantic.Field(alias="format")]
+    r"""The output format: plain text or structured JSON schema."""
+
+
+CreateRouterResponseInputResponsesType = Literal[
+    "message",
+    "function_call",
+    "function_call_output",
+    "item_reference",
+    "reasoning",
+    "custom_tool_call",
+    "custom_tool_call_output",
+    "computer_call",
+    "computer_call_output",
+    "local_shell_call",
+    "local_shell_call_output",
+    "shell_call",
+    "shell_call_output",
+    "apply_patch_call",
+    "apply_patch_call_output",
+    "tool_search_call",
+    "tool_search_output",
+    "additional_tools",
+    "compaction",
+    "program",
+    "program_output",
+    "mcp_call",
+    "mcp_list_tools",
+    "mcp_approval_request",
+    "mcp_approval_response",
+    "configuration_update",
+    "agent_message",
+]
+r"""The type of item."""
+
+
+class CreateRouterResponseInput2TypedDict(TypedDict):
+    r"""An input item. The \"type\" field determines the item kind: \"message\", \"function_call\", \"function_call_output\", \"item_reference\", etc."""
+
+    arguments: NotRequired[InputArgumentsTypedDict]
+    r"""A JSON string for function calls, or an object for OpenAI tool search calls."""
+    async_: NotRequired[bool]
+    r"""Whether a function or custom tool call runs asynchronously."""
+    author: NotRequired[str]
+    r"""The path of the agent that sent the message (for agent_message items)."""
+    call_id: NotRequired[Nullable[str]]
+    r"""The call identifier. Hosted tool search can return null."""
+    content: NotRequired[CreateRouterResponseInputContentTypedDict]
+    r"""The content of the item: a string or an array of content parts."""
+    encrypted_content: NotRequired[str]
+    r"""Encrypted reasoning or compaction content. Send the item back unchanged to continue the turn."""
+    execution: NotRequired[Execution]
+    r"""Execution mode of a tool search item."""
+    id: NotRequired[str]
+    r"""The ID of the item. For item_reference items, this identifies the referenced item."""
+    name: NotRequired[str]
+    r"""The name of the function that was called (for function_call items)."""
+    namespace: NotRequired[str]
+    r"""Namespace of the function call."""
+    output: NotRequired[str]
+    r"""The output of the function call (for function_call_output type)."""
+    reasoning: NotRequired[InputReasoningTypedDict]
+    r"""Reasoning settings applied by a configuration_update item."""
+    recipient: NotRequired[str]
+    r"""The path of the agent the message is addressed to (for agent_message items)."""
+    role: NotRequired[CreateRouterResponseInputRole]
+    r"""The role of the message sender (for message items)."""
+    signature: NotRequired[str]
+    r"""A provider signature over the reasoning content (for reasoning items)."""
+    status: NotRequired[InputStatus]
+    r"""The status of a model-generated input item."""
+    summary: NotRequired[List[InputSummaryTextTypedDict]]
+    r"""A summary of the reasoning (for reasoning items)."""
+    text: NotRequired[InputTextTypedDict]
+    r"""Response format applied by a configuration_update item."""
+    thought_signature: NotRequired[str]
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
+    tools: NotRequired[List[Dict[str, Any]]]
+    r"""Tool definitions returned in tool_search_output or provided by additional_tools."""
+    type: NotRequired[CreateRouterResponseInputResponsesType]
+    r"""The type of item."""
+
+
+class CreateRouterResponseInput2(BaseModel):
+    r"""An input item. The \"type\" field determines the item kind: \"message\", \"function_call\", \"function_call_output\", \"item_reference\", etc."""
+
+    arguments: Optional[InputArguments] = None
+    r"""A JSON string for function calls, or an object for OpenAI tool search calls."""
+
+    async_: Annotated[Optional[bool], pydantic.Field(alias="async")] = None
+    r"""Whether a function or custom tool call runs asynchronously."""
+
+    author: Optional[str] = None
+    r"""The path of the agent that sent the message (for agent_message items)."""
+
+    call_id: OptionalNullable[str] = UNSET
+    r"""The call identifier. Hosted tool search can return null."""
+
+    content: Optional[CreateRouterResponseInputContent] = None
+    r"""The content of the item: a string or an array of content parts."""
+
+    encrypted_content: Optional[str] = None
+    r"""Encrypted reasoning or compaction content. Send the item back unchanged to continue the turn."""
+
+    execution: Optional[Execution] = None
+    r"""Execution mode of a tool search item."""
+
+    id: Optional[str] = None
+    r"""The ID of the item. For item_reference items, this identifies the referenced item."""
+
+    name: Optional[str] = None
+    r"""The name of the function that was called (for function_call items)."""
+
+    namespace: Optional[str] = None
+    r"""Namespace of the function call."""
+
+    output: Optional[str] = None
+    r"""The output of the function call (for function_call_output type)."""
+
+    reasoning: Optional[InputReasoning] = None
+    r"""Reasoning settings applied by a configuration_update item."""
+
+    recipient: Optional[str] = None
+    r"""The path of the agent the message is addressed to (for agent_message items)."""
+
+    role: Optional[CreateRouterResponseInputRole] = None
+    r"""The role of the message sender (for message items)."""
+
+    signature: Optional[str] = None
+    r"""A provider signature over the reasoning content (for reasoning items)."""
+
+    status: Optional[InputStatus] = None
+    r"""The status of a model-generated input item."""
+
+    summary: Optional[List[InputSummaryText]] = None
+    r"""A summary of the reasoning (for reasoning items)."""
+
+    text: Optional[InputText] = None
+    r"""Response format applied by a configuration_update item."""
+
+    thought_signature: Optional[str] = None
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
+
+    tools: Optional[List[Dict[str, Any]]] = None
+    r"""Tool definitions returned in tool_search_output or provided by additional_tools."""
+
+    type: Optional[CreateRouterResponseInputResponsesType] = None
+    r"""The type of item."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(
+            [
+                "arguments",
+                "async",
+                "author",
+                "call_id",
+                "content",
+                "encrypted_content",
+                "execution",
+                "id",
+                "name",
+                "namespace",
+                "output",
+                "reasoning",
+                "recipient",
+                "role",
+                "signature",
+                "status",
+                "summary",
+                "text",
+                "thought_signature",
+                "tools",
+                "type",
+            ]
+        )
+        nullable_fields = set(["call_id"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
+
+            if val != UNSET_SENTINEL:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponseInputTypedDict = TypeAliasType(
+    "CreateRouterResponseInputTypedDict",
+    Union[str, List[CreateRouterResponseInput2TypedDict]],
+)
+r"""Input to the model: a string or an array of input items (messages, files, etc.)."""
+
+
+CreateRouterResponseInput = TypeAliasType(
+    "CreateRouterResponseInput", Union[str, List[CreateRouterResponseInput2]]
+)
+r"""Input to the model: a string or an array of input items (messages, files, etc.)."""
+
+
+CreateRouterResponseServiceTier = Literal[
+    "auto",
+    "default",
+    "flex",
+    "fast",
+    "ultrafast",
+    "scale",
+    "priority",
+]
+r"""Processing mode for the request. Ultrafast is available for GPT-6 Astra on US/global processing. Fast uses premium low-latency processing; priority remains a backward-compatible alias."""
+
+
+CreateRouterResponseSpeed = Literal[
+    "standard",
+    "fast",
+]
+r"""Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing."""
+
+
+TemplateEngine = Literal[
+    "text",
+    "jinja",
+    "mustache",
+]
+r"""Template engine for variable substitution in instructions. Defaults to the agent manifest's engine when invoking an agent, otherwise text."""
+
+
+CreateRouterResponseFormatResponsesRequestType = Literal["json_schema",]
+r"""The type of response format being defined. Always `json_schema`."""
+
+
+class CreateRouterResponseFormatJSONSchemaTypedDict(TypedDict):
+    name: str
+    r"""The name of the response format. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64."""
+    schema_: Dict[str, Any]
+    r"""The schema for the response format, described as a JSON Schema object."""
+    type: CreateRouterResponseFormatResponsesRequestType
+    r"""The type of response format being defined. Always `json_schema`."""
+    description: NotRequired[str]
+    r"""A description of what the response format is for, used by the model to determine how to respond in the format."""
+    strict: NotRequired[bool]
+    r"""Whether to enable strict schema adherence when generating the output. If set to true, the model will always follow the exact schema defined in the `schema` field."""
+
+
+class CreateRouterResponseFormatJSONSchema(BaseModel):
+    name: str
+    r"""The name of the response format. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64."""
+
+    schema_: Annotated[Dict[str, Any], pydantic.Field(alias="schema")]
+    r"""The schema for the response format, described as a JSON Schema object."""
+
+    type: CreateRouterResponseFormatResponsesRequestType
+    r"""The type of response format being defined. Always `json_schema`."""
+
+    description: Optional[str] = None
+    r"""A description of what the response format is for, used by the model to determine how to respond in the format."""
+
+    strict: Optional[bool] = None
+    r"""Whether to enable strict schema adherence when generating the output. If set to true, the model will always follow the exact schema defined in the `schema` field."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["description", "strict"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponseFormatResponsesType = Literal["text",]
+
+
+class FormatPlainTextTypedDict(TypedDict):
+    type: CreateRouterResponseFormatResponsesType
+
+
+class FormatPlainText(BaseModel):
+    type: CreateRouterResponseFormatResponsesType
+
+
 CreateRouterResponseFormatTypedDict = TypeAliasType(
     "CreateRouterResponseFormatTypedDict",
-    Union[PlainTextTypedDict, FormatJSONSchemaTypedDict],
+    Union[FormatPlainTextTypedDict, CreateRouterResponseFormatJSONSchemaTypedDict],
 )
 r"""The output format: plain text or structured JSON schema."""
 
 
 CreateRouterResponseFormat = Annotated[
     Union[
-        Annotated[PlainText, Tag("text")],
-        Annotated[FormatJSONSchema, Tag("json_schema")],
+        Annotated[FormatPlainText, Tag("text")],
+        Annotated[CreateRouterResponseFormatJSONSchema, Tag("json_schema")],
     ],
     Discriminator(lambda m: get_discriminator(m, "type", "type")),
 ]
@@ -1519,6 +1882,86 @@ class CreateRouterResponseText(BaseModel):
         return m
 
 
+ToolChoiceMode = Literal[
+    "auto",
+    "required",
+]
+
+
+class ToolChoiceToolsTypedDict(TypedDict):
+    type: str
+    name: NotRequired[str]
+    server_label: NotRequired[str]
+
+
+class ToolChoiceTools(BaseModel):
+    model_config = ConfigDict(
+        populate_by_name=True, arbitrary_types_allowed=True, extra="allow"
+    )
+    __pydantic_extra__: Dict[str, Any] = pydantic.Field(init=False)
+
+    type: str
+
+    name: Optional[str] = None
+
+    server_label: Optional[str] = None
+
+    @property
+    def additional_properties(self):
+        return self.__pydantic_extra__
+
+    @additional_properties.setter
+    def additional_properties(self, value):
+        self.__pydantic_extra__ = value  # pyright: ignore[reportIncompatibleVariableOverride]
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["name", "server_label"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+            serialized.pop(k, serialized.pop(n, None))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+        for k, v in serialized.items():
+            m[k] = v
+
+        return m
+
+
+CreateRouterResponseToolChoiceResponsesType = Literal["allowed_tools",]
+
+
+class AllowedToolsTypedDict(TypedDict):
+    r"""Restrict callable tools without changing their definitions. Native OpenAI Responses API only."""
+
+    mode: ToolChoiceMode
+    tools: List[ToolChoiceToolsTypedDict]
+    type: CreateRouterResponseToolChoiceResponsesType
+
+
+class AllowedTools(BaseModel):
+    r"""Restrict callable tools without changing their definitions. Native OpenAI Responses API only."""
+
+    mode: ToolChoiceMode
+
+    tools: List[ToolChoiceTools]
+
+    type: CreateRouterResponseToolChoiceResponsesType
+
+
 CreateRouterResponseToolChoiceType = Literal["function",]
 
 
@@ -1549,18 +1992,18 @@ r"""Shorthand: \"auto\" lets the model decide, \"none\" disables tools, \"requir
 
 CreateRouterResponseToolChoiceTypedDict = TypeAliasType(
     "CreateRouterResponseToolChoiceTypedDict",
-    Union[SpecificFunctionTypedDict, Shorthand],
+    Union[SpecificFunctionTypedDict, AllowedToolsTypedDict, Shorthand],
 )
-r"""How the model should use the provided tools. Can be a string shorthand or a specific function selector."""
+r"""How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools."""
 
 
 CreateRouterResponseToolChoice = TypeAliasType(
-    "CreateRouterResponseToolChoice", Union[SpecificFunction, Shorthand]
+    "CreateRouterResponseToolChoice", Union[SpecificFunction, AllowedTools, Shorthand]
 )
-r"""How the model should use the provided tools. Can be a string shorthand or a specific function selector."""
+r"""How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools."""
 
 
-class AllowedToolsTypedDict(TypedDict):
+class CreateRouterResponseToolsAllowedToolsTypedDict(TypedDict):
     r"""Filter which tools from the MCP server are exposed."""
 
     read_only: NotRequired[bool]
@@ -1569,7 +2012,7 @@ class AllowedToolsTypedDict(TypedDict):
     r"""List of allowed tool names."""
 
 
-class AllowedTools(BaseModel):
+class CreateRouterResponseToolsAllowedTools(BaseModel):
     r"""Filter which tools from the MCP server are exposed."""
 
     read_only: Optional[bool] = None
@@ -1602,14 +2045,14 @@ class AllowedTools(BaseModel):
         return m
 
 
-CreateRouterResponseToolsResponsesRequestRequestBodyType = Literal["mcp",]
+CreateRouterResponseToolsResponsesRequestRequestBody9Type = Literal["mcp",]
 
 
 class ToolsMCPToolTypedDict(TypedDict):
     r"""An MCP (Model Context Protocol) server tool. Provide server_url for inline mode, or key to reference a pre-configured MCP server."""
 
-    type: CreateRouterResponseToolsResponsesRequestRequestBodyType
-    allowed_tools: NotRequired[AllowedToolsTypedDict]
+    type: CreateRouterResponseToolsResponsesRequestRequestBody9Type
+    allowed_tools: NotRequired[CreateRouterResponseToolsAllowedToolsTypedDict]
     r"""Filter which tools from the MCP server are exposed."""
     headers: NotRequired[Dict[str, str]]
     r"""Custom headers to send with MCP requests. Values support {{variable}} templates."""
@@ -1624,9 +2067,9 @@ class ToolsMCPToolTypedDict(TypedDict):
 class ToolsMCPTool(BaseModel):
     r"""An MCP (Model Context Protocol) server tool. Provide server_url for inline mode, or key to reference a pre-configured MCP server."""
 
-    type: CreateRouterResponseToolsResponsesRequestRequestBodyType
+    type: CreateRouterResponseToolsResponsesRequestRequestBody9Type
 
-    allowed_tools: Optional[AllowedTools] = None
+    allowed_tools: Optional[CreateRouterResponseToolsAllowedTools] = None
     r"""Filter which tools from the MCP server are exposed."""
 
     headers: Optional[Dict[str, str]] = None
@@ -1731,7 +2174,7 @@ class Network(BaseModel):
         return m
 
 
-CreateRouterResponseToolsResponsesRequestType = Literal[
+CreateRouterResponseToolsResponsesRequestRequestBody8Type = Literal[
     "orq:web_search",
     "orq:web_fetch",
     "orq:datetime",
@@ -1757,7 +2200,7 @@ r"""The platform tool type. orq:web_search, orq:web_fetch, and orq:datetime are 
 class OrqAiToolTypedDict(TypedDict):
     r"""A platform tool reference. For MCP tools, prefer type 'mcp' with 'key' instead of 'orq:mcp' with 'tool_id'."""
 
-    type: CreateRouterResponseToolsResponsesRequestType
+    type: CreateRouterResponseToolsResponsesRequestRequestBody8Type
     r"""The platform tool type. orq:web_search, orq:web_fetch, and orq:datetime are the canonical names for orq:google_search, orq:web_scraper, and orq:current_date."""
     files: NotRequired[List[ToolsFilesTypedDict]]
     r"""Files to stage in /workspace for orq:code_interpreter. Maximum 10 files."""
@@ -1774,7 +2217,7 @@ class OrqAiToolTypedDict(TypedDict):
 class OrqAiTool(BaseModel):
     r"""A platform tool reference. For MCP tools, prefer type 'mcp' with 'key' instead of 'orq:mcp' with 'tool_id'."""
 
-    type: CreateRouterResponseToolsResponsesRequestType
+    type: CreateRouterResponseToolsResponsesRequestRequestBody8Type
     r"""The platform tool type. orq:web_search, orq:web_fetch, and orq:datetime are the canonical names for orq:google_search, orq:web_scraper, and orq:current_date."""
 
     files: Optional[List[ToolsFiles]] = None
@@ -1818,31 +2261,36 @@ class OrqAiTool(BaseModel):
         return m
 
 
-CreateRouterResponseToolsResponsesType = Literal["custom",]
+CreateRouterResponseToolsResponsesRequestRequestBody5Type = Literal["custom",]
 
 
-class CustomTypedDict(TypedDict):
+class ToolsCustomTypedDict(TypedDict):
     r"""A custom tool that accepts free-form input."""
 
     name: str
     r"""The name of the custom tool."""
-    type: CreateRouterResponseToolsResponsesType
+    type: CreateRouterResponseToolsResponsesRequestRequestBody5Type
     async_: NotRequired[bool]
     r"""Whether the tool response can be returned asynchronously."""
+    defer_loading: NotRequired[bool]
+    r"""Load this custom tool on demand using native OpenAI tool_search."""
     description: NotRequired[str]
     r"""A description of what the custom tool does."""
 
 
-class Custom(BaseModel):
+class ToolsCustom(BaseModel):
     r"""A custom tool that accepts free-form input."""
 
     name: str
     r"""The name of the custom tool."""
 
-    type: CreateRouterResponseToolsResponsesType
+    type: CreateRouterResponseToolsResponsesRequestRequestBody5Type
 
     async_: Annotated[Optional[bool], pydantic.Field(alias="async")] = None
     r"""Whether the tool response can be returned asynchronously."""
+
+    defer_loading: Optional[bool] = None
+    r"""Load this custom tool on demand using native OpenAI tool_search."""
 
     description: Optional[str] = None
     r"""A description of what the custom tool does."""
@@ -1852,7 +2300,7 @@ class Custom(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["async", "description"])
+        optional_fields = set(["async", "defer_loading", "description"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -1871,7 +2319,167 @@ class Custom(BaseModel):
         return m
 
 
-ToolsTTL = Literal[
+ToolsAllowedToolsTypedDict = TypeAliasType(
+    "ToolsAllowedToolsTypedDict", Union[List[str], Dict[str, Any]]
+)
+
+
+ToolsAllowedTools = TypeAliasType("ToolsAllowedTools", Union[List[str], Dict[str, Any]])
+
+
+RequireApproval1 = Literal[
+    "always",
+    "never",
+]
+
+
+RequireApprovalTypedDict = TypeAliasType(
+    "RequireApprovalTypedDict", Union[RequireApproval1, Dict[str, Any]]
+)
+
+
+RequireApproval = TypeAliasType(
+    "RequireApproval", Union[RequireApproval1, Dict[str, Any]]
+)
+
+
+CreateRouterResponseToolsResponsesRequestRequestBody4Type = Literal["mcp",]
+
+
+class OpenAIMCPToolTypedDict(TypedDict):
+    r"""A remote MCP server or connector called by the native OpenAI Responses API."""
+
+    server_label: str
+    type: CreateRouterResponseToolsResponsesRequestRequestBody4Type
+    allowed_tools: NotRequired[ToolsAllowedToolsTypedDict]
+    authorization: NotRequired[str]
+    connector_id: NotRequired[str]
+    defer_loading: NotRequired[bool]
+    r"""Load tools from this server on demand when native tool_search is available."""
+    headers: NotRequired[Dict[str, str]]
+    require_approval: NotRequired[RequireApprovalTypedDict]
+    server_description: NotRequired[str]
+    server_url: NotRequired[str]
+
+
+class OpenAIMCPTool(BaseModel):
+    r"""A remote MCP server or connector called by the native OpenAI Responses API."""
+
+    server_label: str
+
+    type: CreateRouterResponseToolsResponsesRequestRequestBody4Type
+
+    allowed_tools: Optional[ToolsAllowedTools] = None
+
+    authorization: Optional[str] = None
+
+    connector_id: Optional[str] = None
+
+    defer_loading: Optional[bool] = None
+    r"""Load tools from this server on demand when native tool_search is available."""
+
+    headers: Optional[Dict[str, str]] = None
+
+    require_approval: Optional[RequireApproval] = None
+
+    server_description: Optional[str] = None
+
+    server_url: Optional[str] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(
+            [
+                "allowed_tools",
+                "authorization",
+                "connector_id",
+                "defer_loading",
+                "headers",
+                "require_approval",
+                "server_description",
+                "server_url",
+            ]
+        )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponseToolsResponsesRequestRequestBodyTools3Type = Literal["custom",]
+
+
+class CustomTypedDict(TypedDict):
+    r"""A custom tool that accepts free-form input."""
+
+    name: str
+    r"""The name of the custom tool."""
+    type: CreateRouterResponseToolsResponsesRequestRequestBodyTools3Type
+    async_: NotRequired[bool]
+    r"""Whether the tool response can be returned asynchronously."""
+    defer_loading: NotRequired[bool]
+    r"""Load this custom tool on demand using native OpenAI tool_search."""
+    description: NotRequired[str]
+    r"""A description of what the custom tool does."""
+
+
+class Custom(BaseModel):
+    r"""A custom tool that accepts free-form input."""
+
+    name: str
+    r"""The name of the custom tool."""
+
+    type: CreateRouterResponseToolsResponsesRequestRequestBodyTools3Type
+
+    async_: Annotated[Optional[bool], pydantic.Field(alias="async")] = None
+    r"""Whether the tool response can be returned asynchronously."""
+
+    defer_loading: Optional[bool] = None
+    r"""Load this custom tool on demand using native OpenAI tool_search."""
+
+    description: Optional[str] = None
+    r"""A description of what the custom tool does."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["async", "defer_loading", "description"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponseToolsResponsesTTL = Literal[
     "5m",
     "1h",
 ]
@@ -1884,14 +2492,14 @@ Defaults to `5m`. Only supported by Anthropic Claude models.
 """
 
 
-ToolsType = Literal["ephemeral",]
+CreateRouterResponseToolsResponsesRequestRequestBodyType = Literal["ephemeral",]
 r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
 
 
-class ToolsCacheControlTypedDict(TypedDict):
-    type: ToolsType
+class CreateRouterResponseToolsResponsesCacheControlTypedDict(TypedDict):
+    type: CreateRouterResponseToolsResponsesRequestRequestBodyType
     r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
-    ttl: NotRequired[ToolsTTL]
+    ttl: NotRequired[CreateRouterResponseToolsResponsesTTL]
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
     - `5m`: 5 minutes
@@ -1901,11 +2509,11 @@ class ToolsCacheControlTypedDict(TypedDict):
     """
 
 
-class ToolsCacheControl(BaseModel):
-    type: ToolsType
+class CreateRouterResponseToolsResponsesCacheControl(BaseModel):
+    type: CreateRouterResponseToolsResponsesRequestRequestBodyType
     r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
 
-    ttl: Optional[ToolsTTL] = "5m"
+    ttl: Optional[CreateRouterResponseToolsResponsesTTL] = "5m"
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
     - `5m`: 5 minutes
@@ -1938,7 +2546,253 @@ class ToolsCacheControl(BaseModel):
         return m
 
 
-CreateRouterResponseToolsType = Literal["function",]
+CreateRouterResponseToolsResponsesRequestRequestBodyToolsType = Literal["function",]
+
+
+class CreateRouterResponseToolsFunctionTypedDict(TypedDict):
+    r"""A function tool the model can call."""
+
+    name: str
+    r"""The name of the function."""
+    type: CreateRouterResponseToolsResponsesRequestRequestBodyToolsType
+    async_: NotRequired[bool]
+    r"""Whether the tool response can be returned asynchronously."""
+    cache_control: NotRequired[CreateRouterResponseToolsResponsesCacheControlTypedDict]
+    defer_loading: NotRequired[bool]
+    r"""Load this function on demand using tool_search on supported OpenAI models or orq:tool_search on the gateway."""
+    description: NotRequired[str]
+    r"""A description of what the function does."""
+    parameters: NotRequired[Dict[str, Any]]
+    r"""The parameters the function accepts, as a JSON Schema object."""
+    strict: NotRequired[bool]
+    r"""Whether to enforce strict parameter validation."""
+
+
+class CreateRouterResponseToolsFunction(BaseModel):
+    r"""A function tool the model can call."""
+
+    name: str
+    r"""The name of the function."""
+
+    type: CreateRouterResponseToolsResponsesRequestRequestBodyToolsType
+
+    async_: Annotated[Optional[bool], pydantic.Field(alias="async")] = None
+    r"""Whether the tool response can be returned asynchronously."""
+
+    cache_control: Optional[CreateRouterResponseToolsResponsesCacheControl] = None
+
+    defer_loading: Optional[bool] = None
+    r"""Load this function on demand using tool_search on supported OpenAI models or orq:tool_search on the gateway."""
+
+    description: Optional[str] = None
+    r"""A description of what the function does."""
+
+    parameters: Optional[Dict[str, Any]] = None
+    r"""The parameters the function accepts, as a JSON Schema object."""
+
+    strict: Optional[bool] = None
+    r"""Whether to enforce strict parameter validation."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(
+            [
+                "async",
+                "cache_control",
+                "defer_loading",
+                "description",
+                "parameters",
+                "strict",
+            ]
+        )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+ToolsToolsTypedDict = TypeAliasType(
+    "ToolsToolsTypedDict",
+    Union[CustomTypedDict, CreateRouterResponseToolsFunctionTypedDict],
+)
+
+
+ToolsTools = Annotated[
+    Union[
+        Annotated[CreateRouterResponseToolsFunction, Tag("function")],
+        Annotated[Custom, Tag("custom")],
+    ],
+    Discriminator(lambda m: get_discriminator(m, "type", "type")),
+]
+
+
+CreateRouterResponseToolsResponsesRequestRequestBody3Type = Literal["namespace",]
+
+
+class OpenAIToolNamespaceTypedDict(TypedDict):
+    r"""Group related OpenAI function and custom tools. Set defer_loading on individual functions to use native tool search."""
+
+    description: str
+    name: str
+    tools: List[ToolsToolsTypedDict]
+    type: CreateRouterResponseToolsResponsesRequestRequestBody3Type
+
+
+class OpenAIToolNamespace(BaseModel):
+    r"""Group related OpenAI function and custom tools. Set defer_loading on individual functions to use native tool search."""
+
+    description: str
+
+    name: str
+
+    tools: List[ToolsTools]
+
+    type: CreateRouterResponseToolsResponsesRequestRequestBody3Type
+
+
+ToolsExecution = Literal[
+    "server",
+    "client",
+]
+r"""Defaults to server. In client mode, return the matching tools in a tool_search_output item."""
+
+
+CreateRouterResponseToolsResponsesRequestType = Literal["tool_search",]
+
+
+class OpenAIToolSearchTypedDict(TypedDict):
+    r"""Load deferred tools on demand through the native OpenAI Responses API."""
+
+    type: CreateRouterResponseToolsResponsesRequestType
+    description: NotRequired[str]
+    r"""Describe the search performed by a client-executed tool."""
+    execution: NotRequired[ToolsExecution]
+    r"""Defaults to server. In client mode, return the matching tools in a tool_search_output item."""
+    parameters: NotRequired[Dict[str, Any]]
+    r"""JSON Schema for the client-executed search arguments."""
+
+
+class OpenAIToolSearch(BaseModel):
+    r"""Load deferred tools on demand through the native OpenAI Responses API."""
+
+    type: CreateRouterResponseToolsResponsesRequestType
+
+    description: Optional[str] = None
+    r"""Describe the search performed by a client-executed tool."""
+
+    execution: Optional[ToolsExecution] = None
+    r"""Defaults to server. In client mode, return the matching tools in a tool_search_output item."""
+
+    parameters: Optional[Dict[str, Any]] = None
+    r"""JSON Schema for the client-executed search arguments."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["description", "execution", "parameters"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponseToolsTTL = Literal[
+    "5m",
+    "1h",
+]
+r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
+
+- `5m`: 5 minutes
+- `1h`: 1 hour
+
+Defaults to `5m`. Only supported by Anthropic Claude models.
+"""
+
+
+CreateRouterResponseToolsType = Literal["ephemeral",]
+r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
+
+
+class CreateRouterResponseToolsCacheControlTypedDict(TypedDict):
+    type: CreateRouterResponseToolsType
+    r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
+    ttl: NotRequired[CreateRouterResponseToolsTTL]
+    r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
+
+    - `5m`: 5 minutes
+    - `1h`: 1 hour
+
+    Defaults to `5m`. Only supported by Anthropic Claude models.
+    """
+
+
+class CreateRouterResponseToolsCacheControl(BaseModel):
+    type: CreateRouterResponseToolsType
+    r"""Create a cache control breakpoint at this content block. Accepts only the value \"ephemeral\"."""
+
+    ttl: Optional[CreateRouterResponseToolsTTL] = "5m"
+    r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
+
+    - `5m`: 5 minutes
+    - `1h`: 1 hour
+
+    Defaults to `5m`. Only supported by Anthropic Claude models.
+    """
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["ttl"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateRouterResponseToolsResponsesType = Literal["function",]
 
 
 class ToolsFunctionTypedDict(TypedDict):
@@ -1946,12 +2800,12 @@ class ToolsFunctionTypedDict(TypedDict):
 
     name: str
     r"""The name of the function."""
-    type: CreateRouterResponseToolsType
+    type: CreateRouterResponseToolsResponsesType
     async_: NotRequired[bool]
     r"""Whether the tool response can be returned asynchronously."""
-    cache_control: NotRequired[ToolsCacheControlTypedDict]
+    cache_control: NotRequired[CreateRouterResponseToolsCacheControlTypedDict]
     defer_loading: NotRequired[bool]
-    r"""Hide this tool from the model until an orq:tool_search call reveals it. Requires an orq:tool_search tool in the same request."""
+    r"""Load this function on demand using tool_search on supported OpenAI models or orq:tool_search on the gateway."""
     description: NotRequired[str]
     r"""A description of what the function does."""
     parameters: NotRequired[Dict[str, Any]]
@@ -1966,15 +2820,15 @@ class ToolsFunction(BaseModel):
     name: str
     r"""The name of the function."""
 
-    type: CreateRouterResponseToolsType
+    type: CreateRouterResponseToolsResponsesType
 
     async_: Annotated[Optional[bool], pydantic.Field(alias="async")] = None
     r"""Whether the tool response can be returned asynchronously."""
 
-    cache_control: Optional[ToolsCacheControl] = None
+    cache_control: Optional[CreateRouterResponseToolsCacheControl] = None
 
     defer_loading: Optional[bool] = None
-    r"""Hide this tool from the model until an orq:tool_search call reveals it. Requires an orq:tool_search tool in the same request."""
+    r"""Load this function on demand using tool_search on supported OpenAI models or orq:tool_search on the gateway."""
 
     description: Optional[str] = None
     r"""A description of what the function does."""
@@ -2021,46 +2875,34 @@ class ToolsFunction(BaseModel):
 CreateRouterResponseToolsTypedDict = TypeAliasType(
     "CreateRouterResponseToolsTypedDict",
     Union[
-        CustomTypedDict,
+        OpenAIToolSearchTypedDict,
+        OpenAIToolNamespaceTypedDict,
+        ToolsCustomTypedDict,
         OrqAiToolTypedDict,
         ToolsMCPToolTypedDict,
         OrqAdvisorToolTypedDict,
         ToolsFunctionTypedDict,
         OrqSidekickToolTypedDict,
+        OpenAIMCPToolTypedDict,
     ],
 )
 r"""A tool definition. The \"type\" field determines the tool kind."""
 
 
-CreateRouterResponseTools = Annotated[
+CreateRouterResponseTools = TypeAliasType(
+    "CreateRouterResponseTools",
     Union[
-        Annotated[ToolsFunction, Tag("function")],
-        Annotated[Custom, Tag("custom")],
-        Annotated[OrqAdvisorTool, Tag("orq:advisor")],
-        Annotated[OrqSidekickTool, Tag("orq:subagent")],
-        Annotated[OrqSidekickTool, Tag("orq:sidekick")],
-        Annotated[OrqAiTool, Tag("orq:web_search")],
-        Annotated[OrqAiTool, Tag("orq:web_fetch")],
-        Annotated[OrqAiTool, Tag("orq:datetime")],
-        Annotated[OrqAiTool, Tag("orq:search_models")],
-        Annotated[OrqAiTool, Tag("orq:tool_search")],
-        Annotated[OrqAiTool, Tag("orq:image_generation")],
-        Annotated[OrqAiTool, Tag("orq:apply_patch")],
-        Annotated[OrqAiTool, Tag("orq:fusion")],
-        Annotated[OrqAiTool, Tag("orq:shell")],
-        Annotated[OrqAiTool, Tag("orq:query_knowledge_base")],
-        Annotated[OrqAiTool, Tag("orq:retrieve_knowledge_bases")],
-        Annotated[OrqAiTool, Tag("orq:current_date")],
-        Annotated[OrqAiTool, Tag("orq:google_search")],
-        Annotated[OrqAiTool, Tag("orq:web_scraper")],
-        Annotated[OrqAiTool, Tag("orq:code_interpreter")],
-        Annotated[OrqAiTool, Tag("orq:mcp")],
-        Annotated[OrqAiTool, Tag("orq:http")],
-        Annotated[OrqAiTool, Tag("orq:function")],
-        Annotated[ToolsMCPTool, Tag("mcp")],
+        OpenAIToolSearch,
+        OpenAIToolNamespace,
+        ToolsCustom,
+        OrqAiTool,
+        ToolsMCPTool,
+        OrqAdvisorTool,
+        ToolsFunction,
+        OrqSidekickTool,
+        OpenAIMCPTool,
     ],
-    Discriminator(lambda m: get_discriminator(m, "type", "type")),
-]
+)
 r"""A tool definition. The \"type\" field determines the tool kind."""
 
 
@@ -2098,9 +2940,9 @@ class CreateRouterResponseRequestBodyTypedDict(TypedDict):
     r"""Maximum number of tool call rounds in the agentic loop."""
     memory: NotRequired[MemoryParamTypedDict]
     metadata: NotRequired[Dict[str, str]]
-    r"""Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400."""
+    r"""Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant."""
     model: NotRequired[str]
-    r"""The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` to invoke a pre-configured agent from this platform."""
+    r"""The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` for an agent, and `deployment/<key>` to invoke a Deployment on this API."""
     parallel_tool_calls: NotRequired[bool]
     r"""Whether to allow parallel tool calls."""
     plugins: NotRequired[Nullable[List[PublicPluginTypedDict]]]
@@ -2138,7 +2980,7 @@ class CreateRouterResponseRequestBodyTypedDict(TypedDict):
     thread: NotRequired[ResponseThreadTypedDict]
     timeout: NotRequired[TimeoutConfigTypedDict]
     tool_choice: NotRequired[CreateRouterResponseToolChoiceTypedDict]
-    r"""How the model should use the provided tools. Can be a string shorthand or a specific function selector."""
+    r"""How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools."""
     tools: NotRequired[List[CreateRouterResponseToolsTypedDict]]
     r"""Tools available to the model."""
     top_k: NotRequired[int]
@@ -2204,10 +3046,10 @@ class CreateRouterResponseRequestBody(BaseModel):
     memory: Optional[MemoryParam] = None
 
     metadata: Optional[Dict[str, str]] = None
-    r"""Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400."""
+    r"""Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant."""
 
     model: Optional[str] = None
-    r"""The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` to invoke a pre-configured agent from this platform."""
+    r"""The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` for an agent, and `deployment/<key>` to invoke a Deployment on this API."""
 
     parallel_tool_calls: Optional[bool] = None
     r"""Whether to allow parallel tool calls."""
@@ -2268,7 +3110,7 @@ class CreateRouterResponseRequestBody(BaseModel):
     timeout: Optional[TimeoutConfig] = None
 
     tool_choice: Optional[CreateRouterResponseToolChoice] = None
-    r"""How the model should use the provided tools. Can be a string shorthand or a specific function selector."""
+    r"""How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools."""
 
     tools: Optional[List[CreateRouterResponseTools]] = None
     r"""Tools available to the model."""
@@ -2481,9 +3323,22 @@ class CreateRouterResponseResponseBodyTypedDict(TypedDict):
     truncation: CreateRouterResponseTruncation
     usage: Nullable[PublicUsageTypedDict]
     user: Nullable[str]
+    access_programs: NotRequired[Any]
+    r"""Access program metadata returned by OpenAI."""
+    billing: NotRequired[Any]
+    r"""Billing metadata returned by OpenAI."""
     conversation: NotRequired[ConversationParamTypedDict]
+    image: NotRequired[Any]
+    r"""Image metadata returned by OpenAI."""
+    input_transformations: NotRequired[Nullable[List[InputTransformationTypedDict]]]
+    r"""Reasoning items removed by OpenAI and the reason for each removal, in input order."""
     memory: NotRequired[MemoryParamTypedDict]
+    moderation: NotRequired[Any]
+    r"""Moderation results returned by OpenAI."""
+    prompt_cache_diagnostics: NotRequired[PromptCacheDiagnosticsTypedDict]
     telemetry: NotRequired[ResponseTelemetryTypedDict]
+    tool_usage: NotRequired[Any]
+    r"""Tool usage metadata returned by OpenAI."""
     top_k: NotRequired[int]
     r"""Only sample from the top K options for each subsequent token. Present only when set on the request."""
     variables: NotRequired[Dict[str, Any]]
@@ -2569,11 +3424,31 @@ class CreateRouterResponseResponseBody(BaseModel):
 
     user: Nullable[str]
 
+    access_programs: Optional[Any] = None
+    r"""Access program metadata returned by OpenAI."""
+
+    billing: Optional[Any] = None
+    r"""Billing metadata returned by OpenAI."""
+
     conversation: Optional[ConversationParam] = None
+
+    image: Optional[Any] = None
+    r"""Image metadata returned by OpenAI."""
+
+    input_transformations: OptionalNullable[List[InputTransformation]] = UNSET
+    r"""Reasoning items removed by OpenAI and the reason for each removal, in input order."""
 
     memory: Optional[MemoryParam] = None
 
+    moderation: Optional[Any] = None
+    r"""Moderation results returned by OpenAI."""
+
+    prompt_cache_diagnostics: Optional[PromptCacheDiagnostics] = None
+
     telemetry: Optional[ResponseTelemetry] = None
+
+    tool_usage: Optional[Any] = None
+    r"""Tool usage metadata returned by OpenAI."""
 
     top_k: Optional[int] = None
     r"""Only sample from the top K options for each subsequent token. Present only when set on the request."""
@@ -2586,7 +3461,20 @@ class CreateRouterResponseResponseBody(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["conversation", "memory", "telemetry", "top_k", "variables"]
+            [
+                "access_programs",
+                "billing",
+                "conversation",
+                "image",
+                "input_transformations",
+                "memory",
+                "moderation",
+                "prompt_cache_diagnostics",
+                "telemetry",
+                "tool_usage",
+                "top_k",
+                "variables",
+            ]
         )
         nullable_fields = set(
             [
@@ -2594,6 +3482,7 @@ class CreateRouterResponseResponseBody(BaseModel):
                 "error",
                 "incomplete_details",
                 "input",
+                "input_transformations",
                 "instructions",
                 "max_output_tokens",
                 "max_tool_calls",
@@ -2664,11 +3553,19 @@ CreateRouterResponseResponse = TypeAliasType(
 
 
 try:
+    FormatJSONSchema.model_rebuild()
+except NameError:
+    pass
+try:
+    InputText.model_rebuild()
+except NameError:
+    pass
+try:
     CreateRouterResponseInput2.model_rebuild()
 except NameError:
     pass
 try:
-    FormatJSONSchema.model_rebuild()
+    CreateRouterResponseFormatJSONSchema.model_rebuild()
 except NameError:
     pass
 try:
@@ -2676,7 +3573,15 @@ try:
 except NameError:
     pass
 try:
+    ToolsCustom.model_rebuild()
+except NameError:
+    pass
+try:
     Custom.model_rebuild()
+except NameError:
+    pass
+try:
+    CreateRouterResponseToolsFunction.model_rebuild()
 except NameError:
     pass
 try:

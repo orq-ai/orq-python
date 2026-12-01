@@ -1845,14 +1845,14 @@ class ListDeploymentVersionsTools(BaseModel):
         return m
 
 
-class VariablesTypedDict(TypedDict):
+class ListDeploymentVersionsVariablesTypedDict(TypedDict):
     key: str
     value: NotRequired[Any]
     is_pii: NotRequired[bool]
     description: NotRequired[str]
 
 
-class Variables(BaseModel):
+class ListDeploymentVersionsVariables(BaseModel):
     key: str
 
     value: Optional[Any] = None
@@ -1959,7 +1959,7 @@ class ListDeploymentVersionsKnowledgeBases(BaseModel):
     configuration: KnowledgeBaseConfiguration
     r"""Defines the configuration settings which can either be for a user message or a text entry."""
 
-    id: Optional[str] = "01M7SHK9Q9QDBZFWAATTS6R4BA"
+    id: Optional[str] = "01M8QGGDA8846K9T6QQH412MJD"
     r"""The unique identifier of the playground knowledge base"""
 
     @model_serializer(mode="wrap")
@@ -2219,7 +2219,7 @@ class ListDeploymentVersionsDataTypedDict(TypedDict):
     prompt_config: ListDeploymentVersionsPromptConfigTypedDict
     fallbacks: List[ListDeploymentVersionsFallbacksTypedDict]
     tools: List[ListDeploymentVersionsToolsTypedDict]
-    variables: List[VariablesTypedDict]
+    variables: List[ListDeploymentVersionsVariablesTypedDict]
     timestamp: datetime
     version: str
     description: str
@@ -2245,7 +2245,7 @@ class ListDeploymentVersionsData(BaseModel):
 
     tools: List[ListDeploymentVersionsTools]
 
-    variables: List[Variables]
+    variables: List[ListDeploymentVersionsVariables]
 
     timestamp: datetime
 

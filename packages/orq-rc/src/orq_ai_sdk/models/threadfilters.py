@@ -26,6 +26,10 @@ class ThreadFiltersTypedDict(TypedDict):
     client: NotRequired[str]
     repo: NotRequired[str]
     kind: NotRequired[ThreadKind]
+    search: NotRequired[str]
+    r"""Case-insensitive text matched against the thread title and its external ID."""
+    mine: NotRequired[bool]
+    r"""Only threads owned by the caller: their private coding-agent threads."""
 
 
 class ThreadFilters(BaseModel):
@@ -47,13 +51,29 @@ class ThreadFilters(BaseModel):
 
     kind: Optional[ThreadKind] = None
 
+    search: Optional[str] = None
+    r"""Case-insensitive text matched against the thread title and its external ID."""
+
+    mine: Optional[bool] = None
+    r"""Only threads owned by the caller: their private coding-agent threads."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["project_id", "tags", "start_date", "end_date", "client", "repo", "kind"]
+            [
+                "project_id",
+                "tags",
+                "start_date",
+                "end_date",
+                "client",
+                "repo",
+                "kind",
+                "search",
+                "mine",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

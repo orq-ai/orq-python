@@ -13,6 +13,6 @@ value: ResponseBodyOutputType = "boolean"
 ## Values
 
 - `"boolean"`
-- `"categorical"`
+- `"decision"`
 - `"number"`
 - `"string"`

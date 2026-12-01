@@ -46,6 +46,8 @@ class BudgetListRequestTypedDict(TypedDict):
     """
     sort_by: NotRequired[BudgetSortField]
     r"""Field used to order the list. Unset orders by most-recently-updated."""
+    is_profile: NotRequired[bool]
+    r"""True lists budget profiles, false lists individual/workspace/custom budgets."""
 
 
 class BudgetListRequest(BaseModel):
@@ -113,6 +115,12 @@ class BudgetListRequest(BaseModel):
     ] = None
     r"""Field used to order the list. Unset orders by most-recently-updated."""
 
+    is_profile: Annotated[
+        Optional[bool],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""True lists budget profiles, false lists individual/workspace/custom budgets."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -129,6 +137,7 @@ class BudgetListRequest(BaseModel):
                 "period",
                 "query",
                 "sort_by",
+                "is_profile",
             ]
         )
         exclude_none = current_exclude_none()

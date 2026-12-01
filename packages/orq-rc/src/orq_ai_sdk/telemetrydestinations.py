@@ -82,7 +82,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -178,7 +181,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -281,7 +287,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -384,7 +393,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -477,7 +489,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -570,7 +585,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -682,7 +700,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -794,7 +815,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -887,7 +911,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -980,7 +1007,10 @@ class TelemetryDestinations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Telemetry Destinations"],
-                extensions=None,
+                extensions={
+                    "x-cli-help-section": "Observability",
+                    "x-cli-hidden": True,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),

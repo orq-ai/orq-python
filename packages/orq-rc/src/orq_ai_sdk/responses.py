@@ -108,6 +108,7 @@ class Responses(BaseSDK):
                 tags=["Responses"],
                 extensions={
                     "x-cli-group": "responses",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "compact",
                     "x-code-samples": [
                         {
@@ -252,6 +253,7 @@ class Responses(BaseSDK):
                 tags=["Responses"],
                 extensions={
                     "x-cli-group": "responses",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "compact",
                     "x-code-samples": [
                         {
@@ -453,8 +455,8 @@ class Responses(BaseSDK):
         :param max_output_tokens: Maximum number of tokens in the response output.
         :param max_tool_calls: Maximum number of tool call rounds in the agentic loop.
         :param memory:
-        :param metadata: Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400.
-        :param model: The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` to invoke a pre-configured agent from this platform.
+        :param metadata: Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant.
+        :param model: The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` for an agent, and `deployment/<key>` to invoke a Deployment on this API.
         :param parallel_tool_calls: Whether to allow parallel tool calls.
         :param plugins: Request-scoped transforms applied to the text exchanged with the model. Supports pii_redaction, which replaces PII with placeholders before the provider sees it and restores the original values in the response; response_healing, which repairs malformed JSON in non-streaming model output; and trace_scrubbing, which removes selected sensitive fields from exported traces.
         :param presence_penalty: Penalize new tokens based on their presence in the text so far. Between -2.0 and 2.0.
@@ -477,7 +479,7 @@ class Responses(BaseSDK):
         :param thinking:
         :param thread:
         :param timeout:
-        :param tool_choice: How the model should use the provided tools. Can be a string shorthand or a specific function selector.
+        :param tool_choice: How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools.
         :param tools: Tools available to the model.
         :param top_k: Only sample from the top K options for each subsequent token. Forwarded to providers that support it (e.g. Anthropic); ignored otherwise.
         :param top_logprobs: Number of most likely tokens to return at each position.
@@ -633,6 +635,7 @@ class Responses(BaseSDK):
                 tags=["Responses"],
                 extensions={
                     "x-cli-group": "responses",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-orq-gateway-group": True,
                 },
@@ -826,8 +829,8 @@ class Responses(BaseSDK):
         :param max_output_tokens: Maximum number of tokens in the response output.
         :param max_tool_calls: Maximum number of tool call rounds in the agentic loop.
         :param memory:
-        :param metadata: Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400.
-        :param model: The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` to invoke a pre-configured agent from this platform.
+        :param metadata: Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant.
+        :param model: The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` for an agent, and `deployment/<key>` to invoke a Deployment on this API.
         :param parallel_tool_calls: Whether to allow parallel tool calls.
         :param plugins: Request-scoped transforms applied to the text exchanged with the model. Supports pii_redaction, which replaces PII with placeholders before the provider sees it and restores the original values in the response; response_healing, which repairs malformed JSON in non-streaming model output; and trace_scrubbing, which removes selected sensitive fields from exported traces.
         :param presence_penalty: Penalize new tokens based on their presence in the text so far. Between -2.0 and 2.0.
@@ -850,7 +853,7 @@ class Responses(BaseSDK):
         :param thinking:
         :param thread:
         :param timeout:
-        :param tool_choice: How the model should use the provided tools. Can be a string shorthand or a specific function selector.
+        :param tool_choice: How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools.
         :param tools: Tools available to the model.
         :param top_k: Only sample from the top K options for each subsequent token. Forwarded to providers that support it (e.g. Anthropic); ignored otherwise.
         :param top_logprobs: Number of most likely tokens to return at each position.
@@ -1006,6 +1009,7 @@ class Responses(BaseSDK):
                 tags=["Responses"],
                 extensions={
                     "x-cli-group": "responses",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-orq-gateway-group": True,
                 },
@@ -1054,6 +1058,8 @@ class Responses(BaseSDK):
         self,
         *,
         response_id: str,
+        include: OptionalNullable[Iterable[models.Include]] = UNSET,
+        include_obfuscation: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1064,6 +1070,8 @@ class Responses(BaseSDK):
         Retrieves a previously created response by its ID.
 
         :param response_id: The ID of the response to retrieve
+        :param include: Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results.
+        :param include_obfuscation: Accepted for OpenAI compatibility and ignored.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1084,6 +1092,8 @@ class Responses(BaseSDK):
 
         request = models.RetrieveResponseRequest(
             response_id=response_id,
+            include=utils.unmarshal(include, OptionalNullable[List[models.Include]]),
+            include_obfuscation=include_obfuscation,
         )
 
         req = self._build_request(
@@ -1123,7 +1133,20 @@ class Responses(BaseSDK):
                 tags=["Responses"],
                 extensions={
                     "x-cli-group": "responses",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "get",
+                    "x-code-samples": [
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'const response = await orq.responses.get({\n  responseId: "resp_01ARZ3NDEKTSV4RRFFQ69G5FAV",\n});',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'response = orq.responses.get(\n    response_id="resp_01ARZ3NDEKTSV4RRFFQ69G5FAV",\n)',
+                        },
+                    ],
                     "x-orq-gateway-group": True,
                 },
             ),
@@ -1137,11 +1160,32 @@ class Responses(BaseSDK):
             return unmarshal_json_response(
                 models.RetrieveResponseResponseBody, http_res
             )
-        if utils.match_response(http_res, "404", "application/json"):
+        if utils.match_response(http_res, "400", "application/json"):
             response_data = unmarshal_json_response(
                 models.RetrieveResponseResponsesResponseBodyData, http_res
             )
             raise models.RetrieveResponseResponsesResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RetrieveResponseResponsesResponseResponseBodyData, http_res
+            )
+            raise models.RetrieveResponseResponsesResponseResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RetrieveResponseResponsesResponse403ResponseBodyData, http_res
+            )
+            raise models.RetrieveResponseResponsesResponse403ResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RetrieveResponseResponsesResponse404ResponseBodyData, http_res
+            )
+            raise models.RetrieveResponseResponsesResponse404ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise models.APIDefaultError("API error occurred", http_res, http_res_text)
@@ -1155,6 +1199,8 @@ class Responses(BaseSDK):
         self,
         *,
         response_id: str,
+        include: OptionalNullable[Iterable[models.Include]] = UNSET,
+        include_obfuscation: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1165,6 +1211,8 @@ class Responses(BaseSDK):
         Retrieves a previously created response by its ID.
 
         :param response_id: The ID of the response to retrieve
+        :param include: Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results.
+        :param include_obfuscation: Accepted for OpenAI compatibility and ignored.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1185,6 +1233,8 @@ class Responses(BaseSDK):
 
         request = models.RetrieveResponseRequest(
             response_id=response_id,
+            include=utils.unmarshal(include, OptionalNullable[List[models.Include]]),
+            include_obfuscation=include_obfuscation,
         )
 
         req = self._build_request_async(
@@ -1224,7 +1274,20 @@ class Responses(BaseSDK):
                 tags=["Responses"],
                 extensions={
                     "x-cli-group": "responses",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "get",
+                    "x-code-samples": [
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'const response = await orq.responses.get({\n  responseId: "resp_01ARZ3NDEKTSV4RRFFQ69G5FAV",\n});',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'response = orq.responses.get(\n    response_id="resp_01ARZ3NDEKTSV4RRFFQ69G5FAV",\n)',
+                        },
+                    ],
                     "x-orq-gateway-group": True,
                 },
             ),
@@ -1238,11 +1301,316 @@ class Responses(BaseSDK):
             return unmarshal_json_response(
                 models.RetrieveResponseResponseBody, http_res
             )
-        if utils.match_response(http_res, "404", "application/json"):
+        if utils.match_response(http_res, "400", "application/json"):
             response_data = unmarshal_json_response(
                 models.RetrieveResponseResponsesResponseBodyData, http_res
             )
             raise models.RetrieveResponseResponsesResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RetrieveResponseResponsesResponseResponseBodyData, http_res
+            )
+            raise models.RetrieveResponseResponsesResponseResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RetrieveResponseResponsesResponse403ResponseBodyData, http_res
+            )
+            raise models.RetrieveResponseResponsesResponse403ResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RetrieveResponseResponsesResponse404ResponseBodyData, http_res
+            )
+            raise models.RetrieveResponseResponsesResponse404ResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+
+        raise models.APIDefaultError("Unexpected response received", http_res)
+
+    def list_input_items(
+        self,
+        *,
+        response_id: str,
+        after: Optional[str] = None,
+        limit: Optional[int] = 20,
+        order: Optional[models.Order] = "desc",
+        include: OptionalNullable[Iterable[models.QueryParamInclude]] = UNSET,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListResponseInputItemsResponseBody:
+        r"""List response input items
+
+        Lists the input items stored for a response, paginated with `after`, `limit` and `order`. Returns the input stored for this response: the full chain for `previous_response_id`, only the new turn for `conversation`, and the compaction item for compacted history. Background responses without stored input return an empty list.
+
+        :param response_id: The ID of the response to retrieve
+        :param after: Cursor: return items after this item id.
+        :param limit: Maximum number of items to return, 1 to 100.
+        :param order: Sort order by item position. Defaults to desc.
+        :param include: Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 600000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListResponseInputItemsRequest(
+            response_id=response_id,
+            after=after,
+            limit=limit,
+            order=order,
+            include=utils.unmarshal(
+                include, OptionalNullable[List[models.QueryParamInclude]]
+            ),
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/v3/router/responses/{response_id}/input_items",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="list-response-input-items",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Responses"],
+                extensions={
+                    "x-cli-group": "responses",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "listInputItems",
+                    "x-code-samples": [],
+                    "x-orq-gateway-group": True,
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.ListResponseInputItemsResponseBody, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListResponseInputItemsResponsesResponseBodyData, http_res
+            )
+            raise models.ListResponseInputItemsResponsesResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListResponseInputItemsResponsesResponseResponseBodyData, http_res
+            )
+            raise models.ListResponseInputItemsResponsesResponseResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListResponseInputItemsResponsesResponse403ResponseBodyData,
+                http_res,
+            )
+            raise models.ListResponseInputItemsResponsesResponse403ResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListResponseInputItemsResponsesResponse404ResponseBodyData,
+                http_res,
+            )
+            raise models.ListResponseInputItemsResponsesResponse404ResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+
+        raise models.APIDefaultError("Unexpected response received", http_res)
+
+    async def list_input_items_async(
+        self,
+        *,
+        response_id: str,
+        after: Optional[str] = None,
+        limit: Optional[int] = 20,
+        order: Optional[models.Order] = "desc",
+        include: OptionalNullable[Iterable[models.QueryParamInclude]] = UNSET,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListResponseInputItemsResponseBody:
+        r"""List response input items
+
+        Lists the input items stored for a response, paginated with `after`, `limit` and `order`. Returns the input stored for this response: the full chain for `previous_response_id`, only the new turn for `conversation`, and the compaction item for compacted history. Background responses without stored input return an empty list.
+
+        :param response_id: The ID of the response to retrieve
+        :param after: Cursor: return items after this item id.
+        :param limit: Maximum number of items to return, 1 to 100.
+        :param order: Sort order by item position. Defaults to desc.
+        :param include: Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 600000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListResponseInputItemsRequest(
+            response_id=response_id,
+            after=after,
+            limit=limit,
+            order=order,
+            include=utils.unmarshal(
+                include, OptionalNullable[List[models.QueryParamInclude]]
+            ),
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/v3/router/responses/{response_id}/input_items",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="list-response-input-items",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Responses"],
+                extensions={
+                    "x-cli-group": "responses",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "listInputItems",
+                    "x-code-samples": [],
+                    "x-orq-gateway-group": True,
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.ListResponseInputItemsResponseBody, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListResponseInputItemsResponsesResponseBodyData, http_res
+            )
+            raise models.ListResponseInputItemsResponsesResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListResponseInputItemsResponsesResponseResponseBodyData, http_res
+            )
+            raise models.ListResponseInputItemsResponsesResponseResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListResponseInputItemsResponsesResponse403ResponseBodyData,
+                http_res,
+            )
+            raise models.ListResponseInputItemsResponsesResponse403ResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListResponseInputItemsResponsesResponse404ResponseBodyData,
+                http_res,
+            )
+            raise models.ListResponseInputItemsResponsesResponse404ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise models.APIDefaultError("API error occurred", http_res, http_res_text)

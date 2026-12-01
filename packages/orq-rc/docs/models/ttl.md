@@ -1,15 +1,16 @@
 # TTL
 
-Minimum cache lifetime. Only 30m is supported by native OpenAI Decisions.
+Cache lifetime. Defaults to 5m.
 
 ## Example Usage
 
 ```python
 from orq_ai_sdk.models import TTL
-value: TTL = "30m"
+value: TTL = "5m"
 ```
 
 
 ## Values
 
-- `"30m"`
+- `"5m"`
+- `"1h"`

@@ -23,6 +23,8 @@ class UpdateSmartRouterRequestTypedDict(TypedDict):
     r"""Replacement pool of 2 to 50 distinct eligible models. Each value uses `provider/model` format. Omit to keep the current pool."""
     profile: NotRequired[SmartRouterProfile]
     session_affinity: NotRequired[SmartRouterSessionAffinityTypedDict]
+    default_model: NotRequired[str]
+    r"""New default model. Must be one of the Smart Router models. Omit to keep the current default while it stays in the pool, otherwise the first model is used."""
 
 
 class UpdateSmartRouterRequest(BaseModel):
@@ -33,12 +35,17 @@ class UpdateSmartRouterRequest(BaseModel):
 
     session_affinity: Optional[SmartRouterSessionAffinity] = None
 
+    default_model: Optional[str] = None
+    r"""New default model. Must be one of the Smart Router models. Omit to keep the current default while it stays in the pool, otherwise the first model is used."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["models", "profile", "session_affinity"])
+        optional_fields = set(
+            ["models", "profile", "session_affinity", "default_model"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

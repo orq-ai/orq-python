@@ -35,6 +35,8 @@ class ResponseOutputFunctionCallTypedDict(TypedDict):
     r"""The namespace of the function, when the tool declares one."""
     status: NotRequired[str]
     r"""The item status, such as `completed`, `in_progress` or `incomplete`."""
+    thought_signature: NotRequired[str]
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
 
 
 class ResponseOutputFunctionCall(BaseModel):
@@ -66,6 +68,9 @@ class ResponseOutputFunctionCall(BaseModel):
     status: Optional[str] = None
     r"""The item status, such as `completed`, `in_progress` or `incomplete`."""
 
+    thought_signature: Optional[str] = None
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
+
     @property
     def additional_properties(self):
         return self.__pydantic_extra__
@@ -79,7 +84,7 @@ class ResponseOutputFunctionCall(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["id", "namespace", "status"])
+        optional_fields = set(["id", "namespace", "status", "thought_signature"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

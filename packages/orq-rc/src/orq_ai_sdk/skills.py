@@ -18,6 +18,7 @@ class Skills(BaseSDK):
         ending_before: Optional[str] = None,
         search: Optional[str] = None,
         project_id: Optional[str] = None,
+        updated_by: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -35,6 +36,7 @@ class Skills(BaseSDK):
             item from the previous page.
         :param search: Case-insensitive substring match on display name and description.
         :param project_id: Restrict results to one project: its own skills plus the workspace-level skills shared with it.
+        :param updated_by:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -59,6 +61,7 @@ class Skills(BaseSDK):
             ending_before=ending_before,
             search=search,
             project_id=project_id,
+            updated_by=updated_by,
         )
 
         req = self._build_request(
@@ -98,6 +101,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -146,6 +150,7 @@ class Skills(BaseSDK):
         ending_before: Optional[str] = None,
         search: Optional[str] = None,
         project_id: Optional[str] = None,
+        updated_by: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -163,6 +168,7 @@ class Skills(BaseSDK):
             item from the previous page.
         :param search: Case-insensitive substring match on display name and description.
         :param project_id: Restrict results to one project: its own skills plus the workspace-level skills shared with it.
+        :param updated_by:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -187,6 +193,7 @@ class Skills(BaseSDK):
             ending_before=ending_before,
             search=search,
             project_id=project_id,
+            updated_by=updated_by,
         )
 
         req = self._build_request_async(
@@ -226,6 +233,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -360,6 +368,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -494,6 +503,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -622,13 +632,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - ImportBundle",
+                            "label": "Node.js - Import a skill bundle",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\nimport { readFile } from 'node:fs/promises';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.importBundle({\n  projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  bundle: (await readFile('skill.zip')).toString('base64'),\n});\nconsole.log(result);\n",
+                            "source": "import { readFile } from 'node:fs/promises';\nimport { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.importBundle({\n  projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  bundle: (await readFile('skill.zip')).toString('base64'),\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -739,13 +750,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - ImportBundle",
+                            "label": "Node.js - Import a skill bundle",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\nimport { readFile } from 'node:fs/promises';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.importBundle({\n  projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  bundle: (await readFile('skill.zip')).toString('base64'),\n});\nconsole.log(result);\n",
+                            "source": "import { readFile } from 'node:fs/promises';\nimport { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.importBundle({\n  projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  bundle: (await readFile('skill.zip')).toString('base64'),\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -861,12 +873,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
+                            "label": "Node.js - Import a skill from a repository",
                             "lang": "TypeScript",
-                            "source": "import { Orq } from '@orq-ai/node';\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.skills.importFromRepository({ connectionId: 'connection-id', repositoryUrl: 'https://github.com/example/skills', ref: 'main', subdirectory: 'skills/review', projectId: 'project-id' });\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.importFromRepository({\n  connectionId: 'connection-id',\n  repositoryUrl: 'https://github.com/example/skills',\n  ref: 'main',\n  subdirectory: 'skills/review',\n  projectId: 'project-id',\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -984,12 +998,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
+                            "label": "Node.js - Import a skill from a repository",
                             "lang": "TypeScript",
-                            "source": "import { Orq } from '@orq-ai/node';\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.skills.importFromRepository({ connectionId: 'connection-id', repositoryUrl: 'https://github.com/example/skills', ref: 'main', subdirectory: 'skills/review', projectId: 'project-id' });\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.importFromRepository({\n  connectionId: 'connection-id',\n  repositoryUrl: 'https://github.com/example/skills',\n  ref: 'main',\n  subdirectory: 'skills/review',\n  projectId: 'project-id',\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -1091,6 +1107,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -1208,6 +1225,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -1321,6 +1339,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1434,6 +1453,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1577,6 +1597,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1592,7 +1613,7 @@ class Skills(BaseSDK):
                         {
                             "label": "Node.js - Update skill instructions",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.skills.update({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  description: 'Summarize support tickets for escalation handoff.',\n  tags: ['support', 'handoff'],\n  instructions:\n    'Return the issue summary, urgency, attempted fixes, and recommended owner.',\n});\n\nconsole.log(result.skill.version);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.skills.update({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  updateSkillRequest: {\n    description: 'Summarize support tickets for escalation handoff.',\n    tags: ['support', 'handoff'],\n    instructions:\n      'Return the issue summary, urgency, attempted fixes, and recommended owner.',\n  },\n});\n\nconsole.log(result.skill.version);\n",
                         },
                     ],
                 },
@@ -1720,6 +1741,7 @@ class Skills(BaseSDK):
                 tags=["Skills"],
                 extensions={
                     "x-cli-group": "skills",
+                    "x-cli-help-section": "Managed agents",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1735,7 +1757,7 @@ class Skills(BaseSDK):
                         {
                             "label": "Node.js - Update skill instructions",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.skills.update({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  description: 'Summarize support tickets for escalation handoff.',\n  tags: ['support', 'handoff'],\n  instructions:\n    'Return the issue summary, urgency, attempted fixes, and recommended owner.',\n});\n\nconsole.log(result.skill.version);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.skills.update({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  updateSkillRequest: {\n    description: 'Summarize support tickets for escalation handoff.',\n    tags: ['support', 'handoff'],\n    instructions:\n      'Return the issue summary, urgency, attempted fixes, and recommended owner.',\n  },\n});\n\nconsole.log(result.skill.version);\n",
                         },
                     ],
                 },
@@ -1842,13 +1864,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - ReplaceBundle",
+                            "label": "Node.js - Replace a skill bundle",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\nimport { readFile } from 'node:fs/promises';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.replaceBundle({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  bundle: (await readFile('skill.zip')).toString('base64'),\n});\nconsole.log(result);\n",
+                            "source": "import { readFile } from 'node:fs/promises';\nimport { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.replaceBundle({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  replaceSkillBundleRequest: {\n    bundle: (await readFile('skill.zip')).toString('base64'),\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -1953,13 +1976,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - ReplaceBundle",
+                            "label": "Node.js - Replace a skill bundle",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\nimport { readFile } from 'node:fs/promises';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.replaceBundle({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  bundle: (await readFile('skill.zip')).toString('base64'),\n});\nconsole.log(result);\n",
+                            "source": "import { readFile } from 'node:fs/promises';\nimport { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.replaceBundle({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  replaceSkillBundleRequest: {\n    bundle: (await readFile('skill.zip')).toString('base64'),\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2070,13 +2094,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
                             "label": "Node.js - Put a skill file",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.putFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n  content: Buffer.from('# Reference\\n').toString('base64'),\n});\nconsole.log(result.skill.files);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.putFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  putSkillFileRequest: {\n    path: 'references/guide.md',\n    content: 'IyBSZWZlcmVuY2UK',\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2187,13 +2212,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
                             "label": "Node.js - Put a skill file",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.putFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n  content: Buffer.from('# Reference\\n').toString('base64'),\n});\nconsole.log(result.skill.files);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.putFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  putSkillFileRequest: {\n    path: 'references/guide.md',\n    content: 'IyBSZWZlcmVuY2UK',\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2304,13 +2330,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
                             "label": "Node.js - Rename a skill file",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.skills.renameFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  oldPath: 'references/guide.md',\n  newPath: 'references/overview.md',\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.renameFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  renameSkillFileRequest: {\n    oldPath: 'references/guide.md',\n    newPath: 'references/overview.md',\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2421,13 +2448,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
                             "label": "Node.js - Rename a skill file",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.skills.renameFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  oldPath: 'references/guide.md',\n  newPath: 'references/overview.md',\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.renameFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  renameSkillFileRequest: {\n    oldPath: 'references/guide.md',\n    newPath: 'references/overview.md',\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2550,13 +2578,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
                             "label": "Node.js - Save skill files",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\nimport { readFile } from 'node:fs/promises';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.skills.saveFiles({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  files: [{ path: 'SKILL.md', content: (await readFile('SKILL.md')).toString('base64') }],\n});\n",
+                            "source": "import { readFile } from 'node:fs/promises';\nimport { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.saveFiles({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  saveSkillFilesRequest: {\n    files: [\n      {\n        path: 'SKILL.md',\n        content: (await readFile('SKILL.md')).toString('base64'),\n      },\n    ],\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2679,13 +2708,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
                             "label": "Node.js - Save skill files",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\nimport { readFile } from 'node:fs/promises';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.skills.saveFiles({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  files: [{ path: 'SKILL.md', content: (await readFile('SKILL.md')).toString('base64') }],\n});\n",
+                            "source": "import { readFile } from 'node:fs/promises';\nimport { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.saveFiles({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  saveSkillFilesRequest: {\n    files: [\n      {\n        path: 'SKILL.md',\n        content: (await readFile('SKILL.md')).toString('base64'),\n      },\n    ],\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2787,13 +2817,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - ListVersions",
+                            "label": "Node.js - List skill versions",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.listVersions({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  limit: 25,\n});\nconsole.log(result);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst page = await orq.skills.listVersions({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  limit: 25,\n});\n\nfor (const version of page.data ?? []) {\n  console.log(version.versionId);\n}\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2895,13 +2926,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - ListVersions",
+                            "label": "Node.js - List skill versions",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.listVersions({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  limit: 25,\n});\nconsole.log(result);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst page = await orq.skills.listVersions({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  limit: 25,\n});\n\nfor (const version of page.data ?? []) {\n  console.log(version.versionId);\n}\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -2996,13 +3028,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - ExportBundle",
+                            "label": "Node.js - Export a skill bundle",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.exportBundle({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n});\nconsole.log(result);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.exportBundle({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n});\n\nconsole.log(result.filename);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -3097,13 +3130,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - ExportBundle",
+                            "label": "Node.js - Export a skill bundle",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.exportBundle({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n});\nconsole.log(result);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.exportBundle({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n});\n\nconsole.log(result.filename);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -3210,13 +3244,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - RestoreVersion",
+                            "label": "Node.js - Restore a skill version",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.restoreVersion({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  versionId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n});\nconsole.log(result);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.restoreVersion({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  restoreSkillVersionRequest: {\n    versionId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -3323,13 +3358,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - RestoreVersion",
+                            "label": "Node.js - Restore a skill version",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.restoreVersion({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  versionId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n});\nconsole.log(result);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.restoreVersion({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  restoreSkillVersionRequest: {\n    versionId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  },\n});\n\nconsole.log(result);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -3427,13 +3463,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
                             "label": "Node.js - Delete a skill file",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.skills.deleteFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait orq.skills.deleteFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n});\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -3531,13 +3568,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
                             "label": "Node.js - Delete a skill file",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.skills.deleteFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait orq.skills.deleteFile({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n});\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -3635,13 +3673,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - Download a skill file",
+                            "label": "Node.js - Get a skill file download link",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.getFileContent({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n});\nconst response = await fetch(result.downloadUrl);\nconsole.log(await response.text());\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.getFileContent({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n});\n\nconsole.log(result.downloadUrl);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -3739,13 +3778,14 @@ class Skills(BaseSDK):
                 ),
                 tags=["Skills"],
                 extensions={
+                    "x-cli-help-section": "Managed agents",
                     "x-code-samples": [
                         {
-                            "label": "Node.js - Download a skill file",
+                            "label": "Node.js - Get a skill file download link",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.skills.getFileContent({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n});\nconst response = await fetch(result.downloadUrl);\nconsole.log(await response.text());\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.skills.getFileContent({\n  skillId: 'skill_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  path: 'references/guide.md',\n});\n\nconsole.log(result.downloadUrl);\n",
                         }
-                    ]
+                    ],
                 },
             ),
             request=req,

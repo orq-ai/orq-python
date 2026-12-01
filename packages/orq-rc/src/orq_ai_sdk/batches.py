@@ -98,6 +98,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-orq-gateway-group": True,
                 },
@@ -224,6 +225,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-orq-gateway-group": True,
                 },
@@ -356,6 +358,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-orq-gateway-group": True,
                 },
@@ -495,6 +498,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-orq-gateway-group": True,
                 },
@@ -613,6 +617,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "retrieve",
                     "x-orq-gateway-group": True,
                 },
@@ -733,6 +738,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "retrieve",
                     "x-orq-gateway-group": True,
                 },
@@ -853,6 +859,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "cancel",
                     "x-orq-gateway-group": True,
                 },
@@ -971,6 +978,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "cancel",
                     "x-orq-gateway-group": True,
                 },
@@ -1092,6 +1100,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "downloadResults",
                     "x-orq-gateway-group": True,
                 },
@@ -1222,6 +1231,7 @@ class Batches(BaseSDK):
                 tags=["Batches"],
                 extensions={
                     "x-cli-group": "batches",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "downloadResults",
                     "x-orq-gateway-group": True,
                 },

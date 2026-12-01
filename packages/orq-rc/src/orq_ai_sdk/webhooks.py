@@ -113,6 +113,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -128,7 +129,7 @@ class Webhooks(BaseSDK):
                         {
                             "label": "Node.js - List filtered webhooks",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.webhooks.list({\n  search: 'production',\n  event: 'llm.response',\n  contentType: 'application/json',\n  enabled: true,\n  page: 1,\n  limit: 20,\n  sort: 'created',\n  direction: 'desc',\n});\n\nconsole.log(`${page.count} matching webhooks`);\nfor (const webhook of page.items) {\n  console.log(webhook._id, webhook.displayName);\n}\nconsole.log(`Has more: ${page.hasMore}`);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.webhooks.list({\n  search: 'production',\n  event: 'llm.response',\n  contentType: 'application/json',\n  enabled: true,\n  page: 1,\n  limit: 20,\n  sort: 'created',\n  direction: 'desc',\n});\n\nconsole.log(`${page.count} matching webhooks`);\nfor (const webhook of page.items) {\n  console.log(webhook.id, webhook.displayName);\n}\nconsole.log(`Has more: ${page.hasMore}`);\n",
                         },
                     ],
                 },
@@ -255,6 +256,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -270,7 +272,7 @@ class Webhooks(BaseSDK):
                         {
                             "label": "Node.js - List filtered webhooks",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.webhooks.list({\n  search: 'production',\n  event: 'llm.response',\n  contentType: 'application/json',\n  enabled: true,\n  page: 1,\n  limit: 20,\n  sort: 'created',\n  direction: 'desc',\n});\n\nconsole.log(`${page.count} matching webhooks`);\nfor (const webhook of page.items) {\n  console.log(webhook._id, webhook.displayName);\n}\nconsole.log(`Has more: ${page.hasMore}`);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.webhooks.list({\n  search: 'production',\n  event: 'llm.response',\n  contentType: 'application/json',\n  enabled: true,\n  page: 1,\n  limit: 20,\n  sort: 'created',\n  direction: 'desc',\n});\n\nconsole.log(`${page.count} matching webhooks`);\nfor (const webhook of page.items) {\n  console.log(webhook.id, webhook.displayName);\n}\nconsole.log(`Has more: ${page.hasMore}`);\n",
                         },
                     ],
                 },
@@ -389,6 +391,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -513,6 +516,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -609,6 +613,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "count",
                     "x-code-samples": [
                         {
@@ -705,6 +710,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "count",
                     "x-code-samples": [
                         {
@@ -839,6 +845,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "query",
                     "x-code-samples": [
                         {
@@ -973,6 +980,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "query",
                     "x-code-samples": [
                         {
@@ -1069,6 +1077,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "generateSecret",
                     "x-code-samples": [
                         {
@@ -1167,6 +1176,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "generateSecret",
                     "x-code-samples": [
                         {
@@ -1272,6 +1282,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -1375,6 +1386,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -1478,6 +1490,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1581,6 +1594,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1615,9 +1629,12 @@ class Webhooks(BaseSDK):
         self,
         *,
         id: str,
-        request_body: Union[
-            models.WebhookUpdateRequestBody, models.WebhookUpdateRequestBodyTypedDict
-        ],
+        url: Optional[str] = None,
+        content_type: Optional[str] = None,
+        display_name: Optional[str] = None,
+        secret: Optional[str] = None,
+        enabled: Optional[bool] = None,
+        events: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1628,7 +1645,12 @@ class Webhooks(BaseSDK):
         Updates the supplied fields on a webhook in the current workspace. Omitted fields are unchanged. The response contains the applied fields rather than the complete webhook.
 
         :param id:
-        :param request_body:
+        :param url:
+        :param content_type:
+        :param display_name:
+        :param secret:
+        :param enabled:
+        :param events:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1649,8 +1671,13 @@ class Webhooks(BaseSDK):
 
         request = models.WebhookUpdateRequest(
             id=id,
-            request_body=utils.get_pydantic_model(
-                request_body, models.WebhookUpdateRequestBody
+            request_body=models.WebhookUpdateRequestBody(
+                url=url,
+                content_type=content_type,
+                display_name=display_name,
+                secret=secret,
+                enabled=enabled,
+                events=utils.unmarshal(events, Optional[List[str]]),
             ),
         )
 
@@ -1698,6 +1725,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1732,9 +1760,12 @@ class Webhooks(BaseSDK):
         self,
         *,
         id: str,
-        request_body: Union[
-            models.WebhookUpdateRequestBody, models.WebhookUpdateRequestBodyTypedDict
-        ],
+        url: Optional[str] = None,
+        content_type: Optional[str] = None,
+        display_name: Optional[str] = None,
+        secret: Optional[str] = None,
+        enabled: Optional[bool] = None,
+        events: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1745,7 +1776,12 @@ class Webhooks(BaseSDK):
         Updates the supplied fields on a webhook in the current workspace. Omitted fields are unchanged. The response contains the applied fields rather than the complete webhook.
 
         :param id:
-        :param request_body:
+        :param url:
+        :param content_type:
+        :param display_name:
+        :param secret:
+        :param enabled:
+        :param events:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1766,8 +1802,13 @@ class Webhooks(BaseSDK):
 
         request = models.WebhookUpdateRequest(
             id=id,
-            request_body=utils.get_pydantic_model(
-                request_body, models.WebhookUpdateRequestBody
+            request_body=models.WebhookUpdateRequestBody(
+                url=url,
+                content_type=content_type,
+                display_name=display_name,
+                secret=secret,
+                enabled=enabled,
+                events=utils.unmarshal(events, Optional[List[str]]),
             ),
         )
 
@@ -1815,6 +1856,7 @@ class Webhooks(BaseSDK):
                 tags=["Webhooks"],
                 extensions={
                     "x-cli-group": "webhooks",
+                    "x-cli-help-section": "Administration",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {

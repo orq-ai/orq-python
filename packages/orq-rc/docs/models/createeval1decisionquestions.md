@@ -1,0 +1,11 @@
+# CreateEval1DecisionQuestions
+
+Questions a decision LLM evaluator asks in place of a prompt. Required when `output_type` is `decision`.
+
+
+## Fields
+
+| Field                                                                                                                                 | Type                                                                                                                                  | Required                                                                                                                              | Description                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `questions`                                                                                                                           | Dict[str, [models.EvaluatorDecisionQuestion](../models/evaluatordecisionquestion.md)]                                                 | :heavy_check_mark:                                                                                                                    | Questions keyed by name, in the same shape as `questions` in a Decisions request.                                                     |
+| `order`                                                                                                                               | List[*str*]                                                                                                                           | :heavy_check_mark:                                                                                                                    | Question names in the order the user arranged them, since `questions` is a map and keeps no order. Lists every question exactly once. |

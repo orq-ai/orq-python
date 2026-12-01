@@ -16,18 +16,14 @@ from typing_extensions import NotRequired, TypedDict
 class CreateUsersRequestTypedDict(TypedDict):
     emails: NotRequired[List[str]]
     roles: NotRequired[List[str]]
-    r"""One effective workspace role is required. The first entry is retained for
-    wire compatibility with the legacy invitation payload.
-    """
+    r"""Exactly one workspace role id. Find assigned ids in the `roles` array from List workspace users, or open the role under Settings > Organization > Teams & Members; the page URL carries the id."""
 
 
 class CreateUsersRequest(BaseModel):
     emails: Optional[List[str]] = None
 
     roles: Optional[List[str]] = None
-    r"""One effective workspace role is required. The first entry is retained for
-    wire compatibility with the legacy invitation payload.
-    """
+    r"""Exactly one workspace role id. Find assigned ids in the `roles` array from List workspace users, or open the role under Settings > Organization > Teams & Members; the page URL carries the id."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

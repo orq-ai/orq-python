@@ -1,0 +1,14 @@
+# AgentDeploymentLegacyScheduleType
+
+## Example Usage
+
+```python
+from orq_ai_sdk.models import AgentDeploymentLegacyScheduleType
+value: AgentDeploymentLegacyScheduleType = "AGENT_DEPLOYMENT_LEGACY_SCHEDULE_TYPE_ONCE"
+```
+
+
+## Values
+
+- `"AGENT_DEPLOYMENT_LEGACY_SCHEDULE_TYPE_ONCE"`
+- `"AGENT_DEPLOYMENT_LEGACY_SCHEDULE_TYPE_INTERVAL"`

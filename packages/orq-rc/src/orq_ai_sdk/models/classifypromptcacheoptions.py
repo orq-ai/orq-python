@@ -20,14 +20,14 @@ ClassifyPromptCacheOptionsMode = Literal[
 r"""Implicit uses the shared input boundary by default; explicit uses only marked input boundaries."""
 
 
-TTL = Literal["30m",]
+ClassifyPromptCacheOptionsTTL = Literal["30m",]
 r"""Minimum cache lifetime. Only 30m is supported by native OpenAI Decisions."""
 
 
 class ClassifyPromptCacheOptionsTypedDict(TypedDict):
     mode: NotRequired[ClassifyPromptCacheOptionsMode]
     r"""Implicit uses the shared input boundary by default; explicit uses only marked input boundaries."""
-    ttl: NotRequired[TTL]
+    ttl: NotRequired[ClassifyPromptCacheOptionsTTL]
     r"""Minimum cache lifetime. Only 30m is supported by native OpenAI Decisions."""
 
 
@@ -35,7 +35,7 @@ class ClassifyPromptCacheOptions(BaseModel):
     mode: Optional[ClassifyPromptCacheOptionsMode] = None
     r"""Implicit uses the shared input boundary by default; explicit uses only marked input boundaries."""
 
-    ttl: Optional[TTL] = None
+    ttl: Optional[ClassifyPromptCacheOptionsTTL] = None
     r"""Minimum cache lifetime. Only 30m is supported by native OpenAI Decisions."""
 
     @model_serializer(mode="wrap")

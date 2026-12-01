@@ -1,6 +1,6 @@
 # RetrieveResponseResponsesResponseBody
 
-Response not found.
+Invalid include value.
 
 
 ## Fields

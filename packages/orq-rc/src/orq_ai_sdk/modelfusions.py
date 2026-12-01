@@ -98,6 +98,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -221,6 +222,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -356,6 +358,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -491,6 +494,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -599,6 +603,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -707,6 +712,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -848,6 +854,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -989,6 +996,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1097,6 +1105,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1205,6 +1214,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1325,6 +1335,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "setEnabled",
                     "x-code-samples": [
                         {
@@ -1447,6 +1458,7 @@ class ModelFusions(BaseSDK):
                 tags=["Model Fusions"],
                 extensions={
                     "x-cli-group": "model-fusions",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "setEnabled",
                     "x-code-samples": [
                         {

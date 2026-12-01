@@ -31,6 +31,7 @@ class SkillListRequestTypedDict(TypedDict):
     r"""Case-insensitive substring match on display name and description."""
     project_id: NotRequired[str]
     r"""Restrict results to one project: its own skills plus the workspace-level skills shared with it."""
+    updated_by: NotRequired[str]
 
 
 class SkillListRequest(BaseModel):
@@ -70,13 +71,25 @@ class SkillListRequest(BaseModel):
     ] = None
     r"""Restrict results to one project: its own skills plus the workspace-level skills shared with it."""
 
+    updated_by: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["limit", "starting_after", "ending_before", "search", "project_id"]
+            [
+                "limit",
+                "starting_after",
+                "ending_before",
+                "search",
+                "project_id",
+                "updated_by",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

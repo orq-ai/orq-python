@@ -76,6 +76,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -87,7 +88,7 @@ class Users(BaseSDK):
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.list();\nconsole.log(result.users);\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -175,6 +176,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -186,7 +188,7 @@ class Users(BaseSDK):
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.list();\nconsole.log(result.users);\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -281,6 +283,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -292,7 +295,7 @@ class Users(BaseSDK):
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.get({ userId: '550e8400-e29b-41d4-a716-446655440000' });\nconsole.log(result.user);\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -387,6 +390,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -398,7 +402,7 @@ class Users(BaseSDK):
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.get({ userId: '550e8400-e29b-41d4-a716-446655440000' });\nconsole.log(result.user);\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -493,6 +497,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -504,7 +509,7 @@ class Users(BaseSDK):
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nawait orq.users.delete({ userId: '550e8400-e29b-41d4-a716-446655440000' });\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -599,6 +604,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -610,7 +616,7 @@ class Users(BaseSDK):
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nawait orq.users.delete({ userId: '550e8400-e29b-41d4-a716-446655440000' });\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -720,6 +726,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -729,9 +736,9 @@ class Users(BaseSDK):
                         {
                             "label": "TypeScript (orq SDK)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.update({ userId: '550e8400-e29b-41d4-a716-446655440000', role: '01J3HZA12M14T6Z82BZ35B170K' });\nconsole.log(result.user);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.update({ userId: '550e8400-e29b-41d4-a716-446655440000', updateUserRequest: { role: '01J3HZA12M14T6Z82BZ35B170K' } });\nconsole.log(result.user);\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -841,6 +848,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -850,9 +858,9 @@ class Users(BaseSDK):
                         {
                             "label": "TypeScript (orq SDK)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.update({ userId: '550e8400-e29b-41d4-a716-446655440000', role: '01J3HZA12M14T6Z82BZ35B170K' });\nconsole.log(result.user);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.update({ userId: '550e8400-e29b-41d4-a716-446655440000', updateUserRequest: { role: '01J3HZA12M14T6Z82BZ35B170K' } });\nconsole.log(result.user);\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -890,10 +898,9 @@ class Users(BaseSDK):
 
         Creates accounts when necessary, adds each user to the current workspace and specified team, assigns the workspace role, and sends the welcome email for newly created accounts. Requires a Management Key with user permissions or an authenticated workspace admin session. Standard API keys are not supported.
 
-        :param team_id: Destination team UUID for every created or added workspace user.
+        :param team_id: Destination team UUID. Find assigned ids in the `team_ids` array from List workspace users, or open the team under Settings > Organization > Teams & Members; the page URL carries the id.
         :param emails:
-        :param roles: One effective workspace role is required. The first entry is retained for
-            wire compatibility with the legacy invitation payload.
+        :param roles: Exactly one workspace role id. Find assigned ids in the `roles` array from List workspace users, or open the role under Settings > Organization > Teams & Members; the page URL carries the id.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -963,6 +970,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -972,9 +980,9 @@ class Users(BaseSDK):
                         {
                             "label": "TypeScript (orq SDK)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.create({ teamId: '550e8400-e29b-41d4-a716-446655440001', emails: ['member@example.com'], roles: ['01J3HZA12M14T6Z82BZ35B170K'] });\nconsole.log(result.users);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.create({ teamId: '550e8400-e29b-41d4-a716-446655440001', createUsersRequest: { emails: ['member@example.com'], roles: ['01J3HZA12M14T6Z82BZ35B170K'] } });\nconsole.log(result.users);\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,
@@ -1012,10 +1020,9 @@ class Users(BaseSDK):
 
         Creates accounts when necessary, adds each user to the current workspace and specified team, assigns the workspace role, and sends the welcome email for newly created accounts. Requires a Management Key with user permissions or an authenticated workspace admin session. Standard API keys are not supported.
 
-        :param team_id: Destination team UUID for every created or added workspace user.
+        :param team_id: Destination team UUID. Find assigned ids in the `team_ids` array from List workspace users, or open the team under Settings > Organization > Teams & Members; the page URL carries the id.
         :param emails:
-        :param roles: One effective workspace role is required. The first entry is retained for
-            wire compatibility with the legacy invitation payload.
+        :param roles: Exactly one workspace role id. Find assigned ids in the `roles` array from List workspace users, or open the role under Settings > Organization > Teams & Members; the page URL carries the id.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1085,6 +1092,7 @@ class Users(BaseSDK):
                 ),
                 tags=["Users"],
                 extensions={
+                    "x-cli-help-section": "Administration",
                     "x-code-samples": [
                         {
                             "label": "cURL",
@@ -1094,9 +1102,9 @@ class Users(BaseSDK):
                         {
                             "label": "TypeScript (orq SDK)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.create({ teamId: '550e8400-e29b-41d4-a716-446655440001', emails: ['member@example.com'], roles: ['01J3HZA12M14T6Z82BZ35B170K'] });\nconsole.log(result.users);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_MANAGEMENT_KEY });\nconst result = await orq.users.create({ teamId: '550e8400-e29b-41d4-a716-446655440001', createUsersRequest: { emails: ['member@example.com'], roles: ['01J3HZA12M14T6Z82BZ35B170K'] } });\nconsole.log(result.users);\n",
                         },
-                    ]
+                    ],
                 },
             ),
             request=req,

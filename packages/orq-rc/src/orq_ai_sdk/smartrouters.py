@@ -100,6 +100,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -225,6 +226,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -272,6 +274,7 @@ class SmartRouters(BaseSDK):
                 models_.SmartRouterSessionAffinityTypedDict,
             ]
         ] = None,
+        default_model: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -285,6 +288,7 @@ class SmartRouters(BaseSDK):
         :param models: Pool of 2 to 50 distinct eligible models. Each value uses `provider/model` format.
         :param profile:
         :param session_affinity:
+        :param default_model: Pool model that serves the request when the routing decision is unavailable. Must be one of `models`. Omit to use the first model.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -310,6 +314,7 @@ class SmartRouters(BaseSDK):
             session_affinity=utils.get_pydantic_model(
                 session_affinity, Optional[models_.SmartRouterSessionAffinity]
             ),
+            default_model=default_model,
         )
 
         req = self._build_request(
@@ -352,6 +357,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -399,6 +405,7 @@ class SmartRouters(BaseSDK):
                 models_.SmartRouterSessionAffinityTypedDict,
             ]
         ] = None,
+        default_model: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -412,6 +419,7 @@ class SmartRouters(BaseSDK):
         :param models: Pool of 2 to 50 distinct eligible models. Each value uses `provider/model` format.
         :param profile:
         :param session_affinity:
+        :param default_model: Pool model that serves the request when the routing decision is unavailable. Must be one of `models`. Omit to use the first model.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -437,6 +445,7 @@ class SmartRouters(BaseSDK):
             session_affinity=utils.get_pydantic_model(
                 session_affinity, Optional[models_.SmartRouterSessionAffinity]
             ),
+            default_model=default_model,
         )
 
         req = self._build_request_async(
@@ -479,6 +488,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -587,6 +597,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -695,6 +706,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -803,6 +815,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -911,6 +924,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -958,6 +972,7 @@ class SmartRouters(BaseSDK):
                 models_.SmartRouterSessionAffinityTypedDict,
             ]
         ] = None,
+        default_model: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -971,6 +986,7 @@ class SmartRouters(BaseSDK):
         :param models: Replacement pool of 2 to 50 distinct eligible models. Each value uses `provider/model` format. Omit to keep the current pool.
         :param profile:
         :param session_affinity:
+        :param default_model: New default model. Must be one of the Smart Router models. Omit to keep the current default while it stays in the pool, otherwise the first model is used.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -997,6 +1013,7 @@ class SmartRouters(BaseSDK):
                 session_affinity=utils.get_pydantic_model(
                     session_affinity, Optional[models_.SmartRouterSessionAffinity]
                 ),
+                default_model=default_model,
             ),
         )
 
@@ -1044,6 +1061,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1091,6 +1109,7 @@ class SmartRouters(BaseSDK):
                 models_.SmartRouterSessionAffinityTypedDict,
             ]
         ] = None,
+        default_model: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1104,6 +1123,7 @@ class SmartRouters(BaseSDK):
         :param models: Replacement pool of 2 to 50 distinct eligible models. Each value uses `provider/model` format. Omit to keep the current pool.
         :param profile:
         :param session_affinity:
+        :param default_model: New default model. Must be one of the Smart Router models. Omit to keep the current default while it stays in the pool, otherwise the first model is used.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1130,6 +1150,7 @@ class SmartRouters(BaseSDK):
                 session_affinity=utils.get_pydantic_model(
                     session_affinity, Optional[models_.SmartRouterSessionAffinity]
                 ),
+                default_model=default_model,
             ),
         )
 
@@ -1177,6 +1198,7 @@ class SmartRouters(BaseSDK):
                 tags=["Smart Routers"],
                 extensions={
                     "x-cli-group": "smart-routers",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {

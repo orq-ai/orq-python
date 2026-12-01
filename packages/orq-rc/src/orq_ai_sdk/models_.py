@@ -132,6 +132,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -282,6 +283,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -480,6 +482,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "createAwsBedrock",
                     "x-code-samples": [
                         {
@@ -685,6 +688,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "createAwsBedrock",
                     "x-code-samples": [
                         {
@@ -814,6 +818,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "validateAwsBedrock",
                     "x-code-samples": [
                         {
@@ -934,6 +939,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "validateAwsBedrock",
                     "x-code-samples": [
                         {
@@ -1130,12 +1136,13 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "updateAwsBedrock",
                     "x-code-samples": [
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.models.updateAwsBedrock({\n  id: "019d...",\n  displayName: "Updated name",\n  region: "us-east-1",\n});',
+                            "source": 'await orq.models.updateAwsBedrock({\n  id: "019d...",\n  requestBody: {\n    displayName: "Updated name",\n    region: "us-east-1",\n  },\n});',
                         }
                     ],
                 },
@@ -1328,12 +1335,13 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "updateAwsBedrock",
                     "x-code-samples": [
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.models.updateAwsBedrock({\n  id: "019d...",\n  displayName: "Updated name",\n  region: "us-east-1",\n});',
+                            "source": 'await orq.models.updateAwsBedrock({\n  id: "019d...",\n  requestBody: {\n    displayName: "Updated name",\n    region: "us-east-1",\n  },\n});',
                         }
                     ],
                 },
@@ -1359,10 +1367,11 @@ class Models(BaseSDK):
     def azure_foundry_deployments(
         self,
         *,
-        api_key: str,
         base_url: str,
         provider: str,
+        api_key: Optional[str] = None,
         api_version: Optional[str] = None,
+        integration_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1372,10 +1381,11 @@ class Models(BaseSDK):
 
         Lists Azure Foundry deployments under the given base_url and merges each entry with the matching model catalog entry. Only OpenAI-developed deployments in succeeded state with chat/completion/embedding/vision model types are returned.
 
-        :param api_key:
         :param base_url:
         :param provider:
+        :param api_key: Required unless integration_id is set.
         :param api_version:
+        :param integration_id: Azure workload identity federation integration that authenticates the listing with an Entra access token instead of api_key.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1398,6 +1408,7 @@ class Models(BaseSDK):
             api_key=api_key,
             api_version=api_version,
             base_url=base_url,
+            integration_id=integration_id,
             provider=provider,
         )
 
@@ -1445,6 +1456,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "azureFoundryDeployments",
                     "x-code-samples": [
                         {
@@ -1476,10 +1488,11 @@ class Models(BaseSDK):
     async def azure_foundry_deployments_async(
         self,
         *,
-        api_key: str,
         base_url: str,
         provider: str,
+        api_key: Optional[str] = None,
         api_version: Optional[str] = None,
+        integration_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1489,10 +1502,11 @@ class Models(BaseSDK):
 
         Lists Azure Foundry deployments under the given base_url and merges each entry with the matching model catalog entry. Only OpenAI-developed deployments in succeeded state with chat/completion/embedding/vision model types are returned.
 
-        :param api_key:
         :param base_url:
         :param provider:
+        :param api_key: Required unless integration_id is set.
         :param api_version:
+        :param integration_id: Azure workload identity federation integration that authenticates the listing with an Entra access token instead of api_key.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1515,6 +1529,7 @@ class Models(BaseSDK):
             api_key=api_key,
             api_version=api_version,
             base_url=base_url,
+            integration_id=integration_id,
             provider=provider,
         )
 
@@ -1562,6 +1577,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "azureFoundryDeployments",
                     "x-code-samples": [
                         {
@@ -1668,6 +1684,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "importLitellm",
                     "x-code-samples": [
                         {
@@ -1772,6 +1789,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "importLitellm",
                     "x-code-samples": [
                         {
@@ -1864,6 +1882,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "listLitellm",
                     "x-code-samples": [
                         {
@@ -1956,6 +1975,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "listLitellm",
                     "x-code-samples": [
                         {
@@ -1985,12 +2005,13 @@ class Models(BaseSDK):
     def create_openai_like(
         self,
         *,
-        api_key: str,
         base_url: str,
         display_name: str,
         model_id: str,
         model_type: str,
         region: str,
+        api_key: Optional[str] = None,
+        auth_mode: Optional[models.ModelCreateOpenAILikeAuthMode] = None,
         benchmark_model: Optional[str] = None,
         cache_read_cost: Optional[float] = None,
         cache_write_cost: Optional[float] = None,
@@ -2005,6 +2026,7 @@ class Models(BaseSDK):
         has_reasoning: Optional[bool] = None,
         input_cost: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        outbound_connection_id: Optional[str] = None,
         output_cost: Optional[float] = None,
         supports_image_edit: Optional[bool] = None,
         supports_strict_tool: Optional[bool] = None,
@@ -2020,12 +2042,13 @@ class Models(BaseSDK):
 
         Creates a custom model backed by any OpenAI-compatible endpoint. The platform calls the target API with the supplied credentials before saving the model.
 
-        :param api_key:
         :param base_url:
         :param display_name:
         :param model_id: Immutable workspace-unique slug when configuration.model_id is supplied.
         :param model_type:
         :param region:
+        :param api_key: API key sent as a bearer token to the endpoint. Required when auth_mode is api_key, and must not be set when auth_mode is workload_federation.
+        :param auth_mode: How orq authenticates to the endpoint. api_key, the default, sends api_key as a bearer token. workload_federation sends a token from the outbound connection named by outbound_connection_id, which is required with it, and stores no secret.
         :param benchmark_model:
         :param cache_read_cost:
         :param cache_write_cost:
@@ -2035,6 +2058,7 @@ class Models(BaseSDK):
         :param has_reasoning:
         :param input_cost:
         :param max_tokens:
+        :param outbound_connection_id: ID of the outbound workload federation connection that issues the bearer token. Used only when auth_mode is workload_federation.
         :param output_cost:
         :param supports_image_edit:
         :param supports_strict_tool:
@@ -2061,6 +2085,7 @@ class Models(BaseSDK):
 
         request = models.ModelCreateOpenAILikeRequestBody(
             api_key=api_key,
+            auth_mode=auth_mode,
             base_url=base_url,
             benchmark_model=benchmark_model,
             cache_read_cost=cache_read_cost,
@@ -2076,6 +2101,7 @@ class Models(BaseSDK):
             max_tokens=max_tokens,
             model_id=model_id,
             model_type=model_type,
+            outbound_connection_id=outbound_connection_id,
             output_cost=output_cost,
             region=region,
             supports_image_edit=supports_image_edit,
@@ -2125,6 +2151,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "createOpenaiLike",
                     "x-code-samples": [
                         {
@@ -2158,12 +2185,13 @@ class Models(BaseSDK):
     async def create_openai_like_async(
         self,
         *,
-        api_key: str,
         base_url: str,
         display_name: str,
         model_id: str,
         model_type: str,
         region: str,
+        api_key: Optional[str] = None,
+        auth_mode: Optional[models.ModelCreateOpenAILikeAuthMode] = None,
         benchmark_model: Optional[str] = None,
         cache_read_cost: Optional[float] = None,
         cache_write_cost: Optional[float] = None,
@@ -2178,6 +2206,7 @@ class Models(BaseSDK):
         has_reasoning: Optional[bool] = None,
         input_cost: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        outbound_connection_id: Optional[str] = None,
         output_cost: Optional[float] = None,
         supports_image_edit: Optional[bool] = None,
         supports_strict_tool: Optional[bool] = None,
@@ -2193,12 +2222,13 @@ class Models(BaseSDK):
 
         Creates a custom model backed by any OpenAI-compatible endpoint. The platform calls the target API with the supplied credentials before saving the model.
 
-        :param api_key:
         :param base_url:
         :param display_name:
         :param model_id: Immutable workspace-unique slug when configuration.model_id is supplied.
         :param model_type:
         :param region:
+        :param api_key: API key sent as a bearer token to the endpoint. Required when auth_mode is api_key, and must not be set when auth_mode is workload_federation.
+        :param auth_mode: How orq authenticates to the endpoint. api_key, the default, sends api_key as a bearer token. workload_federation sends a token from the outbound connection named by outbound_connection_id, which is required with it, and stores no secret.
         :param benchmark_model:
         :param cache_read_cost:
         :param cache_write_cost:
@@ -2208,6 +2238,7 @@ class Models(BaseSDK):
         :param has_reasoning:
         :param input_cost:
         :param max_tokens:
+        :param outbound_connection_id: ID of the outbound workload federation connection that issues the bearer token. Used only when auth_mode is workload_federation.
         :param output_cost:
         :param supports_image_edit:
         :param supports_strict_tool:
@@ -2234,6 +2265,7 @@ class Models(BaseSDK):
 
         request = models.ModelCreateOpenAILikeRequestBody(
             api_key=api_key,
+            auth_mode=auth_mode,
             base_url=base_url,
             benchmark_model=benchmark_model,
             cache_read_cost=cache_read_cost,
@@ -2249,6 +2281,7 @@ class Models(BaseSDK):
             max_tokens=max_tokens,
             model_id=model_id,
             model_type=model_type,
+            outbound_connection_id=outbound_connection_id,
             output_cost=output_cost,
             region=region,
             supports_image_edit=supports_image_edit,
@@ -2298,6 +2331,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "createOpenaiLike",
                     "x-code-samples": [
                         {
@@ -2335,6 +2369,7 @@ class Models(BaseSDK):
         display_name: str,
         model_type: str,
         region: str,
+        auth_mode: Optional[models.ModelUpdateOpenAILikeAuthMode] = None,
         base_url: Optional[str] = None,
         benchmark_model: Optional[str] = None,
         cache_read_cost: Optional[float] = None,
@@ -2351,6 +2386,7 @@ class Models(BaseSDK):
         input_cost: Optional[float] = None,
         max_tokens: Optional[int] = None,
         model_id: Optional[str] = None,
+        outbound_connection_id: Optional[str] = None,
         output_cost: Optional[float] = None,
         supports_image_edit: Optional[bool] = None,
         supports_strict_tool: Optional[bool] = None,
@@ -2370,6 +2406,7 @@ class Models(BaseSDK):
         :param display_name:
         :param model_type:
         :param region:
+        :param auth_mode: Set to workload_federation with outbound_connection_id to authenticate with an outbound connection instead of the stored API key, which is then removed.
         :param base_url:
         :param benchmark_model:
         :param cache_read_cost:
@@ -2381,6 +2418,7 @@ class Models(BaseSDK):
         :param input_cost:
         :param max_tokens:
         :param model_id:
+        :param outbound_connection_id: ID of the outbound workload federation connection that issues the bearer token. Requires auth_mode workload_federation.
         :param output_cost:
         :param supports_image_edit:
         :param supports_strict_tool:
@@ -2408,6 +2446,7 @@ class Models(BaseSDK):
         request = models.ModelUpdateOpenAILikeRequest(
             id=id,
             request_body=models.ModelUpdateOpenAILikeRequestBody(
+                auth_mode=auth_mode,
                 base_url=base_url,
                 benchmark_model=benchmark_model,
                 cache_read_cost=cache_read_cost,
@@ -2423,6 +2462,7 @@ class Models(BaseSDK):
                 max_tokens=max_tokens,
                 model_id=model_id,
                 model_type=model_type,
+                outbound_connection_id=outbound_connection_id,
                 output_cost=output_cost,
                 region=region,
                 supports_image_edit=supports_image_edit,
@@ -2477,12 +2517,13 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "updateOpenaiLike",
                     "x-code-samples": [
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.models.updateOpenaiLike({\n  id: "019d...",\n  displayName: "My Renamed Model",\n  region: "us",\n  modelType: "chat",\n  inputCost: 0.002,\n  outputCost: 0.004,\n});',
+                            "source": 'await orq.models.updateOpenaiLike({\n  id: "019d...",\n  requestBody: {\n    displayName: "My Renamed Model",\n    region: "us",\n    modelType: "chat",\n    inputCost: 0.002,\n    outputCost: 0.004,\n  },\n});',
                         }
                     ],
                 },
@@ -2512,6 +2553,7 @@ class Models(BaseSDK):
         display_name: str,
         model_type: str,
         region: str,
+        auth_mode: Optional[models.ModelUpdateOpenAILikeAuthMode] = None,
         base_url: Optional[str] = None,
         benchmark_model: Optional[str] = None,
         cache_read_cost: Optional[float] = None,
@@ -2528,6 +2570,7 @@ class Models(BaseSDK):
         input_cost: Optional[float] = None,
         max_tokens: Optional[int] = None,
         model_id: Optional[str] = None,
+        outbound_connection_id: Optional[str] = None,
         output_cost: Optional[float] = None,
         supports_image_edit: Optional[bool] = None,
         supports_strict_tool: Optional[bool] = None,
@@ -2547,6 +2590,7 @@ class Models(BaseSDK):
         :param display_name:
         :param model_type:
         :param region:
+        :param auth_mode: Set to workload_federation with outbound_connection_id to authenticate with an outbound connection instead of the stored API key, which is then removed.
         :param base_url:
         :param benchmark_model:
         :param cache_read_cost:
@@ -2558,6 +2602,7 @@ class Models(BaseSDK):
         :param input_cost:
         :param max_tokens:
         :param model_id:
+        :param outbound_connection_id: ID of the outbound workload federation connection that issues the bearer token. Requires auth_mode workload_federation.
         :param output_cost:
         :param supports_image_edit:
         :param supports_strict_tool:
@@ -2585,6 +2630,7 @@ class Models(BaseSDK):
         request = models.ModelUpdateOpenAILikeRequest(
             id=id,
             request_body=models.ModelUpdateOpenAILikeRequestBody(
+                auth_mode=auth_mode,
                 base_url=base_url,
                 benchmark_model=benchmark_model,
                 cache_read_cost=cache_read_cost,
@@ -2600,6 +2646,7 @@ class Models(BaseSDK):
                 max_tokens=max_tokens,
                 model_id=model_id,
                 model_type=model_type,
+                outbound_connection_id=outbound_connection_id,
                 output_cost=output_cost,
                 region=region,
                 supports_image_edit=supports_image_edit,
@@ -2654,12 +2701,13 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "updateOpenaiLike",
                     "x-code-samples": [
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.models.updateOpenaiLike({\n  id: "019d...",\n  displayName: "My Renamed Model",\n  region: "us",\n  modelType: "chat",\n  inputCost: 0.002,\n  outputCost: 0.004,\n});',
+                            "source": 'await orq.models.updateOpenaiLike({\n  id: "019d...",\n  requestBody: {\n    displayName: "My Renamed Model",\n    region: "us",\n    modelType: "chat",\n    inputCost: 0.002,\n    outputCost: 0.004,\n  },\n});',
                         }
                     ],
                 },
@@ -2685,12 +2733,13 @@ class Models(BaseSDK):
     def validate(
         self,
         *,
-        api_key: str,
         provider: str,
+        api_key: Optional[str] = None,
         api_version: Optional[str] = None,
         base_url: Optional[str] = None,
         deployment_name: Optional[str] = None,
         endpoint: Optional[str] = None,
+        integration_id: Optional[str] = None,
         subtype: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2701,12 +2750,13 @@ class Models(BaseSDK):
 
         Validates a provider endpoint by performing a minimal live probe. Currently supports Azure OpenAI. Response includes the resolved region, whether the model is known to Orq, and either the full model document or a synthesized default.
 
-        :param api_key:
         :param provider:
+        :param api_key: Required unless integration_id is set.
         :param api_version:
         :param base_url:
         :param deployment_name:
         :param endpoint:
+        :param integration_id: Azure workload identity federation integration that authenticates the probe with an Entra access token instead of api_key.
         :param subtype:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2732,6 +2782,7 @@ class Models(BaseSDK):
             base_url=base_url,
             deployment_name=deployment_name,
             endpoint=endpoint,
+            integration_id=integration_id,
             provider=provider,
             subtype=subtype,
         )
@@ -2776,6 +2827,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "validate",
                     "x-code-samples": [
                         {
@@ -2805,12 +2857,13 @@ class Models(BaseSDK):
     async def validate_async(
         self,
         *,
-        api_key: str,
         provider: str,
+        api_key: Optional[str] = None,
         api_version: Optional[str] = None,
         base_url: Optional[str] = None,
         deployment_name: Optional[str] = None,
         endpoint: Optional[str] = None,
+        integration_id: Optional[str] = None,
         subtype: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2821,12 +2874,13 @@ class Models(BaseSDK):
 
         Validates a provider endpoint by performing a minimal live probe. Currently supports Azure OpenAI. Response includes the resolved region, whether the model is known to Orq, and either the full model document or a synthesized default.
 
-        :param api_key:
         :param provider:
+        :param api_key: Required unless integration_id is set.
         :param api_version:
         :param base_url:
         :param deployment_name:
         :param endpoint:
+        :param integration_id: Azure workload identity federation integration that authenticates the probe with an Entra access token instead of api_key.
         :param subtype:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2852,6 +2906,7 @@ class Models(BaseSDK):
             base_url=base_url,
             deployment_name=deployment_name,
             endpoint=endpoint,
+            integration_id=integration_id,
             provider=provider,
             subtype=subtype,
         )
@@ -2896,6 +2951,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "validate",
                     "x-code-samples": [
                         {
@@ -3011,6 +3067,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "createVertex",
                     "x-code-samples": [
                         {
@@ -3130,6 +3187,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "createVertex",
                     "x-code-samples": [
                         {
@@ -3233,6 +3291,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -3332,6 +3391,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -3478,12 +3538,13 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.models.update({\n  id: "019d...",\n  displayName: "New display name",\n  hasFunctions: true,\n});',
+                            "source": 'await orq.models.update({\n  id: "019d...",\n  requestBody: {\n    displayName: "New display name",\n    hasFunctions: true,\n  },\n});',
                         }
                     ],
                 },
@@ -3624,12 +3685,13 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'await orq.models.update({\n  id: "019d...",\n  displayName: "New display name",\n  hasFunctions: true,\n});',
+                            "source": 'await orq.models.update({\n  id: "019d...",\n  requestBody: {\n    displayName: "New display name",\n    hasFunctions: true,\n  },\n});',
                         }
                     ],
                 },
@@ -3726,6 +3788,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "enable",
                     "x-code-samples": [
                         {
@@ -3828,6 +3891,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "enable",
                     "x-code-samples": [
                         {
@@ -3927,6 +3991,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "disable",
                     "x-code-samples": [
                         {
@@ -4026,6 +4091,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "disable",
                     "x-code-samples": [
                         {
@@ -4062,7 +4128,7 @@ class Models(BaseSDK):
     ) -> models.ListModelsResponseBody:
         r"""List models
 
-        Lists all models available through the AI Router. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp.
+        Lists all models available through the AI Router. Only models shared with the caller's **Project** are returned. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -4118,6 +4184,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-orq-gateway-group": True,
                 },
@@ -4154,7 +4221,7 @@ class Models(BaseSDK):
     ) -> models.ListModelsResponseBody:
         r"""List models
 
-        Lists all models available through the AI Router. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp.
+        Lists all models available through the AI Router. Only models shared with the caller's **Project** are returned. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -4210,6 +4277,7 @@ class Models(BaseSDK):
                 tags=["Models"],
                 extensions={
                     "x-cli-group": "models",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-orq-gateway-group": True,
                 },

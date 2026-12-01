@@ -13,6 +13,6 @@ value: CreateEval1OutputType = "boolean"
 ## Values
 
 - `"boolean"`
-- `"categorical"`
+- `"decision"`
 - `"number"`
 - `"string"`

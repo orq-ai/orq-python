@@ -4,10 +4,15 @@ from __future__ import annotations
 from .apierror import APIError
 from .conversationparam import ConversationParam, ConversationParamTypedDict
 from .incompletedetails import IncompleteDetails, IncompleteDetailsTypedDict
+from .inputtransformation import InputTransformation, InputTransformationTypedDict
 from .memoryparam import MemoryParam, MemoryParamTypedDict
 from .openaipromptcacheoptions import (
     OpenAIPromptCacheOptions,
     OpenAIPromptCacheOptionsTypedDict,
+)
+from .promptcachediagnostics import (
+    PromptCacheDiagnostics,
+    PromptCacheDiagnosticsTypedDict,
 )
 from .publicusage import PublicUsage, PublicUsageTypedDict
 from .reasoning import Reasoning, ReasoningTypedDict
@@ -20,20 +25,38 @@ from orq_ai_sdk.models import OrqError
 from orq_ai_sdk.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
-from orq_ai_sdk.utils import FieldMetadata, PathParamMetadata
+from orq_ai_sdk.utils import FieldMetadata, PathParamMetadata, QueryParamMetadata
 from pydantic import model_serializer
 from typing import Any, Dict, List, Literal, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
+Include = Literal[
+    "code_interpreter_call.outputs",
+    "computer_call_output.output.image_url",
+    "file_search_call.results",
+    "message.input_image.image_url",
+    "message.output_text.logprobs",
+    "reasoning.encrypted_content",
+    "web_search_call.action.sources",
+    "web_search_call.results",
+]
+
+
 class RetrieveResponseRequestTypedDict(TypedDict):
     response_id: str
     r"""The ID of the response to retrieve"""
+    include: NotRequired[Nullable[List[Include]]]
+    r"""Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results."""
+    include_obfuscation: NotRequired[bool]
+    r"""Accepted for OpenAI compatibility and ignored."""
 
 
 class RetrieveResponseRequest(BaseModel):
@@ -42,6 +65,116 @@ class RetrieveResponseRequest(BaseModel):
     ]
     r"""The ID of the response to retrieve"""
 
+    include: Annotated[
+        OptionalNullable[List[Include]],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = UNSET
+    r"""Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results."""
+
+    include_obfuscation: Annotated[
+        Optional[bool],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = None
+    r"""Accepted for OpenAI compatibility and ignored."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["include", "include_obfuscation"])
+        nullable_fields = set(["include"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
+
+            if val != UNSET_SENTINEL:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
+
+        return m
+
+
+class RetrieveResponseResponsesResponse404ResponseBodyData(BaseModel):
+    error: APIError
+
+
+@dataclass(unsafe_hash=True)
+class RetrieveResponseResponsesResponse404ResponseBody(OrqError):
+    r"""Response not found."""
+
+    data: RetrieveResponseResponsesResponse404ResponseBodyData = field(hash=False)
+
+    def __init__(
+        self,
+        data: RetrieveResponseResponsesResponse404ResponseBodyData,
+        raw_response: httpx.Response,
+        body: Optional[str] = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class RetrieveResponseResponsesResponse403ResponseBodyData(BaseModel):
+    error: APIError
+
+
+@dataclass(unsafe_hash=True)
+class RetrieveResponseResponsesResponse403ResponseBody(OrqError):
+    r"""The API key lacks permission to view responses."""
+
+    data: RetrieveResponseResponsesResponse403ResponseBodyData = field(hash=False)
+
+    def __init__(
+        self,
+        data: RetrieveResponseResponsesResponse403ResponseBodyData,
+        raw_response: httpx.Response,
+        body: Optional[str] = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class RetrieveResponseResponsesResponseResponseBodyData(BaseModel):
+    error: APIError
+
+
+@dataclass(unsafe_hash=True)
+class RetrieveResponseResponsesResponseResponseBody(OrqError):
+    r"""Missing, invalid, expired or revoked API key."""
+
+    data: RetrieveResponseResponsesResponseResponseBodyData = field(hash=False)
+
+    def __init__(
+        self,
+        data: RetrieveResponseResponsesResponseResponseBodyData,
+        raw_response: httpx.Response,
+        body: Optional[str] = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
 
 class RetrieveResponseResponsesResponseBodyData(BaseModel):
     error: APIError
@@ -49,7 +182,7 @@ class RetrieveResponseResponsesResponseBodyData(BaseModel):
 
 @dataclass(unsafe_hash=True)
 class RetrieveResponseResponsesResponseBody(OrqError):
-    r"""Response not found."""
+    r"""Invalid include value."""
 
     data: RetrieveResponseResponsesResponseBodyData = field(hash=False)
 
@@ -137,9 +270,22 @@ class RetrieveResponseResponseBodyTypedDict(TypedDict):
     truncation: RetrieveResponseTruncation
     usage: Nullable[PublicUsageTypedDict]
     user: Nullable[str]
+    access_programs: NotRequired[Any]
+    r"""Access program metadata returned by OpenAI."""
+    billing: NotRequired[Any]
+    r"""Billing metadata returned by OpenAI."""
     conversation: NotRequired[ConversationParamTypedDict]
+    image: NotRequired[Any]
+    r"""Image metadata returned by OpenAI."""
+    input_transformations: NotRequired[Nullable[List[InputTransformationTypedDict]]]
+    r"""Reasoning items removed by OpenAI and the reason for each removal, in input order."""
     memory: NotRequired[MemoryParamTypedDict]
+    moderation: NotRequired[Any]
+    r"""Moderation results returned by OpenAI."""
+    prompt_cache_diagnostics: NotRequired[PromptCacheDiagnosticsTypedDict]
     telemetry: NotRequired[ResponseTelemetryTypedDict]
+    tool_usage: NotRequired[Any]
+    r"""Tool usage metadata returned by OpenAI."""
     top_k: NotRequired[int]
     r"""Only sample from the top K options for each subsequent token. Present only when set on the request."""
     variables: NotRequired[Dict[str, Any]]
@@ -225,11 +371,31 @@ class RetrieveResponseResponseBody(BaseModel):
 
     user: Nullable[str]
 
+    access_programs: Optional[Any] = None
+    r"""Access program metadata returned by OpenAI."""
+
+    billing: Optional[Any] = None
+    r"""Billing metadata returned by OpenAI."""
+
     conversation: Optional[ConversationParam] = None
+
+    image: Optional[Any] = None
+    r"""Image metadata returned by OpenAI."""
+
+    input_transformations: OptionalNullable[List[InputTransformation]] = UNSET
+    r"""Reasoning items removed by OpenAI and the reason for each removal, in input order."""
 
     memory: Optional[MemoryParam] = None
 
+    moderation: Optional[Any] = None
+    r"""Moderation results returned by OpenAI."""
+
+    prompt_cache_diagnostics: Optional[PromptCacheDiagnostics] = None
+
     telemetry: Optional[ResponseTelemetry] = None
+
+    tool_usage: Optional[Any] = None
+    r"""Tool usage metadata returned by OpenAI."""
 
     top_k: Optional[int] = None
     r"""Only sample from the top K options for each subsequent token. Present only when set on the request."""
@@ -242,7 +408,20 @@ class RetrieveResponseResponseBody(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["conversation", "memory", "telemetry", "top_k", "variables"]
+            [
+                "access_programs",
+                "billing",
+                "conversation",
+                "image",
+                "input_transformations",
+                "memory",
+                "moderation",
+                "prompt_cache_diagnostics",
+                "telemetry",
+                "tool_usage",
+                "top_k",
+                "variables",
+            ]
         )
         nullable_fields = set(
             [
@@ -250,6 +429,7 @@ class RetrieveResponseResponseBody(BaseModel):
                 "error",
                 "incomplete_details",
                 "input",
+                "input_transformations",
                 "instructions",
                 "max_output_tokens",
                 "max_tool_calls",

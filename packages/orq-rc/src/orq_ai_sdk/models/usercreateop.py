@@ -10,7 +10,7 @@ from typing_extensions import Annotated, TypedDict
 
 class UserCreateRequestTypedDict(TypedDict):
     team_id: str
-    r"""Destination team UUID for every created or added workspace user."""
+    r"""Destination team UUID. Find assigned ids in the `team_ids` array from List workspace users, or open the team under Settings > Organization > Teams & Members; the page URL carries the id."""
     create_users_request: CreateUsersRequestTypedDict
 
 
@@ -20,7 +20,7 @@ class UserCreateRequest(BaseModel):
         pydantic.Field(alias="id"),
         FieldMetadata(path=PathParamMetadata(style="simple", explode=False)),
     ]
-    r"""Destination team UUID for every created or added workspace user."""
+    r"""Destination team UUID. Find assigned ids in the `team_ids` array from List workspace users, or open the team under Settings > Organization > Teams & Members; the page URL carries the id."""
 
     create_users_request: Annotated[
         CreateUsersRequest,

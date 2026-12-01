@@ -1,0 +1,11 @@
+# ContentRedactedThinking
+
+Encrypted reasoning the provider returned.
+
+
+## Fields
+
+| Field                                                                                                                        | Type                                                                                                                         | Required                                                                                                                     | Description                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                                       | *str*                                                                                                                        | :heavy_check_mark:                                                                                                           | Encrypted reasoning payload.                                                                                                 |
+| `type`                                                                                                                       | [models.CreateAnthropicMessageContentAnthropicResponseType](../models/createanthropicmessagecontentanthropicresponsetype.md) | :heavy_check_mark:                                                                                                           | Block type.                                                                                                                  |

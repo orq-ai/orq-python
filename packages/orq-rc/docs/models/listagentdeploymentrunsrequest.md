@@ -1,0 +1,12 @@
+# ListAgentDeploymentRunsRequest
+
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `agent_key`                                                                        | *str*                                                                              | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `deployment_id`                                                                    | *str*                                                                              | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `limit`                                                                            | *Optional[int]*                                                                    | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `starting_after`                                                                   | *Optional[str]*                                                                    | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `status`                                                                           | [Optional[models.AgentDeploymentRunStatus]](../models/agentdeploymentrunstatus.md) | :heavy_minus_sign:                                                                 | N/A                                                                                |

@@ -111,7 +111,28 @@ class Annotations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=None,
-                extensions={"x-cli-group": "traces", "x-cli-name": "create"},
+                extensions={
+                    "x-cli-group": "traces",
+                    "x-cli-help-section": "Observability",
+                    "x-cli-name": "create",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Annotate a span",
+                            "lang": "curl",
+                            "source": 'curl --request POST \'https://my.orq.ai/v2/traces/01KT1FCSA8N3YD1K8YBPVTAV9E/spans/01KT1FCSA8N3YD1K8YBPVTAV9F/annotation\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "annotations": [\n      { "key": "rating", "value": "good" }\n    ]\n  }\'\n',
+                        },
+                        {
+                            "label": "Node.js - Annotate a span",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.annotations.create({\n  traceId: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  spanId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n  requestBody: {\n    annotations: [{ key: 'rating', value: 'good' }],\n  },\n});\n",
+                        },
+                        {
+                            "label": "Python - Annotate a span",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nclient.annotations.create(\n    trace_id="01KT1FCSA8N3YD1K8YBPVTAV9E",\n    span_id="01KT1FCSA8N3YD1K8YBPVTAV9F",\n    annotations=[{"key": "rating", "value": "good"}],\n)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -121,7 +142,7 @@ class Annotations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "*"):
             return
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -234,7 +255,28 @@ class Annotations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=None,
-                extensions={"x-cli-group": "traces", "x-cli-name": "create"},
+                extensions={
+                    "x-cli-group": "traces",
+                    "x-cli-help-section": "Observability",
+                    "x-cli-name": "create",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Annotate a span",
+                            "lang": "curl",
+                            "source": 'curl --request POST \'https://my.orq.ai/v2/traces/01KT1FCSA8N3YD1K8YBPVTAV9E/spans/01KT1FCSA8N3YD1K8YBPVTAV9F/annotation\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "annotations": [\n      { "key": "rating", "value": "good" }\n    ]\n  }\'\n',
+                        },
+                        {
+                            "label": "Node.js - Annotate a span",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.annotations.create({\n  traceId: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  spanId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n  requestBody: {\n    annotations: [{ key: 'rating', value: 'good' }],\n  },\n});\n",
+                        },
+                        {
+                            "label": "Python - Annotate a span",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nclient.annotations.create(\n    trace_id="01KT1FCSA8N3YD1K8YBPVTAV9E",\n    span_id="01KT1FCSA8N3YD1K8YBPVTAV9F",\n    annotations=[{"key": "rating", "value": "good"}],\n)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -244,7 +286,7 @@ class Annotations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "*"):
             return
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -357,7 +399,28 @@ class Annotations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=None,
-                extensions={"x-cli-group": "traces", "x-cli-name": "delete"},
+                extensions={
+                    "x-cli-group": "traces",
+                    "x-cli-help-section": "Observability",
+                    "x-cli-name": "delete",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Remove an annotation from a span",
+                            "lang": "curl",
+                            "source": "curl --request DELETE 'https://my.orq.ai/v2/traces/01KT1FCSA8N3YD1K8YBPVTAV9E/spans/01KT1FCSA8N3YD1K8YBPVTAV9F/annotation' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"keys\": [\"rating\"]\n  }'\n",
+                        },
+                        {
+                            "label": "Node.js - Remove an annotation from a span",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.annotations.delete({\n  traceId: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  spanId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n  requestBody: {\n    keys: ['rating'],\n  },\n});\n",
+                        },
+                        {
+                            "label": "Python - Remove an annotation from a span",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nclient.annotations.delete(\n    trace_id="01KT1FCSA8N3YD1K8YBPVTAV9E",\n    span_id="01KT1FCSA8N3YD1K8YBPVTAV9F",\n    keys=["rating"],\n)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -480,7 +543,28 @@ class Annotations(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=None,
-                extensions={"x-cli-group": "traces", "x-cli-name": "delete"},
+                extensions={
+                    "x-cli-group": "traces",
+                    "x-cli-help-section": "Observability",
+                    "x-cli-name": "delete",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Remove an annotation from a span",
+                            "lang": "curl",
+                            "source": "curl --request DELETE 'https://my.orq.ai/v2/traces/01KT1FCSA8N3YD1K8YBPVTAV9E/spans/01KT1FCSA8N3YD1K8YBPVTAV9F/annotation' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"keys\": [\"rating\"]\n  }'\n",
+                        },
+                        {
+                            "label": "Node.js - Remove an annotation from a span",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.annotations.delete({\n  traceId: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  spanId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n  requestBody: {\n    keys: ['rating'],\n  },\n});\n",
+                        },
+                        {
+                            "label": "Python - Remove an annotation from a span",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nclient.annotations.delete(\n    trace_id="01KT1FCSA8N3YD1K8YBPVTAV9E",\n    span_id="01KT1FCSA8N3YD1K8YBPVTAV9F",\n    keys=["rating"],\n)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),

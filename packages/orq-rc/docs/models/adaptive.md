@@ -1,0 +1,9 @@
+# Adaptive
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `effort`                                                                                                   | [Optional[models.CreateAnthropicMessageThinkingEffort]](../models/createanthropicmessagethinkingeffort.md) | :heavy_minus_sign:                                                                                         | Reasoning effort.                                                                                          |
+| `type`                                                                                                     | [models.CreateAnthropicMessageThinkingType](../models/createanthropicmessagethinkingtype.md)               | :heavy_check_mark:                                                                                         | Block type.                                                                                                |

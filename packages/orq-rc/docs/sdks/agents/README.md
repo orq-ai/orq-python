@@ -179,14 +179,16 @@ with Orq(
 | Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `agent_key`                                                         | *str*                                                               | :heavy_check_mark:                                                  | The unique key of the agent to delete                               |
+| `force`                                                             | [Optional[models.Force]](../../models/force.md)                     | :heavy_minus_sign:                                                  | Delete even when deployments are active or have runs in progress.   |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Errors
 
-| Error Type                     | Status Code                    | Content Type                   |
-| ------------------------------ | ------------------------------ | ------------------------------ |
-| models.DeleteAgentResponseBody | 404                            | application/json               |
-| models.APIDefaultError         | 4XX, 5XX                       | \*/\*                          |
+| Error Type                           | Status Code                          | Content Type                         |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| models.DeleteAgentResponseBody       | 404                                  | application/json                     |
+| models.DeleteAgentAgentsResponseBody | 409                                  | application/json                     |
+| models.APIDefaultError               | 4XX, 5XX                             | \*/\*                                |
 
 ## retrieve
 

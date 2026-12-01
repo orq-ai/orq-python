@@ -129,6 +129,8 @@ class ResponseOutputReasoningTypedDict(TypedDict):
     r"""The item status, such as `completed`, `in_progress` or `incomplete`."""
     summary: NotRequired[List[ResponseOutputReasoningSummaryTypedDict]]
     r"""A summary of the reasoning."""
+    thought_signature: NotRequired[str]
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
 
 
 class ResponseOutputReasoning(BaseModel):
@@ -160,6 +162,9 @@ class ResponseOutputReasoning(BaseModel):
     summary: Optional[List[ResponseOutputReasoningSummary]] = None
     r"""A summary of the reasoning."""
 
+    thought_signature: Optional[str] = None
+    r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
+
     @property
     def additional_properties(self):
         return self.__pydantic_extra__
@@ -174,7 +179,15 @@ class ResponseOutputReasoning(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["content", "encrypted_content", "id", "signature", "status", "summary"]
+            [
+                "content",
+                "encrypted_content",
+                "id",
+                "signature",
+                "status",
+                "summary",
+                "thought_signature",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

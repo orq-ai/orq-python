@@ -4,15 +4,31 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import httpx
 from orq_ai_sdk.models import OrqError
-from orq_ai_sdk.types import BaseModel
-from orq_ai_sdk.utils import FieldMetadata, PathParamMetadata
-from typing import Optional
-from typing_extensions import Annotated, TypedDict
+from orq_ai_sdk.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from orq_ai_sdk.types.basemodel import current_filtered_dump
+from orq_ai_sdk.utils import FieldMetadata, PathParamMetadata, QueryParamMetadata
+from pydantic import model_serializer
+from typing import List, Literal, Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+Force = Literal[
+    "true",
+    "false",
+]
+r"""Delete even when deployments are active or have runs in progress."""
 
 
 class DeleteAgentRequestTypedDict(TypedDict):
     agent_key: str
     r"""The unique key of the agent to delete"""
+    force: NotRequired[Force]
+    r"""Delete even when deployments are active or have runs in progress."""
 
 
 class DeleteAgentRequest(BaseModel):
@@ -20,6 +36,72 @@ class DeleteAgentRequest(BaseModel):
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
     r"""The unique key of the agent to delete"""
+
+    force: Annotated[
+        Optional[Force],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Delete even when deployments are active or have runs in progress."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["force"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+class DeleteAgentDeploymentsTypedDict(TypedDict):
+    id: str
+    display_name: str
+    status: str
+
+
+class DeleteAgentDeployments(BaseModel):
+    id: str
+
+    display_name: str
+
+    status: str
+
+
+class DeleteAgentAgentsResponseBodyData(BaseModel):
+    message: str
+    deployments: List[DeleteAgentDeployments]
+
+
+@dataclass(unsafe_hash=True)
+class DeleteAgentAgentsResponseBody(OrqError):
+    r"""Agent has active deployments or runs in progress."""
+
+    data: DeleteAgentAgentsResponseBodyData = field(hash=False)
+
+    def __init__(
+        self,
+        data: DeleteAgentAgentsResponseBodyData,
+        raw_response: httpx.Response,
+        body: Optional[str] = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
 
 
 class DeleteAgentResponseBodyData(BaseModel):

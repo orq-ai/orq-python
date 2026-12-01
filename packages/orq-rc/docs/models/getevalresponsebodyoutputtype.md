@@ -11,6 +11,6 @@ value: GetEvalResponseBodyOutputType = "boolean"
 ## Values
 
 - `"boolean"`
-- `"categorical"`
+- `"decision"`
 - `"number"`
 - `"string"`

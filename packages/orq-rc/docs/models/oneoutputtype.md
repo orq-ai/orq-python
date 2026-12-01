@@ -13,6 +13,6 @@ value: OneOutputType = "boolean"
 ## Values
 
 - `"boolean"`
-- `"categorical"`
+- `"decision"`
 - `"number"`
 - `"string"`

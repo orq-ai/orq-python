@@ -1,0 +1,10 @@
+# System2
+
+
+## Fields
+
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `cache_control`                                                                          | [Optional[models.SystemCacheControl]](../models/systemcachecontrol.md)                   | :heavy_minus_sign:                                                                       | Prompt-cache marker. Placed on the last block whose prefix should be cached.             |
+| `text`                                                                                   | *str*                                                                                    | :heavy_check_mark:                                                                       | System prompt text.                                                                      |
+| `type`                                                                                   | [models.CreateAnthropicMessageSystemType](../models/createanthropicmessagesystemtype.md) | :heavy_check_mark:                                                                       | Block type.                                                                              |

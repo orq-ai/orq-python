@@ -15,10 +15,12 @@ from typing import Any, Callable, Dict, Optional, TYPE_CHECKING, Union, cast
 import weakref
 
 if TYPE_CHECKING:
+    from orq_ai_sdk.agentdeployments import AgentDeployments
     from orq_ai_sdk.agents import Agents
     from orq_ai_sdk.alerts import Alerts
     from orq_ai_sdk.annotationqueues import AnnotationQueues
     from orq_ai_sdk.annotations import Annotations
+    from orq_ai_sdk.anthropic import Anthropic
     from orq_ai_sdk.apikeys import APIKeys
     from orq_ai_sdk.auditlogdestinations import AuditLogDestinations
     from orq_ai_sdk.batches import Batches
@@ -36,6 +38,7 @@ if TYPE_CHECKING:
     from orq_ai_sdk.hub import Hub
     from orq_ai_sdk.identities import Identities
     from orq_ai_sdk.knowledge_sdk import KnowledgeSDK
+    from orq_ai_sdk.live import Live
     from orq_ai_sdk.logs import Logs
     from orq_ai_sdk.managementkeys import ManagementKeys
     from orq_ai_sdk.mcpgateways import McpGateways
@@ -63,6 +66,7 @@ if TYPE_CHECKING:
     from orq_ai_sdk.traces import Traces
     from orq_ai_sdk.users import Users
     from orq_ai_sdk.views import Views
+    from orq_ai_sdk.virtualmodels import VirtualModels
     from orq_ai_sdk.webhooks import Webhooks
     from orq_ai_sdk.websearch import Websearch
     from orq_ai_sdk.workspaces import Workspaces
@@ -98,6 +102,7 @@ class Orq(BaseSDK):
     datasets: "Datasets"
     experiments: "Experiments"
     models: "Models"
+    agent_deployments: "AgentDeployments"
     alerts: "Alerts"
     annotation_queues: "AnnotationQueues"
     audit_log_destinations: "AuditLogDestinations"
@@ -120,13 +125,16 @@ class Orq(BaseSDK):
     skills: "Skills"
     smart_routers: "SmartRouters"
     users: "Users"
+    virtual_models: "VirtualModels"
     webhooks: "Webhooks"
     workspaces: "Workspaces"
     workspace_security: "WorkspaceSecurity"
     workspace_settings: "WorkspaceSettingsSDK"
     responses: "Responses"
     schedules: "Schedules"
+    anthropic: "Anthropic"
     batches: "Batches"
+    live: "Live"
     websearch: "Websearch"
     _sub_sdk_map = {
         "deployments": ("orq_ai_sdk.deployments", "Deployments"),
@@ -155,6 +163,7 @@ class Orq(BaseSDK):
         "datasets": ("orq_ai_sdk.datasets", "Datasets"),
         "experiments": ("orq_ai_sdk.experiments", "Experiments"),
         "models": ("orq_ai_sdk.models_", "Models"),
+        "agent_deployments": ("orq_ai_sdk.agentdeployments", "AgentDeployments"),
         "alerts": ("orq_ai_sdk.alerts", "Alerts"),
         "annotation_queues": ("orq_ai_sdk.annotationqueues", "AnnotationQueues"),
         "audit_log_destinations": (
@@ -180,6 +189,7 @@ class Orq(BaseSDK):
         "skills": ("orq_ai_sdk.skills", "Skills"),
         "smart_routers": ("orq_ai_sdk.smartrouters", "SmartRouters"),
         "users": ("orq_ai_sdk.users", "Users"),
+        "virtual_models": ("orq_ai_sdk.virtualmodels", "VirtualModels"),
         "webhooks": ("orq_ai_sdk.webhooks", "Webhooks"),
         "workspaces": ("orq_ai_sdk.workspaces", "Workspaces"),
         "workspace_security": ("orq_ai_sdk.workspacesecurity", "WorkspaceSecurity"),
@@ -189,7 +199,9 @@ class Orq(BaseSDK):
         ),
         "responses": ("orq_ai_sdk.responses", "Responses"),
         "schedules": ("orq_ai_sdk.schedules", "Schedules"),
+        "anthropic": ("orq_ai_sdk.anthropic", "Anthropic"),
         "batches": ("orq_ai_sdk.batches", "Batches"),
+        "live": ("orq_ai_sdk.live", "Live"),
         "websearch": ("orq_ai_sdk.websearch", "Websearch"),
     }
 

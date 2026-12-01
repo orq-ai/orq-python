@@ -95,6 +95,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -220,6 +221,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -392,6 +394,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -564,6 +567,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -689,6 +693,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "listTools",
                     "x-code-samples": [
                         {
@@ -819,6 +824,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "listTools",
                     "x-code-samples": [
                         {
@@ -937,6 +943,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "retrieve",
                     "x-code-samples": [
                         {
@@ -1050,6 +1057,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "retrieve",
                     "x-code-samples": [
                         {
@@ -1163,6 +1171,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1191,7 +1200,7 @@ class McpGateways(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.DeleteMcpGatewayResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1276,6 +1285,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1304,7 +1314,7 @@ class McpGateways(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.DeleteMcpGatewayResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1471,6 +1481,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1668,6 +1679,7 @@ class McpGateways(BaseSDK):
                 tags=["MCP Gateway"],
                 extensions={
                     "x-cli-group": "mcpGateways",
+                    "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {

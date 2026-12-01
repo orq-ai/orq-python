@@ -21,7 +21,7 @@ class ClassifyChoiceAnswerTypedDict(TypedDict):
     r"""The selected option. Present for choice answers."""
     type: ClassifyChoiceAnswerType
     confidence: NotRequired[float]
-    r"""How sure the model is of its answer. Emulated chat models use the largest value in probabilities. Native providers return their own confidence value, which can be below the largest probability. Present for choice, score and box answers, and native Gemini noul answers."""
+    r"""How sure the model is of its answer. The provider returns its own confidence value, which can be below the largest probability. Present for choice, score and box answers, and native Gemini noul answers."""
     probabilities: NotRequired[Dict[str, float]]
     r"""Probability distribution over the options or levels. Present for choice and score answers."""
 
@@ -33,7 +33,7 @@ class ClassifyChoiceAnswer(BaseModel):
     type: ClassifyChoiceAnswerType
 
     confidence: Optional[float] = None
-    r"""How sure the model is of its answer. Emulated chat models use the largest value in probabilities. Native providers return their own confidence value, which can be below the largest probability. Present for choice, score and box answers, and native Gemini noul answers."""
+    r"""How sure the model is of its answer. The provider returns its own confidence value, which can be below the largest probability. Present for choice, score and box answers, and native Gemini noul answers."""
 
     probabilities: Optional[Dict[str, float]] = None
     r"""Probability distribution over the options or levels. Present for choice and score answers."""

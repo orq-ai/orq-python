@@ -15,6 +15,7 @@
 * [get_conversation](#get_conversation) - Get trace conversation
 * [list_spans](#list_spans) - List trace spans
 * [get_span](#get_span) - Get trace span
+* [evaluate_span](#evaluate_span) - Evaluate a trace span
 
 ## aggregate
 
@@ -496,4 +497,48 @@ with Orq(
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
 | models.ErrorResponse   | 401, 404               | application/json       |
+| models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
+
+## evaluate_span
+
+Evaluate a recorded span. For a trace root span, select the final eligible assistant execution; for a supported execution span, evaluate that span directly. Set link_to_source to place the evaluation beside the resolved source span.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="TracesEvaluateSpan" method="post" path="/v3/traces/{trace_id}/spans/{span_id}/evaluate" -->
+```python
+from orq_ai_sdk import Orq
+import os
+
+
+with Orq(
+    api_key=os.getenv("ORQ_API_KEY"),
+) as orq:
+
+    res = orq.traces.evaluate_span(trace_id="<id>", span_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `trace_id`                                                          | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `span_id`                                                           | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `evaluator_id`                                                      | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `link_to_source`                                                    | *Optional[bool]*                                                    | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.EvaluateTraceResponse](../../models/evaluatetraceresponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models.ErrorResponse   | 401                    | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |

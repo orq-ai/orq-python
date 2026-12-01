@@ -1,0 +1,12 @@
+# ContentThinking
+
+Reasoning the model produced before its answer.
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `signature`                                                                                                  | *Optional[str]*                                                                                              | :heavy_minus_sign:                                                                                           | Signature to send back when continuing the conversation.                                                     |
+| `thinking`                                                                                                   | *str*                                                                                                        | :heavy_check_mark:                                                                                           | Reasoning text.                                                                                              |
+| `type`                                                                                                       | [models.CreateAnthropicMessageContentAnthropicType](../models/createanthropicmessagecontentanthropictype.md) | :heavy_check_mark:                                                                                           | Block type.                                                                                                  |

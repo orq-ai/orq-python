@@ -98,6 +98,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "all",
                     "x-code-samples": [
                         {
@@ -218,6 +219,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "all",
                     "x-code-samples": [
                         {
@@ -328,6 +330,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -438,6 +441,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -543,6 +547,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -648,6 +653,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -753,6 +759,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -863,6 +870,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -911,11 +919,10 @@ class Evals(BaseSDK):
         description: Optional[str] = None,
         prompt: Optional[str] = None,
         output_type: Optional[str] = None,
-        categories: OptionalNullable[Iterable[str]] = UNSET,
-        categorical_labels: OptionalNullable[
+        decision_questions: OptionalNullable[
             Union[
-                Iterable[models.UpdateEvalCategoricalLabels],
-                Iterable[models.UpdateEvalCategoricalLabelsTypedDict],
+                models.UpdateEvalDecisionQuestions,
+                models.UpdateEvalDecisionQuestionsTypedDict,
             ]
         ] = UNSET,
         dataset_id: OptionalNullable[str] = UNSET,
@@ -950,10 +957,9 @@ class Evals(BaseSDK):
         :param project_id: Unique identifier of the project that owns the evaluator, as returned by `GET /v2/projects`. Optional on update — the evaluator keeps its current project when omitted; supplying a different id moves it. Mutually exclusive with `path`.
         :param key:
         :param description:
-        :param prompt:
+        :param prompt: The judge prompt. Required unless `output_type` is `decision`, where each decision question carries its own instructions.
         :param output_type:
-        :param categories:
-        :param categorical_labels:
+        :param decision_questions: Questions a decision LLM evaluator asks in place of a prompt. Required when `output_type` is `decision`.
         :param dataset_id:
         :param repetitions:
         :param mode:
@@ -997,10 +1003,9 @@ class Evals(BaseSDK):
                 description=description,
                 prompt=prompt,
                 output_type=output_type,
-                categories=utils.unmarshal(categories, OptionalNullable[List[str]]),
-                categorical_labels=utils.get_pydantic_model(
-                    categorical_labels,
-                    OptionalNullable[List[models.UpdateEvalCategoricalLabels]],
+                decision_questions=utils.get_pydantic_model(
+                    decision_questions,
+                    OptionalNullable[models.UpdateEvalDecisionQuestions],
                 ),
                 dataset_id=dataset_id,
                 repetitions=repetitions,
@@ -1064,6 +1069,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1107,11 +1113,10 @@ class Evals(BaseSDK):
         description: Optional[str] = None,
         prompt: Optional[str] = None,
         output_type: Optional[str] = None,
-        categories: OptionalNullable[Iterable[str]] = UNSET,
-        categorical_labels: OptionalNullable[
+        decision_questions: OptionalNullable[
             Union[
-                Iterable[models.UpdateEvalCategoricalLabels],
-                Iterable[models.UpdateEvalCategoricalLabelsTypedDict],
+                models.UpdateEvalDecisionQuestions,
+                models.UpdateEvalDecisionQuestionsTypedDict,
             ]
         ] = UNSET,
         dataset_id: OptionalNullable[str] = UNSET,
@@ -1146,10 +1151,9 @@ class Evals(BaseSDK):
         :param project_id: Unique identifier of the project that owns the evaluator, as returned by `GET /v2/projects`. Optional on update — the evaluator keeps its current project when omitted; supplying a different id moves it. Mutually exclusive with `path`.
         :param key:
         :param description:
-        :param prompt:
+        :param prompt: The judge prompt. Required unless `output_type` is `decision`, where each decision question carries its own instructions.
         :param output_type:
-        :param categories:
-        :param categorical_labels:
+        :param decision_questions: Questions a decision LLM evaluator asks in place of a prompt. Required when `output_type` is `decision`.
         :param dataset_id:
         :param repetitions:
         :param mode:
@@ -1193,10 +1197,9 @@ class Evals(BaseSDK):
                 description=description,
                 prompt=prompt,
                 output_type=output_type,
-                categories=utils.unmarshal(categories, OptionalNullable[List[str]]),
-                categorical_labels=utils.get_pydantic_model(
-                    categorical_labels,
-                    OptionalNullable[List[models.UpdateEvalCategoricalLabels]],
+                decision_questions=utils.get_pydantic_model(
+                    decision_questions,
+                    OptionalNullable[models.UpdateEvalDecisionQuestions],
                 ),
                 dataset_id=dataset_id,
                 repetitions=repetitions,
@@ -1260,6 +1263,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1372,7 +1376,28 @@ class Evals(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Evals"],
-                extensions={"x-cli-group": "evals", "x-cli-name": "listVersions"},
+                extensions={
+                    "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "listVersions",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - List evaluator versions",
+                            "lang": "curl",
+                            "source": "curl 'https://my.orq.ai/v2/evaluators/01KT1FCSA8N3YD1K8YBPVTAV9E/versions?limit=20' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Node.js - List evaluator versions",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst versions = await orq.evals.listVersions({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  limit: 20,\n});\n\nconsole.log(versions.data);\n",
+                        },
+                        {
+                            "label": "Python - List evaluator versions",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nversions = client.evals.list_versions(\n    id="01KT1FCSA8N3YD1K8YBPVTAV9E",\n    limit=20,\n)\n\nprint(versions.data)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1476,7 +1501,28 @@ class Evals(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Evals"],
-                extensions={"x-cli-group": "evals", "x-cli-name": "listVersions"},
+                extensions={
+                    "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "listVersions",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - List evaluator versions",
+                            "lang": "curl",
+                            "source": "curl 'https://my.orq.ai/v2/evaluators/01KT1FCSA8N3YD1K8YBPVTAV9E/versions?limit=20' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Node.js - List evaluator versions",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst versions = await orq.evals.listVersions({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  limit: 20,\n});\n\nconsole.log(versions.data);\n",
+                        },
+                        {
+                            "label": "Python - List evaluator versions",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nversions = client.evals.list_versions(\n    id="01KT1FCSA8N3YD1K8YBPVTAV9E",\n    limit=20,\n)\n\nprint(versions.data)\n',
+                        },
+                    ],
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1576,8 +1622,26 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-hidden": True,
                     "x-cli-name": "getVersion",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Get an evaluator version",
+                            "lang": "curl",
+                            "source": "curl 'https://my.orq.ai/v2/evaluators/01KT1FCSA8N3YD1K8YBPVTAV9E/versions/01KT1FCSA8N3YD1K8YBPVTAV9F' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Node.js - Get an evaluator version",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst version = await orq.evals.getVersion({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  versionId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n});\n\nconsole.log(version);\n",
+                        },
+                        {
+                            "label": "Python - Get an evaluator version",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nversion = client.evals.get_version(\n    id="01KT1FCSA8N3YD1K8YBPVTAV9E",\n    version_id="01KT1FCSA8N3YD1K8YBPVTAV9F",\n)\n\nprint(version)\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1676,8 +1740,26 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-hidden": True,
                     "x-cli-name": "getVersion",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Get an evaluator version",
+                            "lang": "curl",
+                            "source": "curl 'https://my.orq.ai/v2/evaluators/01KT1FCSA8N3YD1K8YBPVTAV9E/versions/01KT1FCSA8N3YD1K8YBPVTAV9F' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Node.js - Get an evaluator version",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst version = await orq.evals.getVersion({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  versionId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n});\n\nconsole.log(version);\n",
+                        },
+                        {
+                            "label": "Python - Get an evaluator version",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nversion = client.evals.get_version(\n    id="01KT1FCSA8N3YD1K8YBPVTAV9E",\n    version_id="01KT1FCSA8N3YD1K8YBPVTAV9F",\n)\n\nprint(version)\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1834,6 +1916,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "invoke",
                     "x-code-samples": [
                         {
@@ -1849,7 +1932,7 @@ class Evals(BaseSDK):
                         {
                             "label": "Node.js - Run an evaluator",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst evaluation = await orq.evals.invoke({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  invokeEvaluatorRequest: {\n    timeout: { call_timeout: 45000 },\n    retry: { count: 2, on_codes: [429, 500, 502, 503, 504] },\n    context: {\n      input: {\n        user_query: 'What is the capital of France?',\n        expected_output: 'Paris',\n        retrievals: ['The capital of France is Paris.'],\n      },\n      output: { response: 'The capital of France is Paris.' },\n      variables: { tone: 'formal' },\n    },\n  },\n});\n\nconsole.log(evaluation.passed, evaluation.value);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst evaluation = await orq.evals.invoke({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  invokeEvaluatorRequest: {\n    timeout: { callTimeout: 45000 },\n    retry: { count: 2, onCodes: [429, 500, 502, 503, 504] },\n    context: {\n      input: {\n        userQuery: 'What is the capital of France?',\n        expectedOutput: 'Paris',\n        retrievals: ['The capital of France is Paris.'],\n      },\n      output: { response: 'The capital of France is Paris.' },\n      variables: { tone: 'formal' },\n    },\n  },\n});\n\nconsole.log(evaluation.passed, evaluation.value);\n",
                         },
                         {
                             "label": "Core - Grade a conversation instead of a single turn",
@@ -2013,6 +2096,7 @@ class Evals(BaseSDK):
                 tags=["Evals"],
                 extensions={
                     "x-cli-group": "evals",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "invoke",
                     "x-code-samples": [
                         {
@@ -2028,7 +2112,7 @@ class Evals(BaseSDK):
                         {
                             "label": "Node.js - Run an evaluator",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst evaluation = await orq.evals.invoke({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  invokeEvaluatorRequest: {\n    timeout: { call_timeout: 45000 },\n    retry: { count: 2, on_codes: [429, 500, 502, 503, 504] },\n    context: {\n      input: {\n        user_query: 'What is the capital of France?',\n        expected_output: 'Paris',\n        retrievals: ['The capital of France is Paris.'],\n      },\n      output: { response: 'The capital of France is Paris.' },\n      variables: { tone: 'formal' },\n    },\n  },\n});\n\nconsole.log(evaluation.passed, evaluation.value);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst evaluation = await orq.evals.invoke({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  invokeEvaluatorRequest: {\n    timeout: { callTimeout: 45000 },\n    retry: { count: 2, onCodes: [429, 500, 502, 503, 504] },\n    context: {\n      input: {\n        userQuery: 'What is the capital of France?',\n        expectedOutput: 'Paris',\n        retrievals: ['The capital of France is Paris.'],\n      },\n      output: { response: 'The capital of France is Paris.' },\n      variables: { tone: 'formal' },\n    },\n  },\n});\n\nconsole.log(evaluation.passed, evaluation.value);\n",
                         },
                         {
                             "label": "Core - Grade a conversation instead of a single turn",

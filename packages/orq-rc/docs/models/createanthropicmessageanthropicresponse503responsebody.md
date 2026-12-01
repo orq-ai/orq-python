@@ -1,0 +1,11 @@
+# CreateAnthropicMessageAnthropicResponse503ResponseBody
+
+The upstream provider is overloaded.
+
+
+## Fields
+
+| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `error`                                                                                                              | [models.PublicAnthropicErrorBody](../models/publicanthropicerrorbody.md)                                             | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `type`                                                                                                               | [models.CreateAnthropicMessageAnthropicResponse503Type](../models/createanthropicmessageanthropicresponse503type.md) | :heavy_check_mark:                                                                                                   | Envelope type.                                                                                                       |

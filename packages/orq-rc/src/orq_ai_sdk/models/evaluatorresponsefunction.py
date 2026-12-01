@@ -23,7 +23,7 @@ EvaluatorResponseFunctionType = Literal["function_eval",]
 
 EvaluatorResponseFunctionOutputType = Literal[
     "boolean",
-    "categorical",
+    "decision",
     "number",
     "string",
 ]

@@ -13,6 +13,6 @@ value: EvaluatorResponseJSONSchemaOutputType = "boolean"
 ## Values
 
 - `"boolean"`
-- `"categorical"`
+- `"decision"`
 - `"number"`
 - `"string"`

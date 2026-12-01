@@ -82,7 +82,7 @@ class CreateImageRetryTypedDict(TypedDict):
     r"""Retry configuration for the request"""
 
     count: NotRequired[float]
-    r"""Number of retry attempts (1-5)"""
+    r"""Number of retries per model after the initial attempt (0-5). Defaults to 0 when a retry object is sent; omit retry to use the gateway default of two."""
     on_codes: NotRequired[List[float]]
     r"""HTTP status codes that trigger retry logic"""
 
@@ -90,8 +90,8 @@ class CreateImageRetryTypedDict(TypedDict):
 class CreateImageRetry(BaseModel):
     r"""Retry configuration for the request"""
 
-    count: Optional[float] = 3.0
-    r"""Number of retry attempts (1-5)"""
+    count: Optional[float] = 0.0
+    r"""Number of retries per model after the initial attempt (0-5). Defaults to 0 when a retry object is sent; omit retry to use the gateway default of two."""
 
     on_codes: Optional[List[float]] = None
     r"""HTTP status codes that trigger retry logic"""
@@ -241,7 +241,7 @@ class CreateImageRouterImagesGenerationsRetryTypedDict(TypedDict):
     r"""Retry configuration for the request"""
 
     count: NotRequired[float]
-    r"""Number of retry attempts (1-5)"""
+    r"""Number of retries per model after the initial attempt (0-5). Defaults to 0 when a retry object is sent; omit retry to use the gateway default of two."""
     on_codes: NotRequired[List[float]]
     r"""HTTP status codes that trigger retry logic"""
 
@@ -249,8 +249,8 @@ class CreateImageRouterImagesGenerationsRetryTypedDict(TypedDict):
 class CreateImageRouterImagesGenerationsRetry(BaseModel):
     r"""Retry configuration for the request"""
 
-    count: Optional[float] = 3.0
-    r"""Number of retry attempts (1-5)"""
+    count: Optional[float] = 0.0
+    r"""Number of retries per model after the initial attempt (0-5). Defaults to 0 when a retry object is sent; omit retry to use the gateway default of two."""
 
     on_codes: Optional[List[float]] = None
     r"""HTTP status codes that trigger retry logic"""
@@ -506,7 +506,7 @@ class CreateImageRequestBodyTypedDict(TypedDict):
     prompt: str
     r"""A text description of the desired image(s)."""
     model: str
-    r"""The model to use for image generation. One of `openai/dall-e-2`, `openai/dall-e-3`, or `openai/gpt-image-1`."""
+    r"""The model to use for image generation. See [Supported Models](https://docs.orq.ai/ai-gateway/supported-models) for the available image models."""
     background: NotRequired[Nullable[Background]]
     r"""Allows to set transparency for the background of the generated image(s). This parameter is only supported for `openai/gpt-image-1`."""
     moderation: NotRequired[Nullable[Moderation]]
@@ -553,7 +553,7 @@ class CreateImageRequestBody(BaseModel):
     r"""A text description of the desired image(s)."""
 
     model: str
-    r"""The model to use for image generation. One of `openai/dall-e-2`, `openai/dall-e-3`, or `openai/gpt-image-1`."""
+    r"""The model to use for image generation. See [Supported Models](https://docs.orq.ai/ai-gateway/supported-models) for the available image models."""
 
     background: OptionalNullable[Background] = UNSET
     r"""Allows to set transparency for the background of the generated image(s). This parameter is only supported for `openai/gpt-image-1`."""

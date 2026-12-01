@@ -22,7 +22,7 @@ EvaluatorResponseTypescriptType = Literal["typescript_eval",]
 
 EvaluatorResponseTypescriptOutputType = Literal[
     "boolean",
-    "categorical",
+    "decision",
     "number",
     "string",
 ]

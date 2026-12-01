@@ -30,6 +30,7 @@ class ListIdentitiesRequestTypedDict(TypedDict):
     r"""Case-insensitive search text matched against identity profile fields."""
     filter_by_tags: NotRequired[List[str]]
     r"""Return only identities that have all of these tags."""
+    filter_by_source: NotRequired[int]
     include_metrics: NotRequired[bool]
     r"""Include aggregate usage metrics on each returned identity."""
     sort_by: NotRequired[IdentitySortField]
@@ -76,6 +77,12 @@ class ListIdentitiesRequest(BaseModel):
     ] = None
     r"""Return only identities that have all of these tags."""
 
+    filter_by_source: Annotated[
+        Optional[int],
+        pydantic.Field(alias="filter_by.source"),
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+
     include_metrics: Annotated[
         Optional[bool],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
@@ -109,6 +116,7 @@ class ListIdentitiesRequest(BaseModel):
                 "ending_before",
                 "search",
                 "filter_by.tags",
+                "filter_by.source",
                 "include_metrics",
                 "sort_by",
                 "include_budget",

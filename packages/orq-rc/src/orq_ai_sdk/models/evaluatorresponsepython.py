@@ -22,7 +22,7 @@ EvaluatorResponsePythonType = Literal["python_eval",]
 
 EvaluatorResponsePythonOutputType = Literal[
     "boolean",
-    "categorical",
+    "decision",
     "number",
     "string",
 ]

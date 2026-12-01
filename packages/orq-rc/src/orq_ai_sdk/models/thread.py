@@ -43,6 +43,14 @@ class ThreadTypedDict(TypedDict):
     repo: NotRequired[str]
     r"""Canonical git repository for a coding-agent thread, such as github.com/org/repo."""
     kind: NotRequired[ThreadKind]
+    owner_id: NotRequired[str]
+    r"""Account ID of the member who owns a private coding-agent thread. Unset when the thread is visible to the workspace."""
+    model: NotRequired[str]
+    r"""Model used by most of the thread's traces."""
+    provider: NotRequired[str]
+    r"""Provider of the model used by most of the thread's traces."""
+    title_source: NotRequired[str]
+    r"""What set the title: user (renamed in orq), agent (the coding assistant's own name for the session), explicit (sent with the traces) or first_prompt."""
 
 
 class Thread(BaseModel):
@@ -85,6 +93,18 @@ class Thread(BaseModel):
 
     kind: Optional[ThreadKind] = None
 
+    owner_id: Optional[str] = None
+    r"""Account ID of the member who owns a private coding-agent thread. Unset when the thread is visible to the workspace."""
+
+    model: Optional[str] = None
+    r"""Model used by most of the thread's traces."""
+
+    provider: Optional[str] = None
+    r"""Provider of the model used by most of the thread's traces."""
+
+    title_source: Optional[str] = None
+    r"""What set the title: user (renamed in orq), agent (the coding assistant's own name for the session), explicit (sent with the traces) or first_prompt."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -99,6 +119,10 @@ class Thread(BaseModel):
                 "client",
                 "repo",
                 "kind",
+                "owner_id",
+                "model",
+                "provider",
+                "title_source",
             ]
         )
         exclude_none = current_exclude_none()

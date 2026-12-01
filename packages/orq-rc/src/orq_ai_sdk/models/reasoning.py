@@ -48,6 +48,7 @@ class ReasoningTypedDict(TypedDict):
     context: NotRequired[ReasoningContext]
     effort: NotRequired[ReasoningEffort1]
     r"""Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
+    mode: NotRequired[str]
     summary: NotRequired[Nullable[ReasoningSummary]]
     r"""The format of the reasoning summary returned by the model."""
 
@@ -58,6 +59,8 @@ class Reasoning(BaseModel):
     effort: Optional[ReasoningEffort1] = None
     r"""Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
+    mode: Optional[str] = None
+
     summary: OptionalNullable[ReasoningSummary] = UNSET
     r"""The format of the reasoning summary returned by the model."""
 
@@ -66,7 +69,7 @@ class Reasoning(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["context", "effort", "summary"])
+        optional_fields = set(["context", "effort", "mode", "summary"])
         nullable_fields = set(["summary"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

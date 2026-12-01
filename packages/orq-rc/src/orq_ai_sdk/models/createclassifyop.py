@@ -106,14 +106,14 @@ class ScoreQuestion(BaseModel):
     type: CreateClassifyQuestionsRouterClassifyType
 
 
-QuestionsCriteriaTypedDict = TypeAliasType(
-    "QuestionsCriteriaTypedDict", Union[str, Dict[str, Any], List[Any]]
+CreateClassifyQuestionsCriteriaTypedDict = TypeAliasType(
+    "CreateClassifyQuestionsCriteriaTypedDict", Union[str, Dict[str, Any], List[Any]]
 )
 r"""The option description, or null."""
 
 
-QuestionsCriteria = TypeAliasType(
-    "QuestionsCriteria", Union[str, Dict[str, Any], List[Any]]
+CreateClassifyQuestionsCriteria = TypeAliasType(
+    "CreateClassifyQuestionsCriteria", Union[str, Dict[str, Any], List[Any]]
 )
 r"""The option description, or null."""
 
@@ -136,7 +136,7 @@ CreateClassifyQuestionsType = Literal["choice",]
 class ChoiceQuestionTypedDict(TypedDict):
     r"""Picks one of the given options and returns the probability of each."""
 
-    criteria: Dict[str, Nullable[QuestionsCriteriaTypedDict]]
+    criteria: Dict[str, Nullable[CreateClassifyQuestionsCriteriaTypedDict]]
     r"""Options keyed by name, each mapped to a description or null. A description can be a string, an object or an array."""
     instructions: QuestionsInstructionsTypedDict
     r"""The evaluation prompt for this question. A string, an object or an array. Native OpenAI also accepts arrays of input_text, input_image and input_json parts. Question parts cannot contain prompt cache breakpoints."""
@@ -146,7 +146,7 @@ class ChoiceQuestionTypedDict(TypedDict):
 class ChoiceQuestion(BaseModel):
     r"""Picks one of the given options and returns the probability of each."""
 
-    criteria: Dict[str, Nullable[QuestionsCriteria]]
+    criteria: Dict[str, Nullable[CreateClassifyQuestionsCriteria]]
     r"""Options keyed by name, each mapped to a description or null. A description can be a string, an object or an array."""
 
     instructions: QuestionsInstructions
@@ -173,7 +173,7 @@ TrueT = TypeAliasType("TrueT", Union[str, Dict[str, Any], List[Any]])
 r"""What true means. A string, an object or an array."""
 
 
-class CriteriaTypedDict(TypedDict):
+class QuestionsCriteriaTypedDict(TypedDict):
     r"""Optional descriptions of what true and false mean."""
 
     false: NotRequired[FalseTTypedDict]
@@ -182,7 +182,7 @@ class CriteriaTypedDict(TypedDict):
     r"""What true means. A string, an object or an array."""
 
 
-class Criteria(BaseModel):
+class QuestionsCriteria(BaseModel):
     r"""Optional descriptions of what true and false mean."""
 
     false: Optional[FalseT] = None
@@ -234,7 +234,7 @@ class NoulQuestionTypedDict(TypedDict):
     instructions: InstructionsTypedDict
     r"""The evaluation prompt for this question. A string, an object or an array. Native OpenAI also accepts arrays of input_text, input_image and input_json parts. Question parts cannot contain prompt cache breakpoints."""
     type: QuestionsType
-    criteria: NotRequired[CriteriaTypedDict]
+    criteria: NotRequired[QuestionsCriteriaTypedDict]
     r"""Optional descriptions of what true and false mean."""
 
 
@@ -246,7 +246,7 @@ class NoulQuestion(BaseModel):
 
     type: QuestionsType
 
-    criteria: Optional[Criteria] = None
+    criteria: Optional[QuestionsCriteria] = None
     r"""Optional descriptions of what true and false mean."""
 
     @model_serializer(mode="wrap")
@@ -305,7 +305,7 @@ r"""The content to evaluate. A string, an object or an array. For TypeSafe model
 
 class CreateClassifyRequestBodyTypedDict(TypedDict):
     model: str
-    r"""ID of a model that supports native or emulated classify, including openai/gpt-6-luna."""
+    r"""ID of a model that supports native Decisions, such as openai/gpt-6-luna."""
     questions: Dict[str, QuestionsTypedDict]
     r"""Typed questions keyed by an identifier of your choice. Each answer is returned under the same key. Native OpenAI accepts 1 to 400 questions."""
     state: StateTypedDict
@@ -316,7 +316,7 @@ class CreateClassifyRequestBodyTypedDict(TypedDict):
     fallback_on_codes: NotRequired[Nullable[List[int]]]
     r"""HTTP status codes that trigger fallback. Defaults to [408,429,500,502,503,504,529]. Each code must be unique and between 400 and 599."""
     fallbacks: NotRequired[Nullable[List[FallbackConfigTypedDict]]]
-    r"""Up to 10 fallback models in order. The gateway retries a model for matching error codes before trying the next model. Every model must support classification and satisfy access checks. Requests with images in state require native OpenAI image-capable fallbacks; requests with assets or box questions require TypeSafe fallbacks."""
+    r"""Up to 10 fallback models in order. The gateway retries a model for matching error codes before trying the next model. Every model must support native Decisions and satisfy access checks. Requests with images in state require native OpenAI image-capable fallbacks; requests with assets or box questions require TypeSafe fallbacks."""
     identity: NotRequired[ResponseIdentityTypedDict]
     metadata: NotRequired[Dict[str, str]]
     r"""Key-value metadata attached to the trace."""
@@ -331,7 +331,7 @@ class CreateClassifyRequestBodyTypedDict(TypedDict):
 
 class CreateClassifyRequestBody(BaseModel):
     model: str
-    r"""ID of a model that supports native or emulated classify, including openai/gpt-6-luna."""
+    r"""ID of a model that supports native Decisions, such as openai/gpt-6-luna."""
 
     questions: Dict[str, Questions]
     r"""Typed questions keyed by an identifier of your choice. Each answer is returned under the same key. Native OpenAI accepts 1 to 400 questions."""
@@ -348,7 +348,7 @@ class CreateClassifyRequestBody(BaseModel):
     r"""HTTP status codes that trigger fallback. Defaults to [408,429,500,502,503,504,529]. Each code must be unique and between 400 and 599."""
 
     fallbacks: OptionalNullable[List[FallbackConfig]] = UNSET
-    r"""Up to 10 fallback models in order. The gateway retries a model for matching error codes before trying the next model. Every model must support classification and satisfy access checks. Requests with images in state require native OpenAI image-capable fallbacks; requests with assets or box questions require TypeSafe fallbacks."""
+    r"""Up to 10 fallback models in order. The gateway retries a model for matching error codes before trying the next model. Every model must support native Decisions and satisfy access checks. Requests with images in state require native OpenAI image-capable fallbacks; requests with assets or box questions require TypeSafe fallbacks."""
 
     identity: Optional[ResponseIdentity] = None
 

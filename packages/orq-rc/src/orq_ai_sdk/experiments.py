@@ -103,6 +103,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -228,6 +229,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
@@ -358,6 +360,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -488,6 +491,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
@@ -601,6 +605,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -714,6 +719,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
@@ -827,6 +833,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -940,6 +947,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
@@ -1075,6 +1083,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1090,7 +1099,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Rename an experiment",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.update({\n  experimentId: '<experiment_id>',\n  displayName: 'Support replies v3',\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.update({\n  experimentId: '<experiment_id>',\n  updateExperimentRequest: {\n    displayName: 'Support replies v3',\n  },\n});\n",
                         },
                     ],
                 },
@@ -1210,6 +1219,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
@@ -1225,7 +1235,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Rename an experiment",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.update({\n  experimentId: '<experiment_id>',\n  displayName: 'Support replies v3',\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.update({\n  experimentId: '<experiment_id>',\n  updateExperimentRequest: {\n    displayName: 'Support replies v3',\n  },\n});\n",
                         },
                     ],
                 },
@@ -1337,6 +1347,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "listRuns",
                     "x-code-samples": [
                         {
@@ -1464,6 +1475,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "listRuns",
                     "x-code-samples": [
                         {
@@ -1596,6 +1608,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "createRun",
                     "x-code-samples": [
                         {
@@ -1611,7 +1624,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Create a run",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.createRun({\n  experimentId: '<experiment_id>',\n  key: 'Run 2',\n  settings: { concurrency: 5 },\n});\n\nconsole.log(run.runId, run.rowCount);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.createRun({\n  experimentId: '<experiment_id>',\n  createRunRequest: {\n    key: 'Run 2',\n    settings: { concurrency: 5 },\n  },\n});\n\nconsole.log(run.runId, run.rowCount);\n",
                         },
                     ],
                 },
@@ -1728,6 +1741,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "createRun",
                     "x-code-samples": [
                         {
@@ -1743,7 +1757,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Create a run",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.createRun({\n  experimentId: '<experiment_id>',\n  key: 'Run 2',\n  settings: { concurrency: 5 },\n});\n\nconsole.log(run.runId, run.rowCount);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.createRun({\n  experimentId: '<experiment_id>',\n  createRunRequest: {\n    key: 'Run 2',\n    settings: { concurrency: 5 },\n  },\n});\n\nconsole.log(run.runId, run.rowCount);\n",
                         },
                     ],
                 },
@@ -1844,6 +1858,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "getRun",
                     "x-code-samples": [
                         {
@@ -1960,6 +1975,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "getRun",
                     "x-code-samples": [
                         {
@@ -2074,7 +2090,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "deleteRun"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "deleteRun",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -2170,7 +2190,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "deleteRun"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "deleteRun",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -2286,7 +2310,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "updateRun"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "updateRun",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -2402,7 +2430,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "updateRun"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "updateRun",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -2500,6 +2532,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "listAnnotations",
                 },
             ),
@@ -2601,6 +2634,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "listAnnotations",
                 },
             ),
@@ -2725,6 +2759,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "createAnnotation",
                 },
             ),
@@ -2847,6 +2882,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "createAnnotation",
                 },
             ),
@@ -2949,6 +2985,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "deleteAnnotation",
                 },
             ),
@@ -3051,6 +3088,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "deleteAnnotation",
                 },
             ),
@@ -3165,6 +3203,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "updateAnnotation",
                 },
             ),
@@ -3279,6 +3318,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "updateAnnotation",
                 },
             ),
@@ -3400,6 +3440,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "patchAnnotationCell",
                     "x-code-samples": [
                         {
@@ -3528,6 +3569,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "patchAnnotationCell",
                     "x-code-samples": [
                         {
@@ -3647,6 +3689,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "cancelRun",
                     "x-code-samples": [
                         {
@@ -3662,7 +3705,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Cancel a run",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.cancelRun({ experimentId: '<experiment_id>', runId: '<run_id>' });\n\nconsole.log(run.status);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.cancelRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  cancelExperimentRunRequest: {},\n});\n\nconsole.log(run.status);\n",
                         },
                     ],
                 },
@@ -3776,6 +3819,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "cancelRun",
                     "x-code-samples": [
                         {
@@ -3791,7 +3835,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Cancel a run",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.cancelRun({ experimentId: '<experiment_id>', runId: '<run_id>' });\n\nconsole.log(run.status);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.cancelRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  cancelExperimentRunRequest: {},\n});\n\nconsole.log(run.status);\n",
                         },
                     ],
                 },
@@ -3906,6 +3950,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "updateRunColumnLayout",
                     "x-code-samples": [
                         {
@@ -3921,7 +3966,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Reorder and resize columns",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.updateRunColumnLayout({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  columns: [{ columnId: '<column_id>', position: 3, width: 320 }],\n});\n\nconsole.log(run.columns.map((column) => column.displayName));\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.updateRunColumnLayout({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  updateRunColumnLayoutRequest: {\n    columns: [{ columnId: '<column_id>', position: 3, width: 320 }],\n  },\n});\n\nconsole.log(run.columns.map((column) => column.displayName));\n",
                         },
                     ],
                 },
@@ -4036,6 +4081,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "updateRunColumnLayout",
                     "x-code-samples": [
                         {
@@ -4051,7 +4097,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Reorder and resize columns",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.updateRunColumnLayout({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  columns: [{ columnId: '<column_id>', position: 3, width: 320 }],\n});\n\nconsole.log(run.columns.map((column) => column.displayName));\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.updateRunColumnLayout({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  updateRunColumnLayoutRequest: {\n    columns: [{ columnId: '<column_id>', position: 3, width: 320 }],\n  },\n});\n\nconsole.log(run.columns.map((column) => column.displayName));\n",
                         },
                     ],
                 },
@@ -4150,7 +4196,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "listEvals"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "listEvals",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -4246,7 +4296,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "listEvals"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "listEvals",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -4360,6 +4414,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "createEval",
                     "x-code-samples": [
                         {
@@ -4375,7 +4430,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Add an evaluator column",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.createEval({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  evaluatorId: '<evaluator_id>',\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.createEval({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  createEvalColumnRequest: {\n    evaluatorId: '<evaluator_id>',\n  },\n});\n",
                         },
                     ],
                 },
@@ -4492,6 +4547,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "createEval",
                     "x-code-samples": [
                         {
@@ -4507,7 +4563,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Add an evaluator column",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.createEval({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  evaluatorId: '<evaluator_id>',\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.createEval({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  createEvalColumnRequest: {\n    evaluatorId: '<evaluator_id>',\n  },\n});\n",
                         },
                     ],
                 },
@@ -4609,7 +4665,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "deleteEval"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "deleteEval",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -4708,7 +4768,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "deleteEval"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "deleteEval",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -4834,6 +4898,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "executeRun",
                     "x-code-samples": [
                         {
@@ -4849,7 +4914,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Execute a run",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.executeRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  scope: 'EXECUTE_SCOPE_FULL',\n  constraints: { llm: { concurrency: 5, timeout: '300s' } },\n});\n\nconsole.log(run.status);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.executeRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  executeRunRequest: {\n    scope: 'EXECUTE_SCOPE_FULL',\n    constraints: { llm: { concurrency: 5, timeout: '300s' } },\n  },\n});\n\nconsole.log(run.status);\n",
                         },
                     ],
                 },
@@ -4978,6 +5043,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "executeRun",
                     "x-code-samples": [
                         {
@@ -4993,7 +5059,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Execute a run",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.executeRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  scope: 'EXECUTE_SCOPE_FULL',\n  constraints: { llm: { concurrency: 5, timeout: '300s' } },\n});\n\nconsole.log(run.status);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst run = await client.experiments.executeRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  executeRunRequest: {\n    scope: 'EXECUTE_SCOPE_FULL',\n    constraints: { llm: { concurrency: 5, timeout: '300s' } },\n  },\n});\n\nconsole.log(run.status);\n",
                         },
                     ],
                 },
@@ -5098,6 +5164,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "getRunMetrics",
                     "x-code-samples": [
                         {
@@ -5218,6 +5285,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "getRunMetrics",
                     "x-code-samples": [
                         {
@@ -5365,6 +5433,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "queryRun",
                     "x-code-samples": [
                         {
@@ -5380,7 +5449,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Query run cells",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst page = await client.experiments.queryRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  columns: ['GPT-4o reply'],\n  limit: 50,\n});\n\nfor (const row of page.rows) {\n  for (const cell of row.cells) {\n    console.log(row.rowId, cell.status, cell.value);\n  }\n}\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst page = await client.experiments.queryRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  queryRunRequest: {\n    columns: ['GPT-4o reply'],\n    limit: 50,\n  },\n});\n\nfor (const row of page.rows) {\n  for (const cell of row.cells) {\n    console.log(row.rowId, cell.status, cell.value);\n  }\n}\n",
                         },
                     ],
                 },
@@ -5512,6 +5581,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "queryRun",
                     "x-code-samples": [
                         {
@@ -5527,7 +5597,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Query run cells",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst page = await client.experiments.queryRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  columns: ['GPT-4o reply'],\n  limit: 50,\n});\n\nfor (const row of page.rows) {\n  for (const cell of row.cells) {\n    console.log(row.rowId, cell.status, cell.value);\n  }\n}\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst page = await client.experiments.queryRun({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  queryRunRequest: {\n    columns: ['GPT-4o reply'],\n    limit: 50,\n  },\n});\n\nfor (const row of page.rows) {\n  for (const cell of row.cells) {\n    console.log(row.rowId, cell.status, cell.value);\n  }\n}\n",
                         },
                     ],
                 },
@@ -5641,6 +5711,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "deleteRows",
                     "x-code-samples": [
                         {
@@ -5656,7 +5727,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Delete rows",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.deleteRows({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  rowIds: ['<row_id>'],\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.deleteRows({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  deleteRowsRequest: {\n    rowIds: ['<row_id>'],\n  },\n});\n",
                         },
                     ],
                 },
@@ -5770,6 +5841,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "deleteRows",
                     "x-code-samples": [
                         {
@@ -5785,7 +5857,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Delete rows",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.deleteRows({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  rowIds: ['<row_id>'],\n});\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nawait client.experiments.deleteRows({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  deleteRowsRequest: {\n    rowIds: ['<row_id>'],\n  },\n});\n",
                         },
                     ],
                 },
@@ -5903,6 +5975,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "duplicateRow",
                     "x-code-samples": [
                         {
@@ -5913,12 +5986,12 @@ class Experiments(BaseSDK):
                         {
                             "label": "Python - Duplicate a row",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrow = client.experiments.duplicate_row(\n    experiment_id="<experiment_id>",\n    run_id="<run_id>",\n    row_id="<row_id>",\n)\n\nprint(row.row_id, len(row.cells))\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrow = client.experiments.duplicate_row(\n    experiment_id="<experiment_id>",\n    run_id="<run_id>",\n    row_id="<row_id>",\n    duplicate_row_request={},\n)\n\nprint(row.row_id, len(row.cells))\n',
                         },
                         {
                             "label": "Node.js - Duplicate a row",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst row = await client.experiments.duplicateRow({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  rowId: '<row_id>',\n});\n\nconsole.log(row.rowId, row.cells.length);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst row = await client.experiments.duplicateRow({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  rowId: '<row_id>',\n  duplicateRowRequest: {},\n});\n\nconsole.log(row.rowId, row.cells?.length);\n",
                         },
                     ],
                 },
@@ -6036,6 +6109,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "duplicateRow",
                     "x-code-samples": [
                         {
@@ -6046,12 +6120,12 @@ class Experiments(BaseSDK):
                         {
                             "label": "Python - Duplicate a row",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrow = client.experiments.duplicate_row(\n    experiment_id="<experiment_id>",\n    run_id="<run_id>",\n    row_id="<row_id>",\n)\n\nprint(row.row_id, len(row.cells))\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrow = client.experiments.duplicate_row(\n    experiment_id="<experiment_id>",\n    run_id="<run_id>",\n    row_id="<row_id>",\n    duplicate_row_request={},\n)\n\nprint(row.row_id, len(row.cells))\n',
                         },
                         {
                             "label": "Node.js - Duplicate a row",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst row = await client.experiments.duplicateRow({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  rowId: '<row_id>',\n});\n\nconsole.log(row.rowId, row.cells.length);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst row = await client.experiments.duplicateRow({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  rowId: '<row_id>',\n  duplicateRowRequest: {},\n});\n\nconsole.log(row.rowId, row.cells?.length);\n",
                         },
                     ],
                 },
@@ -6150,7 +6224,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "listTasks"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "listTasks",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -6246,7 +6324,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "listTasks"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "listTasks",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -6378,6 +6460,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "createTask",
                     "x-code-samples": [
                         {
@@ -6393,7 +6476,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Add a prompt task column",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst column = await client.experiments.createTask({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  displayName: 'GPT-4o reply',\n  prompt: {\n    messagesSource: 'MESSAGES_SOURCE_MESSAGES_COLUMN',\n    promptConfig: { model: 'openai/gpt-4o', messages: [] },\n  },\n});\n\nconsole.log(column.columnId);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst column = await client.experiments.createTask({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  createTaskColumnRequest: {\n    displayName: 'GPT-4o reply',\n    prompt: {\n      messagesSource: 'MESSAGES_SOURCE_MESSAGES_COLUMN',\n      promptConfig: { model: 'openai/gpt-4o', messages: [] },\n    },\n  },\n});\n\nconsole.log(column.columnId);\n",
                         },
                     ],
                 },
@@ -6528,6 +6611,7 @@ class Experiments(BaseSDK):
                 tags=["Experiments"],
                 extensions={
                     "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
                     "x-cli-name": "createTask",
                     "x-code-samples": [
                         {
@@ -6543,7 +6627,7 @@ class Experiments(BaseSDK):
                         {
                             "label": "Node.js - Add a prompt task column",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst column = await client.experiments.createTask({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  displayName: 'GPT-4o reply',\n  prompt: {\n    messagesSource: 'MESSAGES_SOURCE_MESSAGES_COLUMN',\n    promptConfig: { model: 'openai/gpt-4o', messages: [] },\n  },\n});\n\nconsole.log(column.columnId);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst column = await client.experiments.createTask({\n  experimentId: '<experiment_id>',\n  runId: '<run_id>',\n  createTaskColumnRequest: {\n    displayName: 'GPT-4o reply',\n    prompt: {\n      messagesSource: 'MESSAGES_SOURCE_MESSAGES_COLUMN',\n      promptConfig: { model: 'openai/gpt-4o', messages: [] },\n    },\n  },\n});\n\nconsole.log(column.columnId);\n",
                         },
                     ],
                 },
@@ -6645,7 +6729,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "deleteTask"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "deleteTask",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -6744,7 +6832,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "deleteTask"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "deleteTask",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -6869,7 +6961,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "updateTask"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "updateTask",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -6994,7 +7090,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "updateTask"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "updateTask",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -7097,7 +7197,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "exportRun"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "exportRun",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -7211,7 +7315,11 @@ class Experiments(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Experiments"],
-                extensions={"x-cli-group": "experiments", "x-cli-name": "exportRun"},
+                extensions={
+                    "x-cli-group": "experiments",
+                    "x-cli-help-section": "Optimization",
+                    "x-cli-name": "exportRun",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
