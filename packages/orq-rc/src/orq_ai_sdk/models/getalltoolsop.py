@@ -231,7 +231,7 @@ class DataCodeExecutionTool(BaseModel):
     code_tool: DataCodeTool
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBEYFEZHE0NA5XW197M"
+        "tool_01M8VGNWPVK6KD0EM0R79Q569N"
     )
 
     display_name: Optional[str] = None
@@ -344,6 +344,31 @@ DataHeadersTypedDict = TypeAliasType(
 DataHeaders = TypeAliasType("DataHeaders", Union[GetAllToolsHeaders2, str])
 
 
+GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type = Literal[
+    "workload_federation",
+]
+r"""Authenticate with a token from an outbound workload federation connection."""
+
+
+class DataAuthTypedDict(TypedDict):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type
+    r"""Authenticate with a token from an outbound workload federation connection."""
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
+class DataAuth(BaseModel):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type
+    r"""Authenticate with a token from an outbound workload federation connection."""
+
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
 class DataBlueprintTypedDict(TypedDict):
     r"""The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields."""
 
@@ -357,6 +382,8 @@ class DataBlueprintTypedDict(TypedDict):
     r"""The body to send with the request."""
     timeout: NotRequired[float]
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
+    auth: NotRequired[DataAuthTypedDict]
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
 
 
 class DataBlueprint(BaseModel):
@@ -377,12 +404,15 @@ class DataBlueprint(BaseModel):
     timeout: Optional[float] = None
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
 
+    auth: Optional[DataAuth] = None
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["headers", "body", "timeout"])
+        optional_fields = set(["headers", "body", "timeout", "auth"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -566,7 +596,7 @@ class DataHTTPTool(BaseModel):
     http: DataHTTP
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBDM64DJR97F925X1HE"
+        "tool_01M8VGNWPVHMQ8Y8TCFCFP25FW"
     )
 
     display_name: Optional[str] = None
@@ -774,7 +804,7 @@ class DataJSONSchemaTool(BaseModel):
     json_schema: DataJSONSchema
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBDVT2ZBMC4NKC9YS27"
+        "tool_01M8VGNWPT67C1YJWSSHHNGQR5"
     )
 
     display_name: Optional[str] = None
@@ -986,7 +1016,7 @@ class DataFunctionTool(BaseModel):
     function: DataFunction
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBC2XE9HNVY99E6CSWR"
+        "tool_01M8VGNWPTF43Q8RXR0V47K7DG"
     )
 
     display_name: Optional[str] = None

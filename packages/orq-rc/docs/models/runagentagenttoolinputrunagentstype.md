@@ -1,13 +1,17 @@
 # RunAgentAgentToolInputRunAgentsType
 
+The type of the argument.
+
 ## Example Usage
 
 ```python
 from orq_ai_sdk.models import RunAgentAgentToolInputRunAgentsType
-value: RunAgentAgentToolInputRunAgentsType = "code"
+value: RunAgentAgentToolInputRunAgentsType = "string"
 ```
 
 
 ## Values
 
-- `"code"`
+- `"string"`
+- `"number"`
+- `"boolean"`

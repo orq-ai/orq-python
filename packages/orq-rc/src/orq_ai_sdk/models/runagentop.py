@@ -2244,7 +2244,7 @@ class RunAgentAgentToolInputRunTools(BaseModel):
 
     schema_: Annotated[AgentToolInputRunSchema, pydantic.Field(alias="schema")]
 
-    id: Optional[str] = "01M8VBFK9Z33PH8ETMPB1ZEDZY"
+    id: Optional[str] = "01M8VGNWNFTP0TB3MT0CRX42TP"
 
     description: Optional[str] = None
 
@@ -2384,7 +2384,7 @@ class MCPToolRun(BaseModel):
         return m
 
 
-RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType = Literal[
+RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsTools19Type = Literal[
     "json_schema",
 ]
 
@@ -2477,7 +2477,7 @@ class AgentToolInputRunJSONSchema(BaseModel):
 class JSONSchemaToolRunTypedDict(TypedDict):
     r"""JSON Schema tool with inline definition for on-the-fly creation in run endpoint"""
 
-    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsTools19Type
     key: str
     r"""Unique key of the tool as it will be displayed in the UI"""
     description: str
@@ -2491,7 +2491,7 @@ class JSONSchemaToolRunTypedDict(TypedDict):
 class JSONSchemaToolRun(BaseModel):
     r"""JSON Schema tool with inline definition for on-the-fly creation in run endpoint"""
 
-    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsTools19Type
 
     key: str
     r"""Unique key of the tool as it will be displayed in the UI"""
@@ -2531,17 +2531,17 @@ class JSONSchemaToolRun(BaseModel):
         return m
 
 
-RunAgentAgentToolInputRunAgentsRequestRequestBodyType = Literal["function",]
+RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType = Literal["function",]
 
 
-RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType = Literal["object",]
+RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType = Literal["object",]
 r"""The type must be \"object\" """
 
 
 class RunAgentAgentToolInputRunParametersTypedDict(TypedDict):
     r"""The parameters the functions accepts, described as a JSON Schema object. See the `OpenAI` [guide](https://platform.openai.com/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format."""
 
-    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType
     r"""The type must be \"object\" """
     properties: Dict[str, Any]
     r"""The properties of the function parameters"""
@@ -2557,7 +2557,7 @@ class RunAgentAgentToolInputRunParameters(BaseModel):
     )
     __pydantic_extra__: Dict[str, Any] = pydantic.Field(init=False)
 
-    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType
     r"""The type must be \"object\" """
 
     properties: Dict[str, Any]
@@ -2626,7 +2626,7 @@ class AgentToolInputRunFunction(BaseModel):
 class FunctionToolRunTypedDict(TypedDict):
     r"""Function tool with inline definition for on-the-fly creation in run endpoint"""
 
-    type: RunAgentAgentToolInputRunAgentsRequestRequestBodyType
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType
     key: str
     r"""Unique key of the tool as it will be displayed in the UI"""
     function: AgentToolInputRunFunctionTypedDict
@@ -2639,7 +2639,7 @@ class FunctionToolRunTypedDict(TypedDict):
 class FunctionToolRun(BaseModel):
     r"""Function tool with inline definition for on-the-fly creation in run endpoint"""
 
-    type: RunAgentAgentToolInputRunAgentsRequestRequestBodyType
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType
 
     key: str
     r"""Unique key of the tool as it will be displayed in the UI"""
@@ -2680,17 +2680,17 @@ class FunctionToolRun(BaseModel):
         return m
 
 
-RunAgentAgentToolInputRunAgentsType = Literal["code",]
+RunAgentAgentToolInputRunAgentsRequestType = Literal["code",]
 
 
-RunAgentAgentToolInputRunAgentsRequestType = Literal["object",]
+RunAgentAgentToolInputRunAgentsRequestRequestBodyType = Literal["object",]
 r"""The type must be \"object\" """
 
 
 class AgentToolInputRunParametersTypedDict(TypedDict):
     r"""The parameters the functions accepts, described as a JSON Schema object. See the `OpenAI` [guide](https://platform.openai.com/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format."""
 
-    type: RunAgentAgentToolInputRunAgentsRequestType
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodyType
     r"""The type must be \"object\" """
     properties: Dict[str, Any]
     r"""The properties of the function parameters"""
@@ -2706,7 +2706,7 @@ class AgentToolInputRunParameters(BaseModel):
     )
     __pydantic_extra__: Dict[str, Any] = pydantic.Field(init=False)
 
-    type: RunAgentAgentToolInputRunAgentsRequestType
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodyType
     r"""The type must be \"object\" """
 
     properties: Dict[str, Any]
@@ -2771,7 +2771,7 @@ class CodeTool(BaseModel):
 class CodeToolRunTypedDict(TypedDict):
     r"""Code execution tool with inline definition for on-the-fly creation in run endpoint"""
 
-    type: RunAgentAgentToolInputRunAgentsType
+    type: RunAgentAgentToolInputRunAgentsRequestType
     key: str
     r"""Unique key of the tool as it will be displayed in the UI"""
     description: str
@@ -2787,7 +2787,7 @@ class CodeToolRunTypedDict(TypedDict):
 class CodeToolRun(BaseModel):
     r"""Code execution tool with inline definition for on-the-fly creation in run endpoint"""
 
-    type: RunAgentAgentToolInputRunAgentsType
+    type: RunAgentAgentToolInputRunAgentsRequestType
 
     key: str
     r"""Unique key of the tool as it will be displayed in the UI"""
@@ -2886,6 +2886,29 @@ RunAgentAgentToolInputRunHeaders = TypeAliasType(
 )
 
 
+RunAgentAgentToolInputRunType = Literal["workload_federation",]
+r"""Authenticate with a token from an outbound workload federation connection."""
+
+
+class AuthTypedDict(TypedDict):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: RunAgentAgentToolInputRunType
+    r"""Authenticate with a token from an outbound workload federation connection."""
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
+class Auth(BaseModel):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: RunAgentAgentToolInputRunType
+    r"""Authenticate with a token from an outbound workload federation connection."""
+
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
 class BlueprintTypedDict(TypedDict):
     r"""The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields."""
 
@@ -2899,6 +2922,8 @@ class BlueprintTypedDict(TypedDict):
     r"""The body to send with the request."""
     timeout: NotRequired[float]
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
+    auth: NotRequired[AuthTypedDict]
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
 
 
 class Blueprint(BaseModel):
@@ -2919,12 +2944,15 @@ class Blueprint(BaseModel):
     timeout: Optional[float] = None
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
 
+    auth: Optional[Auth] = None
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["headers", "body", "timeout"])
+        optional_fields = set(["headers", "body", "timeout", "auth"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -2943,7 +2971,7 @@ class Blueprint(BaseModel):
         return m
 
 
-RunAgentAgentToolInputRunType = Literal[
+RunAgentAgentToolInputRunAgentsType = Literal[
     "string",
     "number",
     "boolean",
@@ -2960,7 +2988,7 @@ r"""The default value of the argument."""
 
 
 class RunAgentAgentToolInputRunArgumentsTypedDict(TypedDict):
-    type: RunAgentAgentToolInputRunType
+    type: RunAgentAgentToolInputRunAgentsType
     r"""The type of the argument."""
     description: str
     r"""A description of the argument."""
@@ -2971,7 +2999,7 @@ class RunAgentAgentToolInputRunArgumentsTypedDict(TypedDict):
 
 
 class RunAgentAgentToolInputRunArguments(BaseModel):
-    type: RunAgentAgentToolInputRunType
+    type: RunAgentAgentToolInputRunAgentsType
     r"""The type of the argument."""
 
     description: str

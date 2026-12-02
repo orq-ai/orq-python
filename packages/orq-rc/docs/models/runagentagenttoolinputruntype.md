@@ -1,17 +1,15 @@
 # RunAgentAgentToolInputRunType
 
-The type of the argument.
+Authenticate with a token from an outbound workload federation connection.
 
 ## Example Usage
 
 ```python
 from orq_ai_sdk.models import RunAgentAgentToolInputRunType
-value: RunAgentAgentToolInputRunType = "string"
+value: RunAgentAgentToolInputRunType = "workload_federation"
 ```
 
 
 ## Values
 
-- `"string"`
-- `"number"`
-- `"boolean"`
+- `"workload_federation"`

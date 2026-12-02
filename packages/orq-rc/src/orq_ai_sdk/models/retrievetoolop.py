@@ -186,7 +186,7 @@ class RetrieveToolResponseBodyCodeExecutionTool(BaseModel):
     code_tool: RetrieveToolResponseBodyCodeTool
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBX7EZ05FERZCR05H5V"
+        "tool_01M8VGNWQBP8Z67659SVFK7KPJ"
     )
 
     display_name: Optional[str] = None
@@ -302,6 +302,31 @@ RetrieveToolResponseBodyHeaders = TypeAliasType(
 )
 
 
+RetrieveToolResponseBodyToolsResponse200ApplicationJSON3Type = Literal[
+    "workload_federation",
+]
+r"""Authenticate with a token from an outbound workload federation connection."""
+
+
+class RetrieveToolResponseBodyAuthTypedDict(TypedDict):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: RetrieveToolResponseBodyToolsResponse200ApplicationJSON3Type
+    r"""Authenticate with a token from an outbound workload federation connection."""
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
+class RetrieveToolResponseBodyAuth(BaseModel):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: RetrieveToolResponseBodyToolsResponse200ApplicationJSON3Type
+    r"""Authenticate with a token from an outbound workload federation connection."""
+
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
 class RetrieveToolResponseBodyBlueprintTypedDict(TypedDict):
     r"""The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields."""
 
@@ -315,6 +340,8 @@ class RetrieveToolResponseBodyBlueprintTypedDict(TypedDict):
     r"""The body to send with the request."""
     timeout: NotRequired[float]
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
+    auth: NotRequired[RetrieveToolResponseBodyAuthTypedDict]
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
 
 
 class RetrieveToolResponseBodyBlueprint(BaseModel):
@@ -335,12 +362,15 @@ class RetrieveToolResponseBodyBlueprint(BaseModel):
     timeout: Optional[float] = None
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
 
+    auth: Optional[RetrieveToolResponseBodyAuth] = None
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["headers", "body", "timeout"])
+        optional_fields = set(["headers", "body", "timeout", "auth"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -526,7 +556,7 @@ class RetrieveToolResponseBodyHTTPTool(BaseModel):
     http: RetrieveToolResponseBodyHTTP
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBWDBPJBJS8XX27S71W"
+        "tool_01M8VGNWQA64WBW8FXBHZ96BWT"
     )
 
     display_name: Optional[str] = None
@@ -734,7 +764,7 @@ class RetrieveToolResponseBodyJSONSchemaTool(BaseModel):
     json_schema: RetrieveToolResponseBodyJSONSchema
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBWKGKE3X189N7EW090"
+        "tool_01M8VGNWQA9QV6CYCA0970M6V1"
     )
 
     display_name: Optional[str] = None
@@ -946,7 +976,7 @@ class RetrieveToolResponseBodyFunctionTool(BaseModel):
     function: RetrieveToolResponseBodyFunction
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBWK2E56N3X3P9M0FJ9"
+        "tool_01M8VGNWQ9MTJBRQH1DE4XYHMM"
     )
 
     display_name: Optional[str] = None

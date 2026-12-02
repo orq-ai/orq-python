@@ -1,13 +1,17 @@
 # StreamRunAgentAgentToolInputRunAgentsRequestType
 
+The type of the argument.
+
 ## Example Usage
 
 ```python
 from orq_ai_sdk.models import StreamRunAgentAgentToolInputRunAgentsRequestType
-value: StreamRunAgentAgentToolInputRunAgentsRequestType = "code"
+value: StreamRunAgentAgentToolInputRunAgentsRequestType = "string"
 ```
 
 
 ## Values
 
-- `"code"`
+- `"string"`
+- `"number"`
+- `"boolean"`

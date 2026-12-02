@@ -251,6 +251,29 @@ RequestBodyHeadersTypedDict = TypeAliasType(
 RequestBodyHeaders = TypeAliasType("RequestBodyHeaders", Union[CreateToolHeaders2, str])
 
 
+CreateToolRequestBodyToolsRequest3HTTPType = Literal["workload_federation",]
+r"""Authenticate with a token from an outbound workload federation connection."""
+
+
+class RequestBodyAuthTypedDict(TypedDict):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: CreateToolRequestBodyToolsRequest3HTTPType
+    r"""Authenticate with a token from an outbound workload federation connection."""
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
+class RequestBodyAuth(BaseModel):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: CreateToolRequestBodyToolsRequest3HTTPType
+    r"""Authenticate with a token from an outbound workload federation connection."""
+
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
 class RequestBodyBlueprintTypedDict(TypedDict):
     r"""The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields."""
 
@@ -264,6 +287,8 @@ class RequestBodyBlueprintTypedDict(TypedDict):
     r"""The body to send with the request."""
     timeout: NotRequired[float]
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
+    auth: NotRequired[RequestBodyAuthTypedDict]
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
 
 
 class RequestBodyBlueprint(BaseModel):
@@ -284,12 +309,15 @@ class RequestBodyBlueprint(BaseModel):
     timeout: Optional[float] = None
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
 
+    auth: Optional[RequestBodyAuth] = None
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["headers", "body", "timeout"])
+        optional_fields = set(["headers", "body", "timeout", "auth"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -1013,7 +1041,7 @@ class ResponseBodyCodeExecutionTool(BaseModel):
     code_tool: ResponseBodyCodeTool
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBNB01K7THQAHGBTY30"
+        "tool_01M8VGNWQ3K9DXTBZ46XTR11W0"
     )
 
     display_name: Optional[str] = None
@@ -1128,6 +1156,31 @@ ResponseBodyHeaders = TypeAliasType(
 )
 
 
+CreateToolResponseBodyToolsResponse200ApplicationJSON3Type = Literal[
+    "workload_federation",
+]
+r"""Authenticate with a token from an outbound workload federation connection."""
+
+
+class ResponseBodyAuthTypedDict(TypedDict):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: CreateToolResponseBodyToolsResponse200ApplicationJSON3Type
+    r"""Authenticate with a token from an outbound workload federation connection."""
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
+class ResponseBodyAuth(BaseModel):
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
+    type: CreateToolResponseBodyToolsResponse200ApplicationJSON3Type
+    r"""Authenticate with a token from an outbound workload federation connection."""
+
+    outbound_connection_id: str
+    r"""The ID of the outbound federation connection that issues the bearer token."""
+
+
 class ResponseBodyBlueprintTypedDict(TypedDict):
     r"""The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields."""
 
@@ -1141,6 +1194,8 @@ class ResponseBodyBlueprintTypedDict(TypedDict):
     r"""The body to send with the request."""
     timeout: NotRequired[float]
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
+    auth: NotRequired[ResponseBodyAuthTypedDict]
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
 
 
 class ResponseBodyBlueprint(BaseModel):
@@ -1161,12 +1216,15 @@ class ResponseBodyBlueprint(BaseModel):
     timeout: Optional[float] = None
     r"""The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."""
 
+    auth: Optional[ResponseBodyAuth] = None
+    r"""How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["headers", "body", "timeout"])
+        optional_fields = set(["headers", "body", "timeout", "auth"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -1352,7 +1410,7 @@ class ResponseBodyHTTPTool(BaseModel):
     http: ResponseBodyHTTP
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBN5QMP9GCJZFJAMMBH"
+        "tool_01M8VGNWQ27B1VPVQ2KC2V7T7C"
     )
 
     display_name: Optional[str] = None
@@ -1560,7 +1618,7 @@ class ResponseBodyJSONSchemaTool(BaseModel):
     json_schema: ResponseBodyJSONSchema
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBMQFXVGFHBWEMWD28G"
+        "tool_01M8VGNWQ2ZT8JBAKM3N5W2YKR"
     )
 
     display_name: Optional[str] = None
@@ -1772,7 +1830,7 @@ class ResponseBodyFunctionTool(BaseModel):
     function: ResponseBodyFunction
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VBFKBMRNNTJN32ENFM7XP8"
+        "tool_01M8VGNWQ121YX4PKZA9W8JH0F"
     )
 
     display_name: Optional[str] = None
