@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: 85e129dc-bc42-49d7-a540-14c82344db7c
 management:
-  docChecksum: b8572059a9271fda1b1f42aab976c2d4
+  docChecksum: a4ab54c5adf2470ed3ec7e820f53cee0
   docVersion: "2.0"
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 4.20.0-rc.32
-  configChecksum: ac9815877712acff4bb30a95dea72d3f
+  releaseVersion: 4.20.0-rc.33
+  configChecksum: 63ecee355dbbd487a9834e054e337e73
   repoURL: https://github.com/orq-ai/orq-python.git
   repoSubDirectory: packages/orq-rc
   installationURL: https://github.com/orq-ai/orq-python.git#subdirectory=packages/orq-rc
   published: true
 persistentEdits:
-  generation_id: c3bb913e-80dd-45ee-87e4-801aacf54eeb
-  pristine_commit_hash: 6fe3ec2ecc3f206c5090b691d0851a367eb6bb17
-  pristine_tree_hash: 3b95daf047f68d7adf52e12c7622d86caaaf18fe
+  generation_id: b63c5d3d-c04c-48b9-9193-5ff29af08fe7
+  pristine_commit_hash: 293679b4b497a22e907464a044092851a8069db4
+  pristine_tree_hash: a7f5446edcb6375c654b9f91c2087425ce0ca042
 features:
   python:
     acceptHeaders: 3.0.0
@@ -23172,8 +23172,8 @@ trackedFiles:
     pristine_git_object: 5658741017ec3cb2a079571223fcacac202d2cf1
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:cef58600773e5139b6068df1dfb9228bc130e8a6
-    pristine_git_object: d44639bbb0bb21d5ff61381b7e2d15d6c12fb631
+    last_write_checksum: sha1:95c2929ecdb4b68add4a7d2565fa4a6dc4fb9dd3
+    pristine_git_object: c7a8b0699135dd158adfb04c7c2169588ec81aed
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:30f41b7d73fd74c428cb4ad396f9aa5c05bc3834
@@ -23200,8 +23200,8 @@ trackedFiles:
     pristine_git_object: 49cd4b6f26e476b46eeaa59590a4a7a90a831143
   src/orq_ai_sdk/_version.py:
     id: e5532addd656
-    last_write_checksum: sha1:7e744fd3047f4f4cffc64e5d1759e8ce067b88da
-    pristine_git_object: 7848c60b0ec61de2ccd041683da1d6ad14b9f4b4
+    last_write_checksum: sha1:4ea98e8a7e7d80ca0778f7459c69c40efac284af
+    pristine_git_object: 627a998b315bb4214702ac6535a4877b4d6c523a
   src/orq_ai_sdk/agentdeployments.py:
     id: 733d6fef4851
     last_write_checksum: sha1:7b346c56a8963666c8348448a98160841f5f4a49
@@ -24440,8 +24440,8 @@ trackedFiles:
     pristine_git_object: fef54dd136254fc8cbf02645dd41f94b8fc5d632
   src/orq_ai_sdk/models/createtoolop.py:
     id: c86dfe2f6afb
-    last_write_checksum: sha1:ff2555d4bc3db5fd84d5e4a63140493a7bbe8ce6
-    pristine_git_object: 31767c1318073f36421395d933a46572532026dd
+    last_write_checksum: sha1:c9f86e86b8465c7384df7257e732698798759f23
+    pristine_git_object: 2418aaf15c79a66998ed83739bb8b76684415916
   src/orq_ai_sdk/models/createtranscriptionop.py:
     id: 493418b3b79f
     last_write_checksum: sha1:b428328c7aa90dd49e995973f75b32ded9bce13d
@@ -25292,8 +25292,8 @@ trackedFiles:
     pristine_git_object: 26cc81178fc99b556ac564915213f561cf8daef8
   src/orq_ai_sdk/models/getalltoolsop.py:
     id: 3beb36083a1b
-    last_write_checksum: sha1:d1464426d0fc8b1f9a59e2edf043e42d3140da99
-    pristine_git_object: 208581c51571720005ea97f3edecea9697268712
+    last_write_checksum: sha1:9cd763c9493e96be42311065446e8b913ab6f0d6
+    pristine_git_object: 9d2e567384a24714089c4ec58a2b29f042a0e278
   src/orq_ai_sdk/models/getauditlogdestinationresponse.py:
     id: a2a81cfc023a
     last_write_checksum: sha1:a8194635c96bc270f4e1b82c40b85abe4c07f0aa
@@ -25788,8 +25788,8 @@ trackedFiles:
     pristine_git_object: 90c012b35324a5ab0b5c599459bb769f081522c9
   src/orq_ai_sdk/models/listdeploymentversionsop.py:
     id: 934404dbac9f
-    last_write_checksum: sha1:ad0b37153bd5f88fb1072585e4e11b1f2aa15db9
-    pristine_git_object: 905c3aac03d78c40ef04d22ea48c1605b1e3704d
+    last_write_checksum: sha1:25f315de147bcf10f0c837bd8caa4cefae425502
+    pristine_git_object: c9e4af84f41f1b8778a1cce499c6159e89e4adb4
   src/orq_ai_sdk/models/listdomainsresponse.py:
     id: 48876f937c29
     last_write_checksum: sha1:11063e92b89ecd1ab467644f9f3f2113cfaf7bcf
@@ -26988,8 +26988,8 @@ trackedFiles:
     pristine_git_object: a8da86b4fe9671b4d07dcdd3bc3ef7e3c2530b71
   src/orq_ai_sdk/models/reasoningpart.py:
     id: d26c94bac9d8
-    last_write_checksum: sha1:636e5a63c665b276cde2f731efa3e1f75db315c9
-    pristine_git_object: bc7bce1aa377d74746018cbc5c8397c2d33bd61e
+    last_write_checksum: sha1:6445a65965d6f3f492f445ad6735172db0f1a412
+    pristine_git_object: 714a6ccae3064b2c24a70d6c9080e3b45ed9cba2
   src/orq_ai_sdk/models/reasoningpartschema.py:
     id: f17894686338
     last_write_checksum: sha1:8868765590fad28a390b581ef46af3bd35959149
@@ -27476,8 +27476,8 @@ trackedFiles:
     pristine_git_object: 32291329afa8f3aee7cb6be7a98e1e70aafe7b15
   src/orq_ai_sdk/models/retrievetoolop.py:
     id: d297b1989cab
-    last_write_checksum: sha1:59f0f11f0b711bde40806266abcacec3e4318368
-    pristine_git_object: 4e0042eae789ad9218b7ece039c9e4c6bbded91f
+    last_write_checksum: sha1:397893b0aa0630b8150f835c8527e76ab7ace66e
+    pristine_git_object: 9e10e9a1e8ad999149f32b6489bd6c1a53e8cfe8
   src/orq_ai_sdk/models/reviewoutcome.py:
     id: f0c99a404b06
     last_write_checksum: sha1:3d1f8415a9712cf19803c7ea5c602a6eb6f94dc1
@@ -27552,8 +27552,8 @@ trackedFiles:
     pristine_git_object: f9e95991472a28d0af42c2c8e2105259c4fd8d1c
   src/orq_ai_sdk/models/runagentop.py:
     id: f40d45b6bd36
-    last_write_checksum: sha1:d4ce150904f22011aa75dfa6b18df5b01d54596f
-    pristine_git_object: 79df117234718ad30e7d05ce948e33c79cd82033
+    last_write_checksum: sha1:ca6ac9eac28c1f64100c110de5377bdece06d040
+    pristine_git_object: 0f0ea57d205cd0bcd853a150a3872a4e3203cb04
   src/orq_ai_sdk/models/runref.py:
     id: 0161f5d148cc
     last_write_checksum: sha1:7b8f200ce794686c7d44525413caf46be5e4c733
@@ -27816,8 +27816,8 @@ trackedFiles:
     pristine_git_object: c79320a97f223bf87fccbc5269d865ccc430037e
   src/orq_ai_sdk/models/streamrunagentop.py:
     id: 1c0108f5e738
-    last_write_checksum: sha1:a6bf23dbaefd8a56905c4416b4f731bdddf1053a
-    pristine_git_object: 302c01d4549dfa6e17810bb21da8c526eb37a58a
+    last_write_checksum: sha1:cf0522ab0f22cfeb913a437ea02843f044fd54df
+    pristine_git_object: 8bf035f5c0201e6c141be9be59697492e5b420bb
   src/orq_ai_sdk/models/structuredinput.py:
     id: ab3008de70c6
     last_write_checksum: sha1:8a237072824f430dbd8bc3ad3deef27ded32631b
@@ -28440,8 +28440,8 @@ trackedFiles:
     pristine_git_object: bed14d0e62d8f3082023c777b03b201d89b0e08d
   src/orq_ai_sdk/models/updatetoolop.py:
     id: 783fd367d349
-    last_write_checksum: sha1:e3fc3cd28258192d7c386d7bd79acea1e44d505f
-    pristine_git_object: b8bbd8504439435aed61ba1cf11e17638d1721d2
+    last_write_checksum: sha1:650025e7abb5abc42c7e1f419a579182704940a2
+    pristine_git_object: 600a0c98718edd89d55ff33258b3af4851f83397
   src/orq_ai_sdk/models/updateuserrequest.py:
     id: 8d8c05ed4650
     last_write_checksum: sha1:6b344e27198a17f1508ec7455ef236793eed18dc
@@ -35133,7 +35133,6 @@ examples:
           application/json: {"error": {"code": "<value>", "message": "<value>", "param": "<value>", "type": "<value>"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Python SDK Changes:\n* `orq.agents.run()`: \n  *  `request.settings.tools[].union(http).http.blueprint.auth` **Added**\n* `orq.agents.stream_run()`: \n  *  `request.settings.tools[].union(http).http.blueprint.auth` **Added**\n* `orq.tools.list()`:  `response.data[].union(http).http.blueprint.auth` **Added**\n* `orq.tools.create()`: \n  *  `request.union(http).http.blueprint.auth` **Added**\n  *  `response.union(http).http.blueprint.auth` **Added**\n* `orq.tools.update()`: \n  *  `request_body.union(http).http.blueprint.auth` **Added**\n  *  `response.union(http).http.blueprint.auth` **Added**\n* `orq.tools.retrieve()`:  `response.union(http).http.blueprint.auth` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .vscode/settings.json

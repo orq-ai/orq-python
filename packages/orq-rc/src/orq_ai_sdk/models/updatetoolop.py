@@ -1229,7 +1229,7 @@ class UpdateToolResponseBodyCodeExecutionTool(BaseModel):
     code_tool: UpdateToolResponseBodyCodeTool
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VGNWQ60T7VF2VVG69J6529"
+        "tool_01M8WGYQKPCDH33DAFTDKCC1FE"
     )
 
     display_name: Optional[str] = None
@@ -1599,7 +1599,7 @@ class UpdateToolResponseBodyHTTPTool(BaseModel):
     http: UpdateToolResponseBodyHTTP
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VGNWQ5KKNQAK09C98X9K8S"
+        "tool_01M8WGYQKNSTZ8Z9GZ14ENC2EZ"
     )
 
     display_name: Optional[str] = None
@@ -1807,7 +1807,7 @@ class UpdateToolResponseBodyJSONSchemaTool(BaseModel):
     json_schema: UpdateToolResponseBodyJSONSchema
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VGNWQ4CWKJJ6NQCP6WP1D2"
+        "tool_01M8WGYQKMVZ5KFHRA767KQMJ1"
     )
 
     display_name: Optional[str] = None
@@ -2019,7 +2019,7 @@ class UpdateToolResponseBodyFunctionTool(BaseModel):
     function: UpdateToolResponseBodyFunction
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = (
-        "tool_01M8VGNWQ4NHR7JSNPYE5AQGY8"
+        "tool_01M8WGYQKMFYZB4Y017EWWJJXV"
     )
 
     display_name: Optional[str] = None
