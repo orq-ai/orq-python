@@ -23,11 +23,11 @@ r"""Object discriminator; always `trace`."""
 
 
 class AttributesTypedDict(TypedDict):
-    pass
+    r"""Attributes recorded on the root span."""
 
 
 class Attributes(BaseModel):
-    pass
+    r"""Attributes recorded on the root span."""
 
 
 class TraceSummaryTypedDict(TypedDict):
@@ -53,14 +53,23 @@ class TraceSummaryTypedDict(TypedDict):
     usage: NotRequired[TraceUsageTypedDict]
     cost: NotRequired[TraceCostTypedDict]
     id: NotRequired[str]
+    r"""Root span ID; same value as `root_span_id` and `span_id`."""
     span_id: NotRequired[str]
+    r"""Root span ID; same value as `root_span_id` and `id`."""
     parent_id: NotRequired[str]
+    r"""Parent span ID of the root span; empty for a top-level trace."""
     type: NotRequired[str]
+    r"""Span type of the root span; `trace` for a trace summary."""
     context: NotRequired[TraceContextTypedDict]
+    r"""Trace and root span identifiers carried by the trace summary."""
     attributes: NotRequired[AttributesTypedDict]
+    r"""Attributes recorded on the root span."""
     start_time: NotRequired[datetime]
+    r"""Root span start time; same value as `started_at`."""
     end_time: NotRequired[datetime]
+    r"""Root span end time; same value as `ended_at`."""
     duration: NotRequired[float]
+    r"""Root span duration in milliseconds; same value as `duration_ms`."""
 
 
 class TraceSummary(BaseModel):
@@ -106,22 +115,31 @@ class TraceSummary(BaseModel):
     cost: Optional[TraceCost] = None
 
     id: Optional[str] = None
+    r"""Root span ID; same value as `root_span_id` and `span_id`."""
 
     span_id: Optional[str] = None
+    r"""Root span ID; same value as `root_span_id` and `id`."""
 
     parent_id: Optional[str] = None
+    r"""Parent span ID of the root span; empty for a top-level trace."""
 
     type: Optional[str] = None
+    r"""Span type of the root span; `trace` for a trace summary."""
 
     context: Optional[TraceContext] = None
+    r"""Trace and root span identifiers carried by the trace summary."""
 
     attributes: Optional[Attributes] = None
+    r"""Attributes recorded on the root span."""
 
     start_time: Optional[datetime] = None
+    r"""Root span start time; same value as `started_at`."""
 
     end_time: Optional[datetime] = None
+    r"""Root span end time; same value as `ended_at`."""
 
     duration: Optional[float] = None
+    r"""Root span duration in milliseconds; same value as `duration_ms`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

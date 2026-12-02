@@ -14,11 +14,15 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class TraceContextTypedDict(TypedDict):
+    r"""Trace and root span identifiers carried by the trace summary."""
+
     trace_id: NotRequired[str]
     span_id: NotRequired[str]
 
 
 class TraceContext(BaseModel):
+    r"""Trace and root span identifiers carried by the trace summary."""
+
     trace_id: Optional[str] = None
 
     span_id: Optional[str] = None

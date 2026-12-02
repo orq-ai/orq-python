@@ -119,6 +119,23 @@ class Traces(BaseSDK):
                     "x-cli-help-section": "Observability",
                     "x-cli-list-fields": ["group", "metrics"],
                     "x-cli-name": "aggregate",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v3/traces/aggregate\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "from": "2026-10-01T00:00:00Z",\n    "to": "2026-10-02T00:00:00Z",\n    "group_by": ["provider"],\n    "compute": [{ "metric": "trace_count", "op": "count" }],\n    "limit": 10\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\nfrom orq_ai_sdk.utils import parse_datetime\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.aggregate(\n        from_=parse_datetime("2026-10-01T00:00:00Z"),\n        to=parse_datetime("2026-10-02T00:00:00Z"),\n        group_by=["provider"],\n        compute=[{"metric": "trace_count", "op": "count"}],\n        limit=10,\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.aggregate({\n    from: new Date("2026-10-01T00:00:00Z"),\n    to: new Date("2026-10-02T00:00:00Z"),\n    groupBy: ["provider"],\n    compute: [{ metric: "trace_count", op: "count" }],\n    limit: 10,\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -249,6 +266,23 @@ class Traces(BaseSDK):
                     "x-cli-help-section": "Observability",
                     "x-cli-list-fields": ["group", "metrics"],
                     "x-cli-name": "aggregate",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v3/traces/aggregate\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "from": "2026-10-01T00:00:00Z",\n    "to": "2026-10-02T00:00:00Z",\n    "group_by": ["provider"],\n    "compute": [{ "metric": "trace_count", "op": "count" }],\n    "limit": 10\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\nfrom orq_ai_sdk.utils import parse_datetime\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.aggregate(\n        from_=parse_datetime("2026-10-01T00:00:00Z"),\n        to=parse_datetime("2026-10-02T00:00:00Z"),\n        group_by=["provider"],\n        compute=[{"metric": "trace_count", "op": "count"}],\n        limit=10,\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.aggregate({\n    from: new Date("2026-10-01T00:00:00Z"),\n    to: new Date("2026-10-02T00:00:00Z"),\n    groupBy: ["provider"],\n    compute: [{ metric: "trace_count", op: "count" }],\n    limit: 10,\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -339,6 +373,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "listFacets",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/facets' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_facets()\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listFacets();\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -429,6 +480,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "listFacets",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/facets' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_facets()\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listFacets();\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -541,6 +609,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "listFacetValues",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/facets/status' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'from=2026-10-01T00:00:00Z' \\\n  --data-urlencode 'to=2026-10-02T00:00:00Z' \\\n  --data-urlencode 'limit=10'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\nfrom orq_ai_sdk.utils import parse_datetime\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_facet_values(\n        field="status",\n        from_=parse_datetime("2026-10-01T00:00:00Z"),\n        to=parse_datetime("2026-10-02T00:00:00Z"),\n        limit=10,\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listFacetValues({\n    field: "status",\n    from: new Date("2026-10-01T00:00:00Z"),\n    to: new Date("2026-10-02T00:00:00Z"),\n    limit: 10,\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -655,6 +740,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "listFacetValues",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/facets/status' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'from=2026-10-01T00:00:00Z' \\\n  --data-urlencode 'to=2026-10-02T00:00:00Z' \\\n  --data-urlencode 'limit=10'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\nfrom orq_ai_sdk.utils import parse_datetime\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_facet_values(\n        field="status",\n        from_=parse_datetime("2026-10-01T00:00:00Z"),\n        to=parse_datetime("2026-10-02T00:00:00Z"),\n        limit=10,\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listFacetValues({\n    field: "status",\n    from: new Date("2026-10-01T00:00:00Z"),\n    to: new Date("2026-10-02T00:00:00Z"),\n    limit: 10,\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -754,6 +856,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "listFields",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/fields' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_fields()\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listFields();\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -851,6 +970,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "listFields",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/fields' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_fields()\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listFields();\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -948,6 +1084,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "listFilters",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/filters' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_filters()\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listFilters();\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1045,6 +1198,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "listFilters",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/filters' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_filters()\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listFilters();\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1157,6 +1327,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "queryOql",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v3/traces/query\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "from": "2026-10-01T00:00:00Z",\n    "to": "2026-10-02T00:00:00Z",\n    "oql": "fetch traces | filter status == \\"error\\" | limit 20"\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\nfrom orq_ai_sdk.utils import parse_datetime\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.query(\n        from_=parse_datetime("2026-10-01T00:00:00Z"),\n        to=parse_datetime("2026-10-02T00:00:00Z"),\n        oql=\'fetch traces | filter status == "error" | limit 20\',\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.query({\n    from: new Date("2026-10-01T00:00:00Z"),\n    to: new Date("2026-10-02T00:00:00Z"),\n    oql: \'fetch traces | filter status == "error" | limit 20\',\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1269,6 +1456,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "queryOql",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v3/traces/query\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "from": "2026-10-01T00:00:00Z",\n    "to": "2026-10-02T00:00:00Z",\n    "oql": "fetch traces | filter status == \\"error\\" | limit 20"\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\nfrom orq_ai_sdk.utils import parse_datetime\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.query(\n        from_=parse_datetime("2026-10-01T00:00:00Z"),\n        to=parse_datetime("2026-10-02T00:00:00Z"),\n        oql=\'fetch traces | filter status == "error" | limit 20\',\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.query({\n    from: new Date("2026-10-01T00:00:00Z"),\n    to: new Date("2026-10-02T00:00:00Z"),\n    oql: \'fetch traces | filter status == "error" | limit 20\',\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1404,6 +1608,23 @@ class Traces(BaseSDK):
                         "cost.total",
                     ],
                     "x-cli-name": "search",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v3/traces/search\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "from": "2026-10-01T00:00:00Z",\n    "to": "2026-10-02T00:00:00Z",\n    "query": "checkout",\n    "limit": 10\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\nfrom orq_ai_sdk.utils import parse_datetime\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.search(\n        from_=parse_datetime("2026-10-01T00:00:00Z"),\n        to=parse_datetime("2026-10-02T00:00:00Z"),\n        query="checkout",\n        limit=10,\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.search({\n    from: new Date("2026-10-01T00:00:00Z"),\n    to: new Date("2026-10-02T00:00:00Z"),\n    query: "checkout",\n    limit: 10,\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1539,6 +1760,23 @@ class Traces(BaseSDK):
                         "cost.total",
                     ],
                     "x-cli-name": "search",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v3/traces/search\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "from": "2026-10-01T00:00:00Z",\n    "to": "2026-10-02T00:00:00Z",\n    "query": "checkout",\n    "limit": 10\n  }\'\n',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\nfrom orq_ai_sdk.utils import parse_datetime\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.search(\n        from_=parse_datetime("2026-10-01T00:00:00Z"),\n        to=parse_datetime("2026-10-02T00:00:00Z"),\n        query="checkout",\n        limit=10,\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.search({\n    from: new Date("2026-10-01T00:00:00Z"),\n    to: new Date("2026-10-02T00:00:00Z"),\n    query: "checkout",\n    limit: 10,\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1639,6 +1877,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "get",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/6b9bf4d94704f936d11b3f4ffb7bcd78' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.get(\n        trace_id="6b9bf4d94704f936d11b3f4ffb7bcd78",\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.get({\n    traceId: "6b9bf4d94704f936d11b3f4ffb7bcd78",\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -1739,6 +1994,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "get",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/6b9bf4d94704f936d11b3f4ffb7bcd78' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.get(\n        trace_id="6b9bf4d94704f936d11b3f4ffb7bcd78",\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.get({\n    traceId: "6b9bf4d94704f936d11b3f4ffb7bcd78",\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2072,6 +2344,23 @@ class Traces(BaseSDK):
                         "duration_ms",
                     ],
                     "x-cli-name": "listSpans",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/6b9bf4d94704f936d11b3f4ffb7bcd78/spans' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'limit=10'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_spans(\n        trace_id="6b9bf4d94704f936d11b3f4ffb7bcd78",\n        limit=10,\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listSpans({\n    traceId: "6b9bf4d94704f936d11b3f4ffb7bcd78",\n    limit: 10,\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2187,6 +2476,23 @@ class Traces(BaseSDK):
                         "duration_ms",
                     ],
                     "x-cli-name": "listSpans",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/6b9bf4d94704f936d11b3f4ffb7bcd78/spans' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'limit=10'\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.list_spans(\n        trace_id="6b9bf4d94704f936d11b3f4ffb7bcd78",\n        limit=10,\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.listSpans({\n    traceId: "6b9bf4d94704f936d11b3f4ffb7bcd78",\n    limit: 10,\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2290,6 +2596,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "getSpan",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/6b9bf4d94704f936d11b3f4ffb7bcd78/spans/4ebad350b30f2a68' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.get_span(\n        trace_id="6b9bf4d94704f936d11b3f4ffb7bcd78",\n        span_id="4ebad350b30f2a68",\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.getSpan({\n    traceId: "6b9bf4d94704f936d11b3f4ffb7bcd78",\n    spanId: "4ebad350b30f2a68",\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
@@ -2393,6 +2716,23 @@ class Traces(BaseSDK):
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
                     "x-cli-name": "getSpan",
+                    "x-code-samples": [
+                        {
+                            "label": "cURL",
+                            "lang": "curl",
+                            "source": "curl --get 'https://my.orq.ai/v3/traces/6b9bf4d94704f936d11b3f4ffb7bcd78/spans/4ebad350b30f2a68' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'import os\n\nfrom orq_ai_sdk import Orq\n\nwith Orq(\n    api_key=os.getenv("ORQ_API_KEY"),\n) as orq:\n    result = orq.traces.get_span(\n        trace_id="6b9bf4d94704f936d11b3f4ffb7bcd78",\n        span_id="4ebad350b30f2a68",\n    )\n\n    print(result)\n',
+                        },
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'import { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nasync function run() {\n  const result = await orq.traces.getSpan({\n    traceId: "6b9bf4d94704f936d11b3f4ffb7bcd78",\n    spanId: "4ebad350b30f2a68",\n  });\n\n  console.log(result);\n}\n\nrun();\n',
+                        },
+                    ],
                 },
             ),
             request=req,
