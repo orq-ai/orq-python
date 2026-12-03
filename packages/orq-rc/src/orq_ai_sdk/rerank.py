@@ -58,7 +58,7 @@ class Rerank(BaseSDK):
     ) -> models.CreateRerankResponseBody:
         r"""Create rerank
 
-        Rerank a list of documents based on their relevance to a query.
+        **Legacy.** Use `POST /v3/router/rerank` instead. Reranks a list of documents by their relevance to a query.
 
         :param query: The search query
         :param documents: A list of texts that will be compared to the `query`. For optimal performance we recommend against sending more than 1,000 documents in a single request.
@@ -234,7 +234,7 @@ class Rerank(BaseSDK):
     ) -> models.CreateRerankResponseBody:
         r"""Create rerank
 
-        Rerank a list of documents based on their relevance to a query.
+        **Legacy.** Use `POST /v3/router/rerank` instead. Reranks a list of documents by their relevance to a query.
 
         :param query: The search query
         :param documents: A list of texts that will be compared to the `query`. For optimal performance we recommend against sending more than 1,000 documents in a single request.

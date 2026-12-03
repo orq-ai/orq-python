@@ -54,7 +54,7 @@ class Edits(BaseSDK):
     ) -> models.CreateImageEditResponseBody:
         r"""Create image edit
 
-        Edit an Image
+        **Legacy.** Use `POST /v3/router/images/edits` instead. Edits an image with a text prompt and optionally a mask.
 
         :param model: The model to use for image edit. [Check models](https://docs.orq.ai/ai-gateway/supported-models#image-models)
         :param prompt: A text description of the desired image(s).
@@ -230,7 +230,7 @@ class Edits(BaseSDK):
     ) -> models.CreateImageEditResponseBody:
         r"""Create image edit
 
-        Edit an Image
+        **Legacy.** Use `POST /v3/router/images/edits` instead. Edits an image with a text prompt and optionally a mask.
 
         :param model: The model to use for image edit. [Check models](https://docs.orq.ai/ai-gateway/supported-models#image-models)
         :param prompt: A text description of the desired image(s).

@@ -8,7 +8,7 @@
 
 ## create
 
-Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
+**Legacy.** Use `POST /v3/router/embeddings` instead. Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
 
 ### Example Usage: array_of_strings
 
@@ -75,7 +75,7 @@ with Orq(
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| models.APIErrorResponse | 401                     | application/json        |
-| models.APIDefaultError  | 4XX, 5XX                | \*/\*                   |
+| Error Type                                         | Status Code                                        | Content Type                                       |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| models.CreateEmbeddingRouterEmbeddingsResponseBody | 401                                                | application/json                                   |
+| models.APIDefaultError                             | 4XX, 5XX                                           | \*/\*                                              |

@@ -51,7 +51,7 @@ class Embeddings(BaseSDK):
     ) -> models.CreateEmbeddingResponseBody:
         r"""Create embeddings
 
-        Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
+        **Legacy.** Use `POST /v3/router/embeddings` instead. Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
 
         :param input: Input text to embed, encoded as a string or array of tokens.
         :param model: ID of the model to use.
@@ -154,6 +154,18 @@ class Embeddings(BaseSDK):
                     "x-cli-group": "embeddings",
                     "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
+                    "x-code-samples": [
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'const embeddings = await orq.router.embeddings.create({\n  model: "openai/text-embedding-3-small",\n  input: "The food was delicious and the waiter...",\n});',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'embeddings = orq.router.embeddings.create(\n    model="openai/text-embedding-3-small",\n    input="The food was delicious and the waiter...",\n)',
+                        },
+                    ],
                     "x-orq-gateway-group": True,
                 },
             ),
@@ -167,9 +179,11 @@ class Embeddings(BaseSDK):
             return unmarshal_json_response(models.CreateEmbeddingResponseBody, http_res)
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(
-                models.APIErrorResponseData, http_res
+                models.CreateEmbeddingRouterEmbeddingsResponseBodyData, http_res
             )
-            raise models.APIErrorResponse(response_data, http_res)
+            raise models.CreateEmbeddingRouterEmbeddingsResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise models.APIDefaultError("API error occurred", http_res, http_res_text)
@@ -220,7 +234,7 @@ class Embeddings(BaseSDK):
     ) -> models.CreateEmbeddingResponseBody:
         r"""Create embeddings
 
-        Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
+        **Legacy.** Use `POST /v3/router/embeddings` instead. Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
 
         :param input: Input text to embed, encoded as a string or array of tokens.
         :param model: ID of the model to use.
@@ -323,6 +337,18 @@ class Embeddings(BaseSDK):
                     "x-cli-group": "embeddings",
                     "x-cli-help-section": "AI Gateway",
                     "x-cli-name": "create",
+                    "x-code-samples": [
+                        {
+                            "label": "Node.js",
+                            "lang": "typescript",
+                            "source": 'const embeddings = await orq.router.embeddings.create({\n  model: "openai/text-embedding-3-small",\n  input: "The food was delicious and the waiter...",\n});',
+                        },
+                        {
+                            "label": "Python",
+                            "lang": "python",
+                            "source": 'embeddings = orq.router.embeddings.create(\n    model="openai/text-embedding-3-small",\n    input="The food was delicious and the waiter...",\n)',
+                        },
+                    ],
                     "x-orq-gateway-group": True,
                 },
             ),
@@ -336,9 +362,11 @@ class Embeddings(BaseSDK):
             return unmarshal_json_response(models.CreateEmbeddingResponseBody, http_res)
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(
-                models.APIErrorResponseData, http_res
+                models.CreateEmbeddingRouterEmbeddingsResponseBodyData, http_res
             )
-            raise models.APIErrorResponse(response_data, http_res)
+            raise models.CreateEmbeddingRouterEmbeddingsResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise models.APIDefaultError("API error occurred", http_res, http_res_text)

@@ -2352,6 +2352,8 @@ if TYPE_CHECKING:
         CreateEmbeddingRequestBodyTypedDict,
         CreateEmbeddingResponseBody,
         CreateEmbeddingResponseBodyTypedDict,
+        CreateEmbeddingRouterEmbeddingsResponseBody,
+        CreateEmbeddingRouterEmbeddingsResponseBodyData,
         EncodingFormat,
     )
     from .createenvironmentrequest import (
@@ -12685,6 +12687,8 @@ __all__ = [
     "CreateEmbeddingRequestBodyTypedDict",
     "CreateEmbeddingResponseBody",
     "CreateEmbeddingResponseBodyTypedDict",
+    "CreateEmbeddingRouterEmbeddingsResponseBody",
+    "CreateEmbeddingRouterEmbeddingsResponseBodyData",
     "CreateEnvironmentRequest",
     "CreateEnvironmentRequestTypedDict",
     "CreateEnvironmentResponse",
@@ -22739,6 +22743,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateEmbeddingRequestBodyTypedDict": ".createembeddingop",
     "CreateEmbeddingResponseBody": ".createembeddingop",
     "CreateEmbeddingResponseBodyTypedDict": ".createembeddingop",
+    "CreateEmbeddingRouterEmbeddingsResponseBody": ".createembeddingop",
+    "CreateEmbeddingRouterEmbeddingsResponseBodyData": ".createembeddingop",
     "EncodingFormat": ".createembeddingop",
     "CreateEnvironmentRequest": ".createenvironmentrequest",
     "CreateEnvironmentRequestTypedDict": ".createenvironmentrequest",

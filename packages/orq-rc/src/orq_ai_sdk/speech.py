@@ -48,7 +48,7 @@ class Speech(BaseSDK):
     ):
         r"""Create speech
 
-        Generates audio from the input text.
+        **Legacy.** Use `POST /v3/router/audio/speech` instead. Generates audio from the input text.
 
         :param input: The text to generate audio for. The maximum length is 4096 characters
         :param model: ID of the model to use
@@ -214,7 +214,7 @@ class Speech(BaseSDK):
     ):
         r"""Create speech
 
-        Generates audio from the input text.
+        **Legacy.** Use `POST /v3/router/audio/speech` instead. Generates audio from the input text.
 
         :param input: The text to generate audio for. The maximum length is 4096 characters
         :param model: ID of the model to use

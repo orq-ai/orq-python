@@ -68,7 +68,7 @@ class Variations(BaseSDK):
     ) -> models.CreateImageVariationResponseBody:
         r"""Create image variation
 
-        Create an Image Variation
+        **Legacy.** Use `POST /v3/router/images/variations` instead. Creates a variation of a supplied image.
 
         :param model: The model to use for image generation.
         :param image: The image to vary. Must be a supported image file. It should be a png, webp, or jpg file less than 50MB.
@@ -262,7 +262,7 @@ class Variations(BaseSDK):
     ) -> models.CreateImageVariationResponseBody:
         r"""Create image variation
 
-        Create an Image Variation
+        **Legacy.** Use `POST /v3/router/images/variations` instead. Creates a variation of a supplied image.
 
         :param model: The model to use for image generation.
         :param image: The image to vary. Must be a supported image file. It should be a png, webp, or jpg file less than 50MB.

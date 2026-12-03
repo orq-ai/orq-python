@@ -22,7 +22,7 @@ class Moderations(BaseSDK):
     ) -> models.CreateModerationResponseBody:
         r"""Create moderation
 
-        Analyze text for content policy violations using the moderation model and return classification results.
+        **Legacy.** Use `POST /v3/router/moderations` instead. Analyzes text for content policy violations using the moderation model and returns classification results.
 
         :param input: Input (or inputs) to classify. Can be a single string, an array of strings, or an array of multi-modal input objects similar to other models.
         :param model: The content moderation model you would like to use. Defaults to omni-moderation-latest
@@ -132,7 +132,7 @@ class Moderations(BaseSDK):
     ) -> models.CreateModerationResponseBody:
         r"""Create moderation
 
-        Analyze text for content policy violations using the moderation model and return classification results.
+        **Legacy.** Use `POST /v3/router/moderations` instead. Analyzes text for content policy violations using the moderation model and returns classification results.
 
         :param input: Input (or inputs) to classify. Can be a single string, an array of strings, or an array of multi-modal input objects similar to other models.
         :param model: The content moderation model you would like to use. Defaults to omni-moderation-latest

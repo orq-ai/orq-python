@@ -63,7 +63,7 @@ class Generations(BaseSDK):
     ) -> models.CreateImageResponseBody:
         r"""Create image
 
-        Create an Image
+        **Legacy.** Use `POST /v3/router/images/generations` instead. Creates an image from a text prompt.
 
         :param prompt: A text description of the desired image(s).
         :param model: The model to use for image generation. See [Supported Models](https://docs.orq.ai/ai-gateway/supported-models) for the available image models.
@@ -256,7 +256,7 @@ class Generations(BaseSDK):
     ) -> models.CreateImageResponseBody:
         r"""Create image
 
-        Create an Image
+        **Legacy.** Use `POST /v3/router/images/generations` instead. Creates an image from a text prompt.
 
         :param prompt: A text description of the desired image(s).
         :param model: The model to use for image generation. See [Supported Models](https://docs.orq.ai/ai-gateway/supported-models) for the available image models.

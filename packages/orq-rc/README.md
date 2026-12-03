@@ -717,7 +717,7 @@ with Orq(
 
 ### [Router](docs/sdks/router/README.md)
 
-* [ocr](docs/sdks/router/README.md#ocr) - Extracts text content while maintaining document structure and hierarchy
+* [ocr](docs/sdks/router/README.md#ocr) - **Legacy.** Use `POST /v3/router/ocr` instead. Extracts text content while maintaining document structure and hierarchy.
 
 #### [Router.Audio.Speech](docs/sdks/speech/README.md)
 
@@ -1286,7 +1286,7 @@ with Orq(
 **Primary error:**
 * [`OrqError`](./src/orq_ai_sdk/models/orqerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (122)</summary>
+<details><summary>Less common errors (123)</summary>
 
 <br />
 
@@ -1298,7 +1298,7 @@ with Orq(
 
 **Inherit from [`OrqError`](./src/orq_ai_sdk/models/orqerror.py)**:
 * [`ErrorResponse`](./src/orq_ai_sdk/models/errorresponse.py): Applicable to 304 of 414 methods.*
-* [`APIErrorResponse`](./src/orq_ai_sdk/models/apierrorresponse.py): Applicable to 12 of 414 methods.*
+* [`APIErrorResponse`](./src/orq_ai_sdk/models/apierrorresponse.py): Applicable to 11 of 414 methods.*
 * [`HonoAPIError`](./src/orq_ai_sdk/models/honoapierror.py): Applicable to 5 of 414 methods.*
 * [`PostV2FeedbackFeedbackResponseBody`](./src/orq_ai_sdk/models/postv2feedbackfeedbackresponsebody.py): Bad Request. Status code `400`. Applicable to 1 of 414 methods.*
 * [`CompactResponseResponsesResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponsebody.py): Model is required or request is invalid. Status code `400`. Applicable to 1 of 414 methods.*
@@ -1336,6 +1336,7 @@ with Orq(
 * [`DownloadBatchResultsBatchesResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
 * [`CreateLiveSessionLiveResponseResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponseresponsebody.py): Missing or invalid API key. Status code `401`. Applicable to 1 of 414 methods.*
 * [`SearchWebWebsearchResponseResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponseresponsebody.py): Missing or invalid API key. Send a valid API key in the Authorization header. Status code `401`. Applicable to 1 of 414 methods.*
+* [`CreateEmbeddingRouterEmbeddingsResponseBody`](./src/orq_ai_sdk/models/createembeddingrouterembeddingsresponsebody.py): Authentication required. Status code `401`. Applicable to 1 of 414 methods.*
 * [`CreateClassifyRouterClassifyResponseResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
 * [`CreateDecisionsRouterDecisionsResponseResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
 * [`CreateLiveSessionLiveResponse402ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse402responsebody.py): Credits or a matching spending limit cannot cover the session. Status code `402`. Applicable to 1 of 414 methods.*

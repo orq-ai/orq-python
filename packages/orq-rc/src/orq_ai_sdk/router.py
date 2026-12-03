@@ -66,7 +66,7 @@ class Router(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.PostV2RouterOcrResponseBody:
-        r"""Extracts text content while maintaining document structure and hierarchy
+        r"""**Legacy.** Use `POST /v3/router/ocr` instead. Extracts text content while maintaining document structure and hierarchy.
 
         :param model: ID of the model to use for OCR.
         :param document: Document to run OCR on. Can be a DocumentURLChunk or ImageURLChunk.
@@ -180,7 +180,7 @@ class Router(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.PostV2RouterOcrResponseBody:
-        r"""Extracts text content while maintaining document structure and hierarchy
+        r"""**Legacy.** Use `POST /v3/router/ocr` instead. Extracts text content while maintaining document structure and hierarchy.
 
         :param model: ID of the model to use for OCR.
         :param document: Document to run OCR on. Can be a DocumentURLChunk or ImageURLChunk.
