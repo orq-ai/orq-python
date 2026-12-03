@@ -16,7 +16,7 @@ from typing_extensions import NotRequired, TypedDict
 class McpHealthCheckConfigTypedDict(TypedDict):
     enabled: NotRequired[bool]
     interval: NotRequired[str]
-    r"""Empty follows the plan default; the plan sets the minimum."""
+    r"""Defaults to 5m. Intervals below 5m require Enterprise."""
     min_interval: NotRequired[str]
     default_interval: NotRequired[str]
     notifier_ids: NotRequired[List[str]]
@@ -29,7 +29,7 @@ class McpHealthCheckConfig(BaseModel):
     enabled: Optional[bool] = None
 
     interval: Optional[str] = None
-    r"""Empty follows the plan default; the plan sets the minimum."""
+    r"""Defaults to 5m. Intervals below 5m require Enterprise."""
 
     min_interval: Optional[str] = None
 

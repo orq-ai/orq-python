@@ -16,7 +16,7 @@ from typing_extensions import NotRequired, TypedDict
 class McpHealthCheckConfigInputTypedDict(TypedDict):
     enabled: NotRequired[bool]
     interval: NotRequired[str]
-    r"""Empty follows the plan default; the plan sets the minimum."""
+    r"""Defaults to 5m. Intervals below 5m require Enterprise."""
     notifier_ids: NotRequired[List[str]]
     r"""Workspace notifiers told when the server becomes unhealthy or recovers."""
     recovery_period: NotRequired[str]
@@ -27,7 +27,7 @@ class McpHealthCheckConfigInput(BaseModel):
     enabled: Optional[bool] = None
 
     interval: Optional[str] = None
-    r"""Empty follows the plan default; the plan sets the minimum."""
+    r"""Defaults to 5m. Intervals below 5m require Enterprise."""
 
     notifier_ids: Optional[List[str]] = None
     r"""Workspace notifiers told when the server becomes unhealthy or recovers."""
