@@ -1959,7 +1959,7 @@ class ListDeploymentVersionsKnowledgeBases(BaseModel):
     configuration: KnowledgeBaseConfiguration
     r"""Defines the configuration settings which can either be for a user message or a text entry."""
 
-    id: Optional[str] = "01M8Y92GKKSKK8K8T03AK1HRSW"
+    id: Optional[str] = "01M8ZQ15BKXVQRXBS3H3MD5QP2"
     r"""The unique identifier of the playground knowledge base"""
 
     @model_serializer(mode="wrap")
