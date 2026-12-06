@@ -97,9 +97,10 @@ class Evals(BaseSDK):
                 ),
                 tags=["Evals"],
                 extensions={
+                    "x-cli-aliases": ["all"],
                     "x-cli-group": "evals",
                     "x-cli-help-section": "Optimization",
-                    "x-cli-name": "all",
+                    "x-cli-name": "list",
                     "x-code-samples": [
                         {
                             "label": "Node.js - List evaluators",
@@ -218,9 +219,10 @@ class Evals(BaseSDK):
                 ),
                 tags=["Evals"],
                 extensions={
+                    "x-cli-aliases": ["all"],
                     "x-cli-group": "evals",
                     "x-cli-help-section": "Optimization",
-                    "x-cli-name": "all",
+                    "x-cli-name": "list",
                     "x-code-samples": [
                         {
                             "label": "Node.js - List evaluators",

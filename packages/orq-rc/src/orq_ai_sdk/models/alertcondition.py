@@ -30,8 +30,10 @@ Window = Literal[
     "1h",
     "4h",
     "1d",
+    "7d",
+    "billing_period",
 ]
-r"""Look-back window aggregated on each evaluation tick."""
+r"""Look-back window aggregated on each evaluation tick. `billing_period` aggregates from the start of the workspace's current billing period and is only supported for the `genai.ingestion.bytes` metric."""
 
 
 Interval = Literal[
@@ -61,7 +63,7 @@ class AlertConditionTypedDict(TypedDict):
     trigger at critical severity.
     """
     window: Window
-    r"""Look-back window aggregated on each evaluation tick."""
+    r"""Look-back window aggregated on each evaluation tick. `billing_period` aggregates from the start of the workspace's current billing period and is only supported for the `genai.ingestion.bytes` metric."""
     interval: Interval
     r"""How often the alert is evaluated. Plan limits may enforce a minimum."""
     degraded_threshold: NotRequired[float]
@@ -90,7 +92,7 @@ class AlertCondition(BaseModel):
     """
 
     window: Window
-    r"""Look-back window aggregated on each evaluation tick."""
+    r"""Look-back window aggregated on each evaluation tick. `billing_period` aggregates from the start of the workspace's current billing period and is only supported for the `genai.ingestion.bytes` metric."""
 
     interval: Interval
     r"""How often the alert is evaluated. Plan limits may enforce a minimum."""

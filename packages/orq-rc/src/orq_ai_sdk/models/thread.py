@@ -50,7 +50,11 @@ class ThreadTypedDict(TypedDict):
     provider: NotRequired[str]
     r"""Provider of the model used by most of the thread's traces."""
     title_source: NotRequired[str]
-    r"""What set the title: user (renamed in orq), agent (the coding assistant's own name for the session), explicit (sent with the traces) or first_prompt."""
+    r"""What set the title: user (renamed in orq), native (the coding assistant's own name for the session), explicit (sent with the traces) or first_prompt."""
+    turns_count: NotRequired[int]
+    r"""Model calls classified as real conversation turns. Set for coding-agent threads."""
+    calls_count: NotRequired[int]
+    r"""Every billed model call in the thread, side calls included. Set for coding-agent threads."""
 
 
 class Thread(BaseModel):
@@ -103,7 +107,13 @@ class Thread(BaseModel):
     r"""Provider of the model used by most of the thread's traces."""
 
     title_source: Optional[str] = None
-    r"""What set the title: user (renamed in orq), agent (the coding assistant's own name for the session), explicit (sent with the traces) or first_prompt."""
+    r"""What set the title: user (renamed in orq), native (the coding assistant's own name for the session), explicit (sent with the traces) or first_prompt."""
+
+    turns_count: Optional[int] = None
+    r"""Model calls classified as real conversation turns. Set for coding-agent threads."""
+
+    calls_count: Optional[int] = None
+    r"""Every billed model call in the thread, side calls included. Set for coding-agent threads."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -123,6 +133,8 @@ class Thread(BaseModel):
                 "model",
                 "provider",
                 "title_source",
+                "turns_count",
+                "calls_count",
             ]
         )
         exclude_none = current_exclude_none()

@@ -32,6 +32,8 @@ class AlertRunTypedDict(TypedDict):
     r"""Whether the evaluation window contained any data."""
     severity: NotRequired[Severity]
     r"""Tier the value landed in when breached. Empty when not breached."""
+    window_start: NotRequired[datetime]
+    r"""Start of the window this run evaluated. For the `billing_period` window this is the start of the billing period the value covers."""
 
 
 class AlertRun(BaseModel):
@@ -50,12 +52,15 @@ class AlertRun(BaseModel):
     severity: Optional[Severity] = None
     r"""Tier the value landed in when breached. Empty when not breached."""
 
+    window_start: Optional[datetime] = None
+    r"""Start of the window this run evaluated. For the `billing_period` window this is the start of the billing period the value covers."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["severity"])
+        optional_fields = set(["severity", "window_start"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
