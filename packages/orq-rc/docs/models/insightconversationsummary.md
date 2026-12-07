@@ -1,0 +1,17 @@
+# InsightConversationSummary
+
+
+## Fields
+
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `summary`                                                          | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `topic`                                                            | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `task`                                                             | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `request`                                                          | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `frustration`                                                      | *Optional[int]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `satisfaction`                                                     | *Optional[float]*                                                  | :heavy_minus_sign:                                                 | N/A                                                                |
+| `assistant_errors`                                                 | List[*str*]                                                        | :heavy_minus_sign:                                                 | N/A                                                                |
+| `tools_used`                                                       | List[*str*]                                                        | :heavy_minus_sign:                                                 | N/A                                                                |
+| `sentiment`                                                        | [Optional[models.InsightSentiment]](../models/insightsentiment.md) | :heavy_minus_sign:                                                 | N/A                                                                |
+| `concerning_score`                                                 | *Optional[int]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |

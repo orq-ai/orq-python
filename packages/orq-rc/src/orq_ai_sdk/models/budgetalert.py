@@ -27,7 +27,7 @@ class BudgetAlertTypedDict(TypedDict):
     notifier_ids: List[str]
     r"""Must be workspace-scoped; project-scoped notifiers are rejected."""
     id: NotRequired[str]
-    r"""Assigned by ORQ. Supply an existing id to edit that alert in place."""
+    r"""Assigned by ORQ. Omit it when creating a budget or an alert. On update, supply an existing id to edit that alert in place; an entry without an id is created."""
     dimension: NotRequired[BudgetAlertDimension]
 
 
@@ -46,7 +46,7 @@ class BudgetAlert(BaseModel):
     r"""Must be workspace-scoped; project-scoped notifiers are rejected."""
 
     id: Optional[str] = None
-    r"""Assigned by ORQ. Supply an existing id to edit that alert in place."""
+    r"""Assigned by ORQ. Omit it when creating a budget or an alert. On update, supply an existing id to edit that alert in place; an entry without an id is created."""
 
     dimension: Optional[BudgetAlertDimension] = None
 

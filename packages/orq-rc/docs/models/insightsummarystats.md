@@ -1,0 +1,14 @@
+# InsightSummaryStats
+
+
+## Fields
+
+| Field                                                                     | Type                                                                      | Required                                                                  | Description                                                               |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `conversation_count`                                                      | *Optional[int]*                                                           | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `cluster_count`                                                           | *Optional[int]*                                                           | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `pass_rate`                                                               | *Optional[float]*                                                         | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `average_satisfaction`                                                    | *Optional[float]*                                                         | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `average_frustration`                                                     | *Optional[float]*                                                         | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `concerning_count`                                                        | *Optional[int]*                                                           | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `signals`                                                                 | [Optional[models.InsightSignalStats]](../models/insightsignalstats.md)    | :heavy_minus_sign:                                                        | Deterministic trace signals aggregated over conversations. Rates are 0-1. |

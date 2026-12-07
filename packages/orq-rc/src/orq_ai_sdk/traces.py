@@ -1508,7 +1508,7 @@ class Traces(BaseSDK):
         sort: Optional[
             Union[Iterable[models.TraceSort], Iterable[models.TraceSortTypedDict]]
         ] = None,
-        limit: Optional[int] = None,
+        limit: Optional[int] = 100,
         page_token: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1521,11 +1521,11 @@ class Traces(BaseSDK):
 
         :param from_:
         :param to:
-        :param filters:
+        :param filters: Filters applied to the search. Up to 20 filters.
         :param filter_operator:
         :param query:
-        :param sort:
-        :param limit:
+        :param sort: Sort order. Only end_time descending is supported.
+        :param limit: Maximum number of traces to return. Defaults to 100; the maximum is 200.
         :param page_token:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1635,7 +1635,7 @@ class Traces(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SearchTracesResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1660,7 +1660,7 @@ class Traces(BaseSDK):
         sort: Optional[
             Union[Iterable[models.TraceSort], Iterable[models.TraceSortTypedDict]]
         ] = None,
-        limit: Optional[int] = None,
+        limit: Optional[int] = 100,
         page_token: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1673,11 +1673,11 @@ class Traces(BaseSDK):
 
         :param from_:
         :param to:
-        :param filters:
+        :param filters: Filters applied to the search. Up to 20 filters.
         :param filter_operator:
         :param query:
-        :param sort:
-        :param limit:
+        :param sort: Sort order. Only end_time descending is supported.
+        :param limit: Maximum number of traces to return. Defaults to 100; the maximum is 200.
         :param page_token:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1787,7 +1787,7 @@ class Traces(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SearchTracesResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -2530,8 +2530,8 @@ class Traces(BaseSDK):
 
         Retrieve one hydrated span.
 
-        :param trace_id: Optional: queue items predating trace_id capture only have the span.
-        :param span_id:
+        :param trace_id: The ID of the trace that contains the span.
+        :param span_id: The ID of the span within the trace.
         :param all_accessible_projects: Spans every project the caller belongs to instead of the active one.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2650,8 +2650,8 @@ class Traces(BaseSDK):
 
         Retrieve one hydrated span.
 
-        :param trace_id: Optional: queue items predating trace_id capture only have the span.
-        :param span_id:
+        :param trace_id: The ID of the trace that contains the span.
+        :param span_id: The ID of the span within the trace.
         :param all_accessible_projects: Spans every project the caller belongs to instead of the active one.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method

@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from orq_ai_sdk.guardrailrules import GuardrailRules
     from orq_ai_sdk.hub import Hub
     from orq_ai_sdk.identities import Identities
+    from orq_ai_sdk.insights import Insights
     from orq_ai_sdk.knowledge_sdk import KnowledgeSDK
     from orq_ai_sdk.live import Live
     from orq_ai_sdk.logs import Logs
@@ -93,6 +94,7 @@ class Orq(BaseSDK):
     api_keys: "APIKeys"
     annotations: "Annotations"
     feedback: "Feedback"
+    insights: "Insights"
     logs: "Logs"
     reporting: "Reporting"
     telemetry: "TelemetrySDK"
@@ -151,6 +153,7 @@ class Orq(BaseSDK):
         "api_keys": ("orq_ai_sdk.apikeys", "APIKeys"),
         "annotations": ("orq_ai_sdk.annotations", "Annotations"),
         "feedback": ("orq_ai_sdk.feedback", "Feedback"),
+        "insights": ("orq_ai_sdk.insights", "Insights"),
         "logs": ("orq_ai_sdk.logs", "Logs"),
         "reporting": ("orq_ai_sdk.reporting", "Reporting"),
         "telemetry": ("orq_ai_sdk.telemetry_sdk", "TelemetrySDK"),

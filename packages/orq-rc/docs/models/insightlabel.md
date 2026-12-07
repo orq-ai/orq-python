@@ -1,0 +1,14 @@
+# InsightLabel
+
+
+## Fields
+
+| Field                                                                     | Type                                                                      | Required                                                                  | Description                                                               |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `key`                                                                     | *Optional[str]*                                                           | :heavy_minus_sign:                                                        | The keys passed and failure_mode are reserved by the built-in annotation. |
+| `type`                                                                    | [Optional[models.InsightLabelType]](../models/insightlabeltype.md)        | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `instructions`                                                            | *Optional[str]*                                                           | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `true_description`                                                        | *Optional[str]*                                                           | :heavy_minus_sign:                                                        | Noul labels only.                                                         |
+| `false_description`                                                       | *Optional[str]*                                                           | :heavy_minus_sign:                                                        | Noul labels only.                                                         |
+| `options`                                                                 | List[[models.InsightLabelOption](../models/insightlabeloption.md)]        | :heavy_minus_sign:                                                        | Choice labels only, in display order.                                     |
+| `levels`                                                                  | List[*str*]                                                               | :heavy_minus_sign:                                                        | Score labels only, ordered from the lowest level to the highest.          |

@@ -21,10 +21,13 @@ class SearchTracesRequestTypedDict(TypedDict):
     from_: datetime
     to: datetime
     filters: NotRequired[List[TraceFilterTypedDict]]
+    r"""Filters applied to the search. Up to 20 filters."""
     filter_operator: NotRequired[str]
     query: NotRequired[str]
     sort: NotRequired[List[TraceSortTypedDict]]
+    r"""Sort order. Only end_time descending is supported."""
     limit: NotRequired[int]
+    r"""Maximum number of traces to return. Defaults to 100; the maximum is 200."""
     page_token: NotRequired[str]
 
 
@@ -34,14 +37,17 @@ class SearchTracesRequest(BaseModel):
     to: datetime
 
     filters: Optional[List[TraceFilter]] = None
+    r"""Filters applied to the search. Up to 20 filters."""
 
     filter_operator: Optional[str] = None
 
     query: Optional[str] = None
 
     sort: Optional[List[TraceSort]] = None
+    r"""Sort order. Only end_time descending is supported."""
 
-    limit: Optional[int] = None
+    limit: Optional[int] = 100
+    r"""Maximum number of traces to return. Defaults to 100; the maximum is 200."""
 
     page_token: Optional[str] = None
 

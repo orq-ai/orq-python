@@ -15,13 +15,17 @@ from typing_extensions import NotRequired, TypedDict
 
 class TraceSortTypedDict(TypedDict):
     field: NotRequired[str]
+    r"""Field to sort by. The operation states which fields it accepts."""
     order: NotRequired[str]
+    r"""Sort direction. The operation states which values it accepts."""
 
 
 class TraceSort(BaseModel):
     field: Optional[str] = None
+    r"""Field to sort by. The operation states which fields it accepts."""
 
     order: Optional[str] = None
+    r"""Sort direction. The operation states which values it accepts."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

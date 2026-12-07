@@ -192,15 +192,7 @@ ModelConfigurationReasoningEffort = Literal[
     "xhigh",
     "max",
 ]
-r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-- `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-"""
+r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
 
 ModelConfigurationStopTypedDict = TypeAliasType(
@@ -588,15 +580,7 @@ class ModelConfigurationParametersTypedDict(TypedDict):
     response_format: NotRequired[ModelConfigurationResponseFormatTypedDict]
     r"""An object specifying the format that the model must output"""
     reasoning_effort: NotRequired[ModelConfigurationReasoningEffort]
-    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-    - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-    - All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-    - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-    - `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-    Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-    """
+    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
     verbosity: NotRequired[str]
     r"""Adjusts response verbosity. Lower levels yield shorter answers."""
     seed: NotRequired[Nullable[float]]
@@ -661,15 +645,7 @@ class ModelConfigurationParameters(BaseModel):
     r"""An object specifying the format that the model must output"""
 
     reasoning_effort: Optional[ModelConfigurationReasoningEffort] = None
-    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-    - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-    - All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-    - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-    - `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-    Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-    """
+    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
     verbosity: Optional[str] = None
     r"""Adjusts response verbosity. Lower levels yield shorter answers."""
@@ -1060,15 +1036,7 @@ UpdateAgentFallbackModelConfigurationReasoningEffort = Literal[
     "xhigh",
     "max",
 ]
-r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-- `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-"""
+r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
 
 UpdateAgentFallbackModelConfigurationStopTypedDict = TypeAliasType(
@@ -1462,15 +1430,7 @@ class UpdateAgentFallbackModelConfigurationParametersTypedDict(TypedDict):
     ]
     r"""An object specifying the format that the model must output"""
     reasoning_effort: NotRequired[UpdateAgentFallbackModelConfigurationReasoningEffort]
-    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-    - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-    - All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-    - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-    - `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-    Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-    """
+    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
     verbosity: NotRequired[str]
     r"""Adjusts response verbosity. Lower levels yield shorter answers."""
     seed: NotRequired[Nullable[float]]
@@ -1549,15 +1509,7 @@ class UpdateAgentFallbackModelConfigurationParameters(BaseModel):
     reasoning_effort: Optional[UpdateAgentFallbackModelConfigurationReasoningEffort] = (
         None
     )
-    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-    - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-    - All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-    - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-    - `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-    Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-    """
+    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
     verbosity: Optional[str] = None
     r"""Adjusts response verbosity. Lower levels yield shorter answers."""
@@ -2827,15 +2779,7 @@ UpdateAgentReasoningEffort = Literal[
     "xhigh",
     "max",
 ]
-r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-- `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-"""
+r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
 
 UpdateAgentStopTypedDict = TypeAliasType(
@@ -3224,15 +3168,7 @@ class UpdateAgentParametersTypedDict(TypedDict):
     response_format: NotRequired[UpdateAgentResponseFormatTypedDict]
     r"""An object specifying the format that the model must output"""
     reasoning_effort: NotRequired[UpdateAgentReasoningEffort]
-    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-    - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-    - All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-    - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-    - `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-    Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-    """
+    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
     verbosity: NotRequired[str]
     r"""Adjusts response verbosity. Lower levels yield shorter answers."""
     seed: NotRequired[Nullable[float]]
@@ -3297,15 +3233,7 @@ class UpdateAgentParameters(BaseModel):
     r"""An object specifying the format that the model must output"""
 
     reasoning_effort: Optional[UpdateAgentReasoningEffort] = None
-    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-    - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-    - All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-    - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-    - `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-    Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-    """
+    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
     verbosity: Optional[str] = None
     r"""Adjusts response verbosity. Lower levels yield shorter answers."""
@@ -3645,15 +3573,7 @@ UpdateAgentFallbackModelConfigurationAgentsReasoningEffort = Literal[
     "xhigh",
     "max",
 ]
-r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-- `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-"""
+r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
 
 UpdateAgentFallbackModelConfigurationAgentsStopTypedDict = TypeAliasType(
@@ -4058,15 +3978,7 @@ class UpdateAgentFallbackModelConfigurationAgentsParametersTypedDict(TypedDict):
     reasoning_effort: NotRequired[
         UpdateAgentFallbackModelConfigurationAgentsReasoningEffort
     ]
-    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-    - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-    - All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-    - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-    - `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-    Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-    """
+    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
     verbosity: NotRequired[str]
     r"""Adjusts response verbosity. Lower levels yield shorter answers."""
     seed: NotRequired[Nullable[float]]
@@ -4151,15 +4063,7 @@ class UpdateAgentFallbackModelConfigurationAgentsParameters(BaseModel):
     reasoning_effort: Optional[
         UpdateAgentFallbackModelConfigurationAgentsReasoningEffort
     ] = None
-    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
-
-    - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.
-    - All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.
-    - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
-    - `xhigh` is currently only supported for `gpt-5.1-codex-max`.
-
-    Any of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\".
-    """
+    r"""Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."""
 
     verbosity: Optional[str] = None
     r"""Adjusts response verbosity. Lower levels yield shorter answers."""

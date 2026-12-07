@@ -1,0 +1,14 @@
+# InsightClusterListRequest
+
+
+## Fields
+
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `insight_id`                                                             | *str*                                                                    | :heavy_check_mark:                                                       | N/A                                                                      |
+| `run_id`                                                                 | *str*                                                                    | :heavy_check_mark:                                                       | N/A                                                                      |
+| `dimension`                                                              | [Optional[models.InsightDimension]](../models/insightdimension.md)       | :heavy_minus_sign:                                                       | UNSPECIFIED returns all dimensions.                                      |
+| `level`                                                                  | [Optional[models.InsightClusterLevel]](../models/insightclusterlevel.md) | :heavy_minus_sign:                                                       | UNSPECIFIED returns both base and meta clusters.                         |
+| `limit`                                                                  | *Optional[int]*                                                          | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `starting_after`                                                         | *Optional[str]*                                                          | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `ending_before`                                                          | *Optional[str]*                                                          | :heavy_minus_sign:                                                       | N/A                                                                      |

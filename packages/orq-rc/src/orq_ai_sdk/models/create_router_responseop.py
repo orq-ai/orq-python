@@ -2937,7 +2937,7 @@ class CreateRouterResponseRequestBodyTypedDict(TypedDict):
     max_output_tokens: NotRequired[int]
     r"""Maximum number of tokens in the response output."""
     max_tool_calls: NotRequired[int]
-    r"""Maximum number of tool call rounds in the agentic loop."""
+    r"""Accepted and echoed for compatibility; it does not limit the server-side loop, which limits.max_iterations bounds. Model Fusion rejects requests that set it (400 invalid_model_fusion); the fusion configuration's own max_tool_calls bounds its inner loop. It is forwarded to OpenAI-compatible providers, where it caps built-in tool calls."""
     memory: NotRequired[MemoryParamTypedDict]
     metadata: NotRequired[Dict[str, str]]
     r"""Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant."""
@@ -3041,7 +3041,7 @@ class CreateRouterResponseRequestBody(BaseModel):
     r"""Maximum number of tokens in the response output."""
 
     max_tool_calls: Optional[int] = None
-    r"""Maximum number of tool call rounds in the agentic loop."""
+    r"""Accepted and echoed for compatibility; it does not limit the server-side loop, which limits.max_iterations bounds. Model Fusion rejects requests that set it (400 invalid_model_fusion); the fusion configuration's own max_tool_calls bounds its inner loop. It is forwarded to OpenAI-compatible providers, where it caps built-in tool calls."""
 
     memory: Optional[MemoryParam] = None
 

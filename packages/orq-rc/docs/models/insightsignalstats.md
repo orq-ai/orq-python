@@ -1,0 +1,20 @@
+# InsightSignalStats
+
+Deterministic trace signals aggregated over conversations. Rates are 0-1.
+
+
+## Fields
+
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `conversation_count`                                                 | *Optional[int]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `average_tool_calls`                                                 | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `tool_error_rate`                                                    | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | Unset when no conversation recorded a tool execution span.           |
+| `loop_rate`                                                          | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `terminal_answer_rate`                                               | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `average_autonomous_steps`                                           | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `average_turns`                                                      | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `average_wall_time_ms`                                               | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `average_tool_time_ms`                                               | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `average_total_tokens`                                               | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | Unset when the conversations were fetched before usage was recorded. |
+| `average_cost_usd`                                                   | *Optional[float]*                                                    | :heavy_minus_sign:                                                   | N/A                                                                  |

@@ -16,8 +16,9 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class TracesGetSpanRequestTypedDict(TypedDict):
     trace_id: str
-    r"""Optional: queue items predating trace_id capture only have the span."""
+    r"""The ID of the trace that contains the span."""
     span_id: str
+    r"""The ID of the span within the trace."""
     all_accessible_projects: NotRequired[bool]
     r"""Spans every project the caller belongs to instead of the active one."""
 
@@ -26,11 +27,12 @@ class TracesGetSpanRequest(BaseModel):
     trace_id: Annotated[
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
-    r"""Optional: queue items predating trace_id capture only have the span."""
+    r"""The ID of the trace that contains the span."""
 
     span_id: Annotated[
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
+    r"""The ID of the span within the trace."""
 
     all_accessible_projects: Annotated[
         Optional[bool],

@@ -109,7 +109,7 @@ class Notifiers(BaseSDK):
                         {
                             "label": "Python - List notifiers",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.notifiers.list(\n    project_id="proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n    limit=25,\n)\n\nfor notifier in page.data:\n    print(notifier._id, notifier.display_name)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.notifiers.list(\n    project_id="proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n    limit=25,\n)\n\nfor notifier in page.data:\n    print(notifier.id, notifier.display_name)\n',
                         },
                         {
                             "label": "Node.js - List notifiers",
@@ -238,7 +238,7 @@ class Notifiers(BaseSDK):
                         {
                             "label": "Python - List notifiers",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.notifiers.list(\n    project_id="proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n    limit=25,\n)\n\nfor notifier in page.data:\n    print(notifier._id, notifier.display_name)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.notifiers.list(\n    project_id="proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n    limit=25,\n)\n\nfor notifier in page.data:\n    print(notifier.id, notifier.display_name)\n',
                         },
                         {
                             "label": "Node.js - List notifiers",
@@ -357,7 +357,7 @@ class Notifiers(BaseSDK):
                         {
                             "label": "Python - Create email notifier",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nresult = client.notifiers.create(\n    request={\n        "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n        "display_name": "Production alerts",\n        "type": "NOTIFIER_TYPE_EMAIL",\n        "emails": ["ops@example.com", "alerts@example.com"],\n        "metadata": {"environment": "production"},\n    }\n)\n\nprint(result.notifier._id)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nresult = client.notifiers.create(\n    request={\n        "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n        "display_name": "Production alerts",\n        "type": "NOTIFIER_TYPE_EMAIL",\n        "emails": ["ops@example.com", "alerts@example.com"],\n        "metadata": {"environment": "production"},\n    }\n)\n\nprint(result.notifier.id)\n',
                         },
                         {
                             "label": "Node.js - Create email notifier",
@@ -476,7 +476,7 @@ class Notifiers(BaseSDK):
                         {
                             "label": "Python - Create email notifier",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nresult = client.notifiers.create(\n    request={\n        "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n        "display_name": "Production alerts",\n        "type": "NOTIFIER_TYPE_EMAIL",\n        "emails": ["ops@example.com", "alerts@example.com"],\n        "metadata": {"environment": "production"},\n    }\n)\n\nprint(result.notifier._id)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nresult = client.notifiers.create(\n    request={\n        "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n        "display_name": "Production alerts",\n        "type": "NOTIFIER_TYPE_EMAIL",\n        "emails": ["ops@example.com", "alerts@example.com"],\n        "metadata": {"environment": "production"},\n    }\n)\n\nprint(result.notifier.id)\n',
                         },
                         {
                             "label": "Node.js - Create email notifier",

@@ -1,0 +1,18 @@
+# InsightQuadrantEntry
+
+
+## Fields
+
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `cluster_id`                                                       | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `dimension`                                                        | [Optional[models.InsightDimension]](../models/insightdimension.md) | :heavy_minus_sign:                                                 | N/A                                                                |
+| `cluster_name`                                                     | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `quadrant`                                                         | [Optional[models.InsightQuadrant]](../models/insightquadrant.md)   | :heavy_minus_sign:                                                 | N/A                                                                |
+| `trace_count`                                                      | *Optional[int]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `average_satisfaction`                                             | *Optional[float]*                                                  | :heavy_minus_sign:                                                 | N/A                                                                |
+| `failure_rate`                                                     | *Optional[float]*                                                  | :heavy_minus_sign:                                                 | N/A                                                                |
+| `volume_ratio`                                                     | *Optional[float]*                                                  | :heavy_minus_sign:                                                 | N/A                                                                |
+| `average_frustration`                                              | *Optional[float]*                                                  | :heavy_minus_sign:                                                 | N/A                                                                |
+| `satisfaction_score`                                               | *Optional[float]*                                                  | :heavy_minus_sign:                                                 | N/A                                                                |
+| `recommendation`                                                   | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |

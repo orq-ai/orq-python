@@ -519,6 +519,8 @@ if TYPE_CHECKING:
         CancelExperimentRunRequest,
         CancelExperimentRunRequestTypedDict,
     )
+    from .cancelrunrequest import CancelRunRequest, CancelRunRequestTypedDict
+    from .cancelrunresponse import CancelRunResponse, CancelRunResponseTypedDict
     from .capabilitiesresponse import (
         CapabilitiesResponse,
         CapabilitiesResponseTypedDict,
@@ -2617,6 +2619,10 @@ if TYPE_CHECKING:
         CreateImageVariationVersion,
         Size,
     )
+    from .createinsightresponse import (
+        CreateInsightResponse,
+        CreateInsightResponseTypedDict,
+    )
     from .createmanagementkeyrequest import (
         CreateManagementKeyRequest,
         CreateManagementKeyRequestTypedDict,
@@ -3527,6 +3533,10 @@ if TYPE_CHECKING:
         DeleteIdentityResponse,
         DeleteIdentityResponseTypedDict,
     )
+    from .deleteinsightresponse import (
+        DeleteInsightResponse,
+        DeleteInsightResponseTypedDict,
+    )
     from .deleteknowledgeop import (
         DeleteKnowledgeRequest,
         DeleteKnowledgeRequestTypedDict,
@@ -3580,6 +3590,7 @@ if TYPE_CHECKING:
         DeletePromptResponseBodyData,
     )
     from .deleterowsrequest import DeleteRowsRequest, DeleteRowsRequestTypedDict
+    from .deleterunresponse import DeleteRunResponse, DeleteRunResponseTypedDict
     from .deletesessionop import DeleteSessionRequest, DeleteSessionRequestTypedDict
     from .deleteskillfileresponse import (
         DeleteSkillFileResponse,
@@ -5052,6 +5063,7 @@ if TYPE_CHECKING:
     )
     from .getbudgetresponse import GetBudgetResponse, GetBudgetResponseTypedDict
     from .getchunkscountop import GetChunksCountRequest, GetChunksCountRequestTypedDict
+    from .getclusterresponse import GetClusterResponse, GetClusterResponseTypedDict
     from .getenvironmentresponse import (
         GetEnvironmentResponse,
         GetEnvironmentResponseTypedDict,
@@ -5284,6 +5296,7 @@ if TYPE_CHECKING:
         GetGuardrailRuleResponseTypedDict,
     )
     from .gethubitemresponse import GetHubItemResponse, GetHubItemResponseTypedDict
+    from .getinsightresponse import GetInsightResponse, GetInsightResponseTypedDict
     from .getipallowlistresponse import (
         GetIPAllowlistResponse,
         GetIPAllowlistResponseTypedDict,
@@ -5698,10 +5711,15 @@ if TYPE_CHECKING:
         GetPromptVersionVerbosity,
         GetPromptVersionVoice,
     )
+    from .getrunartifactsresponse import (
+        GetRunArtifactsResponse,
+        GetRunArtifactsResponseTypedDict,
+    )
     from .getrunmetricsresponse import (
         GetRunMetricsResponse,
         GetRunMetricsResponseTypedDict,
     )
+    from .getrunresponse import GetRunResponse, GetRunResponseTypedDict
     from .getsessionop import GetSessionRequest, GetSessionRequestTypedDict
     from .getskillfilecontentresponse import (
         GetSkillFileContentResponse,
@@ -5848,6 +5866,141 @@ if TYPE_CHECKING:
         InputTransformationTypedDict,
         Reason,
     )
+    from .insight import Insight, InsightTypedDict
+    from .insightactionitem import InsightActionItem, InsightActionItemTypedDict
+    from .insightactionplan import InsightActionPlan, InsightActionPlanTypedDict
+    from .insightactionpriority import InsightActionPriority
+    from .insightassignment import InsightAssignment, InsightAssignmentTypedDict
+    from .insightassignmentsource import InsightAssignmentSource
+    from .insightcentroidmetadata import (
+        InsightCentroidMetadata,
+        InsightCentroidMetadataTypedDict,
+    )
+    from .insightcluster import InsightCluster, InsightClusterTypedDict
+    from .insightclusterconversation import (
+        InsightClusterConversation,
+        InsightClusterConversationTypedDict,
+    )
+    from .insightclusterconversationlistop import (
+        InsightClusterConversationListRequest,
+        InsightClusterConversationListRequestTypedDict,
+    )
+    from .insightclustergetop import (
+        InsightClusterGetRequest,
+        InsightClusterGetRequestTypedDict,
+    )
+    from .insightclusteringmethod import InsightClusteringMethod
+    from .insightclusterlevel import InsightClusterLevel
+    from .insightclusterlistop import (
+        InsightClusterListRequest,
+        InsightClusterListRequestTypedDict,
+    )
+    from .insightclustersignals import (
+        InsightClusterSignals,
+        InsightClusterSignalsTypedDict,
+    )
+    from .insightconfig import InsightConfig, InsightConfigTypedDict
+    from .insightconversationpassmode import InsightConversationPassMode
+    from .insightconversationsummary import (
+        InsightConversationSummary,
+        InsightConversationSummaryTypedDict,
+    )
+    from .insightdeleteop import InsightDeleteRequest, InsightDeleteRequestTypedDict
+    from .insightdimension import InsightDimension
+    from .insightfailureclassification import InsightFailureClassification
+    from .insightfailuremode import InsightFailureMode, InsightFailureModeTypedDict
+    from .insightfailuretaxonomy import (
+        InsightFailureTaxonomy,
+        InsightFailureTaxonomyTypedDict,
+    )
+    from .insightfinding import InsightFinding, InsightFindingTypedDict
+    from .insightfirstpass import InsightFirstPass, InsightFirstPassTypedDict
+    from .insightgetop import InsightGetRequest, InsightGetRequestTypedDict
+    from .insightjudgequality import InsightJudgeQuality, InsightJudgeQualityTypedDict
+    from .insightlabel import InsightLabel, InsightLabelTypedDict
+    from .insightlabelbucket import InsightLabelBucket, InsightLabelBucketTypedDict
+    from .insightlabelclusterdistribution import (
+        InsightLabelClusterDistribution,
+        InsightLabelClusterDistributionTypedDict,
+    )
+    from .insightlabeldistribution import (
+        InsightLabelDistribution,
+        InsightLabelDistributionTypedDict,
+    )
+    from .insightlabeloption import InsightLabelOption, InsightLabelOptionTypedDict
+    from .insightlabeltype import InsightLabelType
+    from .insightlistop import InsightListRequest, InsightListRequestTypedDict
+    from .insightmodelref import InsightModelRef, InsightModelRefTypedDict
+    from .insightmodelresolution import (
+        InsightModelResolution,
+        InsightModelResolutionTypedDict,
+    )
+    from .insightmodels import InsightModels, InsightModelsTypedDict
+    from .insightprofile import InsightProfile
+    from .insightquadrant import InsightQuadrant
+    from .insightquadrantanalysis import (
+        InsightQuadrantAnalysis,
+        InsightQuadrantAnalysisTypedDict,
+    )
+    from .insightquadrantentry import (
+        InsightQuadrantEntry,
+        InsightQuadrantEntryTypedDict,
+    )
+    from .insightquality import InsightQuality, InsightQualityTypedDict
+    from .insightreevaluationresult import (
+        InsightReEvaluationResult,
+        InsightReEvaluationResultTypedDict,
+    )
+    from .insightresolvedmodels import (
+        InsightResolvedModels,
+        InsightResolvedModelsTypedDict,
+    )
+    from .insightrun import InsightRun, InsightRunTypedDict
+    from .insightrunartifacts import InsightRunArtifacts, InsightRunArtifactsTypedDict
+    from .insightrunartifactsgetop import (
+        InsightRunArtifactsGetRequest,
+        InsightRunArtifactsGetRequestTypedDict,
+    )
+    from .insightruncancelop import (
+        InsightRunCancelRequest,
+        InsightRunCancelRequestTypedDict,
+    )
+    from .insightruncost import InsightRunCost, InsightRunCostTypedDict
+    from .insightruncounts import InsightRunCounts, InsightRunCountsTypedDict
+    from .insightruncreateop import (
+        InsightRunCreateRequest,
+        InsightRunCreateRequestTypedDict,
+    )
+    from .insightrundeleteop import (
+        InsightRunDeleteRequest,
+        InsightRunDeleteRequestTypedDict,
+    )
+    from .insightrunerror import InsightRunError, InsightRunErrorTypedDict
+    from .insightrungetop import InsightRunGetRequest, InsightRunGetRequestTypedDict
+    from .insightrunlistop import InsightRunListRequest, InsightRunListRequestTypedDict
+    from .insightrunreevaluateop import (
+        InsightRunReEvaluateRequest,
+        InsightRunReEvaluateRequestTypedDict,
+    )
+    from .insightrunstage import InsightRunStage
+    from .insightrunstatus import InsightRunStatus
+    from .insightruntrigger import InsightRunTrigger
+    from .insightschedule import InsightSchedule, InsightScheduleTypedDict
+    from .insightsentiment import InsightSentiment
+    from .insightsignalstats import InsightSignalStats, InsightSignalStatsTypedDict
+    from .insightstagecost import InsightStageCost, InsightStageCostTypedDict
+    from .insightstageduration import (
+        InsightStageDuration,
+        InsightStageDurationTypedDict,
+    )
+    from .insightstructuralquality import (
+        InsightStructuralQuality,
+        InsightStructuralQualityTypedDict,
+    )
+    from .insightsummarystats import InsightSummaryStats, InsightSummaryStatsTypedDict
+    from .insighttimerange import InsightTimeRange, InsightTimeRangeTypedDict
+    from .insightupdateop import InsightUpdateRequest, InsightUpdateRequestTypedDict
+    from .insightusage import InsightUsage, InsightUsageTypedDict
     from .invokeagentop import (
         InvokeAgentA2AInvokeRequest,
         InvokeAgentA2AInvokeRequestTypedDict,
@@ -6467,6 +6620,14 @@ if TYPE_CHECKING:
         ListChunksPaginatedRequest,
         ListChunksPaginatedRequestTypedDict,
     )
+    from .listclusterconversationsresponse import (
+        ListClusterConversationsResponse,
+        ListClusterConversationsResponseTypedDict,
+    )
+    from .listclustersresponse import (
+        ListClustersResponse,
+        ListClustersResponseTypedDict,
+    )
     from .listdatapointsresponse import (
         ListDatapointsResponse,
         ListDatapointsResponseTypedDict,
@@ -6680,6 +6841,10 @@ if TYPE_CHECKING:
     from .listidentitiesresponse import (
         ListIdentitiesResponse,
         ListIdentitiesResponseTypedDict,
+    )
+    from .listinsightsresponse import (
+        ListInsightsResponse,
+        ListInsightsResponseTypedDict,
     )
     from .listknowledgebasesop import (
         ListKnowledgeBasesQueryParamType,
@@ -6960,6 +7125,7 @@ if TYPE_CHECKING:
         ListRoutingRuleUsedModelsResponse,
         ListRoutingRuleUsedModelsResponseTypedDict,
     )
+    from .listrunsresponse import ListRunsResponse, ListRunsResponseTypedDict
     from .listskillsresponse import ListSkillsResponse, ListSkillsResponseTypedDict
     from .listskillversionsresponse import (
         ListSkillVersionsResponse,
@@ -7588,6 +7754,14 @@ if TYPE_CHECKING:
         PreviewDatasourceChunksRequest,
         PreviewDatasourceChunksRequestTypedDict,
     )
+    from .previewinsightcandidatesrequest import (
+        PreviewInsightCandidatesRequest,
+        PreviewInsightCandidatesRequestTypedDict,
+    )
+    from .previewinsightcandidatesresponse import (
+        PreviewInsightCandidatesResponse,
+        PreviewInsightCandidatesResponseTypedDict,
+    )
     from .price import Price, PriceTypedDict
     from .pricing import Pricing, PricingTypedDict
     from .pricingvariant import PricingVariant, PricingVariantTypedDict
@@ -7830,6 +8004,14 @@ if TYPE_CHECKING:
     )
     from .redactrequest import RedactRequest, RedactRequestTypedDict
     from .redactresponse import RedactResponse, RedactResponseTypedDict
+    from .reevaluaterunrequest import (
+        ReEvaluateRunRequest,
+        ReEvaluateRunRequestTypedDict,
+    )
+    from .reevaluaterunresponse import (
+        ReEvaluateRunResponse,
+        ReEvaluateRunResponseTypedDict,
+    )
     from .refreshexternalagentcardrequest import (
         RefreshExternalAgentCardRequest,
         RefreshExternalAgentCardRequestTypedDict,
@@ -8901,6 +9083,8 @@ if TYPE_CHECKING:
         Schema,
         SchemaTypedDict,
     )
+    from .runanalysisrequest import RunAnalysisRequest, RunAnalysisRequestTypedDict
+    from .runanalysisresponse import RunAnalysisResponse, RunAnalysisResponseTypedDict
     from .runref import RunRef, RunRefTypedDict
     from .runsettings import RunSettings, RunSettingsTypedDict
     from .runstats import RunStats, RunStatsTypedDict
@@ -10209,6 +10393,10 @@ if TYPE_CHECKING:
         UpdateIdentityResponse,
         UpdateIdentityResponseTypedDict,
     )
+    from .updateinsightresponse import (
+        UpdateInsightResponse,
+        UpdateInsightResponseTypedDict,
+    )
     from .updateipallowlistrequest import (
         UpdateIPAllowlistRequest,
         UpdateIPAllowlistRequestTypedDict,
@@ -11400,6 +11588,10 @@ __all__ = [
     "CancelBatchStatus",
     "CancelExperimentRunRequest",
     "CancelExperimentRunRequestTypedDict",
+    "CancelRunRequest",
+    "CancelRunRequestTypedDict",
+    "CancelRunResponse",
+    "CancelRunResponseTypedDict",
     "Capabilities",
     "CapabilitiesResponse",
     "CapabilitiesResponseTypedDict",
@@ -12883,6 +13075,8 @@ __all__ = [
     "CreateImageVariationUsage",
     "CreateImageVariationUsageTypedDict",
     "CreateImageVariationVersion",
+    "CreateInsightResponse",
+    "CreateInsightResponseTypedDict",
     "CreateLiveSessionLiveRequestType",
     "CreateLiveSessionLiveResponse402ResponseBody",
     "CreateLiveSessionLiveResponse402ResponseBodyData",
@@ -13778,6 +13972,8 @@ __all__ = [
     "DeleteIdentityRequestTypedDict",
     "DeleteIdentityResponse",
     "DeleteIdentityResponseTypedDict",
+    "DeleteInsightResponse",
+    "DeleteInsightResponseTypedDict",
     "DeleteKnowledgeRequest",
     "DeleteKnowledgeRequestTypedDict",
     "DeleteManagementKeyResponse",
@@ -13820,6 +14016,8 @@ __all__ = [
     "DeleteResponseResponsesResponseResponseBodyData",
     "DeleteRowsRequest",
     "DeleteRowsRequestTypedDict",
+    "DeleteRunResponse",
+    "DeleteRunResponseTypedDict",
     "DeleteSessionRequest",
     "DeleteSessionRequestTypedDict",
     "DeleteSkillFileResponse",
@@ -15170,6 +15368,8 @@ __all__ = [
     "GetBudgetResponseTypedDict",
     "GetChunksCountRequest",
     "GetChunksCountRequestTypedDict",
+    "GetClusterResponse",
+    "GetClusterResponseTypedDict",
     "GetEnvironmentResponse",
     "GetEnvironmentResponseTypedDict",
     "GetEvalEvalsResponseBody",
@@ -15294,6 +15494,8 @@ __all__ = [
     "GetHubItemResponseTypedDict",
     "GetIPAllowlistResponse",
     "GetIPAllowlistResponseTypedDict",
+    "GetInsightResponse",
+    "GetInsightResponseTypedDict",
     "GetLogContextRequest",
     "GetLogContextRequest1",
     "GetLogContextRequest1TypedDict",
@@ -15687,8 +15889,12 @@ __all__ = [
     "GetPromptVersionUseCases",
     "GetPromptVersionVerbosity",
     "GetPromptVersionVoice",
+    "GetRunArtifactsResponse",
+    "GetRunArtifactsResponseTypedDict",
     "GetRunMetricsResponse",
     "GetRunMetricsResponseTypedDict",
+    "GetRunResponse",
+    "GetRunResponseTypedDict",
     "GetSessionRequest",
     "GetSessionRequestTypedDict",
     "GetSkillFileContentResponse",
@@ -15870,6 +16076,130 @@ __all__ = [
     "Inputs2",
     "Inputs2TypedDict",
     "InputsTypedDict",
+    "Insight",
+    "InsightActionItem",
+    "InsightActionItemTypedDict",
+    "InsightActionPlan",
+    "InsightActionPlanTypedDict",
+    "InsightActionPriority",
+    "InsightAssignment",
+    "InsightAssignmentSource",
+    "InsightAssignmentTypedDict",
+    "InsightCentroidMetadata",
+    "InsightCentroidMetadataTypedDict",
+    "InsightCluster",
+    "InsightClusterConversation",
+    "InsightClusterConversationListRequest",
+    "InsightClusterConversationListRequestTypedDict",
+    "InsightClusterConversationTypedDict",
+    "InsightClusterGetRequest",
+    "InsightClusterGetRequestTypedDict",
+    "InsightClusterLevel",
+    "InsightClusterListRequest",
+    "InsightClusterListRequestTypedDict",
+    "InsightClusterSignals",
+    "InsightClusterSignalsTypedDict",
+    "InsightClusterTypedDict",
+    "InsightClusteringMethod",
+    "InsightConfig",
+    "InsightConfigTypedDict",
+    "InsightConversationPassMode",
+    "InsightConversationSummary",
+    "InsightConversationSummaryTypedDict",
+    "InsightDeleteRequest",
+    "InsightDeleteRequestTypedDict",
+    "InsightDimension",
+    "InsightFailureClassification",
+    "InsightFailureMode",
+    "InsightFailureModeTypedDict",
+    "InsightFailureTaxonomy",
+    "InsightFailureTaxonomyTypedDict",
+    "InsightFinding",
+    "InsightFindingTypedDict",
+    "InsightFirstPass",
+    "InsightFirstPassTypedDict",
+    "InsightGetRequest",
+    "InsightGetRequestTypedDict",
+    "InsightJudgeQuality",
+    "InsightJudgeQualityTypedDict",
+    "InsightLabel",
+    "InsightLabelBucket",
+    "InsightLabelBucketTypedDict",
+    "InsightLabelClusterDistribution",
+    "InsightLabelClusterDistributionTypedDict",
+    "InsightLabelDistribution",
+    "InsightLabelDistributionTypedDict",
+    "InsightLabelOption",
+    "InsightLabelOptionTypedDict",
+    "InsightLabelType",
+    "InsightLabelTypedDict",
+    "InsightListRequest",
+    "InsightListRequestTypedDict",
+    "InsightModelRef",
+    "InsightModelRefTypedDict",
+    "InsightModelResolution",
+    "InsightModelResolutionTypedDict",
+    "InsightModels",
+    "InsightModelsTypedDict",
+    "InsightProfile",
+    "InsightQuadrant",
+    "InsightQuadrantAnalysis",
+    "InsightQuadrantAnalysisTypedDict",
+    "InsightQuadrantEntry",
+    "InsightQuadrantEntryTypedDict",
+    "InsightQuality",
+    "InsightQualityTypedDict",
+    "InsightReEvaluationResult",
+    "InsightReEvaluationResultTypedDict",
+    "InsightResolvedModels",
+    "InsightResolvedModelsTypedDict",
+    "InsightRun",
+    "InsightRunArtifacts",
+    "InsightRunArtifactsGetRequest",
+    "InsightRunArtifactsGetRequestTypedDict",
+    "InsightRunArtifactsTypedDict",
+    "InsightRunCancelRequest",
+    "InsightRunCancelRequestTypedDict",
+    "InsightRunCost",
+    "InsightRunCostTypedDict",
+    "InsightRunCounts",
+    "InsightRunCountsTypedDict",
+    "InsightRunCreateRequest",
+    "InsightRunCreateRequestTypedDict",
+    "InsightRunDeleteRequest",
+    "InsightRunDeleteRequestTypedDict",
+    "InsightRunError",
+    "InsightRunErrorTypedDict",
+    "InsightRunGetRequest",
+    "InsightRunGetRequestTypedDict",
+    "InsightRunListRequest",
+    "InsightRunListRequestTypedDict",
+    "InsightRunReEvaluateRequest",
+    "InsightRunReEvaluateRequestTypedDict",
+    "InsightRunStage",
+    "InsightRunStatus",
+    "InsightRunTrigger",
+    "InsightRunTypedDict",
+    "InsightSchedule",
+    "InsightScheduleTypedDict",
+    "InsightSentiment",
+    "InsightSignalStats",
+    "InsightSignalStatsTypedDict",
+    "InsightStageCost",
+    "InsightStageCostTypedDict",
+    "InsightStageDuration",
+    "InsightStageDurationTypedDict",
+    "InsightStructuralQuality",
+    "InsightStructuralQualityTypedDict",
+    "InsightSummaryStats",
+    "InsightSummaryStatsTypedDict",
+    "InsightTimeRange",
+    "InsightTimeRangeTypedDict",
+    "InsightTypedDict",
+    "InsightUpdateRequest",
+    "InsightUpdateRequestTypedDict",
+    "InsightUsage",
+    "InsightUsageTypedDict",
     "Instructions",
     "InstructionsTypedDict",
     "Interval",
@@ -16314,6 +16644,10 @@ __all__ = [
     "ListChunksQueryParamStatusTypedDict",
     "ListChunksRequest",
     "ListChunksRequestTypedDict",
+    "ListClusterConversationsResponse",
+    "ListClusterConversationsResponseTypedDict",
+    "ListClustersResponse",
+    "ListClustersResponseTypedDict",
     "ListDatapointsResponse",
     "ListDatapointsResponseTypedDict",
     "ListDatasetDatapointsRequest",
@@ -16481,6 +16815,8 @@ __all__ = [
     "ListIdentitiesRequestTypedDict",
     "ListIdentitiesResponse",
     "ListIdentitiesResponseTypedDict",
+    "ListInsightsResponse",
+    "ListInsightsResponseTypedDict",
     "ListKnowledgeBasesQueryParamType",
     "ListKnowledgeBasesRequest",
     "ListKnowledgeBasesRequestTypedDict",
@@ -16727,6 +17063,8 @@ __all__ = [
     "ListRoutingRuleUsedModelsResponseTypedDict",
     "ListRoutingRulesResponse",
     "ListRoutingRulesResponseTypedDict",
+    "ListRunsResponse",
+    "ListRunsResponseTypedDict",
     "ListSkillVersionsResponse",
     "ListSkillVersionsResponseTypedDict",
     "ListSkillsResponse",
@@ -17437,6 +17775,10 @@ __all__ = [
     "PreviewChunksMetadataTypedDict",
     "PreviewDatasourceChunksRequest",
     "PreviewDatasourceChunksRequestTypedDict",
+    "PreviewInsightCandidatesRequest",
+    "PreviewInsightCandidatesRequestTypedDict",
+    "PreviewInsightCandidatesResponse",
+    "PreviewInsightCandidatesResponseTypedDict",
     "PreviewRange",
     "Price",
     "PriceTypedDict",
@@ -17651,6 +17993,10 @@ __all__ = [
     "RateLimitRestResponse",
     "RateLimitRestResponseTypedDict",
     "RateLimitTypedDict",
+    "ReEvaluateRunRequest",
+    "ReEvaluateRunRequestTypedDict",
+    "ReEvaluateRunResponse",
+    "ReEvaluateRunResponseTypedDict",
     "Reason",
     "Reasoning",
     "ReasoningContext",
@@ -18629,6 +18975,10 @@ __all__ = [
     "RunAgentToolChoiceFunction",
     "RunAgentToolChoiceFunctionTypedDict",
     "RunAgentToolChoiceType",
+    "RunAnalysisRequest",
+    "RunAnalysisRequestTypedDict",
+    "RunAnalysisResponse",
+    "RunAnalysisResponseTypedDict",
     "RunRef",
     "RunRefTypedDict",
     "RunSettings",
@@ -19940,6 +20290,8 @@ __all__ = [
     "UpdateIdentityRequestTypedDict",
     "UpdateIdentityResponse",
     "UpdateIdentityResponseTypedDict",
+    "UpdateInsightResponse",
+    "UpdateInsightResponseTypedDict",
     "UpdateJSONSchemaTool",
     "UpdateJSONSchemaToolTypedDict",
     "UpdateKnowledgeRequest",
@@ -20995,6 +21347,10 @@ _dynamic_imports: dict[str, str] = {
     "CancelBatchStatus": ".cancel_batchop",
     "CancelExperimentRunRequest": ".cancelexperimentrunrequest",
     "CancelExperimentRunRequestTypedDict": ".cancelexperimentrunrequest",
+    "CancelRunRequest": ".cancelrunrequest",
+    "CancelRunRequestTypedDict": ".cancelrunrequest",
+    "CancelRunResponse": ".cancelrunresponse",
+    "CancelRunResponseTypedDict": ".cancelrunresponse",
     "CapabilitiesResponse": ".capabilitiesresponse",
     "CapabilitiesResponseTypedDict": ".capabilitiesresponse",
     "CategoricalMetricSummary": ".categoricalmetricsummary",
@@ -22974,6 +23330,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateImageVariationUsageTypedDict": ".createimagevariationop",
     "CreateImageVariationVersion": ".createimagevariationop",
     "Size": ".createimagevariationop",
+    "CreateInsightResponse": ".createinsightresponse",
+    "CreateInsightResponseTypedDict": ".createinsightresponse",
     "CreateManagementKeyRequest": ".createmanagementkeyrequest",
     "CreateManagementKeyRequestTypedDict": ".createmanagementkeyrequest",
     "CreateManagementKeyResponse": ".createmanagementkeyresponse",
@@ -23785,6 +24143,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteIdentityRequestTypedDict": ".deleteidentityop",
     "DeleteIdentityResponse": ".deleteidentityresponse",
     "DeleteIdentityResponseTypedDict": ".deleteidentityresponse",
+    "DeleteInsightResponse": ".deleteinsightresponse",
+    "DeleteInsightResponseTypedDict": ".deleteinsightresponse",
     "DeleteKnowledgeRequest": ".deleteknowledgeop",
     "DeleteKnowledgeRequestTypedDict": ".deleteknowledgeop",
     "DeleteManagementKeyResponse": ".deletemanagementkeyresponse",
@@ -23816,6 +24176,8 @@ _dynamic_imports: dict[str, str] = {
     "DeletePromptResponseBodyData": ".deletepromptop",
     "DeleteRowsRequest": ".deleterowsrequest",
     "DeleteRowsRequestTypedDict": ".deleterowsrequest",
+    "DeleteRunResponse": ".deleterunresponse",
+    "DeleteRunResponseTypedDict": ".deleterunresponse",
     "DeleteSessionRequest": ".deletesessionop",
     "DeleteSessionRequestTypedDict": ".deletesessionop",
     "DeleteSkillFileResponse": ".deleteskillfileresponse",
@@ -25159,6 +25521,8 @@ _dynamic_imports: dict[str, str] = {
     "GetBudgetResponseTypedDict": ".getbudgetresponse",
     "GetChunksCountRequest": ".getchunkscountop",
     "GetChunksCountRequestTypedDict": ".getchunkscountop",
+    "GetClusterResponse": ".getclusterresponse",
+    "GetClusterResponseTypedDict": ".getclusterresponse",
     "GetEnvironmentResponse": ".getenvironmentresponse",
     "GetEnvironmentResponseTypedDict": ".getenvironmentresponse",
     "BedrockGuardrail": ".getevalop",
@@ -25379,6 +25743,8 @@ _dynamic_imports: dict[str, str] = {
     "GetGuardrailRuleResponseTypedDict": ".getguardrailruleresponse",
     "GetHubItemResponse": ".gethubitemresponse",
     "GetHubItemResponseTypedDict": ".gethubitemresponse",
+    "GetInsightResponse": ".getinsightresponse",
+    "GetInsightResponseTypedDict": ".getinsightresponse",
     "GetIPAllowlistResponse": ".getipallowlistresponse",
     "GetIPAllowlistResponseTypedDict": ".getipallowlistresponse",
     "GetLogContextRequest1": ".getlogcontextop",
@@ -25774,8 +26140,12 @@ _dynamic_imports: dict[str, str] = {
     "GetPromptVersionUseCases": ".getpromptversionop",
     "GetPromptVersionVerbosity": ".getpromptversionop",
     "GetPromptVersionVoice": ".getpromptversionop",
+    "GetRunArtifactsResponse": ".getrunartifactsresponse",
+    "GetRunArtifactsResponseTypedDict": ".getrunartifactsresponse",
     "GetRunMetricsResponse": ".getrunmetricsresponse",
     "GetRunMetricsResponseTypedDict": ".getrunmetricsresponse",
+    "GetRunResponse": ".getrunresponse",
+    "GetRunResponseTypedDict": ".getrunresponse",
     "GetSessionRequest": ".getsessionop",
     "GetSessionRequestTypedDict": ".getsessionop",
     "GetSkillFileContentResponse": ".getskillfilecontentresponse",
@@ -25891,6 +26261,130 @@ _dynamic_imports: dict[str, str] = {
     "InputTransformationType": ".inputtransformation",
     "InputTransformationTypedDict": ".inputtransformation",
     "Reason": ".inputtransformation",
+    "Insight": ".insight",
+    "InsightTypedDict": ".insight",
+    "InsightActionItem": ".insightactionitem",
+    "InsightActionItemTypedDict": ".insightactionitem",
+    "InsightActionPlan": ".insightactionplan",
+    "InsightActionPlanTypedDict": ".insightactionplan",
+    "InsightActionPriority": ".insightactionpriority",
+    "InsightAssignment": ".insightassignment",
+    "InsightAssignmentTypedDict": ".insightassignment",
+    "InsightAssignmentSource": ".insightassignmentsource",
+    "InsightCentroidMetadata": ".insightcentroidmetadata",
+    "InsightCentroidMetadataTypedDict": ".insightcentroidmetadata",
+    "InsightCluster": ".insightcluster",
+    "InsightClusterTypedDict": ".insightcluster",
+    "InsightClusterConversation": ".insightclusterconversation",
+    "InsightClusterConversationTypedDict": ".insightclusterconversation",
+    "InsightClusterConversationListRequest": ".insightclusterconversationlistop",
+    "InsightClusterConversationListRequestTypedDict": ".insightclusterconversationlistop",
+    "InsightClusterGetRequest": ".insightclustergetop",
+    "InsightClusterGetRequestTypedDict": ".insightclustergetop",
+    "InsightClusteringMethod": ".insightclusteringmethod",
+    "InsightClusterLevel": ".insightclusterlevel",
+    "InsightClusterListRequest": ".insightclusterlistop",
+    "InsightClusterListRequestTypedDict": ".insightclusterlistop",
+    "InsightClusterSignals": ".insightclustersignals",
+    "InsightClusterSignalsTypedDict": ".insightclustersignals",
+    "InsightConfig": ".insightconfig",
+    "InsightConfigTypedDict": ".insightconfig",
+    "InsightConversationPassMode": ".insightconversationpassmode",
+    "InsightConversationSummary": ".insightconversationsummary",
+    "InsightConversationSummaryTypedDict": ".insightconversationsummary",
+    "InsightDeleteRequest": ".insightdeleteop",
+    "InsightDeleteRequestTypedDict": ".insightdeleteop",
+    "InsightDimension": ".insightdimension",
+    "InsightFailureClassification": ".insightfailureclassification",
+    "InsightFailureMode": ".insightfailuremode",
+    "InsightFailureModeTypedDict": ".insightfailuremode",
+    "InsightFailureTaxonomy": ".insightfailuretaxonomy",
+    "InsightFailureTaxonomyTypedDict": ".insightfailuretaxonomy",
+    "InsightFinding": ".insightfinding",
+    "InsightFindingTypedDict": ".insightfinding",
+    "InsightFirstPass": ".insightfirstpass",
+    "InsightFirstPassTypedDict": ".insightfirstpass",
+    "InsightGetRequest": ".insightgetop",
+    "InsightGetRequestTypedDict": ".insightgetop",
+    "InsightJudgeQuality": ".insightjudgequality",
+    "InsightJudgeQualityTypedDict": ".insightjudgequality",
+    "InsightLabel": ".insightlabel",
+    "InsightLabelTypedDict": ".insightlabel",
+    "InsightLabelBucket": ".insightlabelbucket",
+    "InsightLabelBucketTypedDict": ".insightlabelbucket",
+    "InsightLabelClusterDistribution": ".insightlabelclusterdistribution",
+    "InsightLabelClusterDistributionTypedDict": ".insightlabelclusterdistribution",
+    "InsightLabelDistribution": ".insightlabeldistribution",
+    "InsightLabelDistributionTypedDict": ".insightlabeldistribution",
+    "InsightLabelOption": ".insightlabeloption",
+    "InsightLabelOptionTypedDict": ".insightlabeloption",
+    "InsightLabelType": ".insightlabeltype",
+    "InsightListRequest": ".insightlistop",
+    "InsightListRequestTypedDict": ".insightlistop",
+    "InsightModelRef": ".insightmodelref",
+    "InsightModelRefTypedDict": ".insightmodelref",
+    "InsightModelResolution": ".insightmodelresolution",
+    "InsightModelResolutionTypedDict": ".insightmodelresolution",
+    "InsightModels": ".insightmodels",
+    "InsightModelsTypedDict": ".insightmodels",
+    "InsightProfile": ".insightprofile",
+    "InsightQuadrant": ".insightquadrant",
+    "InsightQuadrantAnalysis": ".insightquadrantanalysis",
+    "InsightQuadrantAnalysisTypedDict": ".insightquadrantanalysis",
+    "InsightQuadrantEntry": ".insightquadrantentry",
+    "InsightQuadrantEntryTypedDict": ".insightquadrantentry",
+    "InsightQuality": ".insightquality",
+    "InsightQualityTypedDict": ".insightquality",
+    "InsightReEvaluationResult": ".insightreevaluationresult",
+    "InsightReEvaluationResultTypedDict": ".insightreevaluationresult",
+    "InsightResolvedModels": ".insightresolvedmodels",
+    "InsightResolvedModelsTypedDict": ".insightresolvedmodels",
+    "InsightRun": ".insightrun",
+    "InsightRunTypedDict": ".insightrun",
+    "InsightRunArtifacts": ".insightrunartifacts",
+    "InsightRunArtifactsTypedDict": ".insightrunartifacts",
+    "InsightRunArtifactsGetRequest": ".insightrunartifactsgetop",
+    "InsightRunArtifactsGetRequestTypedDict": ".insightrunartifactsgetop",
+    "InsightRunCancelRequest": ".insightruncancelop",
+    "InsightRunCancelRequestTypedDict": ".insightruncancelop",
+    "InsightRunCost": ".insightruncost",
+    "InsightRunCostTypedDict": ".insightruncost",
+    "InsightRunCounts": ".insightruncounts",
+    "InsightRunCountsTypedDict": ".insightruncounts",
+    "InsightRunCreateRequest": ".insightruncreateop",
+    "InsightRunCreateRequestTypedDict": ".insightruncreateop",
+    "InsightRunDeleteRequest": ".insightrundeleteop",
+    "InsightRunDeleteRequestTypedDict": ".insightrundeleteop",
+    "InsightRunError": ".insightrunerror",
+    "InsightRunErrorTypedDict": ".insightrunerror",
+    "InsightRunGetRequest": ".insightrungetop",
+    "InsightRunGetRequestTypedDict": ".insightrungetop",
+    "InsightRunListRequest": ".insightrunlistop",
+    "InsightRunListRequestTypedDict": ".insightrunlistop",
+    "InsightRunReEvaluateRequest": ".insightrunreevaluateop",
+    "InsightRunReEvaluateRequestTypedDict": ".insightrunreevaluateop",
+    "InsightRunStage": ".insightrunstage",
+    "InsightRunStatus": ".insightrunstatus",
+    "InsightRunTrigger": ".insightruntrigger",
+    "InsightSchedule": ".insightschedule",
+    "InsightScheduleTypedDict": ".insightschedule",
+    "InsightSentiment": ".insightsentiment",
+    "InsightSignalStats": ".insightsignalstats",
+    "InsightSignalStatsTypedDict": ".insightsignalstats",
+    "InsightStageCost": ".insightstagecost",
+    "InsightStageCostTypedDict": ".insightstagecost",
+    "InsightStageDuration": ".insightstageduration",
+    "InsightStageDurationTypedDict": ".insightstageduration",
+    "InsightStructuralQuality": ".insightstructuralquality",
+    "InsightStructuralQualityTypedDict": ".insightstructuralquality",
+    "InsightSummaryStats": ".insightsummarystats",
+    "InsightSummaryStatsTypedDict": ".insightsummarystats",
+    "InsightTimeRange": ".insighttimerange",
+    "InsightTimeRangeTypedDict": ".insighttimerange",
+    "InsightUpdateRequest": ".insightupdateop",
+    "InsightUpdateRequestTypedDict": ".insightupdateop",
+    "InsightUsage": ".insightusage",
+    "InsightUsageTypedDict": ".insightusage",
     "InvokeAgentA2AInvokeRequest": ".invokeagentop",
     "InvokeAgentA2AInvokeRequestTypedDict": ".invokeagentop",
     "InvokeAgentA2AMessage": ".invokeagentop",
@@ -26454,6 +26948,10 @@ _dynamic_imports: dict[str, str] = {
     "QueryParam2": ".listchunksop",
     "ListChunksPaginatedRequest": ".listchunkspaginatedop",
     "ListChunksPaginatedRequestTypedDict": ".listchunkspaginatedop",
+    "ListClusterConversationsResponse": ".listclusterconversationsresponse",
+    "ListClusterConversationsResponseTypedDict": ".listclusterconversationsresponse",
+    "ListClustersResponse": ".listclustersresponse",
+    "ListClustersResponseTypedDict": ".listclustersresponse",
     "ListDatapointsResponse": ".listdatapointsresponse",
     "ListDatapointsResponseTypedDict": ".listdatapointsresponse",
     "ListDatasetDatapointsRequest": ".listdatasetdatapointsop",
@@ -26637,6 +27135,8 @@ _dynamic_imports: dict[str, str] = {
     "ListIdentitiesRequestTypedDict": ".listidentitiesop",
     "ListIdentitiesResponse": ".listidentitiesresponse",
     "ListIdentitiesResponseTypedDict": ".listidentitiesresponse",
+    "ListInsightsResponse": ".listinsightsresponse",
+    "ListInsightsResponseTypedDict": ".listinsightsresponse",
     "ListKnowledgeBasesQueryParamType": ".listknowledgebasesop",
     "ListKnowledgeBasesRequest": ".listknowledgebasesop",
     "ListKnowledgeBasesRequestTypedDict": ".listknowledgebasesop",
@@ -26868,6 +27368,8 @@ _dynamic_imports: dict[str, str] = {
     "ListRoutingRulesResponseTypedDict": ".listroutingrulesresponse",
     "ListRoutingRuleUsedModelsResponse": ".listroutingruleusedmodelsresponse",
     "ListRoutingRuleUsedModelsResponseTypedDict": ".listroutingruleusedmodelsresponse",
+    "ListRunsResponse": ".listrunsresponse",
+    "ListRunsResponseTypedDict": ".listrunsresponse",
     "ListSkillsResponse": ".listskillsresponse",
     "ListSkillsResponseTypedDict": ".listskillsresponse",
     "ListSkillVersionsResponse": ".listskillversionsresponse",
@@ -27403,6 +27905,10 @@ _dynamic_imports: dict[str, str] = {
     "PreviewChunksMetadataTypedDict": ".previewchunksmetadata",
     "PreviewDatasourceChunksRequest": ".previewdatasourcechunksop",
     "PreviewDatasourceChunksRequestTypedDict": ".previewdatasourcechunksop",
+    "PreviewInsightCandidatesRequest": ".previewinsightcandidatesrequest",
+    "PreviewInsightCandidatesRequestTypedDict": ".previewinsightcandidatesrequest",
+    "PreviewInsightCandidatesResponse": ".previewinsightcandidatesresponse",
+    "PreviewInsightCandidatesResponseTypedDict": ".previewinsightcandidatesresponse",
     "Price": ".price",
     "PriceTypedDict": ".price",
     "Pricing": ".pricing",
@@ -27599,6 +28105,10 @@ _dynamic_imports: dict[str, str] = {
     "RedactRequestTypedDict": ".redactrequest",
     "RedactResponse": ".redactresponse",
     "RedactResponseTypedDict": ".redactresponse",
+    "ReEvaluateRunRequest": ".reevaluaterunrequest",
+    "ReEvaluateRunRequestTypedDict": ".reevaluaterunrequest",
+    "ReEvaluateRunResponse": ".reevaluaterunresponse",
+    "ReEvaluateRunResponseTypedDict": ".reevaluaterunresponse",
     "RefreshExternalAgentCardRequest": ".refreshexternalagentcardrequest",
     "RefreshExternalAgentCardRequestTypedDict": ".refreshexternalagentcardrequest",
     "RefreshExternalAgentCardResponse": ".refreshexternalagentcardresponse",
@@ -28453,6 +28963,10 @@ _dynamic_imports: dict[str, str] = {
     "RunAgentToolChoiceType": ".runagentop",
     "Schema": ".runagentop",
     "SchemaTypedDict": ".runagentop",
+    "RunAnalysisRequest": ".runanalysisrequest",
+    "RunAnalysisRequestTypedDict": ".runanalysisrequest",
+    "RunAnalysisResponse": ".runanalysisresponse",
+    "RunAnalysisResponseTypedDict": ".runanalysisresponse",
     "RunRef": ".runref",
     "RunRefTypedDict": ".runref",
     "RunSettings": ".runsettings",
@@ -29606,6 +30120,8 @@ _dynamic_imports: dict[str, str] = {
     "UpdateIdentityRequestTypedDict": ".updateidentityrequest",
     "UpdateIdentityResponse": ".updateidentityresponse",
     "UpdateIdentityResponseTypedDict": ".updateidentityresponse",
+    "UpdateInsightResponse": ".updateinsightresponse",
+    "UpdateInsightResponseTypedDict": ".updateinsightresponse",
     "UpdateIPAllowlistRequest": ".updateipallowlistrequest",
     "UpdateIPAllowlistRequestTypedDict": ".updateipallowlistrequest",
     "UpdateIPAllowlistResponse": ".updateipallowlistresponse",

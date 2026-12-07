@@ -453,7 +453,7 @@ class Responses(BaseSDK):
         :param limits:
         :param load_balancer:
         :param max_output_tokens: Maximum number of tokens in the response output.
-        :param max_tool_calls: Maximum number of tool call rounds in the agentic loop.
+        :param max_tool_calls: Accepted and echoed for compatibility; it does not limit the server-side loop, which limits.max_iterations bounds. Model Fusion rejects requests that set it (400 invalid_model_fusion); the fusion configuration's own max_tool_calls bounds its inner loop. It is forwarded to OpenAI-compatible providers, where it caps built-in tool calls.
         :param memory:
         :param metadata: Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant.
         :param model: The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` for an agent, and `deployment/<key>` to invoke a Deployment on this API.
@@ -827,7 +827,7 @@ class Responses(BaseSDK):
         :param limits:
         :param load_balancer:
         :param max_output_tokens: Maximum number of tokens in the response output.
-        :param max_tool_calls: Maximum number of tool call rounds in the agentic loop.
+        :param max_tool_calls: Accepted and echoed for compatibility; it does not limit the server-side loop, which limits.max_iterations bounds. Model Fusion rejects requests that set it (400 invalid_model_fusion); the fusion configuration's own max_tool_calls bounds its inner loop. It is forwarded to OpenAI-compatible providers, where it caps built-in tool calls.
         :param memory:
         :param metadata: Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant.
         :param model: The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` for an agent, and `deployment/<key>` to invoke a Deployment on this API.

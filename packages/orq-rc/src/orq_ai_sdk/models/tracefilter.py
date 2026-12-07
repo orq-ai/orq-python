@@ -15,16 +15,20 @@ from typing_extensions import NotRequired, TypedDict
 
 class TraceFilterTypedDict(TypedDict):
     field: NotRequired[str]
+    r"""Field name, up to 128 characters of letters, digits, and _ . : - ."""
     op: NotRequired[str]
     values: NotRequired[List[str]]
+    r"""Values to compare against. Up to 100 entries of up to 4096 characters each."""
 
 
 class TraceFilter(BaseModel):
     field: Optional[str] = None
+    r"""Field name, up to 128 characters of letters, digits, and _ . : - ."""
 
     op: Optional[str] = None
 
     values: Optional[List[str]] = None
+    r"""Values to compare against. Up to 100 entries of up to 4096 characters each."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

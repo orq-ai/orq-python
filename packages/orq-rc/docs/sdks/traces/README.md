@@ -296,7 +296,7 @@ with Orq(
     api_key=os.getenv("ORQ_API_KEY"),
 ) as orq:
 
-    res = orq.traces.search(from_=parse_datetime("2025-05-02T22:00:26.030Z"), to=parse_datetime("2025-09-17T16:33:38.335Z"))
+    res = orq.traces.search(from_=parse_datetime("2025-05-02T22:00:26.030Z"), to=parse_datetime("2025-09-17T16:33:38.335Z"), limit=100)
 
     # Handle response
     print(res)
@@ -305,17 +305,17 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `from_`                                                              | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_check_mark:                                                   | N/A                                                                  |
-| `to`                                                                 | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_check_mark:                                                   | N/A                                                                  |
-| `filters`                                                            | List[[models.TraceFilter](../../models/tracefilter.md)]              | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `filter_operator`                                                    | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `query`                                                              | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `sort`                                                               | List[[models.TraceSort](../../models/tracesort.md)]                  | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `limit`                                                              | *Optional[int]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `page_token`                                                         | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `retries`                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)     | :heavy_minus_sign:                                                   | Configuration to override the default retry behavior of the client.  |
+| Parameter                                                                | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `from_`                                                                  | [date](https://docs.python.org/3/library/datetime.html#date-objects)     | :heavy_check_mark:                                                       | N/A                                                                      |
+| `to`                                                                     | [date](https://docs.python.org/3/library/datetime.html#date-objects)     | :heavy_check_mark:                                                       | N/A                                                                      |
+| `filters`                                                                | List[[models.TraceFilter](../../models/tracefilter.md)]                  | :heavy_minus_sign:                                                       | Filters applied to the search. Up to 20 filters.                         |
+| `filter_operator`                                                        | *Optional[str]*                                                          | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `query`                                                                  | *Optional[str]*                                                          | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `sort`                                                                   | List[[models.TraceSort](../../models/tracesort.md)]                      | :heavy_minus_sign:                                                       | Sort order. Only end_time descending is supported.                       |
+| `limit`                                                                  | *Optional[int]*                                                          | :heavy_minus_sign:                                                       | Maximum number of traces to return. Defaults to 100; the maximum is 200. |
+| `page_token`                                                             | *Optional[str]*                                                          | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `retries`                                                                | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)         | :heavy_minus_sign:                                                       | Configuration to override the default retry behavior of the client.      |
 
 ### Response
 
@@ -325,7 +325,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401               | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## get
@@ -483,8 +483,8 @@ with Orq(
 
 | Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          |
 | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `trace_id`                                                           | *str*                                                                | :heavy_check_mark:                                                   | Optional: queue items predating trace_id capture only have the span. |
-| `span_id`                                                            | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `trace_id`                                                           | *str*                                                                | :heavy_check_mark:                                                   | The ID of the trace that contains the span.                          |
+| `span_id`                                                            | *str*                                                                | :heavy_check_mark:                                                   | The ID of the span within the trace.                                 |
 | `all_accessible_projects`                                            | *Optional[bool]*                                                     | :heavy_minus_sign:                                                   | Spans every project the caller belongs to instead of the active one. |
 | `retries`                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)     | :heavy_minus_sign:                                                   | Configuration to override the default retry behavior of the client.  |
 

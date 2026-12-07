@@ -1,0 +1,12 @@
+# InsightAssignment
+
+
+## Fields
+
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `dimension`                                                                      | [Optional[models.InsightDimension]](../models/insightdimension.md)               | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `cluster_id`                                                                     | *Optional[str]*                                                                  | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `distance`                                                                       | *Optional[float]*                                                                | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `confidence`                                                                     | *Optional[float]*                                                                | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `source`                                                                         | [Optional[models.InsightAssignmentSource]](../models/insightassignmentsource.md) | :heavy_minus_sign:                                                               | N/A                                                                              |
