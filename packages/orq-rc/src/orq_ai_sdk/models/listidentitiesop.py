@@ -36,9 +36,10 @@ class ListIdentitiesRequestTypedDict(TypedDict):
     sort_by: NotRequired[IdentitySortField]
     r"""Field used to order the list."""
     include_budget: NotRequired[bool]
-    r"""When true, embed each identity's identity-scoped budget (config and
-    limits only, no live usage) on the returned records. Adds one budget
-    lookup for the page; omit to skip it.
+    r"""When true, embed the budget that applies to each identity (its own
+    budget or the Identities budget profile; config and limits only, no
+    live usage) on the returned records. Adds up to two budget lookups for
+    the page; omit to skip them.
     """
 
 
@@ -99,9 +100,10 @@ class ListIdentitiesRequest(BaseModel):
         Optional[bool],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""When true, embed each identity's identity-scoped budget (config and
-    limits only, no live usage) on the returned records. Adds one budget
-    lookup for the page; omit to skip it.
+    r"""When true, embed the budget that applies to each identity (its own
+    budget or the Identities budget profile; config and limits only, no
+    live usage) on the returned records. Adds up to two budget lookups for
+    the page; omit to skip them.
     """
 
     @model_serializer(mode="wrap")

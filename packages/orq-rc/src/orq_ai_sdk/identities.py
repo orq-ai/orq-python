@@ -41,9 +41,10 @@ class Identities(BaseSDK):
         :param filter_by_source:
         :param include_metrics: Include aggregate usage metrics on each returned identity.
         :param sort_by: Field used to order the list.
-        :param include_budget: When true, embed each identity's identity-scoped budget (config and
-            limits only, no live usage) on the returned records. Adds one budget
-            lookup for the page; omit to skip it.
+        :param include_budget: When true, embed the budget that applies to each identity (its own
+            budget or the Identities budget profile; config and limits only, no
+            live usage) on the returned records. Adds up to two budget lookups for
+            the page; omit to skip them.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -183,9 +184,10 @@ class Identities(BaseSDK):
         :param filter_by_source:
         :param include_metrics: Include aggregate usage metrics on each returned identity.
         :param sort_by: Field used to order the list.
-        :param include_budget: When true, embed each identity's identity-scoped budget (config and
-            limits only, no live usage) on the returned records. Adds one budget
-            lookup for the page; omit to skip it.
+        :param include_budget: When true, embed the budget that applies to each identity (its own
+            budget or the Identities budget profile; config and limits only, no
+            live usage) on the returned records. Adds up to two budget lookups for
+            the page; omit to skip them.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -613,8 +615,9 @@ class Identities(BaseSDK):
 
         :param id: Identity ID to retrieve.
         :param include_metrics: Include aggregate usage metrics on the returned identity.
-        :param include_budget: When true, embed the identity-scoped budget (config and limits only,
-            no live usage) on the returned record.
+        :param include_budget: When true, embed the budget that applies to the identity (its own
+            budget or the Identities budget profile; config and limits only, no
+            live usage) on the returned record.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -734,8 +737,9 @@ class Identities(BaseSDK):
 
         :param id: Identity ID to retrieve.
         :param include_metrics: Include aggregate usage metrics on the returned identity.
-        :param include_budget: When true, embed the identity-scoped budget (config and limits only,
-            no live usage) on the returned record.
+        :param include_budget: When true, embed the budget that applies to the identity (its own
+            budget or the Identities budget profile; config and limits only, no
+            live usage) on the returned record.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

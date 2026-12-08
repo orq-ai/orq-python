@@ -1760,7 +1760,7 @@ wheels = [
 
 [[package]]
 name = "orq-ai-sdk"
-version = "4.20.0rc45"
+version = "4.20.0rc46"
 source = { editable = "." }
 dependencies = [
     { name = "httpcore" },

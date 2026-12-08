@@ -13,9 +13,10 @@ from orq_ai_sdk.types import (
     serialize_with_info,
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import List, Literal, Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 TraceSummaryObject = Literal["trace",]
@@ -35,13 +36,17 @@ class TraceSummaryTypedDict(TypedDict):
     r"""Object discriminator; always `trace`."""
     trace_id: NotRequired[str]
     root_span_id: NotRequired[str]
+    r"""Root span ID, the preferred field. `id` and `span_id` repeat it for compatibility."""
     leading_span_id: NotRequired[str]
     name: NotRequired[str]
     operation: NotRequired[str]
     status: NotRequired[str]
     started_at: NotRequired[datetime]
+    r"""Root span start time, the preferred field. `start_time` repeats it for compatibility."""
     ended_at: NotRequired[datetime]
+    r"""Root span end time, the preferred field. `end_time` repeats it for compatibility."""
     duration_ms: NotRequired[float]
+    r"""Root span duration in milliseconds, the preferred field. `duration` repeats it for compatibility."""
     project_id: NotRequired[str]
     identity_id: NotRequired[str]
     session_id: NotRequired[str]
@@ -53,9 +58,9 @@ class TraceSummaryTypedDict(TypedDict):
     usage: NotRequired[TraceUsageTypedDict]
     cost: NotRequired[TraceCostTypedDict]
     id: NotRequired[str]
-    r"""Root span ID; same value as `root_span_id` and `span_id`."""
+    r"""Alias of `root_span_id`, kept for compatibility."""
     span_id: NotRequired[str]
-    r"""Root span ID; same value as `root_span_id` and `id`."""
+    r"""Alias of `root_span_id`, kept for compatibility."""
     parent_id: NotRequired[str]
     r"""Parent span ID of the root span; empty for a top-level trace."""
     type: NotRequired[str]
@@ -65,11 +70,11 @@ class TraceSummaryTypedDict(TypedDict):
     attributes: NotRequired[AttributesTypedDict]
     r"""Attributes recorded on the root span."""
     start_time: NotRequired[datetime]
-    r"""Root span start time; same value as `started_at`."""
+    r"""Alias of `started_at`, kept for compatibility."""
     end_time: NotRequired[datetime]
-    r"""Root span end time; same value as `ended_at`."""
+    r"""Alias of `ended_at`, kept for compatibility."""
     duration: NotRequired[float]
-    r"""Root span duration in milliseconds; same value as `duration_ms`."""
+    r"""Alias of `duration_ms`, kept for compatibility."""
 
 
 class TraceSummary(BaseModel):
@@ -79,6 +84,7 @@ class TraceSummary(BaseModel):
     trace_id: Optional[str] = None
 
     root_span_id: Optional[str] = None
+    r"""Root span ID, the preferred field. `id` and `span_id` repeat it for compatibility."""
 
     leading_span_id: Optional[str] = None
 
@@ -89,10 +95,13 @@ class TraceSummary(BaseModel):
     status: Optional[str] = None
 
     started_at: Optional[datetime] = None
+    r"""Root span start time, the preferred field. `start_time` repeats it for compatibility."""
 
     ended_at: Optional[datetime] = None
+    r"""Root span end time, the preferred field. `end_time` repeats it for compatibility."""
 
     duration_ms: Optional[float] = None
+    r"""Root span duration in milliseconds, the preferred field. `duration` repeats it for compatibility."""
 
     project_id: Optional[str] = None
 
@@ -114,11 +123,21 @@ class TraceSummary(BaseModel):
 
     cost: Optional[TraceCost] = None
 
-    id: Optional[str] = None
-    r"""Root span ID; same value as `root_span_id` and `span_id`."""
+    id: Annotated[
+        Optional[str],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Alias of `root_span_id`, kept for compatibility."""
 
-    span_id: Optional[str] = None
-    r"""Root span ID; same value as `root_span_id` and `id`."""
+    span_id: Annotated[
+        Optional[str],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Alias of `root_span_id`, kept for compatibility."""
 
     parent_id: Optional[str] = None
     r"""Parent span ID of the root span; empty for a top-level trace."""
@@ -132,14 +151,29 @@ class TraceSummary(BaseModel):
     attributes: Optional[Attributes] = None
     r"""Attributes recorded on the root span."""
 
-    start_time: Optional[datetime] = None
-    r"""Root span start time; same value as `started_at`."""
+    start_time: Annotated[
+        Optional[datetime],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Alias of `started_at`, kept for compatibility."""
 
-    end_time: Optional[datetime] = None
-    r"""Root span end time; same value as `ended_at`."""
+    end_time: Annotated[
+        Optional[datetime],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Alias of `ended_at`, kept for compatibility."""
 
-    duration: Optional[float] = None
-    r"""Root span duration in milliseconds; same value as `duration_ms`."""
+    duration: Annotated[
+        Optional[float],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Alias of `duration_ms`, kept for compatibility."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

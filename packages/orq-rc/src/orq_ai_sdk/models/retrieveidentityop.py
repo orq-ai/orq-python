@@ -20,8 +20,9 @@ class RetrieveIdentityRequestTypedDict(TypedDict):
     include_metrics: NotRequired[bool]
     r"""Include aggregate usage metrics on the returned identity."""
     include_budget: NotRequired[bool]
-    r"""When true, embed the identity-scoped budget (config and limits only,
-    no live usage) on the returned record.
+    r"""When true, embed the budget that applies to the identity (its own
+    budget or the Identities budget profile; config and limits only, no
+    live usage) on the returned record.
     """
 
 
@@ -41,8 +42,9 @@ class RetrieveIdentityRequest(BaseModel):
         Optional[bool],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""When true, embed the identity-scoped budget (config and limits only,
-    no live usage) on the returned record.
+    r"""When true, embed the budget that applies to the identity (its own
+    budget or the Identities budget profile; config and limits only, no
+    live usage) on the returned record.
     """
 
     @model_serializer(mode="wrap")

@@ -14,7 +14,7 @@ from typing_extensions import NotRequired, TypedDict
 
 
 ThinkingConfigEnabledSchemaType = Literal["enabled",]
-r"""Enables or disables the thinking mode capability"""
+r"""Enables the thinking mode capability"""
 
 
 ThinkingLevel = Literal[
@@ -38,7 +38,7 @@ class ThinkingConfigEnabledSchemaTypedDict(TypedDict):
     r"""Enables the thinking mode capability"""
 
     type: ThinkingConfigEnabledSchemaType
-    r"""Enables or disables the thinking mode capability"""
+    r"""Enables the thinking mode capability"""
     budget_tokens: float
     r"""Determines how many tokens the model can use for its internal reasoning process. Larger budgets can enable more thorough analysis for complex problems, improving response quality. Must be ≥1024 and less than `max_tokens`."""
     thinking_level: NotRequired[ThinkingLevel]
@@ -51,7 +51,7 @@ class ThinkingConfigEnabledSchema(BaseModel):
     r"""Enables the thinking mode capability"""
 
     type: ThinkingConfigEnabledSchemaType
-    r"""Enables or disables the thinking mode capability"""
+    r"""Enables the thinking mode capability"""
 
     budget_tokens: float
     r"""Determines how many tokens the model can use for its internal reasoning process. Larger budgets can enable more thorough analysis for complex problems, improving response quality. Must be ≥1024 and less than `max_tokens`."""

@@ -23,6 +23,8 @@ class VirtualModels(BaseSDK):
     ) -> models.ListVirtualModelsResponse:
         r"""List virtual models
 
+        Lists the workspace virtual models with cursor pagination and an optional search filter.
+
         :param limit:
         :param starting_after:
         :param search:
@@ -132,6 +134,8 @@ class VirtualModels(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.ListVirtualModelsResponse:
         r"""List virtual models
+
+        Lists the workspace virtual models with cursor pagination and an optional search filter.
 
         :param limit:
         :param starting_after:
@@ -471,6 +475,8 @@ class VirtualModels(BaseSDK):
     ) -> models.GetVirtualModelResponse:
         r"""Get a virtual model
 
+        Returns one virtual model by its ID, including its slug, display name and target model.
+
         :param virtual_model_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -574,6 +580,8 @@ class VirtualModels(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.GetVirtualModelResponse:
         r"""Get a virtual model
+
+        Returns one virtual model by its ID, including its slug, display name and target model.
 
         :param virtual_model_id:
         :param retries: Override the default retry configuration for this method
@@ -679,6 +687,8 @@ class VirtualModels(BaseSDK):
     ) -> models.DeleteVirtualModelResponse:
         r"""Delete a virtual model
 
+        Deletes a virtual model. Its workspace alias stops resolving; the target model is not changed.
+
         :param virtual_model_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -782,6 +792,8 @@ class VirtualModels(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.DeleteVirtualModelResponse:
         r"""Delete a virtual model
+
+        Deletes a virtual model. Its workspace alias stops resolving; the target model is not changed.
 
         :param virtual_model_id:
         :param retries: Override the default retry configuration for this method

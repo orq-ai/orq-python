@@ -1,6 +1,6 @@
 # ThinkingConfigEnabledSchemaType
 
-Enables or disables the thinking mode capability
+Enables the thinking mode capability
 
 ## Example Usage
 

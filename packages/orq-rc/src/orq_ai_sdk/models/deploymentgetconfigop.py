@@ -2458,7 +2458,7 @@ DeploymentGetConfigType = Literal[
     "classify",
     "vision",
 ]
-r"""The type of the model. Current `chat`,`completion` and `image` are supported"""
+r"""The type of the model."""
 
 
 DeploymentGetConfigRole = Literal[
@@ -3341,7 +3341,7 @@ class DeploymentGetConfigResponseBodyTypedDict(TypedDict):
     parameters: DeploymentGetConfigParametersTypedDict
     r"""Model Parameters: Not all parameters apply to every model"""
     type: NotRequired[DeploymentGetConfigType]
-    r"""The type of the model. Current `chat`,`completion` and `image` are supported"""
+    r"""The type of the model."""
     tools: NotRequired[List[DeploymentGetConfigToolsTypedDict]]
     r"""A list of tools the model may call. Currently, only functions are supported as a tool. Use this to provide a list of functions the model may generate JSON inputs for."""
 
@@ -3367,7 +3367,7 @@ class DeploymentGetConfigResponseBody(BaseModel):
     r"""Model Parameters: Not all parameters apply to every model"""
 
     type: Optional[DeploymentGetConfigType] = None
-    r"""The type of the model. Current `chat`,`completion` and `image` are supported"""
+    r"""The type of the model."""
 
     tools: Optional[List[DeploymentGetConfigTools]] = None
     r"""A list of tools the model may call. Currently, only functions are supported as a tool. Use this to provide a list of functions the model may generate JSON inputs for."""

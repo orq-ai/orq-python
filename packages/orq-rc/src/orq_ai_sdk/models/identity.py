@@ -23,11 +23,16 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class BudgetTypedDict(TypedDict):
-    r"""The budget scoped to this identity, if one exists. Read-only here:
-    budgets are created and managed through the Budgets API
-    (scope.identity). Present only when requested with `include_budget`.
-    Live consumption (`usage`) is not attached on this path — call the
-    Budgets API for current spend.
+    r"""The budget for this identity, if any. Read-only here: budgets are
+    created and managed through the Budgets API. This is the identity's own
+    budget (scope.identity) when it is active and unexpired. Otherwise it is
+    the active Identities budget profile (scope.category) if one exists, or
+    else the identity's inactive or expired own budget, which is not
+    enforced. A profile's `budget_id` is shared by every identity it
+    covers, so updating or deleting it affects all of them.
+    Present only when requested with `include_budget`. Live consumption
+    (`usage`) is not attached on this path. Call the Budgets API for
+    current spend.
     """
 
     budget_id: str
@@ -69,11 +74,16 @@ class BudgetTypedDict(TypedDict):
 
 
 class Budget(BaseModel):
-    r"""The budget scoped to this identity, if one exists. Read-only here:
-    budgets are created and managed through the Budgets API
-    (scope.identity). Present only when requested with `include_budget`.
-    Live consumption (`usage`) is not attached on this path — call the
-    Budgets API for current spend.
+    r"""The budget for this identity, if any. Read-only here: budgets are
+    created and managed through the Budgets API. This is the identity's own
+    budget (scope.identity) when it is active and unexpired. Otherwise it is
+    the active Identities budget profile (scope.category) if one exists, or
+    else the identity's inactive or expired own budget, which is not
+    enforced. A profile's `budget_id` is shared by every identity it
+    covers, so updating or deleting it affects all of them.
+    Present only when requested with `include_budget`. Live consumption
+    (`usage`) is not attached on this path. Call the Budgets API for
+    current spend.
     """
 
     budget_id: str
@@ -187,11 +197,16 @@ class IdentityTypedDict(TypedDict):
     `include_metrics`.
     """
     budget: NotRequired[BudgetTypedDict]
-    r"""The budget scoped to this identity, if one exists. Read-only here:
-    budgets are created and managed through the Budgets API
-    (scope.identity). Present only when requested with `include_budget`.
-    Live consumption (`usage`) is not attached on this path — call the
-    Budgets API for current spend.
+    r"""The budget for this identity, if any. Read-only here: budgets are
+    created and managed through the Budgets API. This is the identity's own
+    budget (scope.identity) when it is active and unexpired. Otherwise it is
+    the active Identities budget profile (scope.category) if one exists, or
+    else the identity's inactive or expired own budget, which is not
+    enforced. A profile's `budget_id` is shared by every identity it
+    covers, so updating or deleting it affects all of them.
+    Present only when requested with `include_budget`. Live consumption
+    (`usage`) is not attached on this path. Call the Budgets API for
+    current spend.
     """
 
 
@@ -236,11 +251,16 @@ class Identity(BaseModel):
     """
 
     budget: Optional[Budget] = None
-    r"""The budget scoped to this identity, if one exists. Read-only here:
-    budgets are created and managed through the Budgets API
-    (scope.identity). Present only when requested with `include_budget`.
-    Live consumption (`usage`) is not attached on this path — call the
-    Budgets API for current spend.
+    r"""The budget for this identity, if any. Read-only here: budgets are
+    created and managed through the Budgets API. This is the identity's own
+    budget (scope.identity) when it is active and unexpired. Otherwise it is
+    the active Identities budget profile (scope.category) if one exists, or
+    else the identity's inactive or expired own budget, which is not
+    enforced. A profile's `budget_id` is shared by every identity it
+    covers, so updating or deleting it affects all of them.
+    Present only when requested with `include_budget`. Live consumption
+    (`usage`) is not attached on this path. Call the Budgets API for
+    current spend.
     """
 
     @model_serializer(mode="wrap")
