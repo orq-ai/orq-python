@@ -2293,7 +2293,7 @@ class AgentToolInputRunTools(BaseModel):
         StreamRunAgentAgentToolInputRunAgentsSchema, pydantic.Field(alias="schema")
     ]
 
-    id: Optional[str] = "01M99PS6WHQZW14N0HE14J1X85"
+    id: Optional[str] = "01M9A1MXKQ7K32PS33YZ23JG2F"
 
     description: Optional[str] = None
 
