@@ -26,6 +26,8 @@ class ListTelemetryFacetValuesRequestTypedDict(TypedDict):
     filters: NotRequired[List[TraceFilterTypedDict]]
     filter_operator: NotRequired[str]
     limit: NotRequired[int]
+    system_wide: NotRequired[bool]
+    r"""Staff-only. Lists facet values across all workspaces without a single-tenant workspace filter."""
 
 
 class ListTelemetryFacetValuesRequest(BaseModel):
@@ -45,6 +47,9 @@ class ListTelemetryFacetValuesRequest(BaseModel):
 
     limit: Optional[int] = None
 
+    system_wide: Optional[bool] = None
+    r"""Staff-only. Lists facet values across all workspaces without a single-tenant workspace filter."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -60,6 +65,7 @@ class ListTelemetryFacetValuesRequest(BaseModel):
                 "filters",
                 "filter_operator",
                 "limit",
+                "system_wide",
             ]
         )
         exclude_none = current_exclude_none()

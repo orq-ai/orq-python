@@ -36,6 +36,7 @@ class TelemetryMetricCapabilityTypedDict(TypedDict):
     value_cardinality: NotRequired[TelemetryValueCardinality]
     dimensions: NotRequired[List[TelemetryDimensionCapabilityTypedDict]]
     dimension_sets: NotRequired[List[TelemetryDimensionSetCapabilityTypedDict]]
+    supports_cumulative: NotRequired[bool]
 
 
 class TelemetryMetricCapability(BaseModel):
@@ -61,6 +62,8 @@ class TelemetryMetricCapability(BaseModel):
 
     dimension_sets: Optional[List[TelemetryDimensionSetCapability]] = None
 
+    supports_cumulative: Optional[bool] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -79,6 +82,7 @@ class TelemetryMetricCapability(BaseModel):
                 "value_cardinality",
                 "dimensions",
                 "dimension_sets",
+                "supports_cumulative",
             ]
         )
         exclude_none = current_exclude_none()

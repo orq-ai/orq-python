@@ -47,6 +47,8 @@ class CreateMonitorRequestTypedDict(TypedDict):
     r"""Default relative time range applied when the monitor opens."""
     preset_key: NotRequired[PresetKey]
     r"""Known preset used to create the monitor. Empty when built from scratch."""
+    system_wide: NotRequired[bool]
+    r"""Staff-only. Creates a system-wide monitor spanning all workspaces. Cannot be combined with project_id."""
 
 
 class CreateMonitorRequest(BaseModel):
@@ -70,13 +72,23 @@ class CreateMonitorRequest(BaseModel):
     preset_key: Optional[PresetKey] = None
     r"""Known preset used to create the monitor. Empty when built from scratch."""
 
+    system_wide: Optional[bool] = None
+    r"""Staff-only. Creates a system-wide monitor spanning all workspaces. Cannot be combined with project_id."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["description", "project_id", "widgets", "default_range", "preset_key"]
+            [
+                "description",
+                "project_id",
+                "widgets",
+                "default_range",
+                "preset_key",
+                "system_wide",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

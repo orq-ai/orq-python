@@ -35,6 +35,10 @@ class MonitorListRequestTypedDict(TypedDict):
     r"""Restrict results by scope. Set true for workspace-wide monitors only,
     false for project-scoped monitors only; omit to return both.
     """
+    system_wide: NotRequired[bool]
+    r"""Staff-only. Set true to list system-wide monitors only; omit or set false
+    to list workspace monitors.
+    """
 
 
 class MonitorListRequest(BaseModel):
@@ -82,6 +86,14 @@ class MonitorListRequest(BaseModel):
     false for project-scoped monitors only; omit to return both.
     """
 
+    system_wide: Annotated[
+        Optional[bool],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Staff-only. Set true to list system-wide monitors only; omit or set false
+    to list workspace monitors.
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -95,6 +107,7 @@ class MonitorListRequest(BaseModel):
                 "project_id",
                 "search",
                 "workspace_wide",
+                "system_wide",
             ]
         )
         exclude_none = current_exclude_none()

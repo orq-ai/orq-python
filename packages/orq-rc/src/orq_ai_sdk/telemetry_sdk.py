@@ -17,6 +17,7 @@ class TelemetrySDK(BaseSDK):
         source: Optional[models.TelemetrySource] = None,
         project_id: Optional[str] = None,
         workspace_wide: Optional[bool] = None,
+        system_wide: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -31,6 +32,8 @@ class TelemetrySDK(BaseSDK):
             project. Projectless workspace metrics are excluded.
         :param workspace_wide: Discovers runtime metrics across the complete workspace, including
             project-attributed and projectless records. Workspace-admin only.
+        :param system_wide: Staff-only. Discovers telemetry capabilities across all workspaces and
+            exposes the workspace_id dimension.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -53,6 +56,7 @@ class TelemetrySDK(BaseSDK):
             source=source,
             project_id=project_id,
             workspace_wide=workspace_wide,
+            system_wide=system_wide,
         )
 
         req = self._build_request(
@@ -124,6 +128,7 @@ class TelemetrySDK(BaseSDK):
         source: Optional[models.TelemetrySource] = None,
         project_id: Optional[str] = None,
         workspace_wide: Optional[bool] = None,
+        system_wide: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -138,6 +143,8 @@ class TelemetrySDK(BaseSDK):
             project. Projectless workspace metrics are excluded.
         :param workspace_wide: Discovers runtime metrics across the complete workspace, including
             project-attributed and projectless records. Workspace-admin only.
+        :param system_wide: Staff-only. Discovers telemetry capabilities across all workspaces and
+            exposes the workspace_id dimension.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -160,6 +167,7 @@ class TelemetrySDK(BaseSDK):
             source=source,
             project_id=project_id,
             workspace_wide=workspace_wide,
+            system_wide=system_wide,
         )
 
         req = self._build_request_async(
@@ -238,6 +246,7 @@ class TelemetrySDK(BaseSDK):
         ] = None,
         filter_operator: Optional[str] = None,
         limit: Optional[int] = None,
+        system_wide: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -255,6 +264,7 @@ class TelemetrySDK(BaseSDK):
         :param filters:
         :param filter_operator:
         :param limit:
+        :param system_wide: Staff-only. Lists facet values across all workspaces without a single-tenant workspace filter.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -284,6 +294,7 @@ class TelemetrySDK(BaseSDK):
             ),
             filter_operator=filter_operator,
             limit=limit,
+            system_wide=system_wide,
         )
 
         req = self._build_request(
@@ -365,6 +376,7 @@ class TelemetrySDK(BaseSDK):
         ] = None,
         filter_operator: Optional[str] = None,
         limit: Optional[int] = None,
+        system_wide: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -382,6 +394,7 @@ class TelemetrySDK(BaseSDK):
         :param filters:
         :param filter_operator:
         :param limit:
+        :param system_wide: Staff-only. Lists facet values across all workspaces without a single-tenant workspace filter.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -411,6 +424,7 @@ class TelemetrySDK(BaseSDK):
             ),
             filter_operator=filter_operator,
             limit=limit,
+            system_wide=system_wide,
         )
 
         req = self._build_request_async(
@@ -504,6 +518,8 @@ class TelemetrySDK(BaseSDK):
         project_id: Optional[str] = None,
         query: Optional[str] = None,
         oql: Optional[str] = None,
+        system_wide: Optional[bool] = None,
+        cumulative: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -533,6 +549,8 @@ class TelemetrySDK(BaseSDK):
             caller's token scope.
         :param query: Free-text trace search, matched like the trace list search. Only for source `TRACES` with trace aggregate metrics.
         :param oql: OQL trace selection (`fetch traces | ...`), compiled to filters like the OQL trace query. Only for source `TRACES` with trace aggregate metrics; cannot be combined with `filters` or `query`.
+        :param system_wide: Staff-only. Queries telemetry across all workspaces without a single-tenant workspace filter.
+        :param cumulative: When true on a timeseries query, returns running cumulative values within [from, to) instead of per-bucket values.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -574,6 +592,8 @@ class TelemetrySDK(BaseSDK):
             project_id=project_id,
             query=query,
             oql=oql,
+            system_wide=system_wide,
+            cumulative=cumulative,
         )
 
         req = self._build_request(
@@ -665,6 +685,8 @@ class TelemetrySDK(BaseSDK):
         project_id: Optional[str] = None,
         query: Optional[str] = None,
         oql: Optional[str] = None,
+        system_wide: Optional[bool] = None,
+        cumulative: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -694,6 +716,8 @@ class TelemetrySDK(BaseSDK):
             caller's token scope.
         :param query: Free-text trace search, matched like the trace list search. Only for source `TRACES` with trace aggregate metrics.
         :param oql: OQL trace selection (`fetch traces | ...`), compiled to filters like the OQL trace query. Only for source `TRACES` with trace aggregate metrics; cannot be combined with `filters` or `query`.
+        :param system_wide: Staff-only. Queries telemetry across all workspaces without a single-tenant workspace filter.
+        :param cumulative: When true on a timeseries query, returns running cumulative values within [from, to) instead of per-bucket values.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -735,6 +759,8 @@ class TelemetrySDK(BaseSDK):
             project_id=project_id,
             query=query,
             oql=oql,
+            system_wide=system_wide,
+            cumulative=cumulative,
         )
 
         req = self._build_request_async(

@@ -60,6 +60,8 @@ class MonitorTypedDict(TypedDict):
     r"""User ID that last updated the monitor."""
     default_range: NotRequired[DefaultRange]
     r"""Default relative time range applied when the monitor opens."""
+    system_wide: NotRequired[bool]
+    r"""Staff-only. When true, the monitor spans all workspaces and has no workspace or project scope. Immutable after creation."""
 
 
 class Monitor(BaseModel):
@@ -101,12 +103,15 @@ class Monitor(BaseModel):
     default_range: Optional[DefaultRange] = None
     r"""Default relative time range applied when the monitor opens."""
 
+    system_wide: Optional[bool] = None
+    r"""Staff-only. When true, the monitor spans all workspaces and has no workspace or project scope. Immutable after creation."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["default_range"])
+        optional_fields = set(["default_range", "system_wide"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

@@ -54,6 +54,8 @@ class PublicPluginTypedDict(TypedDict):
     r"""trace_scrubbing only. Trace surfaces to scrub. At least one value required."""
     on_failure: NotRequired[PublicPluginOnFailure]
     r"""pii_redaction only. Behavior when redaction is unavailable. block (default) fails the request; passthrough sends the original text."""
+    redact_tool_calls: NotRequired[bool]
+    r"""pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."""
     regions: NotRequired[Nullable[List[str]]]
     r"""pii_redaction only. Region codes selecting whole regions of coverage (e.g. nl, gb). Every entity type those regions cover is redacted, alongside the base catalog. [\"all\"] cannot be combined with other region codes, and leaving both this and entities empty also runs every region, so selecting nothing is the widest request rather than the narrowest. Combines with entities: the two selections are unioned."""
     threshold: NotRequired[float]
@@ -79,6 +81,9 @@ class PublicPlugin(BaseModel):
     on_failure: Optional[PublicPluginOnFailure] = None
     r"""pii_redaction only. Behavior when redaction is unavailable. block (default) fails the request; passthrough sends the original text."""
 
+    redact_tool_calls: Optional[bool] = None
+    r"""pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."""
+
     regions: OptionalNullable[List[str]] = UNSET
     r"""pii_redaction only. Region codes selecting whole regions of coverage (e.g. nl, gb). Every entity type those regions cover is redacted, alongside the base catalog. [\"all\"] cannot be combined with other region codes, and leaving both this and entities empty also runs every region, so selecting nothing is the widest request rather than the narrowest. Combines with entities: the two selections are unioned."""
 
@@ -97,6 +102,7 @@ class PublicPlugin(BaseModel):
                 "language",
                 "mask",
                 "on_failure",
+                "redact_tool_calls",
                 "regions",
                 "threshold",
             ]

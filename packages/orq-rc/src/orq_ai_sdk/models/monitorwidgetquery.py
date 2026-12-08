@@ -45,10 +45,12 @@ class MonitorWidgetQueryTypedDict(TypedDict):
     limit: NotRequired[int]
     r"""Row cap. Zero uses the reporting default. For toplist widgets this is the top-N group count."""
     additional_computes: NotRequired[List[MonitorWidgetComputeTypedDict]]
-    r"""Extra computes for breakdown widgets, rendered as columns after the
-    primary `metric`/`operation`, which drives sorting. They share the
-    query's source, grouping, and filters.
+    r"""Extra computes for breakdown widgets (up to 5, rendered as columns after
+    the primary compute) or ungrouped timeseries widgets (up to 4, rendered as
+    additional series). They share the query's source, grouping, and filters.
     """
+    cumulative: NotRequired[bool]
+    r"""When true on a timeseries widget, renders running cumulative values within the selected time window."""
 
 
 class MonitorWidgetQuery(BaseModel):
@@ -78,10 +80,13 @@ class MonitorWidgetQuery(BaseModel):
     r"""Row cap. Zero uses the reporting default. For toplist widgets this is the top-N group count."""
 
     additional_computes: Optional[List[MonitorWidgetCompute]] = None
-    r"""Extra computes for breakdown widgets, rendered as columns after the
-    primary `metric`/`operation`, which drives sorting. They share the
-    query's source, grouping, and filters.
+    r"""Extra computes for breakdown widgets (up to 5, rendered as columns after
+    the primary compute) or ungrouped timeseries widgets (up to 4, rendered as
+    additional series). They share the query's source, grouping, and filters.
     """
+
+    cumulative: Optional[bool] = None
+    r"""When true on a timeseries widget, renders running cumulative values within the selected time window."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -97,6 +102,7 @@ class MonitorWidgetQuery(BaseModel):
                 "grain",
                 "limit",
                 "additional_computes",
+                "cumulative",
             ]
         )
         exclude_none = current_exclude_none()

@@ -48,6 +48,7 @@ class PiiRedactionConfigTypedDict(TypedDict):
     r"""Per-entity-type confidence cutoff in [0, 1]. Every key must also appear in
     `entities`.
     """
+    redact_tool_calls: NotRequired[bool]
 
 
 class PiiRedactionConfig(BaseModel):
@@ -91,6 +92,8 @@ class PiiRedactionConfig(BaseModel):
     `entities`.
     """
 
+    redact_tool_calls: Optional[bool] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -104,6 +107,7 @@ class PiiRedactionConfig(BaseModel):
                 "threshold",
                 "regions",
                 "entity_thresholds",
+                "redact_tool_calls",
             ]
         )
         exclude_none = current_exclude_none()

@@ -13,7 +13,7 @@
 
 ## list
 
-Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Use `starting_after` or `ending_before` to page.
+Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Staff callers may pass `system_wide: true` to list system-wide monitors. Use `starting_after` or `ending_before` to page.
 
 ### Example Usage
 
@@ -44,6 +44,7 @@ with Orq(
 | `project_id`                                                                                                                                   | *Optional[str]*                                                                                                                                | :heavy_minus_sign:                                                                                                                             | Restrict results to one project. Human callers also see workspace-wide<br/> monitors; a project-scoped API key sees only its strict project scope. |
 | `search`                                                                                                                                       | *Optional[str]*                                                                                                                                | :heavy_minus_sign:                                                                                                                             | Case-insensitive substring match on display name and description.                                                                              |
 | `workspace_wide`                                                                                                                               | *Optional[bool]*                                                                                                                               | :heavy_minus_sign:                                                                                                                             | Restrict results by scope. Set true for workspace-wide monitors only,<br/> false for project-scoped monitors only; omit to return both.        |
+| `system_wide`                                                                                                                                  | *Optional[bool]*                                                                                                                               | :heavy_minus_sign:                                                                                                                             | Staff-only. Set true to list system-wide monitors only; omit or set false<br/> to list workspace monitors.                                     |
 | `retries`                                                                                                                                      | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                               | :heavy_minus_sign:                                                                                                                             | Configuration to override the default retry behavior of the client.                                                                            |
 
 ### Response
@@ -59,7 +60,7 @@ with Orq(
 
 ## create
 
-Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor, which requires admin access.
+Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor (admin-only); set `system_wide: true` to create a cross-workspace system monitor (staff-only).
 
 ### Example Usage
 
@@ -90,6 +91,7 @@ with Orq(
 | `widgets`                                                                                              | List[[models.MonitorWidget](../../models/monitorwidget.md)]                                            | :heavy_minus_sign:                                                                                     | Widgets to render on the monitor. Empty creates a valid blank monitor.                                 |
 | `default_range`                                                                                        | *Optional[str]*                                                                                        | :heavy_minus_sign:                                                                                     | Default relative time range applied when the monitor opens.                                            |
 | `preset_key`                                                                                           | [Optional[models.PresetKey]](../../models/presetkey.md)                                                | :heavy_minus_sign:                                                                                     | Known preset used to create the monitor. Empty when built from scratch.                                |
+| `system_wide`                                                                                          | *Optional[bool]*                                                                                       | :heavy_minus_sign:                                                                                     | Staff-only. Creates a system-wide monitor spanning all workspaces. Cannot be combined with project_id. |
 | `retries`                                                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                       | :heavy_minus_sign:                                                                                     | Configuration to override the default retry behavior of the client.                                    |
 
 ### Response

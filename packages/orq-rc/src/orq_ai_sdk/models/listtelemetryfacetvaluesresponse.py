@@ -10,7 +10,7 @@ from orq_ai_sdk.types import (
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List, Optional
+from typing import Dict, List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -18,6 +18,7 @@ class ListTelemetryFacetValuesResponseTypedDict(TypedDict):
     field: NotRequired[str]
     values: NotRequired[List[TraceFacetValueTypedDict]]
     has_more: NotRequired[bool]
+    workspace_keys: NotRequired[Dict[str, str]]
 
 
 class ListTelemetryFacetValuesResponse(BaseModel):
@@ -27,12 +28,14 @@ class ListTelemetryFacetValuesResponse(BaseModel):
 
     has_more: Optional[bool] = None
 
+    workspace_keys: Optional[Dict[str, str]] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["field", "values", "has_more"])
+        optional_fields = set(["field", "values", "has_more", "workspace_keys"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

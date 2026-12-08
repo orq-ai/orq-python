@@ -39,6 +39,8 @@ class PIIRedactionPluginTypedDict(TypedDict):
     r"""Baseline confidence cutoff applied to every entity type without a per-entity override."""
     on_failure: NotRequired[OnFailure]
     r"""Behaviour when detection fails."""
+    redact_tool_calls: NotRequired[bool]
+    r"""When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."""
 
 
 class PIIRedactionPlugin(BaseModel):
@@ -63,6 +65,9 @@ class PIIRedactionPlugin(BaseModel):
     on_failure: Optional[OnFailure] = None
     r"""Behaviour when detection fails."""
 
+    redact_tool_calls: Optional[bool] = None
+    r"""When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -76,6 +81,7 @@ class PIIRedactionPlugin(BaseModel):
                 "entity_thresholds",
                 "threshold",
                 "on_failure",
+                "redact_tool_calls",
             ]
         )
         exclude_none = current_exclude_none()

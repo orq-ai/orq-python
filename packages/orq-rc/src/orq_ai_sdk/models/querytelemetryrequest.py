@@ -64,6 +64,10 @@ class QueryTelemetryRequestTypedDict(TypedDict):
     r"""Free-text trace search, matched like the trace list search. Only for source `TRACES` with trace aggregate metrics."""
     oql: NotRequired[str]
     r"""OQL trace selection (`fetch traces | ...`), compiled to filters like the OQL trace query. Only for source `TRACES` with trace aggregate metrics; cannot be combined with `filters` or `query`."""
+    system_wide: NotRequired[bool]
+    r"""Staff-only. Queries telemetry across all workspaces without a single-tenant workspace filter."""
+    cumulative: NotRequired[bool]
+    r"""When true on a timeseries query, returns running cumulative values within [from, to) instead of per-bucket values."""
 
 
 class QueryTelemetryRequest(BaseModel):
@@ -116,6 +120,12 @@ class QueryTelemetryRequest(BaseModel):
     oql: Optional[str] = None
     r"""OQL trace selection (`fetch traces | ...`), compiled to filters like the OQL trace query. Only for source `TRACES` with trace aggregate metrics; cannot be combined with `filters` or `query`."""
 
+    system_wide: Optional[bool] = None
+    r"""Staff-only. Queries telemetry across all workspaces without a single-tenant workspace filter."""
+
+    cumulative: Optional[bool] = None
+    r"""When true on a timeseries query, returns running cumulative values within [from, to) instead of per-bucket values."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -141,6 +151,8 @@ class QueryTelemetryRequest(BaseModel):
                 "project_id",
                 "query",
                 "oql",
+                "system_wide",
+                "cumulative",
             ]
         )
         exclude_none = current_exclude_none()

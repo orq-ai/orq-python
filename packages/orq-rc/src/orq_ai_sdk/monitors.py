@@ -19,6 +19,7 @@ class Monitors(BaseSDK):
         project_id: Optional[str] = None,
         search: Optional[str] = None,
         workspace_wide: Optional[bool] = None,
+        system_wide: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -26,7 +27,7 @@ class Monitors(BaseSDK):
     ) -> models.ListMonitorsResponse:
         r"""List monitors
 
-        Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Use `starting_after` or `ending_before` to page.
+        Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Staff callers may pass `system_wide: true` to list system-wide monitors. Use `starting_after` or `ending_before` to page.
 
         :param limit: Page size, 1-200. Unset uses the server default (25).
         :param starting_after: Cursor for forward pagination. Set to the `monitor_id` of the last
@@ -38,6 +39,8 @@ class Monitors(BaseSDK):
         :param search: Case-insensitive substring match on display name and description.
         :param workspace_wide: Restrict results by scope. Set true for workspace-wide monitors only,
             false for project-scoped monitors only; omit to return both.
+        :param system_wide: Staff-only. Set true to list system-wide monitors only; omit or set false
+            to list workspace monitors.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -63,6 +66,7 @@ class Monitors(BaseSDK):
             project_id=project_id,
             search=search,
             workspace_wide=workspace_wide,
+            system_wide=system_wide,
         )
 
         req = self._build_request(
@@ -139,6 +143,7 @@ class Monitors(BaseSDK):
         project_id: Optional[str] = None,
         search: Optional[str] = None,
         workspace_wide: Optional[bool] = None,
+        system_wide: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -146,7 +151,7 @@ class Monitors(BaseSDK):
     ) -> models.ListMonitorsResponse:
         r"""List monitors
 
-        Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Use `starting_after` or `ending_before` to page.
+        Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Staff callers may pass `system_wide: true` to list system-wide monitors. Use `starting_after` or `ending_before` to page.
 
         :param limit: Page size, 1-200. Unset uses the server default (25).
         :param starting_after: Cursor for forward pagination. Set to the `monitor_id` of the last
@@ -158,6 +163,8 @@ class Monitors(BaseSDK):
         :param search: Case-insensitive substring match on display name and description.
         :param workspace_wide: Restrict results by scope. Set true for workspace-wide monitors only,
             false for project-scoped monitors only; omit to return both.
+        :param system_wide: Staff-only. Set true to list system-wide monitors only; omit or set false
+            to list workspace monitors.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -183,6 +190,7 @@ class Monitors(BaseSDK):
             project_id=project_id,
             search=search,
             workspace_wide=workspace_wide,
+            system_wide=system_wide,
         )
 
         req = self._build_request_async(
@@ -263,6 +271,7 @@ class Monitors(BaseSDK):
         ] = None,
         default_range: Optional[str] = None,
         preset_key: Optional[models.PresetKey] = None,
+        system_wide: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -270,7 +279,7 @@ class Monitors(BaseSDK):
     ) -> models.CreateMonitorResponse:
         r"""Create a monitor
 
-        Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor, which requires admin access.
+        Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor (admin-only); set `system_wide: true` to create a cross-workspace system monitor (staff-only).
 
         :param display_name: Workspace-unique display name.
         :param description: Short human-readable summary of what the monitor tracks.
@@ -279,6 +288,7 @@ class Monitors(BaseSDK):
         :param widgets: Widgets to render on the monitor. Empty creates a valid blank monitor.
         :param default_range: Default relative time range applied when the monitor opens.
         :param preset_key: Known preset used to create the monitor. Empty when built from scratch.
+        :param system_wide: Staff-only. Creates a system-wide monitor spanning all workspaces. Cannot be combined with project_id.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -306,6 +316,7 @@ class Monitors(BaseSDK):
             ),
             default_range=default_range,
             preset_key=preset_key,
+            system_wide=system_wide,
         )
 
         req = self._build_request(
@@ -389,6 +400,7 @@ class Monitors(BaseSDK):
         ] = None,
         default_range: Optional[str] = None,
         preset_key: Optional[models.PresetKey] = None,
+        system_wide: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -396,7 +408,7 @@ class Monitors(BaseSDK):
     ) -> models.CreateMonitorResponse:
         r"""Create a monitor
 
-        Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor, which requires admin access.
+        Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor (admin-only); set `system_wide: true` to create a cross-workspace system monitor (staff-only).
 
         :param display_name: Workspace-unique display name.
         :param description: Short human-readable summary of what the monitor tracks.
@@ -405,6 +417,7 @@ class Monitors(BaseSDK):
         :param widgets: Widgets to render on the monitor. Empty creates a valid blank monitor.
         :param default_range: Default relative time range applied when the monitor opens.
         :param preset_key: Known preset used to create the monitor. Empty when built from scratch.
+        :param system_wide: Staff-only. Creates a system-wide monitor spanning all workspaces. Cannot be combined with project_id.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -432,6 +445,7 @@ class Monitors(BaseSDK):
             ),
             default_range=default_range,
             preset_key=preset_key,
+            system_wide=system_wide,
         )
 
         req = self._build_request_async(

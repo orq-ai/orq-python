@@ -25,6 +25,10 @@ class TelemetryListCapabilitiesRequestTypedDict(TypedDict):
     r"""Discovers runtime metrics across the complete workspace, including
     project-attributed and projectless records. Workspace-admin only.
     """
+    system_wide: NotRequired[bool]
+    r"""Staff-only. Discovers telemetry capabilities across all workspaces and
+    exposes the workspace_id dimension.
+    """
 
 
 class TelemetryListCapabilitiesRequest(BaseModel):
@@ -49,12 +53,20 @@ class TelemetryListCapabilitiesRequest(BaseModel):
     project-attributed and projectless records. Workspace-admin only.
     """
 
+    system_wide: Annotated[
+        Optional[bool],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Staff-only. Discovers telemetry capabilities across all workspaces and
+    exposes the workspace_id dimension.
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["source", "project_id", "workspace_wide"])
+        optional_fields = set(["source", "project_id", "workspace_wide", "system_wide"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

@@ -9,7 +9,7 @@ from orq_ai_sdk.types import (
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List, Optional
+from typing import Dict, List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -19,6 +19,7 @@ class QueryTelemetryMetaTypedDict(TypedDict):
     row_count: NotRequired[int]
     request_id: NotRequired[str]
     currency: NotRequired[str]
+    workspace_keys: NotRequired[Dict[str, str]]
 
 
 class QueryTelemetryMeta(BaseModel):
@@ -32,13 +33,22 @@ class QueryTelemetryMeta(BaseModel):
 
     currency: Optional[str] = None
 
+    workspace_keys: Optional[Dict[str, str]] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["effective_grain", "warnings", "row_count", "request_id", "currency"]
+            [
+                "effective_grain",
+                "warnings",
+                "row_count",
+                "request_id",
+                "currency",
+                "workspace_keys",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

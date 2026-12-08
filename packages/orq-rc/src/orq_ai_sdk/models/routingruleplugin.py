@@ -38,6 +38,8 @@ class RoutingRulePluginTypedDict(TypedDict):
     r"""Per-entity-type confidence cutoff. Every key must also appear in entities."""
     models_config: NotRequired[RoutingRuleModelsConfigTypedDict]
     checks: NotRequired[Dict[str, SignalsCheckTypedDict]]
+    redact_tool_calls: NotRequired[bool]
+    r"""pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."""
 
 
 class RoutingRulePlugin(BaseModel):
@@ -70,6 +72,9 @@ class RoutingRulePlugin(BaseModel):
 
     checks: Optional[Dict[str, SignalsCheck]] = None
 
+    redact_tool_calls: Optional[bool] = None
+    r"""pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -87,6 +92,7 @@ class RoutingRulePlugin(BaseModel):
                 "entity_thresholds",
                 "models_config",
                 "checks",
+                "redact_tool_calls",
             ]
         )
         exclude_none = current_exclude_none()
