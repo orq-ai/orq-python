@@ -37,6 +37,7 @@ class UpdateWorkspaceRequestTypedDict(TypedDict):
     tracing_enabled: NotRequired[bool]
     retention_period: NotRequired[int]
     prompt_caching: NotRequired[bool]
+    cost_saving_recommendations: NotRequired[bool]
 
 
 class UpdateWorkspaceRequest(BaseModel):
@@ -60,6 +61,8 @@ class UpdateWorkspaceRequest(BaseModel):
 
     prompt_caching: Optional[bool] = None
 
+    cost_saving_recommendations: Optional[bool] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -77,6 +80,7 @@ class UpdateWorkspaceRequest(BaseModel):
                 "tracing_enabled",
                 "retention_period",
                 "prompt_caching",
+                "cost_saving_recommendations",
             ]
         )
         exclude_none = current_exclude_none()
