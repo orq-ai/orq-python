@@ -19,11 +19,13 @@ from typing_extensions import NotRequired, TypedDict
 
 class DatasourcesServicePreviewChunksRequestTypedDict(TypedDict):
     file_id: str
+    r"""The `file_id` of a file in the Files API (`/v2/files`)."""
     chunking_options: NotRequired[DatasourceChunkingOptionsTypedDict]
 
 
 class DatasourcesServicePreviewChunksRequest(BaseModel):
     file_id: str
+    r"""The `file_id` of a file in the Files API (`/v2/files`)."""
 
     chunking_options: Optional[DatasourceChunkingOptions] = None
 
