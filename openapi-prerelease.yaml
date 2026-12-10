@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9fmgver62426d5jm54k8jn2"
+              default: "reasoning_01m9fy3xhyn2raahvr8dxgbmzr"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -41113,7 +41113,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9FMGVDY2HNZNZ7MMQ8KPFKD"
+                                default: "01M9FY3XHBAEY95EBM7SQ3KM9V"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50651,7 +50651,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9FMGVFYG3MC384WFY7F49YM"
+                                          default: "01M9FY3XJNR3Z7WGZ9GTCP3JXR"
                                         name:
                                           type: "string"
                                         description:
@@ -52304,7 +52304,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9FMGVGAPGPKH45FGK5BBNJB"
+                                          default: "01M9FY3XJXMJ2JT4QX4DWQE564"
                                         name:
                                           type: "string"
                                         description:
