@@ -33,6 +33,10 @@ class UpdateWorkspaceSettingsRequestTypedDict(TypedDict):
     present, `enabled` is always applied; `config` omitted keeps the stored
     config, `config` present replaces it wholesale, and `config: {}` clears it.
     """
+    store_coding_subscription_account_label: NotRequired[bool]
+    r"""New value for storing the provider organization name on coding
+    subscriptions. Omit to keep the current value.
+    """
 
 
 class UpdateWorkspaceSettingsRequest(BaseModel):
@@ -57,13 +61,23 @@ class UpdateWorkspaceSettingsRequest(BaseModel):
     config, `config` present replaces it wholesale, and `config: {}` clears it.
     """
 
+    store_coding_subscription_account_label: Optional[bool] = None
+    r"""New value for storing the provider organization name on coding
+    subscriptions. Omit to keep the current value.
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["display_name", "enforce_enabled_models", "pii_redaction"]
+            [
+                "display_name",
+                "enforce_enabled_models",
+                "pii_redaction",
+                "store_coding_subscription_account_label",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

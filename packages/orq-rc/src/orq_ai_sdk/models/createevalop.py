@@ -52,12 +52,12 @@ RequestBodyOutputType = Literal[
 ]
 
 
-CreateEvalRequestBodyType = Literal["python_eval",]
+RequestBodyType = Literal["python_eval",]
 
 
 class PythonTypedDict(TypedDict):
     code: str
-    type: CreateEvalRequestBodyType
+    type: RequestBodyType
     key: str
     timeout: NotRequired[Nullable[int]]
     r"""Maximum time in milliseconds the evaluator may run. A request can shorten it but not extend it. Defaults to 60000."""
@@ -73,7 +73,7 @@ class PythonTypedDict(TypedDict):
 class Python(BaseModel):
     code: str
 
-    type: CreateEvalRequestBodyType
+    type: RequestBodyType
 
     key: str
 

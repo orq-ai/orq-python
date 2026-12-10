@@ -478,7 +478,7 @@ GetEvalResponseBodyEvalsResponse200ApplicationJSONOutputType = Literal[
 ]
 
 
-GetEvalResponseBodyEvalsResponse200ApplicationJSON6Type = Literal["python_eval",]
+GetEvalResponseBodyEvalsResponse200ApplicationJSONType = Literal["python_eval",]
 
 
 class ResponseBodyPythonTypedDict(TypedDict):
@@ -489,7 +489,7 @@ class ResponseBodyPythonTypedDict(TypedDict):
     owner: str
     domain_id: str
     code: str
-    type: GetEvalResponseBodyEvalsResponse200ApplicationJSON6Type
+    type: GetEvalResponseBodyEvalsResponse200ApplicationJSONType
     enabled: NotRequired[bool]
     created: NotRequired[str]
     updated: NotRequired[str]
@@ -520,7 +520,7 @@ class ResponseBodyPython(BaseModel):
 
     code: str
 
-    type: GetEvalResponseBodyEvalsResponse200ApplicationJSON6Type
+    type: GetEvalResponseBodyEvalsResponse200ApplicationJSONType
 
     enabled: Optional[bool] = True
 
@@ -653,7 +653,7 @@ GetEvalResponseBodyEvalsResponse200OutputType = Literal[
 r"""The type of output expected from the evaluator"""
 
 
-GetEvalResponseBodyEvalsResponse200ApplicationJSONType = Literal["http_eval",]
+GetEvalResponseBodyEvalsResponse200Type = Literal["http_eval",]
 
 
 ResponseBodyMethod = Literal[
@@ -662,14 +662,14 @@ ResponseBodyMethod = Literal[
 ]
 
 
-class GetEvalResponseBodyHTTPTypedDict(TypedDict):
+class ResponseBodyHTTPTypedDict(TypedDict):
     metadata: GetEvalResponseBodyEvalsResponse200MetadataTypedDict
     id: str
     display_name: str
     description: str
     owner: str
     domain_id: str
-    type: GetEvalResponseBodyEvalsResponse200ApplicationJSONType
+    type: GetEvalResponseBodyEvalsResponse200Type
     url: str
     method: ResponseBodyMethod
     headers: Dict[str, str]
@@ -688,7 +688,7 @@ class GetEvalResponseBodyHTTPTypedDict(TypedDict):
     r"""The type of output expected from the evaluator"""
 
 
-class GetEvalResponseBodyHTTP(BaseModel):
+class ResponseBodyHTTP(BaseModel):
     metadata: GetEvalResponseBodyEvalsResponse200Metadata
 
     id: Annotated[str, pydantic.Field(alias="_id")]
@@ -701,7 +701,7 @@ class GetEvalResponseBodyHTTP(BaseModel):
 
     domain_id: str
 
-    type: GetEvalResponseBodyEvalsResponse200ApplicationJSONType
+    type: GetEvalResponseBodyEvalsResponse200Type
 
     url: str
 
@@ -835,7 +835,7 @@ class GetEvalResponseBodyEvalsResponseMetadata(BaseModel):
 GetEvalResponseBodyEvalsResponseOutputType = Literal["boolean",]
 
 
-GetEvalResponseBodyEvalsResponse200Type = Literal["json_schema",]
+GetEvalResponseBodyEvalsResponseType = Literal["json_schema",]
 
 
 class JSONTypedDict(TypedDict):
@@ -845,7 +845,7 @@ class JSONTypedDict(TypedDict):
     description: str
     owner: str
     domain_id: str
-    type: GetEvalResponseBodyEvalsResponse200Type
+    type: GetEvalResponseBodyEvalsResponseType
     schema_: str
     enabled: NotRequired[bool]
     created: NotRequired[str]
@@ -873,7 +873,7 @@ class JSON(BaseModel):
 
     domain_id: str
 
-    type: GetEvalResponseBodyEvalsResponse200Type
+    type: GetEvalResponseBodyEvalsResponseType
 
     schema_: Annotated[str, pydantic.Field(alias="schema")]
 
@@ -1000,7 +1000,7 @@ class GetEvalResponseBodyEvalsMetadata(BaseModel):
 GetEvalResponseBodyEvalsOutputType = Literal["number",]
 
 
-GetEvalResponseBodyEvalsResponseType = Literal["ragas",]
+GetEvalResponseBodyEvalsType = Literal["ragas",]
 
 
 class GetEvalResponseBodyModelTypedDict(TypedDict):
@@ -1069,7 +1069,7 @@ class RagasTypedDict(TypedDict):
     description: str
     owner: str
     domain_id: str
-    type: GetEvalResponseBodyEvalsResponseType
+    type: GetEvalResponseBodyEvalsType
     model: GetEvalResponseBodyModelTypedDict
     ragas_metric: ResponseBodyRagasMetric
     enabled: NotRequired[bool]
@@ -1098,7 +1098,7 @@ class Ragas(BaseModel):
 
     domain_id: str
 
-    type: GetEvalResponseBodyEvalsResponseType
+    type: GetEvalResponseBodyEvalsType
 
     model: GetEvalResponseBodyModel
 
@@ -1232,7 +1232,7 @@ GetEvalResponseBodyOutputType = Literal[
 ]
 
 
-GetEvalResponseBodyEvalsType = Literal["function_eval",]
+GetEvalResponseBodyType = Literal["function_eval",]
 
 
 GetEvalFunctionParamsEvalsResponse200ApplicationJSONResponseBody232Type = Literal[
@@ -1755,7 +1755,7 @@ ResponseBodyFunctionParams = Annotated[
 ]
 
 
-class GetEvalResponseBodyFunctionTypedDict(TypedDict):
+class ResponseBodyFunctionTypedDict(TypedDict):
     metadata: GetEvalResponseBodyMetadataTypedDict
     id: str
     display_name: str
@@ -1763,7 +1763,7 @@ class GetEvalResponseBodyFunctionTypedDict(TypedDict):
     owner: str
     domain_id: str
     output_type: GetEvalResponseBodyOutputType
-    type: GetEvalResponseBodyEvalsType
+    type: GetEvalResponseBodyType
     function_params: ResponseBodyFunctionParamsTypedDict
     enabled: NotRequired[bool]
     created: NotRequired[str]
@@ -1777,7 +1777,7 @@ class GetEvalResponseBodyFunctionTypedDict(TypedDict):
     guardrail_config: NotRequired[Any]
 
 
-class GetEvalResponseBodyFunction(BaseModel):
+class ResponseBodyFunction(BaseModel):
     metadata: GetEvalResponseBodyMetadata
 
     id: Annotated[str, pydantic.Field(alias="_id")]
@@ -1792,7 +1792,7 @@ class GetEvalResponseBodyFunction(BaseModel):
 
     output_type: GetEvalResponseBodyOutputType
 
-    type: GetEvalResponseBodyEvalsType
+    type: GetEvalResponseBodyType
 
     function_params: ResponseBodyFunctionParams
 
@@ -1922,7 +1922,7 @@ ResponseBodyOutputType = Literal[
 r"""The type of output expected from the evaluator"""
 
 
-GetEvalResponseBodyType = Literal["llm_eval",]
+ResponseBodyType = Literal["llm_eval",]
 
 
 ResponseBodyMode = Literal[
@@ -2711,7 +2711,7 @@ class ResponseBodyLLMTypedDict(TypedDict):
     description: str
     owner: str
     domain_id: str
-    type: GetEvalResponseBodyType
+    type: ResponseBodyType
     enabled: NotRequired[bool]
     created: NotRequired[str]
     updated: NotRequired[str]
@@ -2748,7 +2748,7 @@ class ResponseBodyLLM(BaseModel):
 
     domain_id: str
 
-    type: GetEvalResponseBodyType
+    type: ResponseBodyType
 
     enabled: Optional[bool] = True
 
@@ -2853,12 +2853,12 @@ class ResponseBodyLLM(BaseModel):
 GetEvalResponseBodyTypedDict = TypeAliasType(
     "GetEvalResponseBodyTypedDict",
     Union[
-        GetEvalResponseBodyFunctionTypedDict,
+        ResponseBodyFunctionTypedDict,
         JSONTypedDict,
         ResponseBodyPythonTypedDict,
         TypescriptTypedDict,
         RagasTypedDict,
-        GetEvalResponseBodyHTTPTypedDict,
+        ResponseBodyHTTPTypedDict,
         BedrockGuardrailTypedDict,
         ResponseBodyLLMTypedDict,
     ],
@@ -2869,10 +2869,10 @@ r"""The evaluator. The response shape depends on the evaluator `type`."""
 GetEvalResponseBody = Annotated[
     Union[
         Annotated[ResponseBodyLLM, Tag("llm_eval")],
-        Annotated[GetEvalResponseBodyFunction, Tag("function_eval")],
+        Annotated[ResponseBodyFunction, Tag("function_eval")],
         Annotated[Ragas, Tag("ragas")],
         Annotated[JSON, Tag("json_schema")],
-        Annotated[GetEvalResponseBodyHTTP, Tag("http_eval")],
+        Annotated[ResponseBodyHTTP, Tag("http_eval")],
         Annotated[ResponseBodyPython, Tag("python_eval")],
         Annotated[Typescript, Tag("typescript_eval")],
         Annotated[BedrockGuardrail, Tag("bedrock_eval")],
@@ -2895,7 +2895,7 @@ try:
 except NameError:
     pass
 try:
-    GetEvalResponseBodyHTTP.model_rebuild()
+    ResponseBodyHTTP.model_rebuild()
 except NameError:
     pass
 try:
@@ -2907,7 +2907,7 @@ try:
 except NameError:
     pass
 try:
-    GetEvalResponseBodyFunction.model_rebuild()
+    ResponseBodyFunction.model_rebuild()
 except NameError:
     pass
 try:

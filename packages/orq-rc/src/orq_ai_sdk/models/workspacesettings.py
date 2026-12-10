@@ -29,6 +29,10 @@ class WorkspaceSettingsTypedDict(TypedDict):
     r"""Workspace-default PII redaction plugin configuration. Omitted when the
     workspace has never configured it.
     """
+    store_coding_subscription_account_label: NotRequired[bool]
+    r"""Whether coding subscriptions also store the organization name at the
+    provider. When off, only the provider's account id is stored.
+    """
 
 
 class WorkspaceSettings(BaseModel):
@@ -50,12 +54,19 @@ class WorkspaceSettings(BaseModel):
     workspace has never configured it.
     """
 
+    store_coding_subscription_account_label: Optional[bool] = None
+    r"""Whether coding subscriptions also store the organization name at the
+    provider. When off, only the provider's account id is stored.
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["pii_redaction"])
+        optional_fields = set(
+            ["pii_redaction", "store_coding_subscription_account_label"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

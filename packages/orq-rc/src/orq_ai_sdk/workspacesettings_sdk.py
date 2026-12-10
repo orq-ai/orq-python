@@ -202,6 +202,7 @@ class WorkspaceSettingsSDK(BaseSDK):
         pii_redaction: Optional[
             Union[models.PiiRedaction, models.PiiRedactionTypedDict]
         ] = None,
+        store_coding_subscription_account_label: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -217,6 +218,8 @@ class WorkspaceSettingsSDK(BaseSDK):
         :param pii_redaction: Workspace-default PII redaction update. Omit to leave it unchanged. When
             present, `enabled` is always applied; `config` omitted keeps the stored
             config, `config` present replaces it wholesale, and `config: {}` clears it.
+        :param store_coding_subscription_account_label: New value for storing the provider organization name on coding
+            subscriptions. Omit to keep the current value.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -241,6 +244,7 @@ class WorkspaceSettingsSDK(BaseSDK):
             pii_redaction=utils.get_pydantic_model(
                 pii_redaction, Optional[models.PiiRedaction]
             ),
+            store_coding_subscription_account_label=store_coding_subscription_account_label,
         )
 
         req = self._build_request(
@@ -317,6 +321,7 @@ class WorkspaceSettingsSDK(BaseSDK):
         pii_redaction: Optional[
             Union[models.PiiRedaction, models.PiiRedactionTypedDict]
         ] = None,
+        store_coding_subscription_account_label: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -332,6 +337,8 @@ class WorkspaceSettingsSDK(BaseSDK):
         :param pii_redaction: Workspace-default PII redaction update. Omit to leave it unchanged. When
             present, `enabled` is always applied; `config` omitted keeps the stored
             config, `config` present replaces it wholesale, and `config: {}` clears it.
+        :param store_coding_subscription_account_label: New value for storing the provider organization name on coding
+            subscriptions. Omit to keep the current value.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -356,6 +363,7 @@ class WorkspaceSettingsSDK(BaseSDK):
             pii_redaction=utils.get_pydantic_model(
                 pii_redaction, Optional[models.PiiRedaction]
             ),
+            store_coding_subscription_account_label=store_coding_subscription_account_label,
         )
 
         req = self._build_request_async(

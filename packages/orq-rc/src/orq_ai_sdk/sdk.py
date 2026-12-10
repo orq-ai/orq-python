@@ -83,7 +83,6 @@ class Orq(BaseSDK):
     deployments: "Deployments"
     agents: "Agents"
     prompts: "Prompts"
-    tools: "Tools"
     router: "Router"
     chunking: "Chunking"
     file_systems: "FileSystems"
@@ -126,6 +125,7 @@ class Orq(BaseSDK):
     sessions: "Sessions"
     skills: "Skills"
     smart_routers: "SmartRouters"
+    tools: "Tools"
     users: "Users"
     virtual_models: "VirtualModels"
     webhooks: "Webhooks"
@@ -142,7 +142,6 @@ class Orq(BaseSDK):
         "deployments": ("orq_ai_sdk.deployments", "Deployments"),
         "agents": ("orq_ai_sdk.agents", "Agents"),
         "prompts": ("orq_ai_sdk.prompts", "Prompts"),
-        "tools": ("orq_ai_sdk.tools", "Tools"),
         "router": ("orq_ai_sdk.router", "Router"),
         "chunking": ("orq_ai_sdk.chunking", "Chunking"),
         "file_systems": ("orq_ai_sdk.filesystems", "FileSystems"),
@@ -191,6 +190,7 @@ class Orq(BaseSDK):
         "sessions": ("orq_ai_sdk.sessions", "Sessions"),
         "skills": ("orq_ai_sdk.skills", "Skills"),
         "smart_routers": ("orq_ai_sdk.smartrouters", "SmartRouters"),
+        "tools": ("orq_ai_sdk.tools", "Tools"),
         "users": ("orq_ai_sdk.users", "Users"),
         "virtual_models": ("orq_ai_sdk.virtualmodels", "VirtualModels"),
         "webhooks": ("orq_ai_sdk.webhooks", "Webhooks"),
