@@ -114,7 +114,7 @@ class Annotations(BaseSDK):
                 extensions={
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "create",
+                    "x-cli-name": "annotate",
                     "x-code-samples": [
                         {
                             "label": "Core - Annotate a span",
@@ -258,7 +258,7 @@ class Annotations(BaseSDK):
                 extensions={
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "create",
+                    "x-cli-name": "annotate",
                     "x-code-samples": [
                         {
                             "label": "Core - Annotate a span",
@@ -402,7 +402,7 @@ class Annotations(BaseSDK):
                 extensions={
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "delete",
+                    "x-cli-name": "remove-annotation",
                     "x-code-samples": [
                         {
                             "label": "Core - Remove an annotation from a span",
@@ -546,7 +546,7 @@ class Annotations(BaseSDK):
                 extensions={
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "delete",
+                    "x-cli-name": "remove-annotation",
                     "x-code-samples": [
                         {
                             "label": "Core - Remove an annotation from a span",
