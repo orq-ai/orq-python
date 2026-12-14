@@ -14,20 +14,11 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class KnowledgeMetadataTypedDict(TypedDict):
-    word_count: NotRequired[int]
-    document_count: NotRequired[int]
-    sentences_count: NotRequired[int]
     support_enabled: NotRequired[bool]
     unique_metadata_fields: NotRequired[List[str]]
 
 
 class KnowledgeMetadata(BaseModel):
-    word_count: Optional[int] = None
-
-    document_count: Optional[int] = None
-
-    sentences_count: Optional[int] = None
-
     support_enabled: Optional[bool] = None
 
     unique_metadata_fields: Optional[List[str]] = None
@@ -37,15 +28,7 @@ class KnowledgeMetadata(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(
-            [
-                "word_count",
-                "document_count",
-                "sentences_count",
-                "support_enabled",
-                "unique_metadata_fields",
-            ]
-        )
+        optional_fields = set(["support_enabled", "unique_metadata_fields"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

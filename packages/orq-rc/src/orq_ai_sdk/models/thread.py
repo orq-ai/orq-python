@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .threadbilling import ThreadBilling, ThreadBillingTypedDict
+from .threadgitlinks import ThreadGitLinks, ThreadGitLinksTypedDict
 from .threadkind import ThreadKind
 from .threadusage import ThreadUsage, ThreadUsageTypedDict
 from datetime import datetime
@@ -55,6 +56,7 @@ class ThreadTypedDict(TypedDict):
     r"""Model calls classified as real conversation turns. Set for coding-agent threads."""
     calls_count: NotRequired[int]
     r"""Every billed model call in the thread, side calls included. Set for coding-agent threads."""
+    git_links: NotRequired[ThreadGitLinksTypedDict]
 
 
 class Thread(BaseModel):
@@ -115,6 +117,8 @@ class Thread(BaseModel):
     calls_count: Optional[int] = None
     r"""Every billed model call in the thread, side calls included. Set for coding-agent threads."""
 
+    git_links: Optional[ThreadGitLinks] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -135,6 +139,7 @@ class Thread(BaseModel):
                 "title_source",
                 "turns_count",
                 "calls_count",
+                "git_links",
             ]
         )
         exclude_none = current_exclude_none()

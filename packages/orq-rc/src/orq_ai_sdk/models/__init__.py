@@ -9792,6 +9792,7 @@ if TYPE_CHECKING:
     from .thread import Thread, ThreadTypedDict
     from .threadbilling import ThreadBilling, ThreadBillingTypedDict
     from .threadfilters import ThreadFilters, ThreadFiltersTypedDict
+    from .threadgitlinks import ThreadGitLinks, ThreadGitLinksTypedDict
     from .threadkind import ThreadKind
     from .threadusage import ThreadUsage, ThreadUsageTypedDict
     from .timeoutconfig import TimeoutConfig, TimeoutConfigTypedDict
@@ -19629,6 +19630,8 @@ __all__ = [
     "ThreadBillingTypedDict",
     "ThreadFilters",
     "ThreadFiltersTypedDict",
+    "ThreadGitLinks",
+    "ThreadGitLinksTypedDict",
     "ThreadKind",
     "ThreadTypedDict",
     "ThreadUsage",
@@ -29606,6 +29609,8 @@ _dynamic_imports: dict[str, str] = {
     "ThreadBillingTypedDict": ".threadbilling",
     "ThreadFilters": ".threadfilters",
     "ThreadFiltersTypedDict": ".threadfilters",
+    "ThreadGitLinks": ".threadgitlinks",
+    "ThreadGitLinksTypedDict": ".threadgitlinks",
     "ThreadKind": ".threadkind",
     "ThreadUsage": ".threadusage",
     "ThreadUsageTypedDict": ".threadusage",

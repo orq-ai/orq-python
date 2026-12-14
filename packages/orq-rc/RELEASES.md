@@ -13129,3 +13129,13 @@ Based on:
 - [python v4.20.0-rc.60] packages/orq-rc
 ### Releases
 - [PyPI v4.20.0-rc.60] https://pypi.org/project/orq-ai-sdk/4.20.0-rc.60 - packages/orq-rc
+
+## 2026-12-14 22:41:31
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.4 (2.973.3) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v4.20.0-rc.61] packages/orq-rc
+### Releases
+- [PyPI v4.20.0-rc.61] https://pypi.org/project/orq-ai-sdk/4.20.0-rc.61 - packages/orq-rc
