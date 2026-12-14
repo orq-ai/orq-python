@@ -23,7 +23,7 @@ class McpGatewayServerLinkTypedDict(TypedDict):
     alias: str
     r"""Prefix used instead of the server key when namespacing this server's tool names. Must be unique within the gateway."""
     enabled: NotRequired[bool]
-    r"""Whether this link contributes tools to the gateway."""
+    r"""Whether this link contributes tools to the gateway. Defaults to false, so omitting it leaves the link disabled."""
     tool_exposure: NotRequired[McpToolExposureTypedDict]
     r"""Narrows which of the server's tools this gateway exposes."""
     skill_exposure: NotRequired[McpSkillExposureTypedDict]
@@ -41,7 +41,7 @@ class McpGatewayServerLink(BaseModel):
     r"""Prefix used instead of the server key when namespacing this server's tool names. Must be unique within the gateway."""
 
     enabled: Optional[bool] = None
-    r"""Whether this link contributes tools to the gateway."""
+    r"""Whether this link contributes tools to the gateway. Defaults to false, so omitting it leaves the link disabled."""
 
     tool_exposure: Optional[McpToolExposure] = None
     r"""Narrows which of the server's tools this gateway exposes."""

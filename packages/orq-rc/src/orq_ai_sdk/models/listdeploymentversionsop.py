@@ -303,6 +303,9 @@ Important: when using JSON mode, you must also instruct the model to produce JSO
 """
 
 
+ListDeploymentVersionsBreakpoint = Literal["system",]
+
+
 ListDeploymentVersionsDeploymentsResponse200Type = Literal["ephemeral",]
 r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
 
@@ -325,6 +328,7 @@ class ListDeploymentVersionsCacheControlTypedDict(TypedDict):
 
     type: ListDeploymentVersionsDeploymentsResponse200Type
     r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
+    breakpoint: NotRequired[ListDeploymentVersionsBreakpoint]
     ttl: NotRequired[ListDeploymentVersionsTTL]
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
@@ -341,6 +345,8 @@ class ListDeploymentVersionsCacheControl(BaseModel):
     type: ListDeploymentVersionsDeploymentsResponse200Type
     r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
 
+    breakpoint: Optional[ListDeploymentVersionsBreakpoint] = None
+
     ttl: Optional[ListDeploymentVersionsTTL] = "5m"
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
@@ -355,7 +361,7 @@ class ListDeploymentVersionsCacheControl(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["ttl"])
+        optional_fields = set(["breakpoint", "ttl"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -1253,6 +1259,9 @@ Important: when using JSON mode, you must also instruct the model to produce JSO
 """
 
 
+ListDeploymentVersionsDeploymentsBreakpoint = Literal["system",]
+
+
 ListDeploymentVersionsDeploymentsResponseType = Literal["ephemeral",]
 r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
 
@@ -1275,6 +1284,7 @@ class ListDeploymentVersionsDeploymentsCacheControlTypedDict(TypedDict):
 
     type: ListDeploymentVersionsDeploymentsResponseType
     r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
+    breakpoint: NotRequired[ListDeploymentVersionsDeploymentsBreakpoint]
     ttl: NotRequired[ListDeploymentVersionsDeploymentsTTL]
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
@@ -1291,6 +1301,8 @@ class ListDeploymentVersionsDeploymentsCacheControl(BaseModel):
     type: ListDeploymentVersionsDeploymentsResponseType
     r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
 
+    breakpoint: Optional[ListDeploymentVersionsDeploymentsBreakpoint] = None
+
     ttl: Optional[ListDeploymentVersionsDeploymentsTTL] = "5m"
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
@@ -1305,7 +1317,7 @@ class ListDeploymentVersionsDeploymentsCacheControl(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["ttl"])
+        optional_fields = set(["breakpoint", "ttl"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -1845,14 +1857,14 @@ class ListDeploymentVersionsTools(BaseModel):
         return m
 
 
-class ListDeploymentVersionsVariablesTypedDict(TypedDict):
+class VariablesTypedDict(TypedDict):
     key: str
     value: NotRequired[Any]
     is_pii: NotRequired[bool]
     description: NotRequired[str]
 
 
-class ListDeploymentVersionsVariables(BaseModel):
+class Variables(BaseModel):
     key: str
 
     value: Optional[Any] = None
@@ -1959,7 +1971,7 @@ class ListDeploymentVersionsKnowledgeBases(BaseModel):
     configuration: KnowledgeBaseConfiguration
     r"""Defines the configuration settings which can either be for a user message or a text entry."""
 
-    id: Optional[str] = "01M9J87CPCTGXRKCF07XCBRRXS"
+    id: Optional[str] = "01M9S1CGAP7JFMQDNCPXVH1G6V"
     r"""The unique identifier of the playground knowledge base"""
 
     @model_serializer(mode="wrap")
@@ -2219,7 +2231,7 @@ class ListDeploymentVersionsDataTypedDict(TypedDict):
     prompt_config: ListDeploymentVersionsPromptConfigTypedDict
     fallbacks: List[ListDeploymentVersionsFallbacksTypedDict]
     tools: List[ListDeploymentVersionsToolsTypedDict]
-    variables: List[ListDeploymentVersionsVariablesTypedDict]
+    variables: List[VariablesTypedDict]
     timestamp: datetime
     version: str
     description: str
@@ -2245,7 +2257,7 @@ class ListDeploymentVersionsData(BaseModel):
 
     tools: List[ListDeploymentVersionsTools]
 
-    variables: List[ListDeploymentVersionsVariables]
+    variables: List[Variables]
 
     timestamp: datetime
 

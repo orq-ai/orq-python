@@ -61,6 +61,7 @@ class BudgetTypedDict(TypedDict):
     matches.
     """
     is_active: NotRequired[bool]
+    r"""Whether the budget is active. An omitted `isActive` in a REST response means false. Creating a budget without `is_active` sets it to true."""
     expires_at: NotRequired[datetime]
     usage: NotRequired[BudgetUsageTypedDict]
     r"""Latest available consumption used for enforcement in the current
@@ -119,6 +120,7 @@ class Budget(BaseModel):
     """
 
     is_active: Optional[bool] = None
+    r"""Whether the budget is active. An omitted `isActive` in a REST response means false. Creating a budget without `is_active` sets it to true."""
 
     expires_at: Optional[datetime] = None
 

@@ -42,7 +42,7 @@ QueryParamInclude = Literal[
 
 class ListResponseInputItemsRequestTypedDict(TypedDict):
     response_id: str
-    r"""The ID of the response to retrieve"""
+    r"""The ID of the stored response"""
     after: NotRequired[str]
     r"""Cursor: return items after this item id."""
     limit: NotRequired[int]
@@ -57,7 +57,7 @@ class ListResponseInputItemsRequest(BaseModel):
     response_id: Annotated[
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
-    r"""The ID of the response to retrieve"""
+    r"""The ID of the stored response"""
 
     after: Annotated[
         Optional[str],

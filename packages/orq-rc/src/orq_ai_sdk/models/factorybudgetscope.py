@@ -6,12 +6,12 @@ from typing_extensions import TypedDict
 
 
 class FactoryBudgetScopeTypedDict(TypedDict):
-    r"""Per-factory cap. Matches requests from the factory's work units."""
+    r"""Caps requests from the factory's work units. Available to workspaces with access to the Factories preview. The Node.js SDK includes this scope starting with the 4.20 prerelease."""
 
     factory_id: str
 
 
 class FactoryBudgetScope(BaseModel):
-    r"""Per-factory cap. Matches requests from the factory's work units."""
+    r"""Caps requests from the factory's work units. Available to workspaces with access to the Factories preview. The Node.js SDK includes this scope starting with the 4.20 prerelease."""
 
     factory_id: str

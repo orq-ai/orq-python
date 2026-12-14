@@ -12,43 +12,27 @@ from orq_ai_sdk.types import (
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Any, Optional
+from typing import Any, Dict, Optional
 from typing_extensions import NotRequired, TypedDict
-
-
-class VariablesTypedDict(TypedDict):
-    pass
-
-
-class Variables(BaseModel):
-    pass
-
-
-class AgentDeploymentPayloadMetadataTypedDict(TypedDict):
-    pass
-
-
-class AgentDeploymentPayloadMetadata(BaseModel):
-    pass
 
 
 class AgentDeploymentPayloadTypedDict(TypedDict):
     input: NotRequired[Any]
     r"""Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values."""
-    variables: NotRequired[Nullable[VariablesTypedDict]]
+    variables: NotRequired[Nullable[Dict[str, Any]]]
     memory_entity_id: NotRequired[str]
-    metadata: NotRequired[Nullable[AgentDeploymentPayloadMetadataTypedDict]]
+    metadata: NotRequired[Nullable[Dict[str, Any]]]
 
 
 class AgentDeploymentPayload(BaseModel):
     input: Optional[Any] = None
     r"""Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values."""
 
-    variables: OptionalNullable[Variables] = UNSET
+    variables: OptionalNullable[Dict[str, Any]] = UNSET
 
     memory_entity_id: Optional[str] = None
 
-    metadata: OptionalNullable[AgentDeploymentPayloadMetadata] = UNSET
+    metadata: OptionalNullable[Dict[str, Any]] = UNSET
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

@@ -119,7 +119,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.AggregateLogsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -239,7 +239,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.AggregateLogsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -274,10 +274,10 @@ class Logs(BaseSDK):
 
         :param from_:
         :param to:
-        :param key_limit:
-        :param value_limit:
-        :param query:
-        :param filter_operator:
+        :param key_limit: Maximum keys per attribute family. Defaults to 50. Accepts 1 to 1000.
+        :param value_limit: Maximum top values per key. Defaults to 10. Accepts 1 to 20.
+        :param query: Case-insensitive text search in the log body. Maximum 512 characters.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param filters:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -361,7 +361,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListLogFacetsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -396,10 +396,10 @@ class Logs(BaseSDK):
 
         :param from_:
         :param to:
-        :param key_limit:
-        :param value_limit:
-        :param query:
-        :param filter_operator:
+        :param key_limit: Maximum keys per attribute family. Defaults to 50. Accepts 1 to 1000.
+        :param value_limit: Maximum top values per key. Defaults to 10. Accepts 1 to 20.
+        :param query: Case-insensitive text search in the log body. Maximum 512 characters.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param filters:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -483,7 +483,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListLogFacetsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -592,7 +592,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListLogFacetValuesResponse, http_res)
-        if utils.match_response(http_res, ["400", "401"], "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -701,7 +701,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListLogFacetValuesResponse, http_res)
-        if utils.match_response(http_res, ["400", "401"], "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -791,7 +791,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListLogFieldsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -881,7 +881,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListLogFieldsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -915,8 +915,8 @@ class Logs(BaseSDK):
 
         :param from_:
         :param to:
-        :param query:
-        :param filter_operator:
+        :param query: Case-insensitive text search in the log body. Maximum 512 characters.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param filters:
         :param limit: Maximum patterns to return. Defaults to 50.
         :param retries: Override the default retry configuration for this method
@@ -1000,7 +1000,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.FindLogPatternsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1034,8 +1034,8 @@ class Logs(BaseSDK):
 
         :param from_:
         :param to:
-        :param query:
-        :param filter_operator:
+        :param query: Case-insensitive text search in the log body. Maximum 512 characters.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param filters:
         :param limit: Maximum patterns to return. Defaults to 50.
         :param retries: Override the default retry configuration for this method
@@ -1119,7 +1119,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.FindLogPatternsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1148,8 +1148,7 @@ class Logs(BaseSDK):
 
         Run an OQL log query using the pipeline grammar `fetch logs | filter <expr> | sort timestamp desc | limit N`. The query is compiled onto the same engine as SearchLogs; timestamp desc is the only supported sort.
 
-        :param oql: OQL query string, e.g.
-            `fetch logs | filter severity_number > 10 | filter body contains \"error\"`.
+        :param oql: [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters, such as `fetch logs | filter severity_number > 10 | filter body contains \"error\"`.
         :param from_:
         :param to:
         :param limit: Maximum rows to return; a `| limit N` pipeline command takes precedence.
@@ -1232,7 +1231,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.QueryLogsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1261,8 +1260,7 @@ class Logs(BaseSDK):
 
         Run an OQL log query using the pipeline grammar `fetch logs | filter <expr> | sort timestamp desc | limit N`. The query is compiled onto the same engine as SearchLogs; timestamp desc is the only supported sort.
 
-        :param oql: OQL query string, e.g.
-            `fetch logs | filter severity_number > 10 | filter body contains \"error\"`.
+        :param oql: [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters, such as `fetch logs | filter severity_number > 10 | filter body contains \"error\"`.
         :param from_:
         :param to:
         :param limit: Maximum rows to return; a `| limit N` pipeline command takes precedence.
@@ -1345,7 +1343,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.QueryLogsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1383,9 +1381,8 @@ class Logs(BaseSDK):
 
         :param from_:
         :param to:
-        :param query: Free-text query matched against the body field (case-insensitive).
-        :param filter_operator: How to combine multiple filters: \"and\" (default) or \"or\", mirroring
-            the traces filter_operator.
+        :param query: Case-insensitive text search in the log body. Maximum 512 characters.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param filters:
         :param sort:
         :param limit: Maximum rows to return. Defaults to 100 and is capped at 1000.
@@ -1480,7 +1477,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SearchLogsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1518,9 +1515,8 @@ class Logs(BaseSDK):
 
         :param from_:
         :param to:
-        :param query: Free-text query matched against the body field (case-insensitive).
-        :param filter_operator: How to combine multiple filters: \"and\" (default) or \"or\", mirroring
-            the traces filter_operator.
+        :param query: Case-insensitive text search in the log body. Maximum 512 characters.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param filters:
         :param sort:
         :param limit: Maximum rows to return. Defaults to 100 and is capped at 1000.
@@ -1615,7 +1611,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SearchLogsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1712,7 +1708,9 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.GetLogResponse, http_res)
-        if utils.match_response(http_res, ["401", "404"], "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1809,7 +1807,9 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.GetLogResponse, http_res)
-        if utils.match_response(http_res, ["401", "404"], "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1847,12 +1847,12 @@ class Logs(BaseSDK):
         :param id:
         :param from_:
         :param to:
-        :param query:
-        :param filter_operator:
+        :param query: Case-insensitive text search in the log body. Maximum 512 characters.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param filters:
         :param before: Number of matching records earlier than the anchor. Defaults to 10.
         :param after: Number of matching records later than the anchor. Defaults to 10.
-        :param oql: Optional OQL pipeline. It cannot be combined with query or filters.
+        :param oql: Optional [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters. Cannot be combined with `query` or `filters`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1943,7 +1943,9 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.GetLogContextResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1981,12 +1983,12 @@ class Logs(BaseSDK):
         :param id:
         :param from_:
         :param to:
-        :param query:
-        :param filter_operator:
+        :param query: Case-insensitive text search in the log body. Maximum 512 characters.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param filters:
         :param before: Number of matching records earlier than the anchor. Defaults to 10.
         :param after: Number of matching records later than the anchor. Defaults to 10.
-        :param oql: Optional OQL pipeline. It cannot be combined with query or filters.
+        :param oql: Optional [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters. Cannot be combined with `query` or `filters`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2077,7 +2079,9 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.GetLogContextResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -2187,7 +2191,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListTraceLogsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -2297,7 +2301,7 @@ class Logs(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListTraceLogsResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

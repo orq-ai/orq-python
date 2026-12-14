@@ -20,16 +20,8 @@ from orq_ai_sdk.types import (
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Optional
+from typing import Any, Dict, Optional
 from typing_extensions import NotRequired, TypedDict
-
-
-class UpdateAgentDeploymentRequestMetadataTypedDict(TypedDict):
-    pass
-
-
-class UpdateAgentDeploymentRequestMetadata(BaseModel):
-    pass
 
 
 class UpdateAgentDeploymentRequestTypedDict(TypedDict):
@@ -41,7 +33,7 @@ class UpdateAgentDeploymentRequestTypedDict(TypedDict):
     payload: NotRequired[AgentDeploymentPayloadTypedDict]
     budget: NotRequired[AgentDeploymentBudgetTypedDict]
     limits: NotRequired[AgentDeploymentLimitsTypedDict]
-    metadata: NotRequired[UpdateAgentDeploymentRequestMetadataTypedDict]
+    metadata: NotRequired[Dict[str, Any]]
 
 
 class UpdateAgentDeploymentRequest(BaseModel):
@@ -61,7 +53,7 @@ class UpdateAgentDeploymentRequest(BaseModel):
 
     limits: Optional[AgentDeploymentLimits] = None
 
-    metadata: Optional[UpdateAgentDeploymentRequestMetadata] = None
+    metadata: Optional[Dict[str, Any]] = None
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

@@ -20,16 +20,8 @@ from orq_ai_sdk.types import (
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Optional
+from typing import Any, Dict, Optional
 from typing_extensions import NotRequired, TypedDict
-
-
-class CreateAgentDeploymentRequestMetadataTypedDict(TypedDict):
-    pass
-
-
-class CreateAgentDeploymentRequestMetadata(BaseModel):
-    pass
 
 
 class CreateAgentDeploymentRequestTypedDict(TypedDict):
@@ -40,7 +32,7 @@ class CreateAgentDeploymentRequestTypedDict(TypedDict):
     payload: NotRequired[AgentDeploymentPayloadTypedDict]
     budget: NotRequired[AgentDeploymentBudgetTypedDict]
     limits: NotRequired[AgentDeploymentLimitsTypedDict]
-    metadata: NotRequired[CreateAgentDeploymentRequestMetadataTypedDict]
+    metadata: NotRequired[Dict[str, Any]]
     status: NotRequired[AgentDeploymentStatus]
     key: NotRequired[str]
     r"""Defaults to one derived from display_name."""
@@ -61,7 +53,7 @@ class CreateAgentDeploymentRequest(BaseModel):
 
     limits: Optional[AgentDeploymentLimits] = None
 
-    metadata: Optional[CreateAgentDeploymentRequestMetadata] = None
+    metadata: Optional[Dict[str, Any]] = None
 
     status: Optional[AgentDeploymentStatus] = None
 

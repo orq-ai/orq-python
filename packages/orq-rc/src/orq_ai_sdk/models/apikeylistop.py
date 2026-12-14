@@ -18,14 +18,14 @@ QueryParamSource = Literal[
     "workspace",
     "router",
 ]
-r"""Only return keys of this source."""
+r"""The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys."""
 
 
 class APIKeyListRequestTypedDict(TypedDict):
     project_id: NotRequired[str]
     r"""Only return keys bound to this project. When omitted, every key visible to the caller is returned."""
     source: NotRequired[QueryParamSource]
-    r"""Only return keys of this source."""
+    r"""The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys."""
 
 
 class APIKeyListRequest(BaseModel):
@@ -39,7 +39,7 @@ class APIKeyListRequest(BaseModel):
         Optional[QueryParamSource],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Only return keys of this source."""
+    r"""The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

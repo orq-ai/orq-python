@@ -18,6 +18,7 @@ class GuardrailRuleListRequestTypedDict(TypedDict):
     limit: NotRequired[int]
     starting_after: NotRequired[str]
     ending_before: NotRequired[str]
+    r"""To fetch the previous page, pass the `_id` of the first rule on the current page. Mutually exclusive with `starting_after`."""
     project_id: NotRequired[str]
     search: NotRequired[str]
     sort_by: NotRequired[str]
@@ -40,6 +41,7 @@ class GuardrailRuleListRequest(BaseModel):
         Optional[str],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
+    r"""To fetch the previous page, pass the `_id` of the first rule on the current page. Mutually exclusive with `starting_after`."""
 
     project_id: Annotated[
         Optional[str],

@@ -20,14 +20,16 @@ class GetLogContextRequestTypedDict(TypedDict):
     from_: datetime
     to: datetime
     query: NotRequired[str]
+    r"""Case-insensitive text search in the log body. Maximum 512 characters."""
     filter_operator: NotRequired[str]
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
     filters: NotRequired[List[TraceFilterTypedDict]]
     before: NotRequired[int]
     r"""Number of matching records earlier than the anchor. Defaults to 10."""
     after: NotRequired[int]
     r"""Number of matching records later than the anchor. Defaults to 10."""
     oql: NotRequired[str]
-    r"""Optional OQL pipeline. It cannot be combined with query or filters."""
+    r"""Optional [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters. Cannot be combined with `query` or `filters`."""
 
 
 class GetLogContextRequest(BaseModel):
@@ -36,8 +38,10 @@ class GetLogContextRequest(BaseModel):
     to: datetime
 
     query: Optional[str] = None
+    r"""Case-insensitive text search in the log body. Maximum 512 characters."""
 
     filter_operator: Optional[str] = None
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
 
     filters: Optional[List[TraceFilter]] = None
 
@@ -48,7 +52,7 @@ class GetLogContextRequest(BaseModel):
     r"""Number of matching records later than the anchor. Defaults to 10."""
 
     oql: Optional[str] = None
-    r"""Optional OQL pipeline. It cannot be combined with query or filters."""
+    r"""Optional [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters. Cannot be combined with `query` or `filters`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

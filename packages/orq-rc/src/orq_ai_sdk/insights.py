@@ -103,7 +103,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.list({ limit: 20 });\n",
                         }
@@ -223,7 +223,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "list",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.list({ limit: 20 });\n",
                         }
@@ -385,9 +385,9 @@ class Insights(BaseSDK):
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.create({ displayName: 'Support bot weekly', enabled: true, schedule: { cron: '0 6 * * 1' }, models: { chat: [{ id: 'openai/gpt-4.1-mini' }], embeddings: [{ id: 'openai/text-embedding-3-small' }], decisionModels: [{ id: 'openai/gpt-4.1-mini' }] } });\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.create({ displayName: 'Support bot weekly', enabled: true, schedule: { cron: '0 6 * * 1' }, models: { chat: [{ id: 'openai/gpt-5.4-mini' }], embeddings: [{ id: 'openai/text-embedding-3-small' }], decisionModels: [{ id: 'openai/gpt-5.4-mini' }] } });\n",
                         }
                     ],
                 },
@@ -547,9 +547,9 @@ class Insights(BaseSDK):
                     "x-cli-name": "create",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.create({ displayName: 'Support bot weekly', enabled: true, schedule: { cron: '0 6 * * 1' }, models: { chat: [{ id: 'openai/gpt-4.1-mini' }], embeddings: [{ id: 'openai/text-embedding-3-small' }], decisionModels: [{ id: 'openai/gpt-4.1-mini' }] } });\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.create({ displayName: 'Support bot weekly', enabled: true, schedule: { cron: '0 6 * * 1' }, models: { chat: [{ id: 'openai/gpt-5.4-mini' }], embeddings: [{ id: 'openai/text-embedding-3-small' }], decisionModels: [{ id: 'openai/gpt-5.4-mini' }] } });\n",
                         }
                     ],
                 },
@@ -650,7 +650,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.get({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V' });\n",
                         }
@@ -753,7 +753,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "get",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.get({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V' });\n",
                         }
@@ -858,7 +858,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.delete({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V' });\n",
                         }
@@ -963,7 +963,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.delete({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V' });\n",
                         }
@@ -1135,7 +1135,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.update({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', updateMask: 'enabled', insightConfig: { enabled: false } });\n",
                         }
@@ -1307,7 +1307,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "update",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.update({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', updateMask: 'enabled', insightConfig: { enabled: false } });\n",
                         }
@@ -1433,7 +1433,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "list-runs",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listRuns({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', limit: 20 });\n",
                         }
@@ -1559,7 +1559,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "list-runs",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listRuns({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', limit: 20 });\n",
                         }
@@ -1678,7 +1678,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.runAnalysis({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runAnalysisRequest: {} });\n",
                         }
@@ -1797,7 +1797,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.runAnalysis({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runAnalysisRequest: {} });\n",
                         }
@@ -1903,7 +1903,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "get-run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n",
                         }
@@ -2009,7 +2009,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "get-run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n",
                         }
@@ -2115,7 +2115,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "delete-run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.deleteRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n",
                         }
@@ -2221,7 +2221,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "delete-run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.deleteRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n",
                         }
@@ -2327,7 +2327,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "get-run-artifacts",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getRunArtifacts({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n",
                         }
@@ -2433,7 +2433,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "get-run-artifacts",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getRunArtifacts({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n",
                         }
@@ -2561,7 +2561,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "list-clusters",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listClusters({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n",
                         }
@@ -2689,7 +2689,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "list-clusters",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listClusters({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n",
                         }
@@ -2798,7 +2798,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "get-cluster",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getCluster({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', clusterId: '01HZXW4M5N6P7Q8R9S0T1V2W3X' });\n",
                         }
@@ -2907,7 +2907,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "get-cluster",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getCluster({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', clusterId: '01HZXW4M5N6P7Q8R9S0T1V2W3X' });\n",
                         }
@@ -3031,7 +3031,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "list-cluster-conversations",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listClusterConversations({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', clusterId: '01HZXW4M5N6P7Q8R9S0T1V2W3X', limit: 20 });\n",
                         }
@@ -3157,7 +3157,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "list-cluster-conversations",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listClusterConversations({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', clusterId: '01HZXW4M5N6P7Q8R9S0T1V2W3X', limit: 20 });\n",
                         }
@@ -3279,7 +3279,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "cancel-run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.cancelRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', cancelRunRequest: {} });\n",
                         }
@@ -3399,7 +3399,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "cancel-run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.cancelRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', cancelRunRequest: {} });\n",
                         }
@@ -3523,9 +3523,9 @@ class Insights(BaseSDK):
                     "x-cli-name": "re-evaluate-run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-4.1-mini', judgeVersion: 'v2' } });\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-5.4-mini', judgeVersion: 'v2' } });\n",
                         }
                     ],
                 },
@@ -3647,9 +3647,9 @@ class Insights(BaseSDK):
                     "x-cli-name": "re-evaluate-run",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-4.1-mini', judgeVersion: 'v2' } });\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-5.4-mini', judgeVersion: 'v2' } });\n",
                         }
                     ],
                 },
@@ -3780,7 +3780,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "preview-candidates",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.previewCandidates({ window: '604800s', maxTraces: 100 });\n",
                         }
@@ -3915,7 +3915,7 @@ class Insights(BaseSDK):
                     "x-cli-name": "preview-candidates",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.previewCandidates({ window: '604800s', maxTraces: 100 });\n",
                         }

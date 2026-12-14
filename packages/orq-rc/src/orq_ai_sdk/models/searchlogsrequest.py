@@ -21,11 +21,9 @@ class SearchLogsRequestTypedDict(TypedDict):
     from_: NotRequired[datetime]
     to: NotRequired[datetime]
     query: NotRequired[str]
-    r"""Free-text query matched against the body field (case-insensitive)."""
+    r"""Case-insensitive text search in the log body. Maximum 512 characters."""
     filter_operator: NotRequired[str]
-    r"""How to combine multiple filters: \"and\" (default) or \"or\", mirroring
-    the traces filter_operator.
-    """
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
     filters: NotRequired[List[TraceFilterTypedDict]]
     sort: NotRequired[List[TraceSortTypedDict]]
     limit: NotRequired[int]
@@ -40,12 +38,10 @@ class SearchLogsRequest(BaseModel):
     to: Optional[datetime] = None
 
     query: Optional[str] = None
-    r"""Free-text query matched against the body field (case-insensitive)."""
+    r"""Case-insensitive text search in the log body. Maximum 512 characters."""
 
     filter_operator: Optional[str] = None
-    r"""How to combine multiple filters: \"and\" (default) or \"or\", mirroring
-    the traces filter_operator.
-    """
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
 
     filters: Optional[List[TraceFilter]] = None
 

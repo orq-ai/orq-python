@@ -459,7 +459,7 @@ with Orq(
 
 ## update_datasource
 
-Updates the display name of a datasource.
+Updates the display name and description of a datasource.
 
 ### Example Usage
 

@@ -2047,6 +2047,9 @@ Important: when using JSON mode, you must also instruct the model to produce JSO
 """
 
 
+CreatePromptBreakpoint = Literal["system",]
+
+
 CreatePromptPromptsResponse200ApplicationJSONResponseBodyType = Literal["ephemeral",]
 r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
 
@@ -2069,6 +2072,7 @@ class CreatePromptPromptsResponseCacheControlTypedDict(TypedDict):
 
     type: CreatePromptPromptsResponse200ApplicationJSONResponseBodyType
     r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
+    breakpoint: NotRequired[CreatePromptBreakpoint]
     ttl: NotRequired[CreatePromptPromptsResponseTTL]
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
@@ -2085,6 +2089,8 @@ class CreatePromptPromptsResponseCacheControl(BaseModel):
     type: CreatePromptPromptsResponse200ApplicationJSONResponseBodyType
     r"""Create a cache control breakpoint. Accepts only the value \"ephemeral\"."""
 
+    breakpoint: Optional[CreatePromptBreakpoint] = None
+
     ttl: Optional[CreatePromptPromptsResponseTTL] = "5m"
     r"""The time-to-live for the cache control breakpoint. This may be one of the following values:
 
@@ -2099,7 +2105,7 @@ class CreatePromptPromptsResponseCacheControl(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["ttl"])
+        optional_fields = set(["breakpoint", "ttl"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

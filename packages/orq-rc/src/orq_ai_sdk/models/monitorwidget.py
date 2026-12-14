@@ -40,10 +40,7 @@ class MonitorWidgetTypedDict(TypedDict):
     title: str
     r"""Title shown in the widget header."""
     queries: List[MonitorWidgetQueryTypedDict]
-    r"""The one query feeding the widget. It maps onto QueryTelemetry; the
-    viewer's time range, time zone, and the query mode derived from the
-    widget type are supplied at render time.
-    """
+    r"""Supply exactly one query. The widget builds the [Query telemetry](https://docs.orq.ai/reference/telemetry/query-telemetry) request at render time using the viewer's time range, time zone, and the query mode for the widget type."""
     layout: MonitorWidgetLayoutTypedDict
     r"""Position and size on the monitor grid."""
     display: NotRequired[Nullable[MonitorWidgetDisplayTypedDict]]
@@ -63,10 +60,7 @@ class MonitorWidget(BaseModel):
     r"""Title shown in the widget header."""
 
     queries: List[MonitorWidgetQuery]
-    r"""The one query feeding the widget. It maps onto QueryTelemetry; the
-    viewer's time range, time zone, and the query mode derived from the
-    widget type are supplied at render time.
-    """
+    r"""Supply exactly one query. The widget builds the [Query telemetry](https://docs.orq.ai/reference/telemetry/query-telemetry) request at render time using the viewer's time range, time zone, and the query mode for the widget type."""
 
     layout: MonitorWidgetLayout
     r"""Position and size on the monitor grid."""

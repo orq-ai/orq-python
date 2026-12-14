@@ -17,9 +17,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class QueryLogsRequestTypedDict(TypedDict):
     oql: str
-    r"""OQL query string, e.g.
-    `fetch logs | filter severity_number > 10 | filter body contains \"error\"`.
-    """
+    r"""[OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters, such as `fetch logs | filter severity_number > 10 | filter body contains \"error\"`."""
     from_: datetime
     to: datetime
     limit: NotRequired[int]
@@ -30,9 +28,7 @@ class QueryLogsRequestTypedDict(TypedDict):
 
 class QueryLogsRequest(BaseModel):
     oql: str
-    r"""OQL query string, e.g.
-    `fetch logs | filter severity_number > 10 | filter body contains \"error\"`.
-    """
+    r"""[OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters, such as `fetch logs | filter severity_number > 10 | filter body contains \"error\"`."""
 
     from_: Annotated[datetime, pydantic.Field(alias="from")]
 

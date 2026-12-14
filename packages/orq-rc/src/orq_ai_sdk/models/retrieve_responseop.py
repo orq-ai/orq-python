@@ -52,7 +52,7 @@ Include = Literal[
 
 class RetrieveResponseRequestTypedDict(TypedDict):
     response_id: str
-    r"""The ID of the response to retrieve"""
+    r"""The ID of the stored response"""
     include: NotRequired[Nullable[List[Include]]]
     r"""Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results."""
     include_obfuscation: NotRequired[bool]
@@ -63,7 +63,7 @@ class RetrieveResponseRequest(BaseModel):
     response_id: Annotated[
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
-    r"""The ID of the response to retrieve"""
+    r"""The ID of the stored response"""
 
     include: Annotated[
         OptionalNullable[List[Include]],

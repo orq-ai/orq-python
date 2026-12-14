@@ -51,7 +51,7 @@ class BudgetScopeTypedDict(TypedDict):
     """
     agent_deployment: NotRequired[AgentDeploymentBudgetScopeTypedDict]
     factory_scope: NotRequired[FactoryBudgetScopeTypedDict]
-    r"""Per-factory cap. Matches requests from the factory's work units."""
+    r"""Caps requests from the factory's work units. Available to workspaces with access to the Factories preview. The Node.js SDK includes this scope starting with the 4.20 prerelease."""
     category: NotRequired[CategoryBudgetScopeTypedDict]
     r"""A separate allowance per entity; an active individual budget takes precedence."""
 
@@ -89,7 +89,7 @@ class BudgetScope(BaseModel):
     agent_deployment: Optional[AgentDeploymentBudgetScope] = None
 
     factory_scope: Optional[FactoryBudgetScope] = None
-    r"""Per-factory cap. Matches requests from the factory's work units."""
+    r"""Caps requests from the factory's work units. Available to workspaces with access to the Factories preview. The Node.js SDK includes this scope starting with the 4.20 prerelease."""
 
     category: Optional[CategoryBudgetScope] = None
     r"""A separate allowance per entity; an active individual budget takes precedence."""

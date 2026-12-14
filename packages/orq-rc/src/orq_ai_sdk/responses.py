@@ -662,12 +662,46 @@ class Responses(BaseSDK):
                 client_ref=self,
                 data_required=False,
             )
-        if utils.match_response(http_res, ["400", "401"], "application/json"):
+        if utils.match_response(http_res, "400", "application/json"):
             http_res_text = utils.stream_to_text(http_res)
             response_data = unmarshal_json_response(
-                models.APIErrorResponseData, http_res, http_res_text
+                models.CreateRouterResponseResponsesResponseResponseBodyData,
+                http_res,
+                http_res_text,
             )
-            raise models.APIErrorResponse(response_data, http_res, http_res_text)
+            raise models.CreateRouterResponseResponsesResponseResponseBody(
+                response_data, http_res, http_res_text
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            http_res_text = utils.stream_to_text(http_res)
+            response_data = unmarshal_json_response(
+                models.CreateRouterResponseResponsesResponse401ResponseBodyData,
+                http_res,
+                http_res_text,
+            )
+            raise models.CreateRouterResponseResponsesResponse401ResponseBody(
+                response_data, http_res, http_res_text
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            http_res_text = utils.stream_to_text(http_res)
+            response_data = unmarshal_json_response(
+                models.CreateRouterResponseResponsesResponse404ResponseBodyData,
+                http_res,
+                http_res_text,
+            )
+            raise models.CreateRouterResponseResponsesResponse404ResponseBody(
+                response_data, http_res, http_res_text
+            )
+        if utils.match_response(http_res, "429", "application/json"):
+            http_res_text = utils.stream_to_text(http_res)
+            response_data = unmarshal_json_response(
+                models.CreateRouterResponseResponsesResponse429ResponseBodyData,
+                http_res,
+                http_res_text,
+            )
+            raise models.CreateRouterResponseResponsesResponse429ResponseBody(
+                response_data, http_res, http_res_text
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise models.APIDefaultError("API error occurred", http_res, http_res_text)
@@ -1036,12 +1070,46 @@ class Responses(BaseSDK):
                 client_ref=self,
                 data_required=False,
             )
-        if utils.match_response(http_res, ["400", "401"], "application/json"):
+        if utils.match_response(http_res, "400", "application/json"):
             http_res_text = await utils.stream_to_text_async(http_res)
             response_data = unmarshal_json_response(
-                models.APIErrorResponseData, http_res, http_res_text
+                models.CreateRouterResponseResponsesResponseResponseBodyData,
+                http_res,
+                http_res_text,
             )
-            raise models.APIErrorResponse(response_data, http_res, http_res_text)
+            raise models.CreateRouterResponseResponsesResponseResponseBody(
+                response_data, http_res, http_res_text
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            response_data = unmarshal_json_response(
+                models.CreateRouterResponseResponsesResponse401ResponseBodyData,
+                http_res,
+                http_res_text,
+            )
+            raise models.CreateRouterResponseResponsesResponse401ResponseBody(
+                response_data, http_res, http_res_text
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            response_data = unmarshal_json_response(
+                models.CreateRouterResponseResponsesResponse404ResponseBodyData,
+                http_res,
+                http_res_text,
+            )
+            raise models.CreateRouterResponseResponsesResponse404ResponseBody(
+                response_data, http_res, http_res_text
+            )
+        if utils.match_response(http_res, "429", "application/json"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            response_data = unmarshal_json_response(
+                models.CreateRouterResponseResponsesResponse429ResponseBodyData,
+                http_res,
+                http_res_text,
+            )
+            raise models.CreateRouterResponseResponsesResponse429ResponseBody(
+                response_data, http_res, http_res_text
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise models.APIDefaultError("API error occurred", http_res, http_res_text)
@@ -1067,7 +1135,7 @@ class Responses(BaseSDK):
 
         Deletes a stored response by its ID.
 
-        :param response_id: The ID of the response to retrieve
+        :param response_id: The ID of the stored response
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1131,12 +1199,12 @@ class Responses(BaseSDK):
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": 'const deleted = await orq.responses.delete({\n  responseId: "resp_01ARZ3NDEKTSV4RRFFQ69G5FAV",\n});',
                         },
                         {
-                            "label": "Python",
+                            "label": "Python (orq-ai-sdk 4.20 RC)",
                             "lang": "python",
                             "source": 'deleted = orq.responses.delete(\n    response_id="resp_01ARZ3NDEKTSV4RRFFQ69G5FAV",\n)',
                         },
@@ -1193,7 +1261,7 @@ class Responses(BaseSDK):
 
         Deletes a stored response by its ID.
 
-        :param response_id: The ID of the response to retrieve
+        :param response_id: The ID of the stored response
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1257,12 +1325,12 @@ class Responses(BaseSDK):
                     "x-cli-name": "delete",
                     "x-code-samples": [
                         {
-                            "label": "Node.js",
+                            "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
                             "source": 'const deleted = await orq.responses.delete({\n  responseId: "resp_01ARZ3NDEKTSV4RRFFQ69G5FAV",\n});',
                         },
                         {
-                            "label": "Python",
+                            "label": "Python (orq-ai-sdk 4.20 RC)",
                             "lang": "python",
                             "source": 'deleted = orq.responses.delete(\n    response_id="resp_01ARZ3NDEKTSV4RRFFQ69G5FAV",\n)',
                         },
@@ -1321,7 +1389,7 @@ class Responses(BaseSDK):
 
         Retrieves a previously created response by its ID.
 
-        :param response_id: The ID of the response to retrieve
+        :param response_id: The ID of the stored response
         :param include: Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results.
         :param include_obfuscation: Accepted for OpenAI compatibility and ignored.
         :param retries: Override the default retry configuration for this method
@@ -1462,7 +1530,7 @@ class Responses(BaseSDK):
 
         Retrieves a previously created response by its ID.
 
-        :param response_id: The ID of the response to retrieve
+        :param response_id: The ID of the stored response
         :param include: Additional fields to include. Each listed field is omitted unless requested. Accepts the OpenAI includables: code_interpreter_call.outputs, computer_call_output.output.image_url, file_search_call.results, message.input_image.image_url, message.output_text.logprobs, reasoning.encrypted_content, web_search_call.action.sources and web_search_call.results.
         :param include_obfuscation: Accepted for OpenAI compatibility and ignored.
         :param retries: Override the default retry configuration for this method
@@ -1605,7 +1673,7 @@ class Responses(BaseSDK):
 
         Lists the input items stored for a response, paginated with `after`, `limit` and `order`. Returns the input stored for this response: the full chain for `previous_response_id`, only the new turn for `conversation`, and the compaction item for compacted history. Background responses without stored input return an empty list.
 
-        :param response_id: The ID of the response to retrieve
+        :param response_id: The ID of the stored response
         :param after: Cursor: return items after this item id.
         :param limit: Maximum number of items to return, 1 to 100.
         :param order: Sort order by item position. Defaults to desc.
@@ -1747,7 +1815,7 @@ class Responses(BaseSDK):
 
         Lists the input items stored for a response, paginated with `after`, `limit` and `order`. Returns the input stored for this response: the full chain for `previous_response_id`, only the new turn for `conversation`, and the compaction item for compacted history. Background responses without stored input return an empty list.
 
-        :param response_id: The ID of the response to retrieve
+        :param response_id: The ID of the stored response
         :param after: Cursor: return items after this item id.
         :param limit: Maximum number of items to return, 1 to 100.
         :param order: Sort order by item position. Defaults to desc.

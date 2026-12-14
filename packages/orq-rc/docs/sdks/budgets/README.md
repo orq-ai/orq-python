@@ -63,7 +63,7 @@ with Orq(
 
 ## create
 
-Creates a new budget in the workspace. Set either one scope variant (workspace / project / identity / api_key / provider / model / factory_scope / category), or `match` for a dynamic budget, but not both. A category default applies independently to every entity of that category, including future entities; active individual budgets override the default. Category defaults do not support the one-time period. At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
+Creates a new budget in the workspace. Set one variant of `scope` or use `match` for a dynamic budget. The two fields are mutually exclusive. A category default applies independently to every entity of that category, including future entities; active individual budgets override the default. Category defaults do not support the one-time period. At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
 
 ### Example Usage
 
@@ -110,7 +110,7 @@ with Orq(
 
 ## get
 
-Retrieves the metadata for an existing budget by its unique identifier. Returns `NotFound` when the budget does not exist in the caller's workspace. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
+Retrieves the metadata for an existing budget by its unique identifier. Returns HTTP 404 when the budget does not exist in the caller's workspace. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
 
 ### Example Usage
 
@@ -146,7 +146,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401, 403               | application/json       |
+| models.ErrorResponse   | 401, 403, 404          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## delete

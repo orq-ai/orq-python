@@ -568,7 +568,7 @@ ChunkingConfigurationTypedDict = TypeAliasType(
         ChunkingConfiguration7TypedDict,
     ],
 )
-r"""The chunking configuration settings for the datasource. Defaults to the system's standard chunking configuration if not specified."""
+r"""Omitting this configuration selects the legacy `default` strategy. It splits each page into chunks of up to 500 characters with a 50-character overlap."""
 
 
 ChunkingConfiguration = Annotated[
@@ -585,4 +585,4 @@ ChunkingConfiguration = Annotated[
     ],
     Discriminator(lambda m: get_discriminator(m, "type", "type")),
 ]
-r"""The chunking configuration settings for the datasource. Defaults to the system's standard chunking configuration if not specified."""
+r"""Omitting this configuration selects the legacy `default` strategy. It splits each page into chunks of up to 500 characters with a 50-character overlap."""

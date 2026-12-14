@@ -6,7 +6,7 @@ from orq_ai_sdk._hooks import HookContext
 from orq_ai_sdk.types import OptionalNullable, UNSET
 from orq_ai_sdk.utils import get_security_from_env
 from orq_ai_sdk.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Any, Mapping, Optional, Union
+from typing import Any, Dict, Mapping, Optional, Union
 
 
 class AgentDeployments(BaseSDK):
@@ -261,12 +261,7 @@ class AgentDeployments(BaseSDK):
         limits: Optional[
             Union[models.AgentDeploymentLimits, models.AgentDeploymentLimitsTypedDict]
         ] = None,
-        metadata: Optional[
-            Union[
-                models.CreateAgentDeploymentRequestMetadata,
-                models.CreateAgentDeploymentRequestMetadataTypedDict,
-            ]
-        ] = None,
+        metadata: Optional[Mapping[str, Any]] = None,
         status: Optional[models.AgentDeploymentStatus] = None,
         key: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -323,9 +318,7 @@ class AgentDeployments(BaseSDK):
                 limits=utils.get_pydantic_model(
                     limits, Optional[models.AgentDeploymentLimits]
                 ),
-                metadata=utils.get_pydantic_model(
-                    metadata, Optional[models.CreateAgentDeploymentRequestMetadata]
-                ),
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, Any]]),
                 status=status,
                 key=key,
             ),
@@ -427,12 +420,7 @@ class AgentDeployments(BaseSDK):
         limits: Optional[
             Union[models.AgentDeploymentLimits, models.AgentDeploymentLimitsTypedDict]
         ] = None,
-        metadata: Optional[
-            Union[
-                models.CreateAgentDeploymentRequestMetadata,
-                models.CreateAgentDeploymentRequestMetadataTypedDict,
-            ]
-        ] = None,
+        metadata: Optional[Mapping[str, Any]] = None,
         status: Optional[models.AgentDeploymentStatus] = None,
         key: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -489,9 +477,7 @@ class AgentDeployments(BaseSDK):
                 limits=utils.get_pydantic_model(
                     limits, Optional[models.AgentDeploymentLimits]
                 ),
-                metadata=utils.get_pydantic_model(
-                    metadata, Optional[models.CreateAgentDeploymentRequestMetadata]
-                ),
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, Any]]),
                 status=status,
                 key=key,
             ),
@@ -1019,12 +1005,7 @@ class AgentDeployments(BaseSDK):
         limits: Optional[
             Union[models.AgentDeploymentLimits, models.AgentDeploymentLimitsTypedDict]
         ] = None,
-        metadata: Optional[
-            Union[
-                models.UpdateAgentDeploymentRequestMetadata,
-                models.UpdateAgentDeploymentRequestMetadataTypedDict,
-            ]
-        ] = None,
+        metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1081,9 +1062,7 @@ class AgentDeployments(BaseSDK):
                 limits=utils.get_pydantic_model(
                     limits, Optional[models.AgentDeploymentLimits]
                 ),
-                metadata=utils.get_pydantic_model(
-                    metadata, Optional[models.UpdateAgentDeploymentRequestMetadata]
-                ),
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, Any]]),
             ),
         )
 
@@ -1185,12 +1164,7 @@ class AgentDeployments(BaseSDK):
         limits: Optional[
             Union[models.AgentDeploymentLimits, models.AgentDeploymentLimitsTypedDict]
         ] = None,
-        metadata: Optional[
-            Union[
-                models.UpdateAgentDeploymentRequestMetadata,
-                models.UpdateAgentDeploymentRequestMetadataTypedDict,
-            ]
-        ] = None,
+        metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1247,9 +1221,7 @@ class AgentDeployments(BaseSDK):
                 limits=utils.get_pydantic_model(
                     limits, Optional[models.AgentDeploymentLimits]
                 ),
-                metadata=utils.get_pydantic_model(
-                    metadata, Optional[models.UpdateAgentDeploymentRequestMetadata]
-                ),
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, Any]]),
             ),
         )
 

@@ -281,7 +281,7 @@ class Notifiers(BaseSDK):
     ) -> models.CreateNotifierResponse:
         r"""Create a notifier
 
-        Creates a notifier destination in a project. Choose `NOTIFIER_TYPE_EMAIL`, `NOTIFIER_TYPE_SLACK_WEBHOOK`, or `NOTIFIER_TYPE_WEBHOOK` and provide the matching destination fields.
+        Creates a notifier destination for a project or the entire workspace. Choose `NOTIFIER_TYPE_EMAIL`, `NOTIFIER_TYPE_SLACK_WEBHOOK`, or `NOTIFIER_TYPE_WEBHOOK` and provide the matching destination fields.
 
         :param request: The request object to send.
         :param retries: Override the default retry configuration for this method
@@ -375,7 +375,9 @@ class Notifiers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CreateNotifierResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "409"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -400,7 +402,7 @@ class Notifiers(BaseSDK):
     ) -> models.CreateNotifierResponse:
         r"""Create a notifier
 
-        Creates a notifier destination in a project. Choose `NOTIFIER_TYPE_EMAIL`, `NOTIFIER_TYPE_SLACK_WEBHOOK`, or `NOTIFIER_TYPE_WEBHOOK` and provide the matching destination fields.
+        Creates a notifier destination for a project or the entire workspace. Choose `NOTIFIER_TYPE_EMAIL`, `NOTIFIER_TYPE_SLACK_WEBHOOK`, or `NOTIFIER_TYPE_WEBHOOK` and provide the matching destination fields.
 
         :param request: The request object to send.
         :param retries: Override the default retry configuration for this method
@@ -494,7 +496,9 @@ class Notifiers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CreateNotifierResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "409"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

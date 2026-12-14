@@ -29,16 +29,8 @@ from orq_ai_sdk.types import (
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Optional
+from typing import Any, Dict, Optional
 from typing_extensions import NotRequired, TypedDict
-
-
-class AgentDeploymentMetadataTypedDict(TypedDict):
-    pass
-
-
-class AgentDeploymentMetadata(BaseModel):
-    pass
 
 
 class AgentDeploymentTypedDict(TypedDict):
@@ -60,7 +52,7 @@ class AgentDeploymentTypedDict(TypedDict):
     limits: NotRequired[Nullable[AgentDeploymentLimitsTypedDict]]
     r"""Null on deployments migrated from legacy schedules until they are updated."""
     stats: NotRequired[AgentDeploymentStatsTypedDict]
-    metadata: NotRequired[Nullable[AgentDeploymentMetadataTypedDict]]
+    metadata: NotRequired[Nullable[Dict[str, Any]]]
     created_by_id: NotRequired[str]
     updated_by_id: NotRequired[str]
     created: NotRequired[datetime]
@@ -103,7 +95,7 @@ class AgentDeployment(BaseModel):
 
     stats: Optional[AgentDeploymentStats] = None
 
-    metadata: OptionalNullable[AgentDeploymentMetadata] = UNSET
+    metadata: OptionalNullable[Dict[str, Any]] = UNSET
 
     created_by_id: Optional[str] = None
 

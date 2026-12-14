@@ -59,6 +59,7 @@ class BudgetRestResponseTypedDict(TypedDict):
     matches.
     """
     is_active: NotRequired[bool]
+    r"""Whether the budget is active. An omitted `isActive` in a REST response means false. Creating a budget without `is_active` sets it to true."""
     expires_at: NotRequired[datetime]
     usage: NotRequired[BudgetUsageTypedDict]
     r"""Latest available consumption used for enforcement in the current
@@ -109,6 +110,7 @@ class BudgetRestResponse(BaseModel):
     """
 
     is_active: Annotated[Optional[bool], pydantic.Field(alias="isActive")] = False
+    r"""Whether the budget is active. An omitted `isActive` in a REST response means false. Creating a budget without `is_active` sets it to true."""
 
     expires_at: Annotated[Optional[datetime], pydantic.Field(alias="expiresAt")] = None
 

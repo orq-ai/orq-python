@@ -39,7 +39,7 @@ class APIKeyUpdateRequestBodyTypedDict(TypedDict):
     access: NotRequired[Dict[str, str]]
     r"""Per-domain access level (none, read or write) for restricted keys."""
     active: NotRequired[bool]
-    r"""Legacy toggle mirrored onto status: false disables, true re-enables."""
+    r"""Deprecated. Use status instead. If both fields are sent, status takes precedence. Otherwise, false disables the key and true re-enables it."""
     constraints: NotRequired[ConstraintsTypedDict]
     name: NotRequired[str]
     r"""New display name."""
@@ -55,7 +55,7 @@ class APIKeyUpdateRequestBody(BaseModel):
     r"""Per-domain access level (none, read or write) for restricted keys."""
 
     active: Optional[bool] = None
-    r"""Legacy toggle mirrored onto status: false disables, true re-enables."""
+    r"""Deprecated. Use status instead. If both fields are sent, status takes precedence. Otherwise, false disables the key and true re-enables it."""
 
     constraints: Optional[Constraints] = None
 

@@ -2680,8 +2680,7 @@ class Experiments(BaseSDK):
 
         :param experiment_id: ID of the experiment.
         :param run_id: ID of the run.
-        :param annotation_id: ID of the annotation definition. Each row gets one annotation cell per task
-            column.
+        :param annotation_id: ID of the annotation definition. In [Annotations](https://docs.orq.ai/ai-studio/observability/annotations#create-annotations), select **Edit** on the saved definition and copy the `id` query parameter from the URL. Each row gets one annotation cell per task column.
         :param display_name: Column name. Defaults to `annotation_id`.
         :param annotation_type: Value type the annotation accepts: `range`, `single_select`, `multi_select`, `text` or `correction`. Empty accepts
             any value.
@@ -2803,8 +2802,7 @@ class Experiments(BaseSDK):
 
         :param experiment_id: ID of the experiment.
         :param run_id: ID of the run.
-        :param annotation_id: ID of the annotation definition. Each row gets one annotation cell per task
-            column.
+        :param annotation_id: ID of the annotation definition. In [Annotations](https://docs.orq.ai/ai-studio/observability/annotations#create-annotations), select **Edit** on the saved definition and copy the `id` query parameter from the URL. Each row gets one annotation cell per task column.
         :param display_name: Column name. Defaults to `annotation_id`.
         :param annotation_type: Value type the annotation accepts: `range`, `single_select`, `multi_select`, `text` or `correction`. Empty accepts
             any value.

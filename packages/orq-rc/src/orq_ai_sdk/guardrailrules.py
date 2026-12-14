@@ -32,7 +32,7 @@ class GuardrailRules(BaseSDK):
 
         :param limit:
         :param starting_after:
-        :param ending_before:
+        :param ending_before: To fetch the previous page, pass the `_id` of the first rule on the current page. Mutually exclusive with `starting_after`.
         :param project_id:
         :param search:
         :param sort_by:
@@ -158,7 +158,7 @@ class GuardrailRules(BaseSDK):
 
         :param limit:
         :param starting_after:
-        :param ending_before:
+        :param ending_before: To fetch the previous page, pass the `_id` of the first rule on the current page. Mutually exclusive with `starting_after`.
         :param project_id:
         :param search:
         :param sort_by:

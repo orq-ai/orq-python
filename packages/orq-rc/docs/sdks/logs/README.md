@@ -56,7 +56,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## list_facets
@@ -84,16 +84,16 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `from_`                                                              | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `to`                                                                 | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `key_limit`                                                          | *Optional[int]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `value_limit`                                                        | *Optional[int]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `query`                                                              | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `filter_operator`                                                    | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `filters`                                                            | List[[models.TraceFilter](../../models/tracefilter.md)]              | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `retries`                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)     | :heavy_minus_sign:                                                   | Configuration to override the default retry behavior of the client.  |
+| Parameter                                                             | Type                                                                  | Required                                                              | Description                                                           |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `from_`                                                               | [date](https://docs.python.org/3/library/datetime.html#date-objects)  | :heavy_minus_sign:                                                    | N/A                                                                   |
+| `to`                                                                  | [date](https://docs.python.org/3/library/datetime.html#date-objects)  | :heavy_minus_sign:                                                    | N/A                                                                   |
+| `key_limit`                                                           | *Optional[int]*                                                       | :heavy_minus_sign:                                                    | Maximum keys per attribute family. Defaults to 50. Accepts 1 to 1000. |
+| `value_limit`                                                         | *Optional[int]*                                                       | :heavy_minus_sign:                                                    | Maximum top values per key. Defaults to 10. Accepts 1 to 20.          |
+| `query`                                                               | *Optional[str]*                                                       | :heavy_minus_sign:                                                    | Case-insensitive text search in the log body. Maximum 512 characters. |
+| `filter_operator`                                                     | *Optional[str]*                                                       | :heavy_minus_sign:                                                    | Combine filters with `and` or `or`. Defaults to `and`.                |
+| `filters`                                                             | List[[models.TraceFilter](../../models/tracefilter.md)]               | :heavy_minus_sign:                                                    | N/A                                                                   |
+| `retries`                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)      | :heavy_minus_sign:                                                    | Configuration to override the default retry behavior of the client.   |
 
 ### Response
 
@@ -103,7 +103,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## list_facet_values
@@ -148,7 +148,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 400, 401               | application/json       |
+| models.ErrorResponse   | 400, 401, 403          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## list_fields
@@ -188,7 +188,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 401, 403               | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## find_patterns
@@ -217,15 +217,15 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `from_`                                                              | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_check_mark:                                                   | N/A                                                                  |
-| `to`                                                                 | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_check_mark:                                                   | N/A                                                                  |
-| `query`                                                              | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `filter_operator`                                                    | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `filters`                                                            | List[[models.TraceFilter](../../models/tracefilter.md)]              | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `limit`                                                              | *Optional[int]*                                                      | :heavy_minus_sign:                                                   | Maximum patterns to return. Defaults to 50.                          |
-| `retries`                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)     | :heavy_minus_sign:                                                   | Configuration to override the default retry behavior of the client.  |
+| Parameter                                                             | Type                                                                  | Required                                                              | Description                                                           |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `from_`                                                               | [date](https://docs.python.org/3/library/datetime.html#date-objects)  | :heavy_check_mark:                                                    | N/A                                                                   |
+| `to`                                                                  | [date](https://docs.python.org/3/library/datetime.html#date-objects)  | :heavy_check_mark:                                                    | N/A                                                                   |
+| `query`                                                               | *Optional[str]*                                                       | :heavy_minus_sign:                                                    | Case-insensitive text search in the log body. Maximum 512 characters. |
+| `filter_operator`                                                     | *Optional[str]*                                                       | :heavy_minus_sign:                                                    | Combine filters with `and` or `or`. Defaults to `and`.                |
+| `filters`                                                             | List[[models.TraceFilter](../../models/tracefilter.md)]               | :heavy_minus_sign:                                                    | N/A                                                                   |
+| `limit`                                                               | *Optional[int]*                                                       | :heavy_minus_sign:                                                    | Maximum patterns to return. Defaults to 50.                           |
+| `retries`                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)      | :heavy_minus_sign:                                                    | Configuration to override the default retry behavior of the client.   |
 
 ### Response
 
@@ -235,7 +235,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## query
@@ -264,14 +264,14 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `oql`                                                                                              | *str*                                                                                              | :heavy_check_mark:                                                                                 | OQL query string, e.g.<br/> `fetch logs \| filter severity_number > 10 \| filter body contains "error"`. |
-| `from_`                                                                                            | [date](https://docs.python.org/3/library/datetime.html#date-objects)                               | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `to`                                                                                               | [date](https://docs.python.org/3/library/datetime.html#date-objects)                               | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `limit`                                                                                            | *Optional[int]*                                                                                    | :heavy_minus_sign:                                                                                 | Maximum rows to return; a `\| limit N` pipeline command takes precedence.                          |
-| `page_token`                                                                                       | *Optional[str]*                                                                                    | :heavy_minus_sign:                                                                                 | Opaque cursor for pagination.                                                                      |
-| `retries`                                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                   | :heavy_minus_sign:                                                                                 | Configuration to override the default retry behavior of the client.                                |
+| Parameter                                                                                                                                                                    | Type                                                                                                                                                                         | Required                                                                                                                                                                     | Description                                                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `oql`                                                                                                                                                                        | *str*                                                                                                                                                                        | :heavy_check_mark:                                                                                                                                                           | [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters, such as `fetch logs \| filter severity_number > 10 \| filter body contains "error"`. |
+| `from_`                                                                                                                                                                      | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                                                                                         | :heavy_check_mark:                                                                                                                                                           | N/A                                                                                                                                                                          |
+| `to`                                                                                                                                                                         | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                                                                                         | :heavy_check_mark:                                                                                                                                                           | N/A                                                                                                                                                                          |
+| `limit`                                                                                                                                                                      | *Optional[int]*                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                           | Maximum rows to return; a `\| limit N` pipeline command takes precedence.                                                                                                    |
+| `page_token`                                                                                                                                                                 | *Optional[str]*                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                           | Opaque cursor for pagination.                                                                                                                                                |
+| `retries`                                                                                                                                                                    | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                             | :heavy_minus_sign:                                                                                                                                                           | Configuration to override the default retry behavior of the client.                                                                                                          |
 
 ### Response
 
@@ -281,7 +281,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## search
@@ -309,17 +309,17 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
-| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `from_`                                                                                          | [date](https://docs.python.org/3/library/datetime.html#date-objects)                             | :heavy_minus_sign:                                                                               | N/A                                                                                              |
-| `to`                                                                                             | [date](https://docs.python.org/3/library/datetime.html#date-objects)                             | :heavy_minus_sign:                                                                               | N/A                                                                                              |
-| `query`                                                                                          | *Optional[str]*                                                                                  | :heavy_minus_sign:                                                                               | Free-text query matched against the body field (case-insensitive).                               |
-| `filter_operator`                                                                                | *Optional[str]*                                                                                  | :heavy_minus_sign:                                                                               | How to combine multiple filters: "and" (default) or "or", mirroring<br/> the traces filter_operator. |
-| `filters`                                                                                        | List[[models.TraceFilter](../../models/tracefilter.md)]                                          | :heavy_minus_sign:                                                                               | N/A                                                                                              |
-| `sort`                                                                                           | List[[models.TraceSort](../../models/tracesort.md)]                                              | :heavy_minus_sign:                                                                               | N/A                                                                                              |
-| `limit`                                                                                          | *Optional[int]*                                                                                  | :heavy_minus_sign:                                                                               | Maximum rows to return. Defaults to 100 and is capped at 1000.                                   |
-| `page_token`                                                                                     | *Optional[str]*                                                                                  | :heavy_minus_sign:                                                                               | Opaque cursor for pagination; empty or absent means the first page.                              |
-| `retries`                                                                                        | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                 | :heavy_minus_sign:                                                                               | Configuration to override the default retry behavior of the client.                              |
+| Parameter                                                             | Type                                                                  | Required                                                              | Description                                                           |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `from_`                                                               | [date](https://docs.python.org/3/library/datetime.html#date-objects)  | :heavy_minus_sign:                                                    | N/A                                                                   |
+| `to`                                                                  | [date](https://docs.python.org/3/library/datetime.html#date-objects)  | :heavy_minus_sign:                                                    | N/A                                                                   |
+| `query`                                                               | *Optional[str]*                                                       | :heavy_minus_sign:                                                    | Case-insensitive text search in the log body. Maximum 512 characters. |
+| `filter_operator`                                                     | *Optional[str]*                                                       | :heavy_minus_sign:                                                    | Combine filters with `and` or `or`. Defaults to `and`.                |
+| `filters`                                                             | List[[models.TraceFilter](../../models/tracefilter.md)]               | :heavy_minus_sign:                                                    | N/A                                                                   |
+| `sort`                                                                | List[[models.TraceSort](../../models/tracesort.md)]                   | :heavy_minus_sign:                                                    | N/A                                                                   |
+| `limit`                                                               | *Optional[int]*                                                       | :heavy_minus_sign:                                                    | Maximum rows to return. Defaults to 100 and is capped at 1000.        |
+| `page_token`                                                          | *Optional[str]*                                                       | :heavy_minus_sign:                                                    | Opaque cursor for pagination; empty or absent means the first page.   |
+| `retries`                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)      | :heavy_minus_sign:                                                    | Configuration to override the default retry behavior of the client.   |
 
 ### Response
 
@@ -329,7 +329,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## get
@@ -370,7 +370,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401, 404               | application/json       |
+| models.ErrorResponse   | 400, 401, 403, 404     | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## context
@@ -399,18 +399,18 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `id`                                                                 | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
-| `from_`                                                              | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_check_mark:                                                   | N/A                                                                  |
-| `to`                                                                 | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_check_mark:                                                   | N/A                                                                  |
-| `query`                                                              | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `filter_operator`                                                    | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `filters`                                                            | List[[models.TraceFilter](../../models/tracefilter.md)]              | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `before`                                                             | *Optional[int]*                                                      | :heavy_minus_sign:                                                   | Number of matching records earlier than the anchor. Defaults to 10.  |
-| `after`                                                              | *Optional[int]*                                                      | :heavy_minus_sign:                                                   | Number of matching records later than the anchor. Defaults to 10.    |
-| `oql`                                                                | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | Optional OQL pipeline. It cannot be combined with query or filters.  |
-| `retries`                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)     | :heavy_minus_sign:                                                   | Configuration to override the default retry behavior of the client.  |
+| Parameter                                                                                                                                        | Type                                                                                                                                             | Required                                                                                                                                         | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                                                                                                                                             | *str*                                                                                                                                            | :heavy_check_mark:                                                                                                                               | N/A                                                                                                                                              |
+| `from_`                                                                                                                                          | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                                                             | :heavy_check_mark:                                                                                                                               | N/A                                                                                                                                              |
+| `to`                                                                                                                                             | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                                                             | :heavy_check_mark:                                                                                                                               | N/A                                                                                                                                              |
+| `query`                                                                                                                                          | *Optional[str]*                                                                                                                                  | :heavy_minus_sign:                                                                                                                               | Case-insensitive text search in the log body. Maximum 512 characters.                                                                            |
+| `filter_operator`                                                                                                                                | *Optional[str]*                                                                                                                                  | :heavy_minus_sign:                                                                                                                               | Combine filters with `and` or `or`. Defaults to `and`.                                                                                           |
+| `filters`                                                                                                                                        | List[[models.TraceFilter](../../models/tracefilter.md)]                                                                                          | :heavy_minus_sign:                                                                                                                               | N/A                                                                                                                                              |
+| `before`                                                                                                                                         | *Optional[int]*                                                                                                                                  | :heavy_minus_sign:                                                                                                                               | Number of matching records earlier than the anchor. Defaults to 10.                                                                              |
+| `after`                                                                                                                                          | *Optional[int]*                                                                                                                                  | :heavy_minus_sign:                                                                                                                               | Number of matching records later than the anchor. Defaults to 10.                                                                                |
+| `oql`                                                                                                                                            | *Optional[str]*                                                                                                                                  | :heavy_minus_sign:                                                                                                                               | Optional [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters. Cannot be combined with `query` or `filters`. |
+| `retries`                                                                                                                                        | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                 | :heavy_minus_sign:                                                                                                                               | Configuration to override the default retry behavior of the client.                                                                              |
 
 ### Response
 
@@ -420,7 +420,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403, 404     | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## list_trace_logs
@@ -463,5 +463,5 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |

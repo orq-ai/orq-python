@@ -1468,7 +1468,7 @@ class KnowledgeSDK(BaseSDK):
                         {
                             "label": "Core - Create datasource",
                             "lang": "curl",
-                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/knowledge/01JEXAMPLEKNOWLEDGEBASE01/datasources\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "display_name": "Product guide",\n    "file_id": "file_01JEXAMPLE00000000000001",\n    "chunking_options": {\n      "chunking_configuration": {\n        "type": "advanced",\n        "chunk_max_characters": 800,\n        "chunk_overlap": 100\n      }\n    }\n  }\'\n',
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/knowledge/01JEXAMPLEKNOWLEDGEBASE01/datasources\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "display_name": "Product guide",\n    "file_id": "file_01JEXAMPLE00000000000001",\n    "chunking_options": {\n      "chunking_configuration": {\n        "type": "token",\n        "chunk_size": 800,\n        "chunk_overlap": 100\n      }\n    }\n  }\'\n',
                         }
                     ],
                 },
@@ -1617,7 +1617,7 @@ class KnowledgeSDK(BaseSDK):
                         {
                             "label": "Core - Create datasource",
                             "lang": "curl",
-                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/knowledge/01JEXAMPLEKNOWLEDGEBASE01/datasources\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "display_name": "Product guide",\n    "file_id": "file_01JEXAMPLE00000000000001",\n    "chunking_options": {\n      "chunking_configuration": {\n        "type": "advanced",\n        "chunk_max_characters": 800,\n        "chunk_overlap": 100\n      }\n    }\n  }\'\n',
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/knowledge/01JEXAMPLEKNOWLEDGEBASE01/datasources\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "display_name": "Product guide",\n    "file_id": "file_01JEXAMPLE00000000000001",\n    "chunking_options": {\n      "chunking_configuration": {\n        "type": "token",\n        "chunk_size": 800,\n        "chunk_overlap": 100\n      }\n    }\n  }\'\n',
                         }
                     ],
                 },
@@ -2326,7 +2326,7 @@ class KnowledgeSDK(BaseSDK):
     ) -> models.Datasource:
         r"""Update a datasource
 
-        Updates the display name of a datasource.
+        Updates the display name and description of a datasource.
 
         :param knowledge_id:
         :param datasource_id:
@@ -2448,7 +2448,7 @@ class KnowledgeSDK(BaseSDK):
     ) -> models.Datasource:
         r"""Update a datasource
 
-        Updates the display name of a datasource.
+        Updates the display name and description of a datasource.
 
         :param knowledge_id:
         :param datasource_id:

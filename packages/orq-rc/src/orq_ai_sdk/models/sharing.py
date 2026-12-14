@@ -28,13 +28,9 @@ class SharingTypedDict(TypedDict):
     selected: NotRequired[SharingSelectedProjectsTypedDict]
     r"""Visible to the listed projects only."""
     allow_version_pin: NotRequired[bool]
-    r"""Consuming projects may pin a specific version instead of tracking
-    the latest version.
-    """
+    r"""Allows projects to pin a version where supported. This setting has no effect on MCP gateways."""
     allow_fork: NotRequired[bool]
-    r"""Projects may duplicate this entity into a detached project-owned
-    copy.
-    """
+    r"""Allows projects to create a detached copy where supported. This setting has no effect on MCP gateways."""
     auto_grant_new_projects: NotRequired[bool]
     r"""New projects created after this sharing config is applied should
     receive access automatically.
@@ -53,14 +49,10 @@ class Sharing(BaseModel):
     r"""Visible to the listed projects only."""
 
     allow_version_pin: Optional[bool] = None
-    r"""Consuming projects may pin a specific version instead of tracking
-    the latest version.
-    """
+    r"""Allows projects to pin a version where supported. This setting has no effect on MCP gateways."""
 
     allow_fork: Optional[bool] = None
-    r"""Projects may duplicate this entity into a detached project-owned
-    copy.
-    """
+    r"""Allows projects to create a detached copy where supported. This setting has no effect on MCP gateways."""
 
     auto_grant_new_projects: Optional[bool] = None
     r"""New projects created after this sharing config is applied should

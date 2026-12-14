@@ -20,9 +20,13 @@ class ListLogFacetsRequestTypedDict(TypedDict):
     from_: NotRequired[datetime]
     to: NotRequired[datetime]
     key_limit: NotRequired[int]
+    r"""Maximum keys per attribute family. Defaults to 50. Accepts 1 to 1000."""
     value_limit: NotRequired[int]
+    r"""Maximum top values per key. Defaults to 10. Accepts 1 to 20."""
     query: NotRequired[str]
+    r"""Case-insensitive text search in the log body. Maximum 512 characters."""
     filter_operator: NotRequired[str]
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
     filters: NotRequired[List[TraceFilterTypedDict]]
 
 
@@ -32,12 +36,16 @@ class ListLogFacetsRequest(BaseModel):
     to: Optional[datetime] = None
 
     key_limit: Optional[int] = None
+    r"""Maximum keys per attribute family. Defaults to 50. Accepts 1 to 1000."""
 
     value_limit: Optional[int] = None
+    r"""Maximum top values per key. Defaults to 10. Accepts 1 to 20."""
 
     query: Optional[str] = None
+    r"""Case-insensitive text search in the log body. Maximum 512 characters."""
 
     filter_operator: Optional[str] = None
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
 
     filters: Optional[List[TraceFilter]] = None
 

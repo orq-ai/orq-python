@@ -1305,7 +1305,7 @@ with Orq(
 **Primary error:**
 * [`OrqError`](./src/orq_ai_sdk/models/orqerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (123)</summary>
+<details><summary>Less common errors (127)</summary>
 
 <br />
 
@@ -1317,10 +1317,11 @@ with Orq(
 
 **Inherit from [`OrqError`](./src/orq_ai_sdk/models/orqerror.py)**:
 * [`ErrorResponse`](./src/orq_ai_sdk/models/errorresponse.py): Applicable to 320 of 430 methods.*
-* [`APIErrorResponse`](./src/orq_ai_sdk/models/apierrorresponse.py): Applicable to 11 of 430 methods.*
+* [`APIErrorResponse`](./src/orq_ai_sdk/models/apierrorresponse.py): Applicable to 10 of 430 methods.*
 * [`HonoAPIError`](./src/orq_ai_sdk/models/honoapierror.py): Applicable to 5 of 430 methods.*
 * [`PostV2FeedbackFeedbackResponseBody`](./src/orq_ai_sdk/models/postv2feedbackfeedbackresponsebody.py): Bad Request. Status code `400`. Applicable to 1 of 430 methods.*
 * [`CompactResponseResponsesResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponsebody.py): Model is required or request is invalid. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateRouterResponseResponsesResponseResponseBody`](./src/orq_ai_sdk/models/createrouterresponseresponsesresponseresponsebody.py): The request is invalid or previous_response_id does not identify a stored response. See https://docs.orq.ai/reference/errors for the error codes. Status code `400`. Applicable to 1 of 430 methods.*
 * [`RetrieveResponseResponsesResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponsebody.py): Invalid include value. Status code `400`. Applicable to 1 of 430 methods.*
 * [`ListResponseInputItemsResponsesResponseBody`](./src/orq_ai_sdk/models/listresponseinputitemsresponsesresponsebody.py): Invalid limit, order, after or include value. Status code `400`. Applicable to 1 of 430 methods.*
 * [`CreateAgentScheduleSchedulesResponseBody`](./src/orq_ai_sdk/models/createagentscheduleschedulesresponsebody.py): Invalid schedule type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 430 methods.*
@@ -1341,6 +1342,7 @@ with Orq(
 * [`CreateClassifyRouterClassifyResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponsebody.py): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 430 methods.*
 * [`CreateDecisionsRouterDecisionsResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponsebody.py): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 430 methods.*
 * [`CompactResponseResponsesResponseResponseBody`](./src/orq_ai_sdk/models/compactresponseresponsesresponseresponsebody.py): Unauthorized. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateRouterResponseResponsesResponse401ResponseBody`](./src/orq_ai_sdk/models/createrouterresponseresponsesresponse401responsebody.py): Authentication required. See https://docs.orq.ai/reference/errors for the error codes. Status code `401`. Applicable to 1 of 430 methods.*
 * [`DeleteResponseResponsesResponseBody`](./src/orq_ai_sdk/models/deleteresponseresponsesresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
 * [`RetrieveResponseResponsesResponseResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
 * [`ListResponseInputItemsResponsesResponseResponseBody`](./src/orq_ai_sdk/models/listresponseinputitemsresponsesresponseresponsebody.py): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
@@ -1386,6 +1388,7 @@ with Orq(
 * [`UpdateToolToolsResponseBody`](./src/orq_ai_sdk/models/updatetooltoolsresponsebody.py): Tool not found. Status code `404`. Applicable to 1 of 430 methods.*
 * [`GetV2ToolsToolIDVersionsToolsResponseBody`](./src/orq_ai_sdk/models/getv2toolstoolidversionstoolsresponsebody.py): Tool not found. Status code `404`. Applicable to 1 of 430 methods.*
 * [`GetV2ToolsToolIDVersionsVersionIDToolsResponseBody`](./src/orq_ai_sdk/models/getv2toolstoolidversionsversionidtoolsresponsebody.py): Tool or version not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`CreateRouterResponseResponsesResponse404ResponseBody`](./src/orq_ai_sdk/models/createrouterresponseresponsesresponse404responsebody.py): The requested model, integration, conversation, agent, agent version or tool was not found. See https://docs.orq.ai/reference/errors for the error codes. Status code `404`. Applicable to 1 of 430 methods.*
 * [`DeleteResponseResponsesResponse404ResponseBody`](./src/orq_ai_sdk/models/deleteresponseresponsesresponse404responsebody.py): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
 * [`RetrieveResponseResponsesResponse404ResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponse404responsebody.py): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
 * [`ListResponseInputItemsResponsesResponse404ResponseBody`](./src/orq_ai_sdk/models/listresponseinputitemsresponsesresponse404responsebody.py): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
@@ -1411,6 +1414,7 @@ with Orq(
 * [`CreateDecisionsRouterDecisionsResponse422ResponseBody`](./src/orq_ai_sdk/models/createdecisionsrouterdecisionsresponse422responsebody.py): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 430 methods.*
 * [`CreateTranscriptionRouterAudioTranscriptionsResponseBody`](./src/orq_ai_sdk/models/createtranscriptionrouteraudiotranscriptionsresponsebody.py): Returns validation error. Status code `422`. Applicable to 1 of 430 methods.*
 * [`CreateTranslationRouterAudioTranslationsResponseBody`](./src/orq_ai_sdk/models/createtranslationrouteraudiotranslationsresponsebody.py): Returns validation error. Status code `422`. Applicable to 1 of 430 methods.*
+* [`CreateRouterResponseResponsesResponse429ResponseBody`](./src/orq_ai_sdk/models/createrouterresponseresponsesresponse429responsebody.py): Rate limit or budget exceeded. See https://docs.orq.ai/ai-gateway/features/rate-limits for the error codes. Status code `429`. Applicable to 1 of 430 methods.*
 * [`CreateAnthropicMessageAnthropicResponse429ResponseBody`](./src/orq_ai_sdk/models/createanthropicmessageanthropicresponse429responsebody.py): Rate limit reached. Status code `429`. Applicable to 1 of 430 methods.*
 * [`CreateLiveSessionLiveResponse429ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse429responsebody.py): A rate limit or budget was reached. Status code `429`. Applicable to 1 of 430 methods.*
 * [`SearchWebWebsearchResponse429ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse429responsebody.py): A workspace or provider rate limit, or a matching budget, was reached. Wait before retrying or raise the budget. Status code `429`. Applicable to 1 of 430 methods.*

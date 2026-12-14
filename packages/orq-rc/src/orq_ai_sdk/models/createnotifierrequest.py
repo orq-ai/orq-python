@@ -23,11 +23,11 @@ class CreateNotifierRequest3Metadata(BaseModel):
 
 
 class CreateNotifierRequest3HeadersTypedDict(TypedDict):
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class CreateNotifierRequest3Headers(BaseModel):
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class GenericWebhookNotifierCreateRequestTypedDict(TypedDict):
@@ -35,19 +35,19 @@ class GenericWebhookNotifierCreateRequestTypedDict(TypedDict):
 
     type: NotifierType
     webhook_url: str
-    r"""Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
     display_name: str
-    r"""Required. Human-readable notifier name."""
+    r"""Required. A nonblank notifier name of up to 255 bytes."""
     project_id: NotRequired[str]
     r"""Optional. Workspace-scoped callers may set this to create a project-scoped notifier, or omit it for a workspace-wide notifier. Project-scoped API keys create in the API key's project."""
     metadata: NotRequired[CreateNotifierRequest3MetadataTypedDict]
     r"""Optional. Custom JSON metadata stored with the notifier."""
     emails: NotRequired[List[str]]
-    r"""Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types."""
+    r"""Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types."""
     incoming_webhook_url: NotRequired[str]
-    r"""Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
     headers: NotRequired[CreateNotifierRequest3HeadersTypedDict]
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class GenericWebhookNotifierCreateRequest(BaseModel):
@@ -56,10 +56,10 @@ class GenericWebhookNotifierCreateRequest(BaseModel):
     type: NotifierType
 
     webhook_url: str
-    r"""Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
 
     display_name: str
-    r"""Required. Human-readable notifier name."""
+    r"""Required. A nonblank notifier name of up to 255 bytes."""
 
     project_id: Optional[str] = None
     r"""Optional. Workspace-scoped callers may set this to create a project-scoped notifier, or omit it for a workspace-wide notifier. Project-scoped API keys create in the API key's project."""
@@ -68,13 +68,13 @@ class GenericWebhookNotifierCreateRequest(BaseModel):
     r"""Optional. Custom JSON metadata stored with the notifier."""
 
     emails: Optional[List[str]] = None
-    r"""Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types."""
+    r"""Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types."""
 
     incoming_webhook_url: Optional[str] = None
-    r"""Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
 
     headers: Optional[CreateNotifierRequest3Headers] = None
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -111,11 +111,11 @@ class CreateNotifierRequest2Metadata(BaseModel):
 
 
 class CreateNotifierRequest2HeadersTypedDict(TypedDict):
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class CreateNotifierRequest2Headers(BaseModel):
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class SlackWebhookNotifierCreateRequestTypedDict(TypedDict):
@@ -123,19 +123,19 @@ class SlackWebhookNotifierCreateRequestTypedDict(TypedDict):
 
     type: NotifierType
     incoming_webhook_url: str
-    r"""Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
     display_name: str
-    r"""Required. Human-readable notifier name."""
+    r"""Required. A nonblank notifier name of up to 255 bytes."""
     project_id: NotRequired[str]
     r"""Optional. Workspace-scoped callers may set this to create a project-scoped notifier, or omit it for a workspace-wide notifier. Project-scoped API keys create in the API key's project."""
     metadata: NotRequired[CreateNotifierRequest2MetadataTypedDict]
     r"""Optional. Custom JSON metadata stored with the notifier."""
     emails: NotRequired[List[str]]
-    r"""Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types."""
+    r"""Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types."""
     webhook_url: NotRequired[str]
-    r"""Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
     headers: NotRequired[CreateNotifierRequest2HeadersTypedDict]
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class SlackWebhookNotifierCreateRequest(BaseModel):
@@ -144,10 +144,10 @@ class SlackWebhookNotifierCreateRequest(BaseModel):
     type: NotifierType
 
     incoming_webhook_url: str
-    r"""Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
 
     display_name: str
-    r"""Required. Human-readable notifier name."""
+    r"""Required. A nonblank notifier name of up to 255 bytes."""
 
     project_id: Optional[str] = None
     r"""Optional. Workspace-scoped callers may set this to create a project-scoped notifier, or omit it for a workspace-wide notifier. Project-scoped API keys create in the API key's project."""
@@ -156,13 +156,13 @@ class SlackWebhookNotifierCreateRequest(BaseModel):
     r"""Optional. Custom JSON metadata stored with the notifier."""
 
     emails: Optional[List[str]] = None
-    r"""Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types."""
+    r"""Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types."""
 
     webhook_url: Optional[str] = None
-    r"""Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
 
     headers: Optional[CreateNotifierRequest2Headers] = None
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -199,11 +199,11 @@ class CreateNotifierRequestMetadata(BaseModel):
 
 
 class CreateNotifierRequestHeadersTypedDict(TypedDict):
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class CreateNotifierRequestHeaders(BaseModel):
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class EmailNotifierCreateRequestTypedDict(TypedDict):
@@ -211,19 +211,19 @@ class EmailNotifierCreateRequestTypedDict(TypedDict):
 
     type: NotifierType
     emails: List[str]
-    r"""Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types."""
+    r"""Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types."""
     display_name: str
-    r"""Required. Human-readable notifier name."""
+    r"""Required. A nonblank notifier name of up to 255 bytes."""
     project_id: NotRequired[str]
     r"""Optional. Workspace-scoped callers may set this to create a project-scoped notifier, or omit it for a workspace-wide notifier. Project-scoped API keys create in the API key's project."""
     metadata: NotRequired[CreateNotifierRequestMetadataTypedDict]
     r"""Optional. Custom JSON metadata stored with the notifier."""
     incoming_webhook_url: NotRequired[str]
-    r"""Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
     webhook_url: NotRequired[str]
-    r"""Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
     headers: NotRequired[CreateNotifierRequestHeadersTypedDict]
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
 
 class EmailNotifierCreateRequest(BaseModel):
@@ -232,10 +232,10 @@ class EmailNotifierCreateRequest(BaseModel):
     type: NotifierType
 
     emails: List[str]
-    r"""Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types."""
+    r"""Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types."""
 
     display_name: str
-    r"""Required. Human-readable notifier name."""
+    r"""Required. A nonblank notifier name of up to 255 bytes."""
 
     project_id: Optional[str] = None
     r"""Optional. Workspace-scoped callers may set this to create a project-scoped notifier, or omit it for a workspace-wide notifier. Project-scoped API keys create in the API key's project."""
@@ -244,13 +244,13 @@ class EmailNotifierCreateRequest(BaseModel):
     r"""Optional. Custom JSON metadata stored with the notifier."""
 
     incoming_webhook_url: Optional[str] = None
-    r"""Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types."""
 
     webhook_url: Optional[str] = None
-    r"""Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
+    r"""Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types."""
 
     headers: Optional[CreateNotifierRequestHeaders] = None
-    r"""Optional generic webhook headers. Each value may be a string or `{ \"secret\": true, \"value\": \"...\" }`."""
+    r"""Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ \"secret\": true, \"value\": \"...\" }`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

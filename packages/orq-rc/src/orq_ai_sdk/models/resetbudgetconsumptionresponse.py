@@ -16,12 +16,12 @@ from typing_extensions import NotRequired, TypedDict
 
 class ResetBudgetConsumptionResponseTypedDict(TypedDict):
     budget: NotRequired[BudgetRestResponseTypedDict]
-    r"""Budget after reset; category-wide resets advance its internal counter generation."""
+    r"""Budget defines limits and matching rules used to govern consumption."""
 
 
 class ResetBudgetConsumptionResponse(BaseModel):
     budget: Optional[BudgetRestResponse] = None
-    r"""Budget after reset; category-wide resets advance its internal counter generation."""
+    r"""Budget defines limits and matching rules used to govern consumption."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

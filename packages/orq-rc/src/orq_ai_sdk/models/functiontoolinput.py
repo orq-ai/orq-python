@@ -18,7 +18,7 @@ r"""Function tool type"""
 
 
 class FunctionToolInputTypedDict(TypedDict):
-    r"""Calls custom function tools defined in the agent configuration. Must reference a pre-created function tool by key or id."""
+    r"""Calls a custom function tool. Reference an existing function tool by `key` or `id`."""
 
     type: NotRequired[FunctionToolInputType]
     r"""Function tool type"""
@@ -31,7 +31,7 @@ class FunctionToolInputTypedDict(TypedDict):
 
 
 class FunctionToolInput(BaseModel):
-    r"""Calls custom function tools defined in the agent configuration. Must reference a pre-created function tool by key or id."""
+    r"""Calls a custom function tool. Reference an existing function tool by `key` or `id`."""
 
     type: Optional[FunctionToolInputType] = "function"
     r"""Function tool type"""

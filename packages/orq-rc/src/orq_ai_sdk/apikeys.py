@@ -26,7 +26,7 @@ class APIKeys(BaseSDK):
         Returns API keys visible to the current workspace as a JSON array sorted by name. Raw tokens are never included; the `token` field contains a masked display value.
 
         :param project_id: Only return keys bound to this project. When omitted, every key visible to the caller is returned.
-        :param source: Only return keys of this source.
+        :param source: The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -139,7 +139,7 @@ class APIKeys(BaseSDK):
         Returns API keys visible to the current workspace as a JSON array sorted by name. Raw tokens are never included; the `token` field contains a masked display value.
 
         :param project_id: Only return keys bound to this project. When omitted, every key visible to the caller is returned.
-        :param source: Only return keys of this source.
+        :param source: The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -363,17 +363,17 @@ class APIKeys(BaseSDK):
                         {
                             "label": "Core - Create restricted project key",
                             "lang": "curl",
-                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/api-keys\' \\\n  --header "Authorization: Bearer $ORQ_MANAGEMENT_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "name": "Support automation key",\n    "project_scope": {\n      "mode": "single",\n      "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V"\n    },\n    "permission_mode": "restricted",\n    "access": {\n      "agent": "write",\n      "deployment": "read"\n    }\n  }\'\n',
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/api-keys\' \\\n  --header "Authorization: Bearer $ORQ_MANAGEMENT_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "name": "Support automation key",\n    "project_scope": {\n      "mode": "single",\n      "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V"\n    },\n    "permission_mode": "restricted",\n    "access": {\n      "agent": "write",\n      "knowledge": "read"\n    }\n  }\'\n',
                         },
                         {
                             "label": "Python - Create restricted project key",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nresult = client.api_keys.create(\n    name="Support automation key",\n    project_scope={\n        "mode": "single",\n        "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n    },\n    permission_mode="restricted",\n    access={\n        "agent": "write",\n        "deployment": "read",\n    },\n)\n\nprint(result.id)\nprint(result.token)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nresult = client.api_keys.create(\n    name="Support automation key",\n    project_scope={\n        "mode": "single",\n        "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n    },\n    permission_mode="restricted",\n    access={\n        "agent": "write",\n        "knowledge": "read",\n    },\n)\n\nprint(result.id)\nprint(result.token)\n',
                         },
                         {
                             "label": "Node.js - Create restricted project key",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.apiKeys.create({\n  name: 'Support automation key',\n  projectScope: {\n    mode: 'single',\n    projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  },\n  permissionMode: 'restricted',\n  access: {\n    agent: 'write',\n    deployment: 'read',\n  },\n});\n\nconsole.log(result.id);\nconsole.log(result.token);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.apiKeys.create({\n  name: 'Support automation key',\n  projectScope: {\n    mode: 'single',\n    projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  },\n  permissionMode: 'restricted',\n  access: {\n    agent: 'write',\n    knowledge: 'read',\n  },\n});\n\nconsole.log(result.id);\nconsole.log(result.token);\n",
                         },
                     ],
                 },
@@ -520,17 +520,17 @@ class APIKeys(BaseSDK):
                         {
                             "label": "Core - Create restricted project key",
                             "lang": "curl",
-                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/api-keys\' \\\n  --header "Authorization: Bearer $ORQ_MANAGEMENT_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "name": "Support automation key",\n    "project_scope": {\n      "mode": "single",\n      "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V"\n    },\n    "permission_mode": "restricted",\n    "access": {\n      "agent": "write",\n      "deployment": "read"\n    }\n  }\'\n',
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/api-keys\' \\\n  --header "Authorization: Bearer $ORQ_MANAGEMENT_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "name": "Support automation key",\n    "project_scope": {\n      "mode": "single",\n      "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V"\n    },\n    "permission_mode": "restricted",\n    "access": {\n      "agent": "write",\n      "knowledge": "read"\n    }\n  }\'\n',
                         },
                         {
                             "label": "Python - Create restricted project key",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nresult = client.api_keys.create(\n    name="Support automation key",\n    project_scope={\n        "mode": "single",\n        "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n    },\n    permission_mode="restricted",\n    access={\n        "agent": "write",\n        "deployment": "read",\n    },\n)\n\nprint(result.id)\nprint(result.token)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nresult = client.api_keys.create(\n    name="Support automation key",\n    project_scope={\n        "mode": "single",\n        "project_id": "proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V",\n    },\n    permission_mode="restricted",\n    access={\n        "agent": "write",\n        "knowledge": "read",\n    },\n)\n\nprint(result.id)\nprint(result.token)\n',
                         },
                         {
                             "label": "Node.js - Create restricted project key",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.apiKeys.create({\n  name: 'Support automation key',\n  projectScope: {\n    mode: 'single',\n    projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  },\n  permissionMode: 'restricted',\n  access: {\n    agent: 'write',\n    deployment: 'read',\n  },\n});\n\nconsole.log(result.id);\nconsole.log(result.token);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.apiKeys.create({\n  name: 'Support automation key',\n  projectScope: {\n    mode: 'single',\n    projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  },\n  permissionMode: 'restricted',\n  access: {\n    agent: 'write',\n    knowledge: 'read',\n  },\n});\n\nconsole.log(result.id);\nconsole.log(result.token);\n",
                         },
                     ],
                 },
@@ -1227,7 +1227,7 @@ class APIKeys(BaseSDK):
 
         :param api_key_id: Unique identifier of the API key.
         :param access: Per-domain access level (none, read or write) for restricted keys.
-        :param active: Legacy toggle mirrored onto status: false disables, true re-enables.
+        :param active: Deprecated. Use status instead. If both fields are sent, status takes precedence. Otherwise, false disables the key and true re-enables it.
         :param constraints:
         :param name: New display name.
         :param permission_mode: Permission preset; a restricted key must keep at least one granted domain.
@@ -1377,7 +1377,7 @@ class APIKeys(BaseSDK):
 
         :param api_key_id: Unique identifier of the API key.
         :param access: Per-domain access level (none, read or write) for restricted keys.
-        :param active: Legacy toggle mirrored onto status: false disables, true re-enables.
+        :param active: Deprecated. Use status instead. If both fields are sent, status takes precedence. Otherwise, false disables the key and true re-enables it.
         :param constraints:
         :param name: New display name.
         :param permission_mode: Permission preset; a restricted key must keep at least one granted domain.

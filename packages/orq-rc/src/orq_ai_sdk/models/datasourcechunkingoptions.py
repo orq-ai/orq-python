@@ -20,13 +20,13 @@ from typing_extensions import NotRequired, TypedDict
 
 class DatasourceChunkingOptionsTypedDict(TypedDict):
     chunking_configuration: NotRequired[ChunkingConfigurationTypedDict]
-    r"""The chunking configuration settings for the datasource. Defaults to the system's standard chunking configuration if not specified."""
+    r"""Omitting this configuration selects the legacy `default` strategy. It splits each page into chunks of up to 500 characters with a 50-character overlap."""
     chunking_cleanup_options: NotRequired[ChunkingCleanupOptionsTypedDict]
 
 
 class DatasourceChunkingOptions(BaseModel):
     chunking_configuration: Optional[ChunkingConfiguration] = None
-    r"""The chunking configuration settings for the datasource. Defaults to the system's standard chunking configuration if not specified."""
+    r"""Omitting this configuration selects the legacy `default` strategy. It splits each page into chunks of up to 500 characters with a 50-character overlap."""
 
     chunking_cleanup_options: Optional[ChunkingCleanupOptions] = None
 

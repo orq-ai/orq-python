@@ -20,7 +20,9 @@ class FindLogPatternsRequestTypedDict(TypedDict):
     from_: datetime
     to: datetime
     query: NotRequired[str]
+    r"""Case-insensitive text search in the log body. Maximum 512 characters."""
     filter_operator: NotRequired[str]
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
     filters: NotRequired[List[TraceFilterTypedDict]]
     limit: NotRequired[int]
     r"""Maximum patterns to return. Defaults to 50."""
@@ -32,8 +34,10 @@ class FindLogPatternsRequest(BaseModel):
     to: datetime
 
     query: Optional[str] = None
+    r"""Case-insensitive text search in the log body. Maximum 512 characters."""
 
     filter_operator: Optional[str] = None
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
 
     filters: Optional[List[TraceFilter]] = None
 

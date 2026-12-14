@@ -13,14 +13,14 @@ from typing_extensions import Annotated, TypedDict
 
 class DeleteResponseRequestTypedDict(TypedDict):
     response_id: str
-    r"""The ID of the response to retrieve"""
+    r"""The ID of the stored response"""
 
 
 class DeleteResponseRequest(BaseModel):
     response_id: Annotated[
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
-    r"""The ID of the response to retrieve"""
+    r"""The ID of the stored response"""
 
 
 class DeleteResponseResponsesResponse404ResponseBodyData(BaseModel):
