@@ -1420,7 +1420,7 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
                     "x-cli-list-fields": [
                         "run_id",
@@ -1430,7 +1430,7 @@ class Insights(BaseSDK):
                         "created_at",
                         "completed_at",
                     ],
-                    "x-cli-name": "list-runs",
+                    "x-cli-name": "list",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -1546,7 +1546,7 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
                     "x-cli-list-fields": [
                         "run_id",
@@ -1556,7 +1556,7 @@ class Insights(BaseSDK):
                         "created_at",
                         "completed_at",
                     ],
-                    "x-cli-name": "list-runs",
+                    "x-cli-name": "list",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -1673,9 +1673,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "run",
+                    "x-cli-name": "start",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -1792,9 +1792,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "run",
+                    "x-cli-name": "start",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -1898,9 +1898,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "get-run",
+                    "x-cli-name": "get",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2004,9 +2004,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "get-run",
+                    "x-cli-name": "get",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2110,9 +2110,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "delete-run",
+                    "x-cli-name": "delete",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2216,9 +2216,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "delete-run",
+                    "x-cli-name": "delete",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2322,9 +2322,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "get-run-artifacts",
+                    "x-cli-name": "artifacts",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2428,9 +2428,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "get-run-artifacts",
+                    "x-cli-name": "artifacts",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2549,7 +2549,7 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "clusters"],
                     "x-cli-help-section": "Observability",
                     "x-cli-list-fields": [
                         "cluster_id",
@@ -2558,7 +2558,7 @@ class Insights(BaseSDK):
                         "level",
                         "item_count",
                     ],
-                    "x-cli-name": "list-clusters",
+                    "x-cli-name": "list",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2677,7 +2677,7 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "clusters"],
                     "x-cli-help-section": "Observability",
                     "x-cli-list-fields": [
                         "cluster_id",
@@ -2686,7 +2686,7 @@ class Insights(BaseSDK):
                         "level",
                         "item_count",
                     ],
-                    "x-cli-name": "list-clusters",
+                    "x-cli-name": "list",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2793,9 +2793,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "clusters"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "get-cluster",
+                    "x-cli-name": "get",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -2902,9 +2902,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "clusters"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "get-cluster",
+                    "x-cli-name": "get",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -3020,7 +3020,7 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "clusters"],
                     "x-cli-help-section": "Observability",
                     "x-cli-list-fields": [
                         "conversation_id",
@@ -3028,7 +3028,7 @@ class Insights(BaseSDK):
                         "failure_mode",
                         "trace_ids",
                     ],
-                    "x-cli-name": "list-cluster-conversations",
+                    "x-cli-name": "conversations",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -3146,7 +3146,7 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "clusters"],
                     "x-cli-help-section": "Observability",
                     "x-cli-list-fields": [
                         "conversation_id",
@@ -3154,7 +3154,7 @@ class Insights(BaseSDK):
                         "failure_mode",
                         "trace_ids",
                     ],
-                    "x-cli-name": "list-cluster-conversations",
+                    "x-cli-name": "conversations",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -3274,9 +3274,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "cancel-run",
+                    "x-cli-name": "cancel",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -3394,9 +3394,9 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "cancel-run",
+                    "x-cli-name": "cancel",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
@@ -3518,16 +3518,18 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "re-evaluate-run",
+                    "x-cli-hidden": True,
+                    "x-cli-name": "re-evaluate",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-5.4-mini', judgeVersion: 'v2' } });\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-5.4-mini', judgeVersion: 'insights-judge-v1' } });\n",
                         }
                     ],
+                    "x-mcp-ignore": True,
                 },
             ),
             request=req,
@@ -3642,16 +3644,18 @@ class Insights(BaseSDK):
                 tags=["Insights"],
                 extensions={
                     "x-cli-beta": True,
-                    "x-cli-group": "insights",
+                    "x-cli-group": ["insights", "runs"],
                     "x-cli-help-section": "Observability",
-                    "x-cli-name": "re-evaluate-run",
+                    "x-cli-hidden": True,
+                    "x-cli-name": "re-evaluate",
                     "x-code-samples": [
                         {
                             "label": "Node.js (@orq-ai/node 4.20 RC)",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-5.4-mini', judgeVersion: 'v2' } });\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-5.4-mini', judgeVersion: 'insights-judge-v1' } });\n",
                         }
                     ],
+                    "x-mcp-ignore": True,
                 },
             ),
             request=req,
