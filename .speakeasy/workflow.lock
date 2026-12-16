@@ -2,8 +2,8 @@ speakeasyVersion: 1.814.4
 sources:
     orq-ai-sdk-prerelease-python:
         sourceNamespace: orq-ai-sdk-prerelease-python
-        sourceRevisionDigest: sha256:bfe5fc5964cbfe5a9e58a68391762c3e883de8c6fdc11c0c92b9c263e1c24f6a
-        sourceBlobDigest: sha256:efff27e45f8ace3bf0a8b8c89c8c8485c538f799827681e23888c25819a3913b
+        sourceRevisionDigest: sha256:747a9cbdd37d629324b95a21a3b1fdaa7bedff135a2330dc9a0068a879457b25
+        sourceBlobDigest: sha256:c2445df2607e9f5ed6c089335ac3b8448e56c63d27087d47de7b3516f3b95686
         tags:
             - latest
             - "2.0"
@@ -18,10 +18,10 @@ targets:
     orq-ai-sdk-prerelease-python:
         source: orq-ai-sdk-prerelease-python
         sourceNamespace: orq-ai-sdk-prerelease-python
-        sourceRevisionDigest: sha256:bfe5fc5964cbfe5a9e58a68391762c3e883de8c6fdc11c0c92b9c263e1c24f6a
-        sourceBlobDigest: sha256:efff27e45f8ace3bf0a8b8c89c8c8485c538f799827681e23888c25819a3913b
+        sourceRevisionDigest: sha256:747a9cbdd37d629324b95a21a3b1fdaa7bedff135a2330dc9a0068a879457b25
+        sourceBlobDigest: sha256:c2445df2607e9f5ed6c089335ac3b8448e56c63d27087d47de7b3516f3b95686
         codeSamplesNamespace: orq-ai-sdk-prerelease-python-code-samples
-        codeSamplesRevisionDigest: sha256:7ed0194ecccc2d7a3ca00ec0c74c3938bda027129f298d8c6c84c83af212a8d1
+        codeSamplesRevisionDigest: sha256:d7d62fb7bcd6dd33285e08d039a6b18939de72f1d510e5f905ae46c05302c37e
     orq-ai-sdk-python:
         source: orq-ai-sdk-python
         sourceNamespace: orq-ai-sdk-python

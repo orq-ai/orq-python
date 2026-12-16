@@ -30,3 +30,4 @@ value: ToolExecutionFailedStreamingEventProduct = "remoteconfigs"
 - `"otel"`
 - `"ai-chat"`
 - `"mcp_gateway"`
+- `"factory"`

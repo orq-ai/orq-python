@@ -30,3 +30,4 @@ value: Product = "remoteconfigs"
 - `"otel"`
 - `"ai-chat"`
 - `"mcp_gateway"`
+- `"factory"`

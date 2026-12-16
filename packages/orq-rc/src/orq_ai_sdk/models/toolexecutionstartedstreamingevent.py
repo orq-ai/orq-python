@@ -41,6 +41,7 @@ Product = Literal[
     "otel",
     "ai-chat",
     "mcp_gateway",
+    "factory",
 ]
 r"""orq.ai product"""
 
