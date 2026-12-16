@@ -130,15 +130,15 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `field`                                                              | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
-| `from_`                                                              | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `to`                                                                 | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `limit`                                                              | *Optional[int]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `filter_operator`                                                    | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `all_accessible_projects`                                            | *Optional[bool]*                                                     | :heavy_minus_sign:                                                   | Spans every project the caller belongs to instead of the active one. |
-| `retries`                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)     | :heavy_minus_sign:                                                   | Configuration to override the default retry behavior of the client.  |
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `field`                                                                                | *str*                                                                                  | :heavy_check_mark:                                                                     | Facet field name returned by [List trace facets](/reference/traces/list-trace-facets). |
+| `from_`                                                                                | [date](https://docs.python.org/3/library/datetime.html#date-objects)                   | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `to`                                                                                   | [date](https://docs.python.org/3/library/datetime.html#date-objects)                   | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `limit`                                                                                | *Optional[int]*                                                                        | :heavy_minus_sign:                                                                     | Maximum facet values to return. Defaults to 100; the maximum is 1000.                  |
+| `filter_operator`                                                                      | *Optional[str]*                                                                        | :heavy_minus_sign:                                                                     | Combine filters with `and` or `or`. Defaults to `and`.                                 |
+| `all_accessible_projects`                                                              | *Optional[bool]*                                                                       | :heavy_minus_sign:                                                                     | Spans every project the caller belongs to instead of the active one.                   |
+| `retries`                                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                       | :heavy_minus_sign:                                                                     | Configuration to override the default retry behavior of the client.                    |
 
 ### Response
 
@@ -538,7 +538,7 @@ with Orq(
 
 ### Errors
 
-| Error Type             | Status Code            | Content Type           |
-| ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
-| models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| models.ErrorResponse    | 400, 401, 403, 404, 429 | application/json        |
+| models.APIDefaultError  | 4XX, 5XX                | \*/\*                   |

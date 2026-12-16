@@ -835,7 +835,7 @@ class Anthropic(BaseSDK):
     ) -> models.ListAnthropicModelsResponseBody:
         r"""List models
 
-        Lists the Anthropic-format models available to the workspace, in the Anthropic models list shape.
+        Lists the Anthropic-format models available to the workspace. Only models shared with the caller's **Project** are returned, in the Anthropic models list shape.
 
         :param limit: Number of models to return.
         :param after_id: Return models after this ID.
@@ -952,7 +952,7 @@ class Anthropic(BaseSDK):
     ) -> models.ListAnthropicModelsResponseBody:
         r"""List models
 
-        Lists the Anthropic-format models available to the workspace, in the Anthropic models list shape.
+        Lists the Anthropic-format models available to the workspace. Only models shared with the caller's **Project** are returned, in the Anthropic models list shape.
 
         :param limit: Number of models to return.
         :param after_id: Return models after this ID.

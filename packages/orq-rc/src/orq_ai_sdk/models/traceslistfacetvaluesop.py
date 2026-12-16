@@ -18,10 +18,13 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class TracesListFacetValuesRequestTypedDict(TypedDict):
     field: str
+    r"""Facet field name returned by [List trace facets](/reference/traces/list-trace-facets)."""
     from_: NotRequired[datetime]
     to: NotRequired[datetime]
     limit: NotRequired[int]
+    r"""Maximum facet values to return. Defaults to 100; the maximum is 1000."""
     filter_operator: NotRequired[str]
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
     all_accessible_projects: NotRequired[bool]
     r"""Spans every project the caller belongs to instead of the active one."""
 
@@ -30,6 +33,7 @@ class TracesListFacetValuesRequest(BaseModel):
     field: Annotated[
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
+    r"""Facet field name returned by [List trace facets](/reference/traces/list-trace-facets)."""
 
     from_: Annotated[
         Optional[datetime],
@@ -46,11 +50,13 @@ class TracesListFacetValuesRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
+    r"""Maximum facet values to return. Defaults to 100; the maximum is 1000."""
 
     filter_operator: Annotated[
         Optional[str],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
+    r"""Combine filters with `and` or `or`. Defaults to `and`."""
 
     all_accessible_projects: Annotated[
         Optional[bool],

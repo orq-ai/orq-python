@@ -109,10 +109,10 @@ with Orq(
 
 ### Errors
 
-| Error Type             | Status Code            | Content Type           |
-| ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 400, 401               | application/json       |
-| models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| models.ErrorResponse    | 400, 401, 403, 409, 429 | application/json        |
+| models.APIDefaultError  | 4XX, 5XX                | \*/\*                   |
 
 ## get
 

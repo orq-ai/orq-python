@@ -537,11 +537,11 @@ class Traces(BaseSDK):
 
         List values and counts for one trace facet field.
 
-        :param field:
+        :param field: Facet field name returned by [List trace facets](/reference/traces/list-trace-facets).
         :param from_:
         :param to:
-        :param limit:
-        :param filter_operator:
+        :param limit: Maximum facet values to return. Defaults to 100; the maximum is 1000.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param all_accessible_projects: Spans every project the caller belongs to instead of the active one.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -668,11 +668,11 @@ class Traces(BaseSDK):
 
         List values and counts for one trace facet field.
 
-        :param field:
+        :param field: Facet field name returned by [List trace facets](/reference/traces/list-trace-facets).
         :param from_:
         :param to:
-        :param limit:
-        :param filter_operator:
+        :param limit: Maximum facet values to return. Defaults to 100; the maximum is 1000.
+        :param filter_operator: Combine filters with `and` or `or`. Defaults to `and`.
         :param all_accessible_projects: Spans every project the caller belongs to instead of the active one.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2865,7 +2865,9 @@ class Traces(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.EvaluateTraceResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "429"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -2987,7 +2989,9 @@ class Traces(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.EvaluateTraceResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "429"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
