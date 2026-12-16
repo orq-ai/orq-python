@@ -10,6 +10,7 @@ from .mcpgatewayplugin import McpGatewayPlugin, McpGatewayPluginTypedDict
 from .mcpgatewayserverlink import McpGatewayServerLink, McpGatewayServerLinkTypedDict
 from .mcpicon import McpIcon, McpIconTypedDict
 from .mcptoolnaming import McpToolNaming
+from .mcpworkspacetool import McpWorkspaceTool, McpWorkspaceToolTypedDict
 from .sharing import Sharing, SharingTypedDict
 from orq_ai_sdk.types import (
     BaseModel,
@@ -58,6 +59,8 @@ class McpGatewayTypedDict(TypedDict):
     r"""Guardrails run on the arguments and result of every tool call this gateway serves."""
     created_by_id: NotRequired[str]
     r"""Account that created the gateway."""
+    workspace_tools: NotRequired[List[McpWorkspaceToolTypedDict]]
+    r"""Agents and deployments of the workspace this gateway serves as MCP tools."""
 
 
 class McpGateway(BaseModel):
@@ -113,6 +116,9 @@ class McpGateway(BaseModel):
     created_by_id: Optional[str] = None
     r"""Account that created the gateway."""
 
+    workspace_tools: Optional[List[McpWorkspaceTool]] = None
+    r"""Agents and deployments of the workspace this gateway serves as MCP tools."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -138,6 +144,7 @@ class McpGateway(BaseModel):
                 "website_url",
                 "guardrails",
                 "created_by_id",
+                "workspace_tools",
             ]
         )
         exclude_none = current_exclude_none()

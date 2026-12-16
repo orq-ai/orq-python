@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .mcpicon import McpIcon, McpIconTypedDict
 from .mcptoolannotations import McpToolAnnotations, McpToolAnnotationsTypedDict
+from .mcpworkspacetooltype import McpWorkspaceToolType
 from orq_ai_sdk.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -23,6 +24,51 @@ class InputSchema(BaseModel):
     r"""JSON Schema for the tool arguments, as advertised upstream."""
 
 
+class WorkspaceToolTypedDict(TypedDict):
+    r"""The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server."""
+
+    type: McpWorkspaceToolType
+    id: str
+    r"""ID of the agent or deployment. Its latest version always runs."""
+    key: NotRequired[str]
+    r"""Key of the agent or deployment when it was added."""
+
+
+class WorkspaceTool(BaseModel):
+    r"""The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server."""
+
+    type: McpWorkspaceToolType
+
+    id: str
+    r"""ID of the agent or deployment. Its latest version always runs."""
+
+    key: Optional[str] = None
+    r"""Key of the agent or deployment when it was added."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["key"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
 class McpGatewayToolTypedDict(TypedDict):
     server_key: NotRequired[str]
     r"""Key of the upstream server the tool comes from."""
@@ -35,7 +81,7 @@ class McpGatewayToolTypedDict(TypedDict):
     input_schema: NotRequired[InputSchemaTypedDict]
     r"""JSON Schema for the tool arguments, as advertised upstream."""
     mcp_server_id: NotRequired[str]
-    r"""Upstream server the exposed tool resolves to."""
+    r"""Upstream server the exposed tool resolves to, or `workspace` for an agent or deployment."""
     upstream_tool_name: NotRequired[str]
     r"""Bare tool name on the upstream server, before namespacing."""
     title: NotRequired[str]
@@ -44,6 +90,8 @@ class McpGatewayToolTypedDict(TypedDict):
     r"""Behaviour hints claimed by the upstream server."""
     icons: NotRequired[List[McpIconTypedDict]]
     r"""Icons advertised by the upstream tool."""
+    workspace_tool: NotRequired[WorkspaceToolTypedDict]
+    r"""The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server."""
 
 
 class McpGatewayTool(BaseModel):
@@ -63,7 +111,7 @@ class McpGatewayTool(BaseModel):
     r"""JSON Schema for the tool arguments, as advertised upstream."""
 
     mcp_server_id: Optional[str] = None
-    r"""Upstream server the exposed tool resolves to."""
+    r"""Upstream server the exposed tool resolves to, or `workspace` for an agent or deployment."""
 
     upstream_tool_name: Optional[str] = None
     r"""Bare tool name on the upstream server, before namespacing."""
@@ -76,6 +124,9 @@ class McpGatewayTool(BaseModel):
 
     icons: Optional[List[McpIcon]] = None
     r"""Icons advertised by the upstream tool."""
+
+    workspace_tool: Optional[WorkspaceTool] = None
+    r"""The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -94,6 +145,7 @@ class McpGatewayTool(BaseModel):
                 "title",
                 "annotations",
                 "icons",
+                "workspace_tool",
             ]
         )
         exclude_none = current_exclude_none()

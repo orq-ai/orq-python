@@ -24,7 +24,7 @@ class McpGatewayListToolsRequestTypedDict(TypedDict):
     ending_before: NotRequired[str]
     r"""Cursor for the page before the given `exposed_name`. Mutually exclusive with `starting_after`."""
     mcp_server_id: NotRequired[str]
-    r"""Returns only tools contributed by this upstream server."""
+    r"""Returns only tools contributed by this upstream server. `workspace` returns only the agents and deployments the gateway serves."""
 
 
 class McpGatewayListToolsRequest(BaseModel):
@@ -55,7 +55,7 @@ class McpGatewayListToolsRequest(BaseModel):
         Optional[str],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Returns only tools contributed by this upstream server."""
+    r"""Returns only tools contributed by this upstream server. `workspace` returns only the agents and deployments the gateway serves."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

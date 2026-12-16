@@ -298,6 +298,12 @@ class McpGateways(BaseSDK):
                 Iterable[models.GuardrailRuleGuardrailTypedDict],
             ]
         ] = None,
+        workspace_tools: Optional[
+            Union[
+                Iterable[models.McpWorkspaceToolInput],
+                Iterable[models.McpWorkspaceToolInputTypedDict],
+            ]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -319,6 +325,7 @@ class McpGateways(BaseSDK):
         :param icons: Icons advertised to MCP clients; defaults to ORQ branding when empty.
         :param website_url: Website advertised to MCP clients; defaults to ORQ documentation when empty.
         :param guardrails: Guardrails run on the arguments and result of every tool call this gateway serves.
+        :param workspace_tools: Agents and deployments of the workspace served as MCP tools.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -355,6 +362,9 @@ class McpGateways(BaseSDK):
             website_url=website_url,
             guardrails=utils.get_pydantic_model(
                 guardrails, Optional[List[models.GuardrailRuleGuardrail]]
+            ),
+            workspace_tools=utils.get_pydantic_model(
+                workspace_tools, Optional[List[models.McpWorkspaceToolInput]]
             ),
         )
 
@@ -471,6 +481,12 @@ class McpGateways(BaseSDK):
                 Iterable[models.GuardrailRuleGuardrailTypedDict],
             ]
         ] = None,
+        workspace_tools: Optional[
+            Union[
+                Iterable[models.McpWorkspaceToolInput],
+                Iterable[models.McpWorkspaceToolInputTypedDict],
+            ]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -492,6 +508,7 @@ class McpGateways(BaseSDK):
         :param icons: Icons advertised to MCP clients; defaults to ORQ branding when empty.
         :param website_url: Website advertised to MCP clients; defaults to ORQ documentation when empty.
         :param guardrails: Guardrails run on the arguments and result of every tool call this gateway serves.
+        :param workspace_tools: Agents and deployments of the workspace served as MCP tools.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -528,6 +545,9 @@ class McpGateways(BaseSDK):
             website_url=website_url,
             guardrails=utils.get_pydantic_model(
                 guardrails, Optional[List[models.GuardrailRuleGuardrail]]
+            ),
+            workspace_tools=utils.get_pydantic_model(
+                workspace_tools, Optional[List[models.McpWorkspaceToolInput]]
             ),
         )
 
@@ -633,7 +653,7 @@ class McpGateways(BaseSDK):
         :param limit: Page size between 1 and 200. Defaults to 25.
         :param starting_after: Cursor for the page after the given `exposed_name`. Mutually exclusive with `ending_before`.
         :param ending_before: Cursor for the page before the given `exposed_name`. Mutually exclusive with `starting_after`.
-        :param mcp_server_id: Returns only tools contributed by this upstream server.
+        :param mcp_server_id: Returns only tools contributed by this upstream server. `workspace` returns only the agents and deployments the gateway serves.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -764,7 +784,7 @@ class McpGateways(BaseSDK):
         :param limit: Page size between 1 and 200. Defaults to 25.
         :param starting_after: Cursor for the page after the given `exposed_name`. Mutually exclusive with `ending_before`.
         :param ending_before: Cursor for the page before the given `exposed_name`. Mutually exclusive with `starting_after`.
-        :param mcp_server_id: Returns only tools contributed by this upstream server.
+        :param mcp_server_id: Returns only tools contributed by this upstream server. `workspace` returns only the agents and deployments the gateway serves.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1367,6 +1387,13 @@ class McpGateways(BaseSDK):
             ]
         ] = None,
         expected_updated: Optional[str] = None,
+        workspace_tools: Optional[
+            Union[
+                Iterable[models.McpWorkspaceToolInput],
+                Iterable[models.McpWorkspaceToolInputTypedDict],
+            ]
+        ] = None,
+        clear_workspace_tools: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1398,6 +1425,8 @@ class McpGateways(BaseSDK):
             serves. An omitted field leaves the list unchanged; an explicit empty array
             removes every guardrail.
         :param expected_updated: Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources.
+        :param workspace_tools: Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all.
+        :param clear_workspace_tools: Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1441,6 +1470,10 @@ class McpGateways(BaseSDK):
                     guardrails, Optional[List[models.GuardrailRuleGuardrail]]
                 ),
                 expected_updated=expected_updated,
+                workspace_tools=utils.get_pydantic_model(
+                    workspace_tools, Optional[List[models.McpWorkspaceToolInput]]
+                ),
+                clear_workspace_tools=clear_workspace_tools,
             ),
         )
 
@@ -1568,6 +1601,13 @@ class McpGateways(BaseSDK):
             ]
         ] = None,
         expected_updated: Optional[str] = None,
+        workspace_tools: Optional[
+            Union[
+                Iterable[models.McpWorkspaceToolInput],
+                Iterable[models.McpWorkspaceToolInputTypedDict],
+            ]
+        ] = None,
+        clear_workspace_tools: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1599,6 +1639,8 @@ class McpGateways(BaseSDK):
             serves. An omitted field leaves the list unchanged; an explicit empty array
             removes every guardrail.
         :param expected_updated: Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources.
+        :param workspace_tools: Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all.
+        :param clear_workspace_tools: Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1642,6 +1684,10 @@ class McpGateways(BaseSDK):
                     guardrails, Optional[List[models.GuardrailRuleGuardrail]]
                 ),
                 expected_updated=expected_updated,
+                workspace_tools=utils.get_pydantic_model(
+                    workspace_tools, Optional[List[models.McpWorkspaceToolInput]]
+                ),
+                clear_workspace_tools=clear_workspace_tools,
             ),
         )
 

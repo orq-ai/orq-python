@@ -7276,6 +7276,8 @@ if TYPE_CHECKING:
         InputSchemaTypedDict,
         McpGatewayTool,
         McpGatewayToolTypedDict,
+        WorkspaceTool,
+        WorkspaceToolTypedDict,
     )
     from .mcpgatewaytooltestresult import (
         McpGatewayToolTestResult,
@@ -7388,6 +7390,12 @@ if TYPE_CHECKING:
     from .mcptoolexposuremode import McpToolExposureMode
     from .mcptoolinput import McpToolInput, McpToolInputType, McpToolInputTypedDict
     from .mcptoolnaming import McpToolNaming
+    from .mcpworkspacetool import McpWorkspaceTool, McpWorkspaceToolTypedDict
+    from .mcpworkspacetool_input import (
+        McpWorkspaceToolInput,
+        McpWorkspaceToolInputTypedDict,
+    )
+    from .mcpworkspacetooltype import McpWorkspaceToolType
     from .memory import Memory, MemoryTypedDict
     from .memorydocument import MemoryDocument, MemoryDocumentTypedDict
     from .memoryparam import MemoryParam, MemoryParamTypedDict
@@ -17291,6 +17299,11 @@ __all__ = [
     "McpToolNaming",
     "McpToolTypedDict",
     "McpTypedDict",
+    "McpWorkspaceTool",
+    "McpWorkspaceToolInput",
+    "McpWorkspaceToolInputTypedDict",
+    "McpWorkspaceToolType",
+    "McpWorkspaceToolTypedDict",
     "Memory",
     "MemoryDocument",
     "MemoryDocumentTypedDict",
@@ -20931,6 +20944,8 @@ __all__ = [
     "WorkspaceSettingsFields",
     "WorkspaceSettingsFieldsTypedDict",
     "WorkspaceSettingsTypedDict",
+    "WorkspaceTool",
+    "WorkspaceToolTypedDict",
     "WorkspaceTypedDict",
     "WorkspaceUpdateRequest",
     "WorkspaceUpdateRequestTypedDict",
@@ -27503,6 +27518,8 @@ _dynamic_imports: dict[str, str] = {
     "InputSchemaTypedDict": ".mcpgatewaytool",
     "McpGatewayTool": ".mcpgatewaytool",
     "McpGatewayToolTypedDict": ".mcpgatewaytool",
+    "WorkspaceTool": ".mcpgatewaytool",
+    "WorkspaceToolTypedDict": ".mcpgatewaytool",
     "McpGatewayToolTestResult": ".mcpgatewaytooltestresult",
     "McpGatewayToolTestResultTypedDict": ".mcpgatewaytooltestresult",
     "Result": ".mcpgatewaytooltestresult",
@@ -27602,6 +27619,11 @@ _dynamic_imports: dict[str, str] = {
     "McpToolInputType": ".mcptoolinput",
     "McpToolInputTypedDict": ".mcptoolinput",
     "McpToolNaming": ".mcptoolnaming",
+    "McpWorkspaceTool": ".mcpworkspacetool",
+    "McpWorkspaceToolTypedDict": ".mcpworkspacetool",
+    "McpWorkspaceToolInput": ".mcpworkspacetool_input",
+    "McpWorkspaceToolInputTypedDict": ".mcpworkspacetool_input",
+    "McpWorkspaceToolType": ".mcpworkspacetooltype",
     "Memory": ".memory",
     "MemoryTypedDict": ".memory",
     "MemoryDocument": ".memorydocument",

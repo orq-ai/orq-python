@@ -10,6 +10,10 @@ from .mcpgatewayplugin import McpGatewayPlugin, McpGatewayPluginTypedDict
 from .mcpgatewayserverlink import McpGatewayServerLink, McpGatewayServerLinkTypedDict
 from .mcpicon import McpIcon, McpIconTypedDict
 from .mcptoolnaming import McpToolNaming
+from .mcpworkspacetool_input import (
+    McpWorkspaceToolInput,
+    McpWorkspaceToolInputTypedDict,
+)
 from .sharing import Sharing, SharingTypedDict
 from orq_ai_sdk.types import (
     BaseModel,
@@ -62,6 +66,10 @@ class UpdateMcpGatewayRequestTypedDict(TypedDict):
     """
     expected_updated: NotRequired[str]
     r"""Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources."""
+    workspace_tools: NotRequired[List[McpWorkspaceToolInputTypedDict]]
+    r"""Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all."""
+    clear_workspace_tools: NotRequired[bool]
+    r"""Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`."""
 
 
 class UpdateMcpGatewayRequest(BaseModel):
@@ -119,6 +127,12 @@ class UpdateMcpGatewayRequest(BaseModel):
     expected_updated: Optional[str] = None
     r"""Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources."""
 
+    workspace_tools: Optional[List[McpWorkspaceToolInput]] = None
+    r"""Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all."""
+
+    clear_workspace_tools: Optional[bool] = None
+    r"""Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -142,6 +156,8 @@ class UpdateMcpGatewayRequest(BaseModel):
                 "website_url",
                 "guardrails",
                 "expected_updated",
+                "workspace_tools",
+                "clear_workspace_tools",
             ]
         )
         exclude_none = current_exclude_none()
