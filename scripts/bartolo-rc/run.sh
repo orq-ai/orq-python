@@ -64,7 +64,7 @@ cp -R "$repo/tests" .
 cp "$scripts/test_boundaries.py" tests/
 cp "$tests"/{loopback.py,consumer.py} .
 # The Google ADK extra is currently stable-only. Test it if it enters the RC.
-pytest_args=()
+pytest_args=(-q -rs -o asyncio_default_fixture_loop_scope=function)
 if [[ ! -d "$rc/src/orq_ai_sdk/integrations" ]]; then
   pytest_args+=(--ignore=tests/test_google_adk_integration.py)
 fi
@@ -76,12 +76,26 @@ for side in published candidate; do
     --no-install-project --group dev --all-extras
   py="$envdir/bin/python"
   uv pip install --quiet --python "$py" --no-deps "$source/$wheel"
-  "$py" -c 'import orq_ai_sdk as s,sys; from pathlib import Path; assert Path(s.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())'
-  "$py" -m pytest -q -rs -o asyncio_default_fixture_loop_scope=function "${pytest_args[@]}" tests
+  "$py" - <<'PY' > "$side-metadata.json"
+import json
+import sys
+from importlib.metadata import metadata
+from pathlib import Path
+
+import orq_ai_sdk
+
+assert Path(orq_ai_sdk.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+info = metadata("orq-ai-sdk")
+headers = ("Name", "Version", "Requires-Python", "Requires-Dist", "Provides-Extra")
+print(json.dumps({key: sorted(info.get_all(key, [])) for key in headers}, indent=2))
+PY
+  "$py" -m pytest "${pytest_args[@]}" tests
   "$py" loopback.py --language python
   "$py" "$tests/python_helpers.py"
 done
 
+diff -u published-metadata.json candidate-metadata.json
+echo "Python · wheel requirements and extras matched"
 contract="$work/reference-lock/contract.json"
 published/bin/python "$tests/python_responses.py" "$contract"
 published/bin/python "$tests/python_surface.py" --capture
