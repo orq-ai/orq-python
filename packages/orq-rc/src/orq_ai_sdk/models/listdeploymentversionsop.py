@@ -105,6 +105,7 @@ ListDeploymentVersionsModelType = Literal[
     "completion",
     "embedding",
     "image",
+    "video",
     "tts",
     "stt",
     "rerank",
@@ -1057,6 +1058,7 @@ ListDeploymentVersionsDeploymentsModelType = Literal[
     "completion",
     "embedding",
     "image",
+    "video",
     "tts",
     "stt",
     "rerank",
@@ -1971,7 +1973,7 @@ class ListDeploymentVersionsKnowledgeBases(BaseModel):
     configuration: KnowledgeBaseConfiguration
     r"""Defines the configuration settings which can either be for a user message or a text entry."""
 
-    id: Optional[str] = "01M9ZVD5FS68688M82MQYWN5Q7"
+    id: Optional[str] = "01MA0XWKF78VZDKWEA9CNWQ28W"
     r"""The unique identifier of the playground knowledge base"""
 
     @model_serializer(mode="wrap")

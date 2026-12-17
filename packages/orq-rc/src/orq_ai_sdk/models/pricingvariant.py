@@ -16,10 +16,12 @@ from typing_extensions import NotRequired, TypedDict
 
 class PricingVariantTypedDict(TypedDict):
     when: str
+    audio_cache_read: NotRequired[PriceTypedDict]
     audio_input: NotRequired[PriceTypedDict]
     audio_output: NotRequired[PriceTypedDict]
     audio_session: NotRequired[PriceTypedDict]
     audio_session_standby: NotRequired[PriceTypedDict]
+    audio_video_session: NotRequired[PriceTypedDict]
     cache_read: NotRequired[PriceTypedDict]
     cache_write_12h: NotRequired[PriceTypedDict]
     cache_write_1h: NotRequired[PriceTypedDict]
@@ -33,10 +35,15 @@ class PricingVariantTypedDict(TypedDict):
     reasoning: NotRequired[PriceTypedDict]
     search: NotRequired[PriceTypedDict]
     text_input: NotRequired[PriceTypedDict]
+    video: NotRequired[PriceTypedDict]
+    video_cache_read: NotRequired[PriceTypedDict]
+    video_input: NotRequired[PriceTypedDict]
 
 
 class PricingVariant(BaseModel):
     when: str
+
+    audio_cache_read: Optional[Price] = None
 
     audio_input: Optional[Price] = None
 
@@ -45,6 +52,8 @@ class PricingVariant(BaseModel):
     audio_session: Optional[Price] = None
 
     audio_session_standby: Optional[Price] = None
+
+    audio_video_session: Optional[Price] = None
 
     cache_read: Optional[Price] = None
 
@@ -72,6 +81,12 @@ class PricingVariant(BaseModel):
 
     text_input: Optional[Price] = None
 
+    video: Optional[Price] = None
+
+    video_cache_read: Optional[Price] = None
+
+    video_input: Optional[Price] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -79,10 +94,12 @@ class PricingVariant(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "audio_cache_read",
                 "audio_input",
                 "audio_output",
                 "audio_session",
                 "audio_session_standby",
+                "audio_video_session",
                 "cache_read",
                 "cache_write_12h",
                 "cache_write_1h",
@@ -96,6 +113,9 @@ class PricingVariant(BaseModel):
                 "reasoning",
                 "search",
                 "text_input",
+                "video",
+                "video_cache_read",
+                "video_input",
             ]
         )
         exclude_none = current_exclude_none()

@@ -1944,6 +1944,7 @@ UpdatePromptModelType = Literal[
     "completion",
     "embedding",
     "image",
+    "video",
     "tts",
     "stt",
     "rerank",

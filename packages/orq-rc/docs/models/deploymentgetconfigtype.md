@@ -16,6 +16,7 @@ value: DeploymentGetConfigType = "chat"
 - `"completion"`
 - `"embedding"`
 - `"image"`
+- `"video"`
 - `"tts"`
 - `"stt"`
 - `"rerank"`
