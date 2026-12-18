@@ -34,6 +34,10 @@ from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
+InferenceGeo = Literal["us",]
+r"""TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe."""
+
+
 CreateClassifyQuestionsRouterClassifyInstructionsTypedDict = TypeAliasType(
     "CreateClassifyQuestionsRouterClassifyInstructionsTypedDict",
     Union[str, Dict[str, Any], List[Any]],
@@ -318,6 +322,10 @@ class CreateClassifyRequestBodyTypedDict(TypedDict):
     fallbacks: NotRequired[Nullable[List[FallbackConfigTypedDict]]]
     r"""Up to 10 fallback models in order. The gateway retries a model for matching error codes before trying the next model. Every model must support native Decisions and satisfy access checks. Requests with images in state require native OpenAI image-capable fallbacks; requests with assets or box questions require TypeSafe fallbacks."""
     identity: NotRequired[ResponseIdentityTypedDict]
+    inference_geo: NotRequired[InferenceGeo]
+    r"""TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe."""
+    long_context: NotRequired[bool]
+    r"""TypeSafe only. Opt in to the experimental 262k token limit per request and per question, including state, at the same token price. Defaults to 64k per request and 32k per question. All fallbacks must use TypeSafe."""
     metadata: NotRequired[Dict[str, str]]
     r"""Key-value metadata attached to the trace."""
     name: NotRequired[str]
@@ -352,6 +360,12 @@ class CreateClassifyRequestBody(BaseModel):
 
     identity: Optional[ResponseIdentity] = None
 
+    inference_geo: Optional[InferenceGeo] = None
+    r"""TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe."""
+
+    long_context: Optional[bool] = None
+    r"""TypeSafe only. Opt in to the experimental 262k token limit per request and per question, including state, at the same token price. Defaults to 64k per request and 32k per question. All fallbacks must use TypeSafe."""
+
     metadata: Optional[Dict[str, str]] = None
     r"""Key-value metadata attached to the trace."""
 
@@ -379,6 +393,8 @@ class CreateClassifyRequestBody(BaseModel):
                 "fallback_on_codes",
                 "fallbacks",
                 "identity",
+                "inference_geo",
+                "long_context",
                 "metadata",
                 "name",
                 "prompt_cache_key",

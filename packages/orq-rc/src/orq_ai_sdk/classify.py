@@ -41,6 +41,8 @@ class Classify(BaseSDK):
         identity: Optional[
             Union[models.ResponseIdentity, models.ResponseIdentityTypedDict]
         ] = None,
+        inference_geo: Optional[models.InferenceGeo] = None,
+        long_context: Optional[bool] = None,
         metadata: Optional[Mapping[str, str]] = None,
         name: Optional[str] = None,
         prompt_cache_key: Optional[str] = None,
@@ -86,6 +88,8 @@ class Classify(BaseSDK):
         :param fallback_on_codes: HTTP status codes that trigger fallback. Defaults to [408,429,500,502,503,504,529]. Each code must be unique and between 400 and 599.
         :param fallbacks: Up to 10 fallback models in order. The gateway retries a model for matching error codes before trying the next model. Every model must support native Decisions and satisfy access checks. Requests with images in state require native OpenAI image-capable fallbacks; requests with assets or box questions require TypeSafe fallbacks.
         :param identity:
+        :param inference_geo: TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe.
+        :param long_context: TypeSafe only. Opt in to the experimental 262k token limit per request and per question, including state, at the same token price. Defaults to 64k per request and 32k per question. All fallbacks must use TypeSafe.
         :param metadata: Key-value metadata attached to the trace.
         :param name: The name to display on the trace. If not specified, the default system name will be used.
         :param prompt_cache_key: Native OpenAI only. Partitions reuse of shared input across requests.
@@ -124,6 +128,8 @@ class Classify(BaseSDK):
             identity=utils.get_pydantic_model(
                 identity, Optional[models.ResponseIdentity]
             ),
+            inference_geo=inference_geo,
+            long_context=long_context,
             metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
             model=model,
             name=name,
@@ -345,6 +351,8 @@ class Classify(BaseSDK):
         identity: Optional[
             Union[models.ResponseIdentity, models.ResponseIdentityTypedDict]
         ] = None,
+        inference_geo: Optional[models.InferenceGeo] = None,
+        long_context: Optional[bool] = None,
         metadata: Optional[Mapping[str, str]] = None,
         name: Optional[str] = None,
         prompt_cache_key: Optional[str] = None,
@@ -390,6 +398,8 @@ class Classify(BaseSDK):
         :param fallback_on_codes: HTTP status codes that trigger fallback. Defaults to [408,429,500,502,503,504,529]. Each code must be unique and between 400 and 599.
         :param fallbacks: Up to 10 fallback models in order. The gateway retries a model for matching error codes before trying the next model. Every model must support native Decisions and satisfy access checks. Requests with images in state require native OpenAI image-capable fallbacks; requests with assets or box questions require TypeSafe fallbacks.
         :param identity:
+        :param inference_geo: TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe.
+        :param long_context: TypeSafe only. Opt in to the experimental 262k token limit per request and per question, including state, at the same token price. Defaults to 64k per request and 32k per question. All fallbacks must use TypeSafe.
         :param metadata: Key-value metadata attached to the trace.
         :param name: The name to display on the trace. If not specified, the default system name will be used.
         :param prompt_cache_key: Native OpenAI only. Partitions reuse of shared input across requests.
@@ -428,6 +438,8 @@ class Classify(BaseSDK):
             identity=utils.get_pydantic_model(
                 identity, Optional[models.ResponseIdentity]
             ),
+            inference_geo=inference_geo,
+            long_context=long_context,
             metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
             model=model,
             name=name,
