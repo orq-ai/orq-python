@@ -28,7 +28,6 @@ if TYPE_CHECKING:
     from orq_ai_sdk.chunking import Chunking
     from orq_ai_sdk.datasets import Datasets
     from orq_ai_sdk.deployments import Deployments
-    from orq_ai_sdk.environments import Environments
     from orq_ai_sdk.evals import Evals
     from orq_ai_sdk.experiments import Experiments
     from orq_ai_sdk.feedback import Feedback
@@ -108,7 +107,6 @@ class Orq(BaseSDK):
     annotation_queues: "AnnotationQueues"
     audit_log_destinations: "AuditLogDestinations"
     budgets: "Budgets"
-    environments: "Environments"
     files: "Files"
     guardrail_rules: "GuardrailRules"
     hub: "Hub"
@@ -173,7 +171,6 @@ class Orq(BaseSDK):
             "AuditLogDestinations",
         ),
         "budgets": ("orq_ai_sdk.budgets", "Budgets"),
-        "environments": ("orq_ai_sdk.environments", "Environments"),
         "files": ("orq_ai_sdk.files", "Files"),
         "guardrail_rules": ("orq_ai_sdk.guardrailrules", "GuardrailRules"),
         "hub": ("orq_ai_sdk.hub", "Hub"),

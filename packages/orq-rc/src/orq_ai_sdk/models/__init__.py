@@ -2355,14 +2355,6 @@ if TYPE_CHECKING:
         CreateEmbeddingRouterEmbeddingsResponseBodyData,
         EncodingFormat,
     )
-    from .createenvironmentrequest import (
-        CreateEnvironmentRequest,
-        CreateEnvironmentRequestTypedDict,
-    )
-    from .createenvironmentresponse import (
-        CreateEnvironmentResponse,
-        CreateEnvironmentResponseTypedDict,
-    )
     from .createevalcolumnrequest import (
         CreateEvalColumnRequest,
         CreateEvalColumnRequestTypedDict,
@@ -3491,10 +3483,6 @@ if TYPE_CHECKING:
         DeleteDatasourceRequest,
         DeleteDatasourceRequestTypedDict,
     )
-    from .deleteenvironmentresponse import (
-        DeleteEnvironmentResponse,
-        DeleteEnvironmentResponseTypedDict,
-    )
     from .deleteevalop import (
         DeleteEvalEvalsResponseBody,
         DeleteEvalEvalsResponseBodyData,
@@ -4303,20 +4291,6 @@ if TYPE_CHECKING:
         EmbeddingTimeoutConfigTypedDict,
     )
     from .entitylist import EntityList, EntityListTypedDict
-    from .environment import Environment, EnvironmentTypedDict
-    from .environmentdeleteop import (
-        EnvironmentDeleteRequest,
-        EnvironmentDeleteRequestTypedDict,
-    )
-    from .environmentgetop import EnvironmentGetRequest, EnvironmentGetRequestTypedDict
-    from .environmentlistop import (
-        EnvironmentListRequest,
-        EnvironmentListRequestTypedDict,
-    )
-    from .environmentupdateop import (
-        EnvironmentUpdateRequest,
-        EnvironmentUpdateRequestTypedDict,
-    )
     from .errorpart import ErrorPart, ErrorPartKind, ErrorPartTypedDict
     from .errorresponse import ErrorResponse, ErrorResponseData
     from .errorstreamingevent import (
@@ -5065,10 +5039,6 @@ if TYPE_CHECKING:
     from .getbudgetresponse import GetBudgetResponse, GetBudgetResponseTypedDict
     from .getchunkscountop import GetChunksCountRequest, GetChunksCountRequestTypedDict
     from .getclusterresponse import GetClusterResponse, GetClusterResponseTypedDict
-    from .getenvironmentresponse import (
-        GetEnvironmentResponse,
-        GetEnvironmentResponseTypedDict,
-    )
     from .getevalop import (
         BedrockGuardrail,
         BedrockGuardrailTypedDict,
@@ -6789,10 +6759,6 @@ if TYPE_CHECKING:
         VariablesTypedDict,
     )
     from .listdomainsresponse import ListDomainsResponse, ListDomainsResponseTypedDict
-    from .listenvironmentsresponse import (
-        ListEnvironmentsResponse,
-        ListEnvironmentsResponseTypedDict,
-    )
     from .listevalcolumnsresponse import (
         ListEvalColumnsResponse,
         ListEvalColumnsResponseTypedDict,
@@ -10326,14 +10292,6 @@ if TYPE_CHECKING:
         UpdateDatasourceRequest,
         UpdateDatasourceRequestTypedDict,
     )
-    from .updateenvironmentrequest import (
-        UpdateEnvironmentRequest,
-        UpdateEnvironmentRequestTypedDict,
-    )
-    from .updateenvironmentresponse import (
-        UpdateEnvironmentResponse,
-        UpdateEnvironmentResponseTypedDict,
-    )
     from .updateevalop import (
         UpdateEvalDecisionQuestions,
         UpdateEvalDecisionQuestionsTypedDict,
@@ -12890,10 +12848,6 @@ __all__ = [
     "CreateEmbeddingResponseBodyTypedDict",
     "CreateEmbeddingRouterEmbeddingsResponseBody",
     "CreateEmbeddingRouterEmbeddingsResponseBodyData",
-    "CreateEnvironmentRequest",
-    "CreateEnvironmentRequestTypedDict",
-    "CreateEnvironmentResponse",
-    "CreateEnvironmentResponseTypedDict",
     "CreateEval1DecisionQuestions",
     "CreateEval1DecisionQuestionsTypedDict",
     "CreateEval1Fallbacks",
@@ -13968,8 +13922,6 @@ __all__ = [
     "DeleteDatasetRequestTypedDict",
     "DeleteDatasourceRequest",
     "DeleteDatasourceRequestTypedDict",
-    "DeleteEnvironmentResponse",
-    "DeleteEnvironmentResponseTypedDict",
     "DeleteEvalEvalsResponseBody",
     "DeleteEvalEvalsResponseBodyData",
     "DeleteEvalRequest",
@@ -14714,16 +14666,6 @@ __all__ = [
     "EnterpriseTypedDict",
     "EntityList",
     "EntityListTypedDict",
-    "Environment",
-    "EnvironmentDeleteRequest",
-    "EnvironmentDeleteRequestTypedDict",
-    "EnvironmentGetRequest",
-    "EnvironmentGetRequestTypedDict",
-    "EnvironmentListRequest",
-    "EnvironmentListRequestTypedDict",
-    "EnvironmentTypedDict",
-    "EnvironmentUpdateRequest",
-    "EnvironmentUpdateRequestTypedDict",
     "Eq",
     "EqTypedDict",
     "Error",
@@ -15395,8 +15337,6 @@ __all__ = [
     "GetChunksCountRequestTypedDict",
     "GetClusterResponse",
     "GetClusterResponseTypedDict",
-    "GetEnvironmentResponse",
-    "GetEnvironmentResponseTypedDict",
     "GetEvalEvalsResponseBody",
     "GetEvalEvalsResponseBodyData",
     "GetEvalFunctionParams1",
@@ -16803,8 +16743,6 @@ __all__ = [
     "ListDeploymentVersionsVerbosity",
     "ListDomainsResponse",
     "ListDomainsResponseTypedDict",
-    "ListEnvironmentsResponse",
-    "ListEnvironmentsResponseTypedDict",
     "ListEvalColumnsResponse",
     "ListEvalColumnsResponseTypedDict",
     "ListEvalVersionsRequest",
@@ -20254,10 +20192,6 @@ __all__ = [
     "UpdateDatasetRequestTypedDict",
     "UpdateDatasourceRequest",
     "UpdateDatasourceRequestTypedDict",
-    "UpdateEnvironmentRequest",
-    "UpdateEnvironmentRequestTypedDict",
-    "UpdateEnvironmentResponse",
-    "UpdateEnvironmentResponseTypedDict",
     "UpdateEvalDecisionQuestions",
     "UpdateEvalDecisionQuestionsTypedDict",
     "UpdateEvalEvalsFallbacks",
@@ -23133,10 +23067,6 @@ _dynamic_imports: dict[str, str] = {
     "CreateEmbeddingRouterEmbeddingsResponseBody": ".createembeddingop",
     "CreateEmbeddingRouterEmbeddingsResponseBodyData": ".createembeddingop",
     "EncodingFormat": ".createembeddingop",
-    "CreateEnvironmentRequest": ".createenvironmentrequest",
-    "CreateEnvironmentRequestTypedDict": ".createenvironmentrequest",
-    "CreateEnvironmentResponse": ".createenvironmentresponse",
-    "CreateEnvironmentResponseTypedDict": ".createenvironmentresponse",
     "CreateEvalColumnRequest": ".createevalcolumnrequest",
     "CreateEvalColumnRequestTypedDict": ".createevalcolumnrequest",
     "CreateEval1DecisionQuestions": ".createevalop",
@@ -24148,8 +24078,6 @@ _dynamic_imports: dict[str, str] = {
     "DeleteDatasetRequestTypedDict": ".deletedatasetop",
     "DeleteDatasourceRequest": ".deletedatasourceop",
     "DeleteDatasourceRequestTypedDict": ".deletedatasourceop",
-    "DeleteEnvironmentResponse": ".deleteenvironmentresponse",
-    "DeleteEnvironmentResponseTypedDict": ".deleteenvironmentresponse",
     "DeleteEvalEvalsResponseBody": ".deleteevalop",
     "DeleteEvalEvalsResponseBodyData": ".deleteevalop",
     "DeleteEvalRequest": ".deleteevalop",
@@ -24900,16 +24828,6 @@ _dynamic_imports: dict[str, str] = {
     "EmbeddingTimeoutConfigTypedDict": ".embeddingtimeoutconfig",
     "EntityList": ".entitylist",
     "EntityListTypedDict": ".entitylist",
-    "Environment": ".environment",
-    "EnvironmentTypedDict": ".environment",
-    "EnvironmentDeleteRequest": ".environmentdeleteop",
-    "EnvironmentDeleteRequestTypedDict": ".environmentdeleteop",
-    "EnvironmentGetRequest": ".environmentgetop",
-    "EnvironmentGetRequestTypedDict": ".environmentgetop",
-    "EnvironmentListRequest": ".environmentlistop",
-    "EnvironmentListRequestTypedDict": ".environmentlistop",
-    "EnvironmentUpdateRequest": ".environmentupdateop",
-    "EnvironmentUpdateRequestTypedDict": ".environmentupdateop",
     "ErrorPart": ".errorpart",
     "ErrorPartKind": ".errorpart",
     "ErrorPartTypedDict": ".errorpart",
@@ -25558,8 +25476,6 @@ _dynamic_imports: dict[str, str] = {
     "GetChunksCountRequestTypedDict": ".getchunkscountop",
     "GetClusterResponse": ".getclusterresponse",
     "GetClusterResponseTypedDict": ".getclusterresponse",
-    "GetEnvironmentResponse": ".getenvironmentresponse",
-    "GetEnvironmentResponseTypedDict": ".getenvironmentresponse",
     "BedrockGuardrail": ".getevalop",
     "BedrockGuardrailTypedDict": ".getevalop",
     "FunctionParams10": ".getevalop",
@@ -27139,8 +27055,6 @@ _dynamic_imports: dict[str, str] = {
     "VariablesTypedDict": ".listdeploymentversionsop",
     "ListDomainsResponse": ".listdomainsresponse",
     "ListDomainsResponseTypedDict": ".listdomainsresponse",
-    "ListEnvironmentsResponse": ".listenvironmentsresponse",
-    "ListEnvironmentsResponseTypedDict": ".listenvironmentsresponse",
     "ListEvalColumnsResponse": ".listevalcolumnsresponse",
     "ListEvalColumnsResponseTypedDict": ".listevalcolumnsresponse",
     "ListEvaluatorVersionsResponse": ".listevaluatorversionsresponse",
@@ -30111,10 +30025,6 @@ _dynamic_imports: dict[str, str] = {
     "UpdateDatasetRequestTypedDict": ".updatedatasetrequest",
     "UpdateDatasourceRequest": ".updatedatasourceop",
     "UpdateDatasourceRequestTypedDict": ".updatedatasourceop",
-    "UpdateEnvironmentRequest": ".updateenvironmentrequest",
-    "UpdateEnvironmentRequestTypedDict": ".updateenvironmentrequest",
-    "UpdateEnvironmentResponse": ".updateenvironmentresponse",
-    "UpdateEnvironmentResponseTypedDict": ".updateenvironmentresponse",
     "UpdateEvalDecisionQuestions": ".updateevalop",
     "UpdateEvalDecisionQuestionsTypedDict": ".updateevalop",
     "UpdateEvalEvalsFallbacks": ".updateevalop",
