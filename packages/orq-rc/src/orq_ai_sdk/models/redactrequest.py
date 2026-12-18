@@ -49,6 +49,18 @@ class RedactRequestTypedDict(TypedDict):
 
     Declarative [0,1] bound mirrors existing constraint on `threshold`.
     """
+    mappings: NotRequired[Dict[str, str]]
+    r"""The `mappings` returned by the earlier Redact calls of the same
+    conversation. A value already in it keeps its placeholder, and new values
+    are numbered after the highest existing index of their type, so
+    `<PERSON_1>` refers to the same person on every call. The response returns
+    these mappings merged with the new ones, ready for the next call.
+
+    Every value in it of at least 3 characters is replaced wherever it
+    appears in `text`, whatever `entities` and `threshold` select. At most
+    1000 entries, each value at most 512 characters. With `mappings`, `text`
+    is limited to 100,000 characters.
+    """
 
 
 class RedactRequest(BaseModel):
@@ -93,6 +105,19 @@ class RedactRequest(BaseModel):
     Declarative [0,1] bound mirrors existing constraint on `threshold`.
     """
 
+    mappings: Optional[Dict[str, str]] = None
+    r"""The `mappings` returned by the earlier Redact calls of the same
+    conversation. A value already in it keeps its placeholder, and new values
+    are numbered after the highest existing index of their type, so
+    `<PERSON_1>` refers to the same person on every call. The response returns
+    these mappings merged with the new ones, ready for the next call.
+
+    Every value in it of at least 3 characters is replaced wherever it
+    appears in `text`, whatever `entities` and `threshold` select. At most
+    1000 entries, each value at most 512 characters. With `mappings`, `text`
+    is limited to 100,000 characters.
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -106,6 +131,7 @@ class RedactRequest(BaseModel):
                 "regions",
                 "entities",
                 "entity_thresholds",
+                "mappings",
             ]
         )
         exclude_none = current_exclude_none()

@@ -533,6 +533,7 @@ class Pii(BaseSDK):
         regions: Optional[Iterable[str]] = None,
         entities: Optional[Iterable[str]] = None,
         entity_thresholds: Optional[Mapping[str, float]] = None,
+        mappings: Optional[Mapping[str, str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -571,6 +572,16 @@ class Pii(BaseSDK):
             all when `entities` is empty.
 
             Declarative [0,1] bound mirrors existing constraint on `threshold`.
+        :param mappings: The `mappings` returned by the earlier Redact calls of the same
+            conversation. A value already in it keeps its placeholder, and new values
+            are numbered after the highest existing index of their type, so
+            `<PERSON_1>` refers to the same person on every call. The response returns
+            these mappings merged with the new ones, ready for the next call.
+
+            Every value in it of at least 3 characters is replaced wherever it
+            appears in `text`, whatever `entities` and `threshold` select. At most
+            1000 entries, each value at most 512 characters. With `mappings`, `text`
+            is limited to 100,000 characters.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -598,6 +609,7 @@ class Pii(BaseSDK):
             entity_thresholds=utils.unmarshal(
                 entity_thresholds, Optional[Dict[str, float]]
             ),
+            mappings=utils.unmarshal(mappings, Optional[Dict[str, str]]),
         )
 
         req = self._build_request(
@@ -680,6 +692,7 @@ class Pii(BaseSDK):
         regions: Optional[Iterable[str]] = None,
         entities: Optional[Iterable[str]] = None,
         entity_thresholds: Optional[Mapping[str, float]] = None,
+        mappings: Optional[Mapping[str, str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -718,6 +731,16 @@ class Pii(BaseSDK):
             all when `entities` is empty.
 
             Declarative [0,1] bound mirrors existing constraint on `threshold`.
+        :param mappings: The `mappings` returned by the earlier Redact calls of the same
+            conversation. A value already in it keeps its placeholder, and new values
+            are numbered after the highest existing index of their type, so
+            `<PERSON_1>` refers to the same person on every call. The response returns
+            these mappings merged with the new ones, ready for the next call.
+
+            Every value in it of at least 3 characters is replaced wherever it
+            appears in `text`, whatever `entities` and `threshold` select. At most
+            1000 entries, each value at most 512 characters. With `mappings`, `text`
+            is limited to 100,000 characters.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -745,6 +768,7 @@ class Pii(BaseSDK):
             entity_thresholds=utils.unmarshal(
                 entity_thresholds, Optional[Dict[str, float]]
             ),
+            mappings=utils.unmarshal(mappings, Optional[Dict[str, str]]),
         )
 
         req = self._build_request_async(
