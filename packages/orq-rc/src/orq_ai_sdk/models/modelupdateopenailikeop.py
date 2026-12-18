@@ -56,6 +56,7 @@ class ModelUpdateOpenAILikeRequestBodyTypedDict(TypedDict):
     r"""ID of the outbound workload federation connection that issues the bearer token. Requires auth_mode workload_federation."""
     output_cost: NotRequired[float]
     supports_image_edit: NotRequired[bool]
+    supports_responses_api: NotRequired[bool]
     supports_strict_tool: NotRequired[bool]
     supports_tool_calling: NotRequired[bool]
     supports_vision: NotRequired[bool]
@@ -101,6 +102,8 @@ class ModelUpdateOpenAILikeRequestBody(BaseModel):
 
     supports_image_edit: Optional[bool] = None
 
+    supports_responses_api: Optional[bool] = None
+
     supports_strict_tool: Optional[bool] = None
 
     supports_tool_calling: Optional[bool] = None
@@ -131,6 +134,7 @@ class ModelUpdateOpenAILikeRequestBody(BaseModel):
                 "outbound_connection_id",
                 "output_cost",
                 "supports_image_edit",
+                "supports_responses_api",
                 "supports_strict_tool",
                 "supports_tool_calling",
                 "supports_vision",

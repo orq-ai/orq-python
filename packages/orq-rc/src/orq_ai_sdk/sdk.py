@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from orq_ai_sdk.live import Live
     from orq_ai_sdk.logs import Logs
     from orq_ai_sdk.managementkeys import ManagementKeys
+    from orq_ai_sdk.mcpgatewaypolicies import McpGatewayPolicies
     from orq_ai_sdk.mcpgateways import McpGateways
     from orq_ai_sdk.mcpservers import McpServers
     from orq_ai_sdk.memorystores import MemoryStores
@@ -112,6 +113,7 @@ class Orq(BaseSDK):
     hub: "Hub"
     identities: "Identities"
     management_keys: "ManagementKeys"
+    mcp_gateway_policies: "McpGatewayPolicies"
     mcp_gateways: "McpGateways"
     mcp_servers: "McpServers"
     model_catalog: "ModelCatalog"
@@ -176,6 +178,7 @@ class Orq(BaseSDK):
         "hub": ("orq_ai_sdk.hub", "Hub"),
         "identities": ("orq_ai_sdk.identities", "Identities"),
         "management_keys": ("orq_ai_sdk.managementkeys", "ManagementKeys"),
+        "mcp_gateway_policies": ("orq_ai_sdk.mcpgatewaypolicies", "McpGatewayPolicies"),
         "mcp_gateways": ("orq_ai_sdk.mcpgateways", "McpGateways"),
         "mcp_servers": ("orq_ai_sdk.mcpservers", "McpServers"),
         "model_catalog": ("orq_ai_sdk.modelcatalog", "ModelCatalog"),

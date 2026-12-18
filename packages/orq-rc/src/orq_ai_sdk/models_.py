@@ -2029,6 +2029,7 @@ class Models(BaseSDK):
         outbound_connection_id: Optional[str] = None,
         output_cost: Optional[float] = None,
         supports_image_edit: Optional[bool] = None,
+        supports_responses_api: Optional[bool] = None,
         supports_strict_tool: Optional[bool] = None,
         supports_tool_calling: Optional[bool] = None,
         supports_vision: Optional[bool] = None,
@@ -2061,6 +2062,7 @@ class Models(BaseSDK):
         :param outbound_connection_id: ID of the outbound workload federation connection that issues the bearer token. Used only when auth_mode is workload_federation.
         :param output_cost:
         :param supports_image_edit:
+        :param supports_responses_api: Use the OpenAI Responses API when validating this model and mark it as supporting the Responses API.
         :param supports_strict_tool:
         :param supports_tool_calling:
         :param supports_vision:
@@ -2105,6 +2107,7 @@ class Models(BaseSDK):
             output_cost=output_cost,
             region=region,
             supports_image_edit=supports_image_edit,
+            supports_responses_api=supports_responses_api,
             supports_strict_tool=supports_strict_tool,
             supports_tool_calling=supports_tool_calling,
             supports_vision=supports_vision,
@@ -2209,6 +2212,7 @@ class Models(BaseSDK):
         outbound_connection_id: Optional[str] = None,
         output_cost: Optional[float] = None,
         supports_image_edit: Optional[bool] = None,
+        supports_responses_api: Optional[bool] = None,
         supports_strict_tool: Optional[bool] = None,
         supports_tool_calling: Optional[bool] = None,
         supports_vision: Optional[bool] = None,
@@ -2241,6 +2245,7 @@ class Models(BaseSDK):
         :param outbound_connection_id: ID of the outbound workload federation connection that issues the bearer token. Used only when auth_mode is workload_federation.
         :param output_cost:
         :param supports_image_edit:
+        :param supports_responses_api: Use the OpenAI Responses API when validating this model and mark it as supporting the Responses API.
         :param supports_strict_tool:
         :param supports_tool_calling:
         :param supports_vision:
@@ -2285,6 +2290,7 @@ class Models(BaseSDK):
             output_cost=output_cost,
             region=region,
             supports_image_edit=supports_image_edit,
+            supports_responses_api=supports_responses_api,
             supports_strict_tool=supports_strict_tool,
             supports_tool_calling=supports_tool_calling,
             supports_vision=supports_vision,
@@ -2389,6 +2395,7 @@ class Models(BaseSDK):
         outbound_connection_id: Optional[str] = None,
         output_cost: Optional[float] = None,
         supports_image_edit: Optional[bool] = None,
+        supports_responses_api: Optional[bool] = None,
         supports_strict_tool: Optional[bool] = None,
         supports_tool_calling: Optional[bool] = None,
         supports_vision: Optional[bool] = None,
@@ -2421,6 +2428,7 @@ class Models(BaseSDK):
         :param outbound_connection_id: ID of the outbound workload federation connection that issues the bearer token. Requires auth_mode workload_federation.
         :param output_cost:
         :param supports_image_edit:
+        :param supports_responses_api:
         :param supports_strict_tool:
         :param supports_tool_calling:
         :param supports_vision:
@@ -2466,6 +2474,7 @@ class Models(BaseSDK):
                 output_cost=output_cost,
                 region=region,
                 supports_image_edit=supports_image_edit,
+                supports_responses_api=supports_responses_api,
                 supports_strict_tool=supports_strict_tool,
                 supports_tool_calling=supports_tool_calling,
                 supports_vision=supports_vision,
@@ -2573,6 +2582,7 @@ class Models(BaseSDK):
         outbound_connection_id: Optional[str] = None,
         output_cost: Optional[float] = None,
         supports_image_edit: Optional[bool] = None,
+        supports_responses_api: Optional[bool] = None,
         supports_strict_tool: Optional[bool] = None,
         supports_tool_calling: Optional[bool] = None,
         supports_vision: Optional[bool] = None,
@@ -2605,6 +2615,7 @@ class Models(BaseSDK):
         :param outbound_connection_id: ID of the outbound workload federation connection that issues the bearer token. Requires auth_mode workload_federation.
         :param output_cost:
         :param supports_image_edit:
+        :param supports_responses_api:
         :param supports_strict_tool:
         :param supports_tool_calling:
         :param supports_vision:
@@ -2650,6 +2661,7 @@ class Models(BaseSDK):
                 output_cost=output_cost,
                 region=region,
                 supports_image_edit=supports_image_edit,
+                supports_responses_api=supports_responses_api,
                 supports_strict_tool=supports_strict_tool,
                 supports_tool_calling=supports_tool_calling,
                 supports_vision=supports_vision,
