@@ -512,6 +512,10 @@ if TYPE_CHECKING:
     )
     from .cancelrunrequest import CancelRunRequest, CancelRunRequestTypedDict
     from .cancelrunresponse import CancelRunResponse, CancelRunResponseTypedDict
+    from .cancelsandboxcommandop import (
+        CancelSandboxCommandRequest,
+        CancelSandboxCommandRequestTypedDict,
+    )
     from .capabilitiesresponse import (
         CapabilitiesResponse,
         CapabilitiesResponseTypedDict,
@@ -2076,6 +2080,8 @@ if TYPE_CHECKING:
         CreateClassifyRouterClassifyResponseBodyData,
         CreateClassifyRouterClassifyResponseResponseBody,
         CreateClassifyRouterClassifyResponseResponseBodyData,
+        CreateClassifyState,
+        CreateClassifyStateTypedDict,
         FalseT,
         FalseTTypedDict,
         InferenceGeo,
@@ -2092,8 +2098,6 @@ if TYPE_CHECKING:
         QuestionsTypedDict,
         ScoreQuestion,
         ScoreQuestionTypedDict,
-        State,
-        StateTypedDict,
         TrueT,
         TrueTTypedDict,
     )
@@ -3097,6 +3101,18 @@ if TYPE_CHECKING:
         CreateRoutingRuleRequestTypedDict,
     )
     from .createrunrequest import CreateRunRequest, CreateRunRequestTypedDict
+    from .createsandboxdirectoryop import (
+        CreateSandboxDirectoryRequest1,
+        CreateSandboxDirectoryRequest1TypedDict,
+    )
+    from .createsandboxdirectoryrequest import (
+        CreateSandboxDirectoryRequest,
+        CreateSandboxDirectoryRequestTypedDict,
+    )
+    from .createsandboxrequest import (
+        CreateSandboxRequest,
+        CreateSandboxRequestTypedDict,
+    )
     from .createskillrequest import CreateSkillRequest, CreateSkillRequestTypedDict
     from .createskillresponse import CreateSkillResponse, CreateSkillResponseTypedDict
     from .createsmartrouterrequest import (
@@ -3593,6 +3609,19 @@ if TYPE_CHECKING:
     )
     from .deleterowsrequest import DeleteRowsRequest, DeleteRowsRequestTypedDict
     from .deleterunresponse import DeleteRunResponse, DeleteRunResponseTypedDict
+    from .deletesandboxfileop import (
+        DeleteSandboxFileRequest,
+        DeleteSandboxFileRequestTypedDict,
+    )
+    from .deletesandboxfileresponse import (
+        DeleteSandboxFileResponse,
+        DeleteSandboxFileResponseTypedDict,
+    )
+    from .deletesandboxop import DeleteSandboxRequest, DeleteSandboxRequestTypedDict
+    from .deletesandboxresponse import (
+        DeleteSandboxResponse,
+        DeleteSandboxResponseTypedDict,
+    )
     from .deletesessionop import DeleteSessionRequest, DeleteSessionRequestTypedDict
     from .deleteskillfileresponse import (
         DeleteSkillFileResponse,
@@ -5709,6 +5738,23 @@ if TYPE_CHECKING:
         GetRunMetricsResponseTypedDict,
     )
     from .getrunresponse import GetRunResponse, GetRunResponseTypedDict
+    from .getsandboxcommandop import (
+        GetSandboxCommandRequest,
+        GetSandboxCommandRequestTypedDict,
+    )
+    from .getsandboxfileinfoop import (
+        GetSandboxFileInfoRequest,
+        GetSandboxFileInfoRequestTypedDict,
+    )
+    from .getsandboxop import GetSandboxRequest, GetSandboxRequestTypedDict
+    from .getsandboxusageop import (
+        GetSandboxUsageRequest,
+        GetSandboxUsageRequestTypedDict,
+    )
+    from .getsandboxusageresponse import (
+        GetSandboxUsageResponse,
+        GetSandboxUsageResponseTypedDict,
+    )
     from .getsessionop import GetSessionRequest, GetSessionRequestTypedDict
     from .getskillfilecontentresponse import (
         GetSkillFileContentResponse,
@@ -6371,6 +6417,15 @@ if TYPE_CHECKING:
         ListModelsObject,
         ListModelsResponseBody,
         ListModelsResponseBodyTypedDict,
+    )
+    from .list_realtime_modelsop import (
+        ListRealtimeModelsObject,
+        ListRealtimeModelsRealtimeModelsResponseBody,
+        ListRealtimeModelsRealtimeModelsResponseBodyData,
+        ListRealtimeModelsRealtimeModelsResponseResponseBody,
+        ListRealtimeModelsRealtimeModelsResponseResponseBodyData,
+        ListRealtimeModelsResponseBody,
+        ListRealtimeModelsResponseBodyTypedDict,
     )
     from .list_response_input_itemsop import (
         ListResponseInputItemsRequest,
@@ -7118,6 +7173,35 @@ if TYPE_CHECKING:
         ListRoutingRuleUsedModelsResponseTypedDict,
     )
     from .listrunsresponse import ListRunsResponse, ListRunsResponseTypedDict
+    from .listsandboxcommandsop import (
+        ListSandboxCommandsRequest,
+        ListSandboxCommandsRequestTypedDict,
+    )
+    from .listsandboxcommandsresponse import (
+        ListSandboxCommandsResponse,
+        ListSandboxCommandsResponseTypedDict,
+    )
+    from .listsandboxesop import ListSandboxesRequest, ListSandboxesRequestTypedDict
+    from .listsandboxesresponse import (
+        ListSandboxesResponse,
+        ListSandboxesResponseTypedDict,
+    )
+    from .listsandboxfilesop import (
+        ListSandboxFilesRequest,
+        ListSandboxFilesRequestTypedDict,
+    )
+    from .listsandboxfilesresponse import (
+        ListSandboxFilesResponse,
+        ListSandboxFilesResponseTypedDict,
+    )
+    from .listsandboximagesop import (
+        ListSandboxImagesRequest,
+        ListSandboxImagesRequestTypedDict,
+    )
+    from .listsandboximagesresponse import (
+        ListSandboxImagesResponse,
+        ListSandboxImagesResponseTypedDict,
+    )
     from .listskillsresponse import ListSkillsResponse, ListSkillsResponseTypedDict
     from .listskillversionsresponse import (
         ListSkillVersionsResponse,
@@ -8001,6 +8085,19 @@ if TYPE_CHECKING:
         RateLimitRestResponse,
         RateLimitRestResponseTypedDict,
     )
+    from .readsandboxfileop import (
+        ReadSandboxFileRequest,
+        ReadSandboxFileRequestTypedDict,
+    )
+    from .readsandboxfileresponse import (
+        ReadSandboxFileResponse,
+        ReadSandboxFileResponseTypedDict,
+    )
+    from .realtimemodel import (
+        RealtimeModel,
+        RealtimeModelObject,
+        RealtimeModelTypedDict,
+    )
     from .reasoning import (
         Reasoning,
         ReasoningContext,
@@ -8494,6 +8591,7 @@ if TYPE_CHECKING:
         RestoreSkillVersionResponse,
         RestoreSkillVersionResponseTypedDict,
     )
+    from .resumesandboxop import ResumeSandboxRequest, ResumeSandboxRequestTypedDict
     from .retrievalconfig import RetrievalConfig, RetrievalConfigTypedDict
     from .retrieve_agent_scheduleop import (
         RetrieveAgentScheduleRequest,
@@ -8543,6 +8641,19 @@ if TYPE_CHECKING:
         RetrieveModelRequestTypedDict,
         RetrieveModelResponseBody,
         RetrieveModelResponseBodyTypedDict,
+    )
+    from .retrieve_realtime_modelop import (
+        RetrieveRealtimeModelObject,
+        RetrieveRealtimeModelRealtimeModelsResponse404ResponseBody,
+        RetrieveRealtimeModelRealtimeModelsResponse404ResponseBodyData,
+        RetrieveRealtimeModelRealtimeModelsResponseBody,
+        RetrieveRealtimeModelRealtimeModelsResponseBodyData,
+        RetrieveRealtimeModelRealtimeModelsResponseResponseBody,
+        RetrieveRealtimeModelRealtimeModelsResponseResponseBodyData,
+        RetrieveRealtimeModelRequest,
+        RetrieveRealtimeModelRequestTypedDict,
+        RetrieveRealtimeModelResponseBody,
+        RetrieveRealtimeModelResponseBodyTypedDict,
     )
     from .retrieve_responseop import (
         Include,
@@ -9110,9 +9221,33 @@ if TYPE_CHECKING:
     from .runanalysisrequest import RunAnalysisRequest, RunAnalysisRequestTypedDict
     from .runanalysisresponse import RunAnalysisResponse, RunAnalysisResponseTypedDict
     from .runref import RunRef, RunRefTypedDict
+    from .runsandboxcommandop import (
+        RunSandboxCommandRequest1,
+        RunSandboxCommandRequest1TypedDict,
+    )
+    from .runsandboxcommandrequest import (
+        RunSandboxCommandRequest,
+        RunSandboxCommandRequestTypedDict,
+    )
     from .runsettings import RunSettings, RunSettingsTypedDict
     from .runstats import RunStats, RunStatsTypedDict
     from .runstatus import RunStatus
+    from .sandbox import Sandbox, SandboxTypedDict, State
+    from .sandboxcommand import (
+        SandboxCommand,
+        SandboxCommandState,
+        SandboxCommandTypedDict,
+    )
+    from .sandboxfileinfo import SandboxFileInfo, SandboxFileInfoTypedDict
+    from .sandboximage import SandboxImage, SandboxImageTypedDict
+    from .sandboxinventorybucket import (
+        SandboxInventoryBucket,
+        SandboxInventoryBucketTypedDict,
+    )
+    from .sandboxinventorysummary import (
+        SandboxInventorySummary,
+        SandboxInventorySummaryTypedDict,
+    )
     from .saveskillfilesrequest import (
         SaveSkillFilesRequest,
         SaveSkillFilesRequestTypedDict,
@@ -9415,6 +9550,7 @@ if TYPE_CHECKING:
         StatFileSystemFileResponseType,
         StatFileSystemFileResponseTypedDict,
     )
+    from .stopsandboxop import StopSandboxRequest, StopSandboxRequestTypedDict
     from .streamagentop import (
         StreamAgentA2AInvokeRequest,
         StreamAgentA2AInvokeRequestTypedDict,
@@ -10828,6 +10964,11 @@ if TYPE_CHECKING:
         UpdateRunColumnLayoutRequestTypedDict,
     )
     from .updaterunrequest import UpdateRunRequest, UpdateRunRequestTypedDict
+    from .updatesandboxop import UpdateSandboxRequest1, UpdateSandboxRequest1TypedDict
+    from .updatesandboxrequest import (
+        UpdateSandboxRequest,
+        UpdateSandboxRequestTypedDict,
+    )
     from .updatesessionop import UpdateSessionRequest, UpdateSessionRequestTypedDict
     from .updateskillrequest import UpdateSkillRequest, UpdateSkillRequestTypedDict
     from .updateskillresponse import UpdateSkillResponse, UpdateSkillResponseTypedDict
@@ -11124,6 +11265,14 @@ if TYPE_CHECKING:
         WriteMemoryStoreToolInput,
         WriteMemoryStoreToolInputType,
         WriteMemoryStoreToolInputTypedDict,
+    )
+    from .writesandboxfileop import (
+        WriteSandboxFileRequest1,
+        WriteSandboxFileRequest1TypedDict,
+    )
+    from .writesandboxfilerequest import (
+        WriteSandboxFileRequest,
+        WriteSandboxFileRequestTypedDict,
     )
 
 __all__ = [
@@ -11615,6 +11764,8 @@ __all__ = [
     "CancelRunRequestTypedDict",
     "CancelRunResponse",
     "CancelRunResponseTypedDict",
+    "CancelSandboxCommandRequest",
+    "CancelSandboxCommandRequestTypedDict",
     "Capabilities",
     "CapabilitiesResponse",
     "CapabilitiesResponseTypedDict",
@@ -12673,6 +12824,8 @@ __all__ = [
     "CreateClassifyRouterClassifyResponseBodyData",
     "CreateClassifyRouterClassifyResponseResponseBody",
     "CreateClassifyRouterClassifyResponseResponseBodyData",
+    "CreateClassifyState",
+    "CreateClassifyStateTypedDict",
     "CreateCompletion1Eq",
     "CreateCompletion1EqTypedDict",
     "CreateCompletion1Gt",
@@ -13666,6 +13819,12 @@ __all__ = [
     "CreateRoutingRuleRequestTypedDict",
     "CreateRunRequest",
     "CreateRunRequestTypedDict",
+    "CreateSandboxDirectoryRequest",
+    "CreateSandboxDirectoryRequest1",
+    "CreateSandboxDirectoryRequest1TypedDict",
+    "CreateSandboxDirectoryRequestTypedDict",
+    "CreateSandboxRequest",
+    "CreateSandboxRequestTypedDict",
     "CreateSkillRequest",
     "CreateSkillRequestTypedDict",
     "CreateSkillResponse",
@@ -14058,6 +14217,14 @@ __all__ = [
     "DeleteRowsRequestTypedDict",
     "DeleteRunResponse",
     "DeleteRunResponseTypedDict",
+    "DeleteSandboxFileRequest",
+    "DeleteSandboxFileRequestTypedDict",
+    "DeleteSandboxFileResponse",
+    "DeleteSandboxFileResponseTypedDict",
+    "DeleteSandboxRequest",
+    "DeleteSandboxRequestTypedDict",
+    "DeleteSandboxResponse",
+    "DeleteSandboxResponseTypedDict",
     "DeleteSessionRequest",
     "DeleteSessionRequestTypedDict",
     "DeleteSkillFileResponse",
@@ -15922,6 +16089,16 @@ __all__ = [
     "GetRunMetricsResponseTypedDict",
     "GetRunResponse",
     "GetRunResponseTypedDict",
+    "GetSandboxCommandRequest",
+    "GetSandboxCommandRequestTypedDict",
+    "GetSandboxFileInfoRequest",
+    "GetSandboxFileInfoRequestTypedDict",
+    "GetSandboxRequest",
+    "GetSandboxRequestTypedDict",
+    "GetSandboxUsageRequest",
+    "GetSandboxUsageRequestTypedDict",
+    "GetSandboxUsageResponse",
+    "GetSandboxUsageResponseTypedDict",
     "GetSessionRequest",
     "GetSessionRequestTypedDict",
     "GetSkillFileContentResponse",
@@ -17076,6 +17253,13 @@ __all__ = [
     "ListPromptVersionsUseCases",
     "ListPromptVersionsVerbosity",
     "ListPromptVersionsVoice",
+    "ListRealtimeModelsObject",
+    "ListRealtimeModelsRealtimeModelsResponseBody",
+    "ListRealtimeModelsRealtimeModelsResponseBodyData",
+    "ListRealtimeModelsRealtimeModelsResponseResponseBody",
+    "ListRealtimeModelsRealtimeModelsResponseResponseBodyData",
+    "ListRealtimeModelsResponseBody",
+    "ListRealtimeModelsResponseBodyTypedDict",
     "ListResponseInputItemsRequest",
     "ListResponseInputItemsRequestTypedDict",
     "ListResponseInputItemsResponseBody",
@@ -17094,6 +17278,22 @@ __all__ = [
     "ListRoutingRulesResponseTypedDict",
     "ListRunsResponse",
     "ListRunsResponseTypedDict",
+    "ListSandboxCommandsRequest",
+    "ListSandboxCommandsRequestTypedDict",
+    "ListSandboxCommandsResponse",
+    "ListSandboxCommandsResponseTypedDict",
+    "ListSandboxFilesRequest",
+    "ListSandboxFilesRequestTypedDict",
+    "ListSandboxFilesResponse",
+    "ListSandboxFilesResponseTypedDict",
+    "ListSandboxImagesRequest",
+    "ListSandboxImagesRequestTypedDict",
+    "ListSandboxImagesResponse",
+    "ListSandboxImagesResponseTypedDict",
+    "ListSandboxesRequest",
+    "ListSandboxesRequestTypedDict",
+    "ListSandboxesResponse",
+    "ListSandboxesResponseTypedDict",
     "ListSkillVersionsResponse",
     "ListSkillVersionsResponseTypedDict",
     "ListSkillsResponse",
@@ -18044,6 +18244,13 @@ __all__ = [
     "ReEvaluateRunRequestTypedDict",
     "ReEvaluateRunResponse",
     "ReEvaluateRunResponseTypedDict",
+    "ReadSandboxFileRequest",
+    "ReadSandboxFileRequestTypedDict",
+    "ReadSandboxFileResponse",
+    "ReadSandboxFileResponseTypedDict",
+    "RealtimeModel",
+    "RealtimeModelObject",
+    "RealtimeModelTypedDict",
     "Reason",
     "Reasoning",
     "ReasoningContext",
@@ -18495,6 +18702,8 @@ __all__ = [
     "ResultsCategoryScores",
     "ResultsCategoryScoresTypedDict",
     "ResultsTypedDict",
+    "ResumeSandboxRequest",
+    "ResumeSandboxRequestTypedDict",
     "RetrievalConfig",
     "RetrievalConfigTypedDict",
     "RetrievalSettings",
@@ -18727,6 +18936,17 @@ __all__ = [
     "RetrieveModelRequestTypedDict",
     "RetrieveModelResponseBody",
     "RetrieveModelResponseBodyTypedDict",
+    "RetrieveRealtimeModelObject",
+    "RetrieveRealtimeModelRealtimeModelsResponse404ResponseBody",
+    "RetrieveRealtimeModelRealtimeModelsResponse404ResponseBodyData",
+    "RetrieveRealtimeModelRealtimeModelsResponseBody",
+    "RetrieveRealtimeModelRealtimeModelsResponseBodyData",
+    "RetrieveRealtimeModelRealtimeModelsResponseResponseBody",
+    "RetrieveRealtimeModelRealtimeModelsResponseResponseBodyData",
+    "RetrieveRealtimeModelRequest",
+    "RetrieveRealtimeModelRequestTypedDict",
+    "RetrieveRealtimeModelResponseBody",
+    "RetrieveRealtimeModelResponseBodyTypedDict",
     "RetrieveResponseRequest",
     "RetrieveResponseRequestTypedDict",
     "RetrieveResponseResponseBody",
@@ -19028,12 +19248,29 @@ __all__ = [
     "RunAnalysisResponseTypedDict",
     "RunRef",
     "RunRefTypedDict",
+    "RunSandboxCommandRequest",
+    "RunSandboxCommandRequest1",
+    "RunSandboxCommandRequest1TypedDict",
+    "RunSandboxCommandRequestTypedDict",
     "RunSettings",
     "RunSettingsTypedDict",
     "RunStats",
     "RunStatsTypedDict",
     "RunStatus",
     "RunTypedDict",
+    "Sandbox",
+    "SandboxCommand",
+    "SandboxCommandState",
+    "SandboxCommandTypedDict",
+    "SandboxFileInfo",
+    "SandboxFileInfoTypedDict",
+    "SandboxImage",
+    "SandboxImageTypedDict",
+    "SandboxInventoryBucket",
+    "SandboxInventoryBucketTypedDict",
+    "SandboxInventorySummary",
+    "SandboxInventorySummaryTypedDict",
+    "SandboxTypedDict",
     "SaveSkillFilesRequest",
     "SaveSkillFilesRequestTypedDict",
     "SaveSkillFilesResponse",
@@ -19301,9 +19538,10 @@ __all__ = [
     "StatFileSystemFileResponseType",
     "StatFileSystemFileResponseTypedDict",
     "State",
-    "StateTypedDict",
     "Status",
     "Stop",
+    "StopSandboxRequest",
+    "StopSandboxRequestTypedDict",
     "StopTypedDict",
     "StreamAgentA2AInvokeRequest",
     "StreamAgentA2AInvokeRequestTypedDict",
@@ -20696,6 +20934,10 @@ __all__ = [
     "UpdateRunColumnLayoutRequestTypedDict",
     "UpdateRunRequest",
     "UpdateRunRequestTypedDict",
+    "UpdateSandboxRequest",
+    "UpdateSandboxRequest1",
+    "UpdateSandboxRequest1TypedDict",
+    "UpdateSandboxRequestTypedDict",
     "UpdateSessionRequest",
     "UpdateSessionRequestTypedDict",
     "UpdateSkillRequest",
@@ -20973,6 +21215,10 @@ __all__ = [
     "WriteMemoryStoreToolInput",
     "WriteMemoryStoreToolInputType",
     "WriteMemoryStoreToolInputTypedDict",
+    "WriteSandboxFileRequest",
+    "WriteSandboxFileRequest1",
+    "WriteSandboxFileRequest1TypedDict",
+    "WriteSandboxFileRequestTypedDict",
 ]
 
 _dynamic_imports: dict[str, str] = {
@@ -21397,6 +21643,8 @@ _dynamic_imports: dict[str, str] = {
     "CancelRunRequestTypedDict": ".cancelrunrequest",
     "CancelRunResponse": ".cancelrunresponse",
     "CancelRunResponseTypedDict": ".cancelrunresponse",
+    "CancelSandboxCommandRequest": ".cancelsandboxcommandop",
+    "CancelSandboxCommandRequestTypedDict": ".cancelsandboxcommandop",
     "CapabilitiesResponse": ".capabilitiesresponse",
     "CapabilitiesResponseTypedDict": ".capabilitiesresponse",
     "CategoricalMetricSummary": ".categoricalmetricsummary",
@@ -22889,6 +23137,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateClassifyRouterClassifyResponseBodyData": ".createclassifyop",
     "CreateClassifyRouterClassifyResponseResponseBody": ".createclassifyop",
     "CreateClassifyRouterClassifyResponseResponseBodyData": ".createclassifyop",
+    "CreateClassifyState": ".createclassifyop",
+    "CreateClassifyStateTypedDict": ".createclassifyop",
     "FalseT": ".createclassifyop",
     "FalseTTypedDict": ".createclassifyop",
     "InferenceGeo": ".createclassifyop",
@@ -22905,8 +23155,6 @@ _dynamic_imports: dict[str, str] = {
     "QuestionsTypedDict": ".createclassifyop",
     "ScoreQuestion": ".createclassifyop",
     "ScoreQuestionTypedDict": ".createclassifyop",
-    "State": ".createclassifyop",
-    "StateTypedDict": ".createclassifyop",
     "TrueT": ".createclassifyop",
     "TrueTTypedDict": ".createclassifyop",
     "CreateCompletion1Eq": ".createcompletionop",
@@ -23820,6 +24068,12 @@ _dynamic_imports: dict[str, str] = {
     "CreateRoutingRuleRequestTypedDict": ".createroutingrulerequest",
     "CreateRunRequest": ".createrunrequest",
     "CreateRunRequestTypedDict": ".createrunrequest",
+    "CreateSandboxDirectoryRequest1": ".createsandboxdirectoryop",
+    "CreateSandboxDirectoryRequest1TypedDict": ".createsandboxdirectoryop",
+    "CreateSandboxDirectoryRequest": ".createsandboxdirectoryrequest",
+    "CreateSandboxDirectoryRequestTypedDict": ".createsandboxdirectoryrequest",
+    "CreateSandboxRequest": ".createsandboxrequest",
+    "CreateSandboxRequestTypedDict": ".createsandboxrequest",
     "CreateSkillRequest": ".createskillrequest",
     "CreateSkillRequestTypedDict": ".createskillrequest",
     "CreateSkillResponse": ".createskillresponse",
@@ -24235,6 +24489,14 @@ _dynamic_imports: dict[str, str] = {
     "DeleteRowsRequestTypedDict": ".deleterowsrequest",
     "DeleteRunResponse": ".deleterunresponse",
     "DeleteRunResponseTypedDict": ".deleterunresponse",
+    "DeleteSandboxFileRequest": ".deletesandboxfileop",
+    "DeleteSandboxFileRequestTypedDict": ".deletesandboxfileop",
+    "DeleteSandboxFileResponse": ".deletesandboxfileresponse",
+    "DeleteSandboxFileResponseTypedDict": ".deletesandboxfileresponse",
+    "DeleteSandboxRequest": ".deletesandboxop",
+    "DeleteSandboxRequestTypedDict": ".deletesandboxop",
+    "DeleteSandboxResponse": ".deletesandboxresponse",
+    "DeleteSandboxResponseTypedDict": ".deletesandboxresponse",
     "DeleteSessionRequest": ".deletesessionop",
     "DeleteSessionRequestTypedDict": ".deletesessionop",
     "DeleteSkillFileResponse": ".deleteskillfileresponse",
@@ -26196,6 +26458,16 @@ _dynamic_imports: dict[str, str] = {
     "GetRunMetricsResponseTypedDict": ".getrunmetricsresponse",
     "GetRunResponse": ".getrunresponse",
     "GetRunResponseTypedDict": ".getrunresponse",
+    "GetSandboxCommandRequest": ".getsandboxcommandop",
+    "GetSandboxCommandRequestTypedDict": ".getsandboxcommandop",
+    "GetSandboxFileInfoRequest": ".getsandboxfileinfoop",
+    "GetSandboxFileInfoRequestTypedDict": ".getsandboxfileinfoop",
+    "GetSandboxRequest": ".getsandboxop",
+    "GetSandboxRequestTypedDict": ".getsandboxop",
+    "GetSandboxUsageRequest": ".getsandboxusageop",
+    "GetSandboxUsageRequestTypedDict": ".getsandboxusageop",
+    "GetSandboxUsageResponse": ".getsandboxusageresponse",
+    "GetSandboxUsageResponseTypedDict": ".getsandboxusageresponse",
     "GetSessionRequest": ".getsessionop",
     "GetSessionRequestTypedDict": ".getsessionop",
     "GetSkillFileContentResponse": ".getskillfilecontentresponse",
@@ -26793,6 +27065,13 @@ _dynamic_imports: dict[str, str] = {
     "ListModelsObject": ".list_modelsop",
     "ListModelsResponseBody": ".list_modelsop",
     "ListModelsResponseBodyTypedDict": ".list_modelsop",
+    "ListRealtimeModelsObject": ".list_realtime_modelsop",
+    "ListRealtimeModelsRealtimeModelsResponseBody": ".list_realtime_modelsop",
+    "ListRealtimeModelsRealtimeModelsResponseBodyData": ".list_realtime_modelsop",
+    "ListRealtimeModelsRealtimeModelsResponseResponseBody": ".list_realtime_modelsop",
+    "ListRealtimeModelsRealtimeModelsResponseResponseBodyData": ".list_realtime_modelsop",
+    "ListRealtimeModelsResponseBody": ".list_realtime_modelsop",
+    "ListRealtimeModelsResponseBodyTypedDict": ".list_realtime_modelsop",
     "ListResponseInputItemsRequest": ".list_response_input_itemsop",
     "ListResponseInputItemsRequestTypedDict": ".list_response_input_itemsop",
     "ListResponseInputItemsResponseBody": ".list_response_input_itemsop",
@@ -27423,6 +27702,22 @@ _dynamic_imports: dict[str, str] = {
     "ListRoutingRuleUsedModelsResponseTypedDict": ".listroutingruleusedmodelsresponse",
     "ListRunsResponse": ".listrunsresponse",
     "ListRunsResponseTypedDict": ".listrunsresponse",
+    "ListSandboxCommandsRequest": ".listsandboxcommandsop",
+    "ListSandboxCommandsRequestTypedDict": ".listsandboxcommandsop",
+    "ListSandboxCommandsResponse": ".listsandboxcommandsresponse",
+    "ListSandboxCommandsResponseTypedDict": ".listsandboxcommandsresponse",
+    "ListSandboxesRequest": ".listsandboxesop",
+    "ListSandboxesRequestTypedDict": ".listsandboxesop",
+    "ListSandboxesResponse": ".listsandboxesresponse",
+    "ListSandboxesResponseTypedDict": ".listsandboxesresponse",
+    "ListSandboxFilesRequest": ".listsandboxfilesop",
+    "ListSandboxFilesRequestTypedDict": ".listsandboxfilesop",
+    "ListSandboxFilesResponse": ".listsandboxfilesresponse",
+    "ListSandboxFilesResponseTypedDict": ".listsandboxfilesresponse",
+    "ListSandboxImagesRequest": ".listsandboximagesop",
+    "ListSandboxImagesRequestTypedDict": ".listsandboximagesop",
+    "ListSandboxImagesResponse": ".listsandboximagesresponse",
+    "ListSandboxImagesResponseTypedDict": ".listsandboximagesresponse",
     "ListSkillsResponse": ".listskillsresponse",
     "ListSkillsResponseTypedDict": ".listskillsresponse",
     "ListSkillVersionsResponse": ".listskillversionsresponse",
@@ -28157,6 +28452,13 @@ _dynamic_imports: dict[str, str] = {
     "RateLimitTypedDict": ".ratelimit",
     "RateLimitRestResponse": ".ratelimitrestresponse",
     "RateLimitRestResponseTypedDict": ".ratelimitrestresponse",
+    "ReadSandboxFileRequest": ".readsandboxfileop",
+    "ReadSandboxFileRequestTypedDict": ".readsandboxfileop",
+    "ReadSandboxFileResponse": ".readsandboxfileresponse",
+    "ReadSandboxFileResponseTypedDict": ".readsandboxfileresponse",
+    "RealtimeModel": ".realtimemodel",
+    "RealtimeModelObject": ".realtimemodel",
+    "RealtimeModelTypedDict": ".realtimemodel",
     "Reasoning": ".reasoning",
     "ReasoningContext": ".reasoning",
     "ReasoningEffort1": ".reasoning",
@@ -28482,6 +28784,8 @@ _dynamic_imports: dict[str, str] = {
     "RestoreSkillVersionRequestTypedDict": ".restoreskillversionrequest",
     "RestoreSkillVersionResponse": ".restoreskillversionresponse",
     "RestoreSkillVersionResponseTypedDict": ".restoreskillversionresponse",
+    "ResumeSandboxRequest": ".resumesandboxop",
+    "ResumeSandboxRequestTypedDict": ".resumesandboxop",
     "RetrievalConfig": ".retrievalconfig",
     "RetrievalConfigTypedDict": ".retrievalconfig",
     "RetrieveAgentScheduleRequest": ".retrieve_agent_scheduleop",
@@ -28525,6 +28829,17 @@ _dynamic_imports: dict[str, str] = {
     "RetrieveModelRequestTypedDict": ".retrieve_modelop",
     "RetrieveModelResponseBody": ".retrieve_modelop",
     "RetrieveModelResponseBodyTypedDict": ".retrieve_modelop",
+    "RetrieveRealtimeModelObject": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelRealtimeModelsResponse404ResponseBody": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelRealtimeModelsResponse404ResponseBodyData": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelRealtimeModelsResponseBody": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelRealtimeModelsResponseBodyData": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelRealtimeModelsResponseResponseBody": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelRealtimeModelsResponseResponseBodyData": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelRequest": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelRequestTypedDict": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelResponseBody": ".retrieve_realtime_modelop",
+    "RetrieveRealtimeModelResponseBodyTypedDict": ".retrieve_realtime_modelop",
     "Include": ".retrieve_responseop",
     "RetrieveResponseRequest": ".retrieve_responseop",
     "RetrieveResponseRequestTypedDict": ".retrieve_responseop",
@@ -29044,11 +29359,29 @@ _dynamic_imports: dict[str, str] = {
     "RunAnalysisResponseTypedDict": ".runanalysisresponse",
     "RunRef": ".runref",
     "RunRefTypedDict": ".runref",
+    "RunSandboxCommandRequest1": ".runsandboxcommandop",
+    "RunSandboxCommandRequest1TypedDict": ".runsandboxcommandop",
+    "RunSandboxCommandRequest": ".runsandboxcommandrequest",
+    "RunSandboxCommandRequestTypedDict": ".runsandboxcommandrequest",
     "RunSettings": ".runsettings",
     "RunSettingsTypedDict": ".runsettings",
     "RunStats": ".runstats",
     "RunStatsTypedDict": ".runstats",
     "RunStatus": ".runstatus",
+    "Sandbox": ".sandbox",
+    "SandboxTypedDict": ".sandbox",
+    "State": ".sandbox",
+    "SandboxCommand": ".sandboxcommand",
+    "SandboxCommandState": ".sandboxcommand",
+    "SandboxCommandTypedDict": ".sandboxcommand",
+    "SandboxFileInfo": ".sandboxfileinfo",
+    "SandboxFileInfoTypedDict": ".sandboxfileinfo",
+    "SandboxImage": ".sandboximage",
+    "SandboxImageTypedDict": ".sandboximage",
+    "SandboxInventoryBucket": ".sandboxinventorybucket",
+    "SandboxInventoryBucketTypedDict": ".sandboxinventorybucket",
+    "SandboxInventorySummary": ".sandboxinventorysummary",
+    "SandboxInventorySummaryTypedDict": ".sandboxinventorysummary",
     "SaveSkillFilesRequest": ".saveskillfilesrequest",
     "SaveSkillFilesRequestTypedDict": ".saveskillfilesrequest",
     "SaveSkillFilesResponse": ".saveskillfilesresponse",
@@ -29311,6 +29644,8 @@ _dynamic_imports: dict[str, str] = {
     "StatFileSystemFileResponse": ".statfilesystemfileresponse",
     "StatFileSystemFileResponseType": ".statfilesystemfileresponse",
     "StatFileSystemFileResponseTypedDict": ".statfilesystemfileresponse",
+    "StopSandboxRequest": ".stopsandboxop",
+    "StopSandboxRequestTypedDict": ".stopsandboxop",
     "StreamAgentA2AInvokeRequest": ".streamagentop",
     "StreamAgentA2AInvokeRequestTypedDict": ".streamagentop",
     "StreamAgentA2AMessage": ".streamagentop",
@@ -30558,6 +30893,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateRunColumnLayoutRequestTypedDict": ".updateruncolumnlayoutrequest",
     "UpdateRunRequest": ".updaterunrequest",
     "UpdateRunRequestTypedDict": ".updaterunrequest",
+    "UpdateSandboxRequest1": ".updatesandboxop",
+    "UpdateSandboxRequest1TypedDict": ".updatesandboxop",
+    "UpdateSandboxRequest": ".updatesandboxrequest",
+    "UpdateSandboxRequestTypedDict": ".updatesandboxrequest",
     "UpdateSessionRequest": ".updatesessionop",
     "UpdateSessionRequestTypedDict": ".updatesessionop",
     "UpdateSkillRequest": ".updateskillrequest",
@@ -30821,6 +31160,10 @@ _dynamic_imports: dict[str, str] = {
     "WriteMemoryStoreToolInput": ".writememorystoretoolinput",
     "WriteMemoryStoreToolInputType": ".writememorystoretoolinput",
     "WriteMemoryStoreToolInputTypedDict": ".writememorystoretoolinput",
+    "WriteSandboxFileRequest1": ".writesandboxfileop",
+    "WriteSandboxFileRequest1TypedDict": ".writesandboxfileop",
+    "WriteSandboxFileRequest": ".writesandboxfilerequest",
+    "WriteSandboxFileRequestTypedDict": ".writesandboxfilerequest",
 }
 
 

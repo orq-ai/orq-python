@@ -21,7 +21,7 @@ class Classify(BaseSDK):
         questions: Union[
             Mapping[str, models.Questions], Mapping[str, models.QuestionsTypedDict]
         ],
-        state: Union[models.State, models.StateTypedDict],
+        state: Union[models.CreateClassifyState, models.CreateClassifyStateTypedDict],
         assets: Optional[
             Union[
                 Mapping[str, models.ClassifyAsset],
@@ -139,7 +139,7 @@ class Classify(BaseSDK):
             ),
             questions=utils.get_pydantic_model(questions, Dict[str, models.Questions]),
             retry=utils.get_pydantic_model(retry, Optional[models.ClassifyRetryConfig]),
-            state=utils.unmarshal(state, models.State),
+            state=utils.unmarshal(state, models.CreateClassifyState),
             timeout=utils.get_pydantic_model(
                 timeout, Optional[models.ClassifyTimeoutConfig]
             ),
@@ -331,7 +331,7 @@ class Classify(BaseSDK):
         questions: Union[
             Mapping[str, models.Questions], Mapping[str, models.QuestionsTypedDict]
         ],
-        state: Union[models.State, models.StateTypedDict],
+        state: Union[models.CreateClassifyState, models.CreateClassifyStateTypedDict],
         assets: Optional[
             Union[
                 Mapping[str, models.ClassifyAsset],
@@ -449,7 +449,7 @@ class Classify(BaseSDK):
             ),
             questions=utils.get_pydantic_model(questions, Dict[str, models.Questions]),
             retry=utils.get_pydantic_model(retry, Optional[models.ClassifyRetryConfig]),
-            state=utils.unmarshal(state, models.State),
+            state=utils.unmarshal(state, models.CreateClassifyState),
             timeout=utils.get_pydantic_model(
                 timeout, Optional[models.ClassifyTimeoutConfig]
             ),

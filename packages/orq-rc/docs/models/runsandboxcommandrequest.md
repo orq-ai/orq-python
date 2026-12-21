@@ -1,0 +1,12 @@
+# RunSandboxCommandRequest
+
+
+## Fields
+
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `idempotency_key`                                                                    | *str*                                                                                | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `argv`                                                                               | List[*str*]                                                                          | :heavy_check_mark:                                                                   | Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell. |
+| `timeout_seconds`                                                                    | *Optional[int]*                                                                      | :heavy_minus_sign:                                                                   | Defaults to 30 seconds.                                                              |
+| `detached`                                                                           | *Optional[bool]*                                                                     | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `suspend_after`                                                                      | *Optional[bool]*                                                                     | :heavy_minus_sign:                                                                   | Start suspension as soon as the command finishes.                                    |

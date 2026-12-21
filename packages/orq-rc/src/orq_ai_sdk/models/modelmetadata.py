@@ -105,6 +105,7 @@ class ModelMetadataTypedDict(TypedDict):
     supports_developer_message: NotRequired[bool]
     supports_direct_cost: NotRequired[bool]
     supports_distillation: NotRequired[bool]
+    supports_elevenlabs_realtime_api: NotRequired[bool]
     supports_extended_thinking: NotRequired[bool]
     supports_fine_tuning: NotRequired[bool]
     supports_google_live_interactions_api: NotRequired[bool]
@@ -325,6 +326,8 @@ class ModelMetadata(BaseModel):
 
     supports_distillation: Optional[bool] = None
 
+    supports_elevenlabs_realtime_api: Optional[bool] = None
+
     supports_extended_thinking: Optional[bool] = None
 
     supports_fine_tuning: Optional[bool] = None
@@ -525,6 +528,7 @@ class ModelMetadata(BaseModel):
                 "supports_developer_message",
                 "supports_direct_cost",
                 "supports_distillation",
+                "supports_elevenlabs_realtime_api",
                 "supports_extended_thinking",
                 "supports_fine_tuning",
                 "supports_google_live_interactions_api",

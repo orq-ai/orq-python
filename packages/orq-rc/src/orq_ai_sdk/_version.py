@@ -3,10 +3,10 @@
 import importlib.metadata
 
 __title__: str = "orq-ai-sdk"
-__version__: str = "4.20.0-rc.72"
+__version__: str = "4.20.0-rc.73"
 __openapi_doc_version__: str = "2.0"
 __gen_version__: str = "2.973.8"
-__user_agent__: str = "speakeasy-sdk/python 4.20.0-rc.72 2.973.8 2.0 orq-ai-sdk"
+__user_agent__: str = "speakeasy-sdk/python 4.20.0-rc.73 2.973.8 2.0 orq-ai-sdk"
 
 try:
     if __package__ is not None:

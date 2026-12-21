@@ -27,7 +27,7 @@ with Orq(
 
     res = orq.live.create_session(session=orq_ai_sdk.Session(
         idle_timeout_s=15,
-        model="openai/gpt-live-1.1",
+        model="openai/gpt-live-1.2",
         wake_policy=orq_ai_sdk.WakePolicy(
             type="speech",
         ),

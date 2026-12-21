@@ -53,10 +53,12 @@ if TYPE_CHECKING:
     from orq_ai_sdk.pii import Pii
     from orq_ai_sdk.projects import Projects
     from orq_ai_sdk.prompts import Prompts
+    from orq_ai_sdk.realtime import Realtime
     from orq_ai_sdk.reporting import Reporting
     from orq_ai_sdk.responses import Responses
     from orq_ai_sdk.router import Router
     from orq_ai_sdk.routingrules import RoutingRules
+    from orq_ai_sdk.sandboxes import Sandboxes
     from orq_ai_sdk.schedules import Schedules
     from orq_ai_sdk.sessions import Sessions
     from orq_ai_sdk.skills import Skills
@@ -122,6 +124,7 @@ class Orq(BaseSDK):
     notifiers: "Notifiers"
     projects: "Projects"
     routing_rules: "RoutingRules"
+    sandboxes: "Sandboxes"
     sessions: "Sessions"
     skills: "Skills"
     smart_routers: "SmartRouters"
@@ -137,6 +140,7 @@ class Orq(BaseSDK):
     anthropic: "Anthropic"
     batches: "Batches"
     live: "Live"
+    realtime: "Realtime"
     websearch: "Websearch"
     _sub_sdk_map = {
         "deployments": ("orq_ai_sdk.deployments", "Deployments"),
@@ -187,6 +191,7 @@ class Orq(BaseSDK):
         "notifiers": ("orq_ai_sdk.notifiers", "Notifiers"),
         "projects": ("orq_ai_sdk.projects", "Projects"),
         "routing_rules": ("orq_ai_sdk.routingrules", "RoutingRules"),
+        "sandboxes": ("orq_ai_sdk.sandboxes", "Sandboxes"),
         "sessions": ("orq_ai_sdk.sessions", "Sessions"),
         "skills": ("orq_ai_sdk.skills", "Skills"),
         "smart_routers": ("orq_ai_sdk.smartrouters", "SmartRouters"),
@@ -205,6 +210,7 @@ class Orq(BaseSDK):
         "anthropic": ("orq_ai_sdk.anthropic", "Anthropic"),
         "batches": ("orq_ai_sdk.batches", "Batches"),
         "live": ("orq_ai_sdk.live", "Live"),
+        "realtime": ("orq_ai_sdk.realtime", "Realtime"),
         "websearch": ("orq_ai_sdk.websearch", "Websearch"),
     }
 

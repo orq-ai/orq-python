@@ -299,11 +299,15 @@ Questions = Annotated[
 ]
 
 
-StateTypedDict = TypeAliasType("StateTypedDict", Union[str, Dict[str, Any], List[Any]])
+CreateClassifyStateTypedDict = TypeAliasType(
+    "CreateClassifyStateTypedDict", Union[str, Dict[str, Any], List[Any]]
+)
 r"""The content to evaluate. A string, an object or an array. For TypeSafe models, reference images declared in assets by writing their reference string. Native OpenAI accepts messages and function/custom-tool history. User messages support input_text, input_image and input_json; images can use inline base64 data URLs or public HTTP(S) URLs. At most 128 images across state and question instructions. Shared text/image parts support explicit prompt_cache_breakpoint markers. File IDs, audio, item references and bare content parts are unsupported. Other objects and arrays are serialized as text."""
 
 
-State = TypeAliasType("State", Union[str, Dict[str, Any], List[Any]])
+CreateClassifyState = TypeAliasType(
+    "CreateClassifyState", Union[str, Dict[str, Any], List[Any]]
+)
 r"""The content to evaluate. A string, an object or an array. For TypeSafe models, reference images declared in assets by writing their reference string. Native OpenAI accepts messages and function/custom-tool history. User messages support input_text, input_image and input_json; images can use inline base64 data URLs or public HTTP(S) URLs. At most 128 images across state and question instructions. Shared text/image parts support explicit prompt_cache_breakpoint markers. File IDs, audio, item references and bare content parts are unsupported. Other objects and arrays are serialized as text."""
 
 
@@ -312,7 +316,7 @@ class CreateClassifyRequestBodyTypedDict(TypedDict):
     r"""ID of a model that supports native Decisions, such as openai/gpt-6-luna."""
     questions: Dict[str, QuestionsTypedDict]
     r"""Typed questions keyed by an identifier of your choice. Each answer is returned under the same key. Native OpenAI accepts 1 to 400 questions."""
-    state: StateTypedDict
+    state: CreateClassifyStateTypedDict
     r"""The content to evaluate. A string, an object or an array. For TypeSafe models, reference images declared in assets by writing their reference string. Native OpenAI accepts messages and function/custom-tool history. User messages support input_text, input_image and input_json; images can use inline base64 data URLs or public HTTP(S) URLs. At most 128 images across state and question instructions. Shared text/image parts support explicit prompt_cache_breakpoint markers. File IDs, audio, item references and bare content parts are unsupported. Other objects and arrays are serialized as text."""
     assets: NotRequired[Dict[str, ClassifyAssetTypedDict]]
     r"""Beta, TypeSafe models only. Inline images keyed by a reference string. Write the reference in state, instructions or criteria wherever the image belongs; every asset must be referenced. Required for box questions."""
@@ -344,7 +348,7 @@ class CreateClassifyRequestBody(BaseModel):
     questions: Dict[str, Questions]
     r"""Typed questions keyed by an identifier of your choice. Each answer is returned under the same key. Native OpenAI accepts 1 to 400 questions."""
 
-    state: State
+    state: CreateClassifyState
     r"""The content to evaluate. A string, an object or an array. For TypeSafe models, reference images declared in assets by writing their reference string. Native OpenAI accepts messages and function/custom-tool history. User messages support input_text, input_image and input_json; images can use inline base64 data URLs or public HTTP(S) URLs. At most 128 images across state and question instructions. Shared text/image parts support explicit prompt_cache_breakpoint markers. File IDs, audio, item references and bare content parts are unsupported. Other objects and arrays are serialized as text."""
 
     assets: Optional[Dict[str, ClassifyAsset]] = None

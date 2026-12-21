@@ -97,7 +97,7 @@ class Live(BaseSDK):
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'import { readFile } from "node:fs/promises";\nimport { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.live.createSession({\n  session: {\n    model: "openai/gpt-live-1.1",\n    instructions: "Keep replies brief.",\n    wakePolicy: { type: "speech" },\n    idleTimeoutS: 15,\n  },\n  transport: {\n    type: "webrtc",\n    sdp: await readFile("offer.sdp", "utf8"),\n  },\n});\n\nconsole.log(result.transport.sdp);',
+                            "source": 'import { readFile } from "node:fs/promises";\nimport { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.live.createSession({\n  session: {\n    model: "openai/gpt-live-1.2",\n    instructions: "Keep replies brief.",\n    wakePolicy: { type: "speech" },\n    idleTimeoutS: 15,\n  },\n  transport: {\n    type: "webrtc",\n    sdp: await readFile("offer.sdp", "utf8"),\n  },\n});\n\nconsole.log(result.transport.sdp);',
                         }
                     ],
                     "x-orq-gateway-group": True,
@@ -263,7 +263,7 @@ class Live(BaseSDK):
                         {
                             "label": "Node.js",
                             "lang": "typescript",
-                            "source": 'import { readFile } from "node:fs/promises";\nimport { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.live.createSession({\n  session: {\n    model: "openai/gpt-live-1.1",\n    instructions: "Keep replies brief.",\n    wakePolicy: { type: "speech" },\n    idleTimeoutS: 15,\n  },\n  transport: {\n    type: "webrtc",\n    sdp: await readFile("offer.sdp", "utf8"),\n  },\n});\n\nconsole.log(result.transport.sdp);',
+                            "source": 'import { readFile } from "node:fs/promises";\nimport { Orq } from "@orq-ai/node";\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.live.createSession({\n  session: {\n    model: "openai/gpt-live-1.2",\n    instructions: "Keep replies brief.",\n    wakePolicy: { type: "speech" },\n    idleTimeoutS: 15,\n  },\n  transport: {\n    type: "webrtc",\n    sdp: await readFile("offer.sdp", "utf8"),\n  },\n});\n\nconsole.log(result.transport.sdp);',
                         }
                     ],
                     "x-orq-gateway-group": True,

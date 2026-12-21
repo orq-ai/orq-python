@@ -90,7 +90,7 @@ class WakePolicy(BaseModel):
 
 class SessionTypedDict(TypedDict):
     model: str
-    r"""Gateway model ID, such as openai/gpt-live-1.1."""
+    r"""Gateway model ID, such as openai/gpt-live-1.2."""
     audio: NotRequired[Dict[str, Any]]
     r"""OpenAI Live audio settings, including the output voice."""
     delegation: NotRequired[DelegationTypedDict]
@@ -108,7 +108,7 @@ class Session(BaseModel):
     __pydantic_extra__: Dict[str, Any] = pydantic.Field(init=False)
 
     model: str
-    r"""Gateway model ID, such as openai/gpt-live-1.1."""
+    r"""Gateway model ID, such as openai/gpt-live-1.2."""
 
     audio: Optional[Dict[str, Any]] = None
     r"""OpenAI Live audio settings, including the output voice."""
