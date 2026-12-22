@@ -1738,7 +1738,7 @@ CreateRouterResponseSpeed = Literal[
     "standard",
     "fast",
 ]
-r"""Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing."""
+r"""Inference speed for supported Claude models on Anthropic and Vertex AI. Fast mode costs more and cannot be combined with batch or priority processing."""
 
 
 TemplateEngine = Literal[
@@ -2966,7 +2966,7 @@ class CreateRouterResponseRequestBodyTypedDict(TypedDict):
     service_tier: NotRequired[CreateRouterResponseServiceTier]
     r"""Processing mode for the request. Ultrafast is available for GPT-6 Astra on US/global processing. Fast uses premium low-latency processing; priority remains a backward-compatible alias."""
     speed: NotRequired[CreateRouterResponseSpeed]
-    r"""Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing."""
+    r"""Inference speed for supported Claude models on Anthropic and Vertex AI. Fast mode costs more and cannot be combined with batch or priority processing."""
     stop_sequences: NotRequired[List[str]]
     r"""Custom text sequences that cause the model to stop generating. Forwarded to providers that support it (e.g. Anthropic); ignored otherwise."""
     store: NotRequired[bool]
@@ -3085,7 +3085,7 @@ class CreateRouterResponseRequestBody(BaseModel):
     r"""Processing mode for the request. Ultrafast is available for GPT-6 Astra on US/global processing. Fast uses premium low-latency processing; priority remains a backward-compatible alias."""
 
     speed: Optional[CreateRouterResponseSpeed] = None
-    r"""Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing."""
+    r"""Inference speed for supported Claude models on Anthropic and Vertex AI. Fast mode costs more and cannot be combined with batch or priority processing."""
 
     stop_sequences: Optional[List[str]] = None
     r"""Custom text sequences that cause the model to stop generating. Forwarded to providers that support it (e.g. Anthropic); ignored otherwise."""

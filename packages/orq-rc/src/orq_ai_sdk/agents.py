@@ -78,9 +78,11 @@ class Agents(BaseSDK):
         :param role: The role or function of the agent
         :param description: A brief description of what the agent does
         :param instructions: Detailed instructions that guide the agent's behavior
-        :param path: The path where the agent will be stored in the project structure. The first element identifies the project, followed by nested folders (auto-created as needed).
+        :param path: Entity storage path.
 
-            With project-based API keys, the first element is treated as a folder name, as the project is predetermined by the API key.
+            With workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.
+
+            With project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project.
         :param model: Model configuration for agent execution. Can be a simple model ID string or a configuration object with optional behavior parameters and retry settings.
         :param settings: Configuration settings for the agent's behavior
         :param display_name: agent display name within the workspace
@@ -266,9 +268,11 @@ class Agents(BaseSDK):
         :param role: The role or function of the agent
         :param description: A brief description of what the agent does
         :param instructions: Detailed instructions that guide the agent's behavior
-        :param path: The path where the agent will be stored in the project structure. The first element identifies the project, followed by nested folders (auto-created as needed).
+        :param path: Entity storage path.
 
-            With project-based API keys, the first element is treated as a folder name, as the project is predetermined by the API key.
+            With workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.
+
+            With project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project.
         :param model: Model configuration for agent execution. Can be a simple model ID string or a configuration object with optional behavior parameters and retry settings.
         :param settings: Configuration settings for the agent's behavior
         :param display_name: agent display name within the workspace

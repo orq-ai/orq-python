@@ -55,7 +55,7 @@ class PublicBatchTypedDict(TypedDict):
     completed_at: NotRequired[int]
     r"""Time the batch completed, in Unix seconds."""
     error_file_id: NotRequired[str]
-    r"""ID of the JSONL file holding per-line errors, when any line failed."""
+    r"""ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID."""
     errors: NotRequired[PublicBatchErrorsTypedDict]
     expired_at: NotRequired[int]
     r"""Time the batch expired, in Unix seconds."""
@@ -72,7 +72,7 @@ class PublicBatchTypedDict(TypedDict):
     model: NotRequired[str]
     r"""Model resolved for the batch."""
     output_file_id: NotRequired[str]
-    r"""ID of the JSONL file holding successful responses, set once the batch completes."""
+    r"""ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID."""
     usage: NotRequired[PublicBatchUsageTypedDict]
 
 
@@ -110,7 +110,7 @@ class PublicBatch(BaseModel):
     r"""Time the batch completed, in Unix seconds."""
 
     error_file_id: Optional[str] = None
-    r"""ID of the JSONL file holding per-line errors, when any line failed."""
+    r"""ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID."""
 
     errors: Optional[PublicBatchErrors] = None
 
@@ -136,7 +136,7 @@ class PublicBatch(BaseModel):
     r"""Model resolved for the batch."""
 
     output_file_id: Optional[str] = None
-    r"""ID of the JSONL file holding successful responses, set once the batch completes."""
+    r"""ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID."""
 
     usage: Optional[PublicBatchUsage] = None
 

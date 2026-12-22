@@ -112,13 +112,35 @@ class DownloadBatchResultsBatchesResponse409ResponseBody(OrqError):
         object.__setattr__(self, "data", data)
 
 
+class DownloadBatchResultsBatchesResponse404ResponseBodyData(BaseModel):
+    error: APIError
+
+
+@dataclass(unsafe_hash=True)
+class DownloadBatchResultsBatchesResponse404ResponseBody(OrqError):
+    r"""No batch with this id is visible to the API key's projects."""
+
+    data: DownloadBatchResultsBatchesResponse404ResponseBodyData = field(hash=False)
+
+    def __init__(
+        self,
+        data: DownloadBatchResultsBatchesResponse404ResponseBodyData,
+        raw_response: httpx.Response,
+        body: Optional[str] = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class DownloadBatchResultsBatchesResponseResponseBodyData(BaseModel):
     error: APIError
 
 
 @dataclass(unsafe_hash=True)
 class DownloadBatchResultsBatchesResponseResponseBody(OrqError):
-    r"""No batch with this id is visible to the API key's projects."""
+    r"""The API key lacks the `batches` permission. Returns `permission_denied`."""
 
     data: DownloadBatchResultsBatchesResponseResponseBodyData = field(hash=False)
 

@@ -5319,6 +5319,7 @@ class KnowledgeSDK(BaseSDK):
         file_name: str,
         content_type: str,
         datasource_id: str,
+        byte_size: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5332,6 +5333,7 @@ class KnowledgeSDK(BaseSDK):
         :param file_name: The name of the file to upload.
         :param content_type: The media type of the file to upload.
         :param datasource_id: The datasource identifier that will own the uploaded file.
+        :param byte_size: Exact file size in bytes. When supplied, the upload must match this size and the URL reserves this size. Without byte_size, the URL reserves 100 MiB.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5355,6 +5357,7 @@ class KnowledgeSDK(BaseSDK):
             file_name=file_name,
             content_type=content_type,
             datasource_id=datasource_id,
+            byte_size=byte_size,
         )
 
         req = self._build_request(
@@ -5437,6 +5440,7 @@ class KnowledgeSDK(BaseSDK):
         file_name: str,
         content_type: str,
         datasource_id: str,
+        byte_size: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5450,6 +5454,7 @@ class KnowledgeSDK(BaseSDK):
         :param file_name: The name of the file to upload.
         :param content_type: The media type of the file to upload.
         :param datasource_id: The datasource identifier that will own the uploaded file.
+        :param byte_size: Exact file size in bytes. When supplied, the upload must match this size and the URL reserves this size. Without byte_size, the URL reserves 100 MiB.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5473,6 +5478,7 @@ class KnowledgeSDK(BaseSDK):
             file_name=file_name,
             content_type=content_type,
             datasource_id=datasource_id,
+            byte_size=byte_size,
         )
 
         req = self._build_request_async(

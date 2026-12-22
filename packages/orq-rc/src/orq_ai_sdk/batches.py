@@ -121,6 +121,13 @@ class Batches(BaseSDK):
                 models.ListBatchesBatchesResponseResponseBodyData, http_res
             )
             raise models.ListBatchesBatchesResponseResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListBatchesBatchesResponse403ResponseBodyData, http_res
+            )
+            raise models.ListBatchesBatchesResponse403ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(
                 models.ListBatchesBatchesResponse500ResponseBodyData, http_res
@@ -248,6 +255,13 @@ class Batches(BaseSDK):
                 models.ListBatchesBatchesResponseResponseBodyData, http_res
             )
             raise models.ListBatchesBatchesResponseResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListBatchesBatchesResponse403ResponseBodyData, http_res
+            )
+            raise models.ListBatchesBatchesResponse403ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(
                 models.ListBatchesBatchesResponse500ResponseBodyData, http_res
@@ -283,7 +297,7 @@ class Batches(BaseSDK):
     ) -> models.CreateBatchResponseBody:
         r"""Create batch
 
-        Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files.
+        Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files. The API key needs the `batches` permission, plus `classify` for Decisions batches.
 
         :param completion_window: Time window the batch runs in. Only 24h is supported.
         :param endpoint: Endpoint each line is sent to. The batch model must support it.
@@ -381,6 +395,13 @@ class Batches(BaseSDK):
                 models.CreateBatchBatchesResponseResponseBodyData, http_res
             )
             raise models.CreateBatchBatchesResponseResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.CreateBatchBatchesResponse403ResponseBodyData, http_res
+            )
+            raise models.CreateBatchBatchesResponse403ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "404", "application/json"):
             response_data = unmarshal_json_response(
                 models.CreateBatchBatchesResponse404ResponseBodyData, http_res
@@ -423,7 +444,7 @@ class Batches(BaseSDK):
     ) -> models.CreateBatchResponseBody:
         r"""Create batch
 
-        Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files.
+        Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files. The API key needs the `batches` permission, plus `classify` for Decisions batches.
 
         :param completion_window: Time window the batch runs in. Only 24h is supported.
         :param endpoint: Endpoint each line is sent to. The batch model must support it.
@@ -521,6 +542,13 @@ class Batches(BaseSDK):
                 models.CreateBatchBatchesResponseResponseBodyData, http_res
             )
             raise models.CreateBatchBatchesResponseResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.CreateBatchBatchesResponse403ResponseBodyData, http_res
+            )
+            raise models.CreateBatchBatchesResponse403ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "404", "application/json"):
             response_data = unmarshal_json_response(
                 models.CreateBatchBatchesResponse404ResponseBodyData, http_res
@@ -640,6 +668,13 @@ class Batches(BaseSDK):
                 models.RetrieveBatchBatchesResponseResponseBodyData, http_res
             )
             raise models.RetrieveBatchBatchesResponseResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RetrieveBatchBatchesResponse403ResponseBodyData, http_res
+            )
+            raise models.RetrieveBatchBatchesResponse403ResponseBody(
                 response_data, http_res
             )
         if utils.match_response(http_res, "404", "application/json"):
@@ -763,6 +798,13 @@ class Batches(BaseSDK):
             raise models.RetrieveBatchBatchesResponseResponseBody(
                 response_data, http_res
             )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RetrieveBatchBatchesResponse403ResponseBodyData, http_res
+            )
+            raise models.RetrieveBatchBatchesResponse403ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "404", "application/json"):
             response_data = unmarshal_json_response(
                 models.RetrieveBatchBatchesResponse404ResponseBodyData, http_res
@@ -882,6 +924,13 @@ class Batches(BaseSDK):
                 models.CancelBatchBatchesResponseResponseBodyData, http_res
             )
             raise models.CancelBatchBatchesResponseResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.CancelBatchBatchesResponse403ResponseBodyData, http_res
+            )
+            raise models.CancelBatchBatchesResponse403ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "404", "application/json"):
             response_data = unmarshal_json_response(
                 models.CancelBatchBatchesResponse404ResponseBodyData, http_res
@@ -1001,6 +1050,13 @@ class Batches(BaseSDK):
                 models.CancelBatchBatchesResponseResponseBodyData, http_res
             )
             raise models.CancelBatchBatchesResponseResponseBody(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.CancelBatchBatchesResponse403ResponseBodyData, http_res
+            )
+            raise models.CancelBatchBatchesResponse403ResponseBody(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "404", "application/json"):
             response_data = unmarshal_json_response(
                 models.CancelBatchBatchesResponse404ResponseBodyData, http_res
@@ -1125,11 +1181,18 @@ class Batches(BaseSDK):
             raise models.DownloadBatchResultsBatchesResponseBody(
                 response_data, http_res
             )
-        if utils.match_response(http_res, "404", "application/json"):
+        if utils.match_response(http_res, "403", "application/json"):
             response_data = unmarshal_json_response(
                 models.DownloadBatchResultsBatchesResponseResponseBodyData, http_res
             )
             raise models.DownloadBatchResultsBatchesResponseResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.DownloadBatchResultsBatchesResponse404ResponseBodyData, http_res
+            )
+            raise models.DownloadBatchResultsBatchesResponse404ResponseBody(
                 response_data, http_res
             )
         if utils.match_response(http_res, "409", "application/json"):
@@ -1256,11 +1319,18 @@ class Batches(BaseSDK):
             raise models.DownloadBatchResultsBatchesResponseBody(
                 response_data, http_res
             )
-        if utils.match_response(http_res, "404", "application/json"):
+        if utils.match_response(http_res, "403", "application/json"):
             response_data = unmarshal_json_response(
                 models.DownloadBatchResultsBatchesResponseResponseBodyData, http_res
             )
             raise models.DownloadBatchResultsBatchesResponseResponseBody(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.DownloadBatchResultsBatchesResponse404ResponseBodyData, http_res
+            )
+            raise models.DownloadBatchResultsBatchesResponse404ResponseBody(
                 response_data, http_res
             )
         if utils.match_response(http_res, "409", "application/json"):

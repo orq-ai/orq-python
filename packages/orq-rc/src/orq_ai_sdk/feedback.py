@@ -7,9 +7,13 @@ from orq_ai_sdk.types import BaseModel, OptionalNullable, UNSET
 from orq_ai_sdk.utils import get_security_from_env
 from orq_ai_sdk.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Any, Mapping, Optional, Union, cast
+from typing_extensions import deprecated
 
 
 class Feedback(BaseSDK):
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def create(
         self,
         *,
@@ -25,6 +29,8 @@ class Feedback(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.PostV2FeedbackResponseBody:
         r"""Submit feedback
+
+        This endpoint is deprecated. Existing integrations continue to work. Use [Annotations](/ai-studio/observability/annotations-api) instead.
 
         :param request: The request object to send.
         :param retries: Override the default retry configuration for this method
@@ -124,6 +130,9 @@ class Feedback(BaseSDK):
 
         raise models.APIDefaultError("Unexpected response received", http_res)
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def create_async(
         self,
         *,
@@ -139,6 +148,8 @@ class Feedback(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.PostV2FeedbackResponseBody:
         r"""Submit feedback
+
+        This endpoint is deprecated. Existing integrations continue to work. Use [Annotations](/ai-studio/observability/annotations-api) instead.
 
         :param request: The request object to send.
         :param retries: Override the default retry configuration for this method

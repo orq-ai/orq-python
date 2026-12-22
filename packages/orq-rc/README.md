@@ -481,7 +481,7 @@ with Orq(
 
 ### [Feedback](docs/sdks/feedback/README.md)
 
-* [create](docs/sdks/feedback/README.md#create) - Submit feedback
+* [~~create~~](docs/sdks/feedback/README.md#create) - Submit feedback :warning: **Deprecated**
 * [remove](docs/sdks/feedback/README.md#remove) - Remove feedback
 * [submit](docs/sdks/feedback/README.md#submit) - Submit feedback
 
@@ -1331,7 +1331,7 @@ with Orq(
 **Primary error:**
 * [`OrqError`](./src/orq_ai_sdk/models/orqerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (132)</summary>
+<details><summary>Less common errors (137)</summary>
 
 <br />
 
@@ -1393,6 +1393,11 @@ with Orq(
 * [`DeleteResponseResponsesResponseResponseBody`](./src/orq_ai_sdk/models/deleteresponseresponsesresponseresponsebody.py): The API key lacks permission to delete responses. Status code `403`. Applicable to 1 of 450 methods.*
 * [`RetrieveResponseResponsesResponse403ResponseBody`](./src/orq_ai_sdk/models/retrieveresponseresponsesresponse403responsebody.py): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 450 methods.*
 * [`ListResponseInputItemsResponsesResponse403ResponseBody`](./src/orq_ai_sdk/models/listresponseinputitemsresponsesresponse403responsebody.py): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 450 methods.*
+* [`ListBatchesBatchesResponse403ResponseBody`](./src/orq_ai_sdk/models/listbatchesbatchesresponse403responsebody.py): The API key lacks the `batches` permission. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
+* [`CreateBatchBatchesResponse403ResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponse403responsebody.py): The API key lacks the `batches` permission, or `classify` for Decisions batches. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
+* [`RetrieveBatchBatchesResponse403ResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponse403responsebody.py): The API key lacks the `batches` permission. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
+* [`CancelBatchBatchesResponse403ResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponse403responsebody.py): The API key lacks the `batches` permission. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
+* [`DownloadBatchResultsBatchesResponseResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponseresponsebody.py): The API key lacks the `batches` permission. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
 * [`CreateLiveSessionLiveResponse403ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse403responsebody.py): The API key lacks realtime.execute or cannot access the model. Status code `403`. Applicable to 1 of 450 methods.*
 * [`SearchWebWebsearchResponse403ResponseBody`](./src/orq_ai_sdk/models/searchwebwebsearchresponse403responsebody.py): The API key lacks websearch.execute permission. Status code `403`. Applicable to 1 of 450 methods.*
 * [`CreateClassifyRouterClassifyResponse403ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse403responsebody.py): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 450 methods.*
@@ -1431,7 +1436,7 @@ with Orq(
 * [`CreateBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/createbatchbatchesresponse404responsebody.py): The input file does not exist in the caller's projects. Status code `404`. Applicable to 1 of 450 methods.*
 * [`RetrieveBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/retrievebatchbatchesresponse404responsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
 * [`CancelBatchBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/cancelbatchbatchesresponse404responsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
-* [`DownloadBatchResultsBatchesResponseResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponseresponsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
+* [`DownloadBatchResultsBatchesResponse404ResponseBody`](./src/orq_ai_sdk/models/downloadbatchresultsbatchesresponse404responsebody.py): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
 * [`CreateLiveSessionLiveResponse404ResponseBody`](./src/orq_ai_sdk/models/createlivesessionliveresponse404responsebody.py): The requested model does not exist. Status code `404`. Applicable to 1 of 450 methods.*
 * [`RetrieveRealtimeModelRealtimeModelsResponse404ResponseBody`](./src/orq_ai_sdk/models/retrieverealtimemodelrealtimemodelsresponse404responsebody.py): Realtime model unavailable to this project. Status code `404`. Applicable to 1 of 450 methods.*
 * [`CreateClassifyRouterClassifyResponse408ResponseBody`](./src/orq_ai_sdk/models/createclassifyrouterclassifyresponse408responsebody.py): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 450 methods.*

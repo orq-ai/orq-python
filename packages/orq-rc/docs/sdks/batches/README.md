@@ -55,12 +55,13 @@ with Orq(
 | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
 | models.ListBatchesBatchesResponseBody            | 400                                              | application/json                                 |
 | models.ListBatchesBatchesResponseResponseBody    | 401                                              | application/json                                 |
+| models.ListBatchesBatchesResponse403ResponseBody | 403                                              | application/json                                 |
 | models.ListBatchesBatchesResponse500ResponseBody | 500                                              | application/json                                 |
 | models.APIDefaultError                           | 4XX, 5XX                                         | \*/\*                                            |
 
 ## create
 
-Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files.
+Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files. The API key needs the `batches` permission, plus `classify` for Decisions batches.
 
 ### Example Usage
 
@@ -104,6 +105,7 @@ with Orq(
 | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
 | models.CreateBatchBatchesResponseBody            | 400                                              | application/json                                 |
 | models.CreateBatchBatchesResponseResponseBody    | 401                                              | application/json                                 |
+| models.CreateBatchBatchesResponse403ResponseBody | 403                                              | application/json                                 |
 | models.CreateBatchBatchesResponse404ResponseBody | 404                                              | application/json                                 |
 | models.CreateBatchBatchesResponse500ResponseBody | 500                                              | application/json                                 |
 | models.APIDefaultError                           | 4XX, 5XX                                         | \*/\*                                            |
@@ -148,6 +150,7 @@ with Orq(
 | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
 | models.RetrieveBatchBatchesResponseBody            | 400                                                | application/json                                   |
 | models.RetrieveBatchBatchesResponseResponseBody    | 401                                                | application/json                                   |
+| models.RetrieveBatchBatchesResponse403ResponseBody | 403                                                | application/json                                   |
 | models.RetrieveBatchBatchesResponse404ResponseBody | 404                                                | application/json                                   |
 | models.RetrieveBatchBatchesResponse500ResponseBody | 500                                                | application/json                                   |
 | models.APIDefaultError                             | 4XX, 5XX                                           | \*/\*                                              |
@@ -192,6 +195,7 @@ with Orq(
 | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
 | models.CancelBatchBatchesResponseBody            | 400                                              | application/json                                 |
 | models.CancelBatchBatchesResponseResponseBody    | 401                                              | application/json                                 |
+| models.CancelBatchBatchesResponse403ResponseBody | 403                                              | application/json                                 |
 | models.CancelBatchBatchesResponse404ResponseBody | 404                                              | application/json                                 |
 | models.CancelBatchBatchesResponse500ResponseBody | 500                                              | application/json                                 |
 | models.APIDefaultError                           | 4XX, 5XX                                         | \*/\*                                            |
@@ -237,7 +241,8 @@ with Orq(
 | --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
 | models.DownloadBatchResultsResponseBody                   | 400                                                       | application/json                                          |
 | models.DownloadBatchResultsBatchesResponseBody            | 401                                                       | application/json                                          |
-| models.DownloadBatchResultsBatchesResponseResponseBody    | 404                                                       | application/json                                          |
+| models.DownloadBatchResultsBatchesResponseResponseBody    | 403                                                       | application/json                                          |
+| models.DownloadBatchResultsBatchesResponse404ResponseBody | 404                                                       | application/json                                          |
 | models.DownloadBatchResultsBatchesResponse409ResponseBody | 409                                                       | application/json                                          |
 | models.DownloadBatchResultsBatchesResponse500ResponseBody | 500                                                       | application/json                                          |
 | models.APIDefaultError                                    | 4XX, 5XX                                                  | \*/\*                                                     |

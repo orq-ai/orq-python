@@ -137,6 +137,28 @@ class CreateBatchBatchesResponse404ResponseBody(OrqError):
         object.__setattr__(self, "data", data)
 
 
+class CreateBatchBatchesResponse403ResponseBodyData(BaseModel):
+    error: APIError
+
+
+@dataclass(unsafe_hash=True)
+class CreateBatchBatchesResponse403ResponseBody(OrqError):
+    r"""The API key lacks the `batches` permission, or `classify` for Decisions batches. Returns `permission_denied`."""
+
+    data: CreateBatchBatchesResponse403ResponseBodyData = field(hash=False)
+
+    def __init__(
+        self,
+        data: CreateBatchBatchesResponse403ResponseBodyData,
+        raw_response: httpx.Response,
+        body: Optional[str] = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class CreateBatchBatchesResponseResponseBodyData(BaseModel):
     error: APIError
 
@@ -219,7 +241,7 @@ class CreateBatchResponseBodyTypedDict(TypedDict):
     completed_at: NotRequired[int]
     r"""Time the batch completed, in Unix seconds."""
     error_file_id: NotRequired[str]
-    r"""ID of the JSONL file holding per-line errors, when any line failed."""
+    r"""ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID."""
     errors: NotRequired[PublicBatchErrorsTypedDict]
     expired_at: NotRequired[int]
     r"""Time the batch expired, in Unix seconds."""
@@ -236,7 +258,7 @@ class CreateBatchResponseBodyTypedDict(TypedDict):
     model: NotRequired[str]
     r"""Model resolved for the batch."""
     output_file_id: NotRequired[str]
-    r"""ID of the JSONL file holding successful responses, set once the batch completes."""
+    r"""ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID."""
     usage: NotRequired[PublicBatchUsageTypedDict]
 
 
@@ -276,7 +298,7 @@ class CreateBatchResponseBody(BaseModel):
     r"""Time the batch completed, in Unix seconds."""
 
     error_file_id: Optional[str] = None
-    r"""ID of the JSONL file holding per-line errors, when any line failed."""
+    r"""ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID."""
 
     errors: Optional[PublicBatchErrors] = None
 
@@ -302,7 +324,7 @@ class CreateBatchResponseBody(BaseModel):
     r"""Model resolved for the batch."""
 
     output_file_id: Optional[str] = None
-    r"""ID of the JSONL file holding successful responses, set once the batch completes."""
+    r"""ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID."""
 
     usage: Optional[PublicBatchUsage] = None
 

@@ -42,7 +42,7 @@ class UpdateMcpGatewayRequestTypedDict(TypedDict):
     tool_naming: NotRequired[McpToolNaming]
     mode: NotRequired[McpGatewayMode]
     sharing: NotRequired[SharingTypedDict]
-    r"""Which projects in the workspace may use this gateway. Defaults to every project."""
+    r"""Which projects in the workspace may use this gateway. Omit to keep the current setting."""
     clear_server_links: NotRequired[bool]
     r"""Set true to remove every link; cannot be combined with `server_links`."""
     plugins: NotRequired[List[McpGatewayPluginTypedDict]]
@@ -93,7 +93,7 @@ class UpdateMcpGatewayRequest(BaseModel):
     mode: Optional[McpGatewayMode] = None
 
     sharing: Optional[Sharing] = None
-    r"""Which projects in the workspace may use this gateway. Defaults to every project."""
+    r"""Which projects in the workspace may use this gateway. Omit to keep the current setting."""
 
     clear_server_links: Optional[bool] = None
     r"""Set true to remove every link; cannot be combined with `server_links`."""

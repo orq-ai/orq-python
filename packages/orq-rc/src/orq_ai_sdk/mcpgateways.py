@@ -1412,7 +1412,7 @@ class McpGateways(BaseSDK):
         :param server_links: Replaces the current links. An empty array is treated as no change; use `clear_server_links` to remove them all.
         :param tool_naming:
         :param mode:
-        :param sharing: Which projects in the workspace may use this gateway. Defaults to every project.
+        :param sharing: Which projects in the workspace may use this gateway. Omit to keep the current setting.
         :param clear_server_links: Set true to remove every link; cannot be combined with `server_links`.
         :param plugins: Plugins run on every tool call this gateway serves. An omitted field leaves
             the list unchanged; an explicit empty array removes every plugin.
@@ -1626,7 +1626,7 @@ class McpGateways(BaseSDK):
         :param server_links: Replaces the current links. An empty array is treated as no change; use `clear_server_links` to remove them all.
         :param tool_naming:
         :param mode:
-        :param sharing: Which projects in the workspace may use this gateway. Defaults to every project.
+        :param sharing: Which projects in the workspace may use this gateway. Omit to keep the current setting.
         :param clear_server_links: Set true to remove every link; cannot be combined with `server_links`.
         :param plugins: Plugins run on every tool call this gateway serves. An omitted field leaves
             the list unchanged; an explicit empty array removes every plugin.

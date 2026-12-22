@@ -120,6 +120,28 @@ class ListBatchesBatchesResponse500ResponseBody(OrqError):
         object.__setattr__(self, "data", data)
 
 
+class ListBatchesBatchesResponse403ResponseBodyData(BaseModel):
+    error: APIError
+
+
+@dataclass(unsafe_hash=True)
+class ListBatchesBatchesResponse403ResponseBody(OrqError):
+    r"""The API key lacks the `batches` permission. Returns `permission_denied`."""
+
+    data: ListBatchesBatchesResponse403ResponseBodyData = field(hash=False)
+
+    def __init__(
+        self,
+        data: ListBatchesBatchesResponse403ResponseBodyData,
+        raw_response: httpx.Response,
+        body: Optional[str] = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class ListBatchesBatchesResponseResponseBodyData(BaseModel):
     error: APIError
 
