@@ -2196,7 +2196,7 @@ class RunAgentAgentToolInputRunTools(BaseModel):
 
     schema_: Annotated[AgentToolInputRunSchema, pydantic.Field(alias="schema")]
 
-    id: Optional[str] = "01MAERJMM1B3VKHBG7VP7HGB6J"
+    id: Optional[str] = "01MAF1PDTE1CXQZQCRA9W3Y3GF"
 
     description: Optional[str] = None
 
