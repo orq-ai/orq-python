@@ -142,7 +142,7 @@ class ModelUpdateResponseBodyTypedDict(TypedDict):
     pricing_url: Nullable[str]
     provider: str
     ref_id: str
-    r"""Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."""
+    r"""Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."""
     updated: str
     auto_model_pool: NotRequired[AutoModelPoolTypedDict]
     legacy_uuid: NotRequired[str]
@@ -202,7 +202,7 @@ class ModelUpdateResponseBody(BaseModel):
     provider: str
 
     ref_id: Annotated[str, pydantic.Field(alias="refId")]
-    r"""Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."""
+    r"""Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."""
 
     updated: str
 
