@@ -17,7 +17,7 @@ from typing_extensions import NotRequired, TypedDict
 class McpToolExposureTypedDict(TypedDict):
     mode: McpToolExposureMode
     read_only: NotRequired[bool]
-    r"""Keeps only the tools the upstream annotates as read-only."""
+    r"""Keeps only the tools annotated as read-only, by the upstream or by the gateway's `tool_overrides`."""
     tool_ids: NotRequired[List[str]]
     r"""`McpTool.id` values to expose when mode is SELECTED; a tool renamed upstream gets a new id on the next sync."""
     excluded_tool_ids: NotRequired[List[str]]
@@ -28,7 +28,7 @@ class McpToolExposure(BaseModel):
     mode: McpToolExposureMode
 
     read_only: Optional[bool] = None
-    r"""Keeps only the tools the upstream annotates as read-only."""
+    r"""Keeps only the tools annotated as read-only, by the upstream or by the gateway's `tool_overrides`."""
 
     tool_ids: Optional[List[str]] = None
     r"""`McpTool.id` values to expose when mode is SELECTED; a tool renamed upstream gets a new id on the next sync."""

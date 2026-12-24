@@ -7378,6 +7378,8 @@ if TYPE_CHECKING:
         InputSchemaTypedDict,
         McpGatewayTool,
         McpGatewayToolTypedDict,
+        Upstream,
+        UpstreamTypedDict,
         WorkspaceTool,
         WorkspaceToolTypedDict,
     )
@@ -7487,11 +7489,16 @@ if TYPE_CHECKING:
         OutputSchema,
         OutputSchemaTypedDict,
     )
+    from .mcptoolannotationoverrides import (
+        McpToolAnnotationOverrides,
+        McpToolAnnotationOverridesTypedDict,
+    )
     from .mcptoolannotations import McpToolAnnotations, McpToolAnnotationsTypedDict
     from .mcptoolexposure import McpToolExposure, McpToolExposureTypedDict
     from .mcptoolexposuremode import McpToolExposureMode
     from .mcptoolinput import McpToolInput, McpToolInputType, McpToolInputTypedDict
     from .mcptoolnaming import McpToolNaming
+    from .mcptooloverride import McpToolOverride, McpToolOverrideTypedDict
     from .mcpworkspacetool import McpWorkspaceTool, McpWorkspaceToolTypedDict
     from .mcpworkspacetool_input import (
         McpWorkspaceToolInput,
@@ -17523,6 +17530,8 @@ __all__ = [
     "McpSyncState",
     "McpSyncStateTypedDict",
     "McpTool",
+    "McpToolAnnotationOverrides",
+    "McpToolAnnotationOverridesTypedDict",
     "McpToolAnnotations",
     "McpToolAnnotationsTypedDict",
     "McpToolExposure",
@@ -17534,6 +17543,8 @@ __all__ = [
     "McpToolInputType",
     "McpToolInputTypedDict",
     "McpToolNaming",
+    "McpToolOverride",
+    "McpToolOverrideTypedDict",
     "McpToolTypedDict",
     "McpTypedDict",
     "McpWorkspaceTool",
@@ -21101,6 +21112,8 @@ __all__ = [
     "UpsertChunkMetadata",
     "UpsertChunkMetadataTypedDict",
     "UpsertChunkTypedDict",
+    "Upstream",
+    "UpstreamTypedDict",
     "Usage",
     "Usage1",
     "Usage1TypedDict",
@@ -27869,6 +27882,8 @@ _dynamic_imports: dict[str, str] = {
     "InputSchemaTypedDict": ".mcpgatewaytool",
     "McpGatewayTool": ".mcpgatewaytool",
     "McpGatewayToolTypedDict": ".mcpgatewaytool",
+    "Upstream": ".mcpgatewaytool",
+    "UpstreamTypedDict": ".mcpgatewaytool",
     "WorkspaceTool": ".mcpgatewaytool",
     "WorkspaceToolTypedDict": ".mcpgatewaytool",
     "McpGatewayToolTestResult": ".mcpgatewaytooltestresult",
@@ -27961,6 +27976,8 @@ _dynamic_imports: dict[str, str] = {
     "MetaTypedDict": ".mcptool",
     "OutputSchema": ".mcptool",
     "OutputSchemaTypedDict": ".mcptool",
+    "McpToolAnnotationOverrides": ".mcptoolannotationoverrides",
+    "McpToolAnnotationOverridesTypedDict": ".mcptoolannotationoverrides",
     "McpToolAnnotations": ".mcptoolannotations",
     "McpToolAnnotationsTypedDict": ".mcptoolannotations",
     "McpToolExposure": ".mcptoolexposure",
@@ -27970,6 +27987,8 @@ _dynamic_imports: dict[str, str] = {
     "McpToolInputType": ".mcptoolinput",
     "McpToolInputTypedDict": ".mcptoolinput",
     "McpToolNaming": ".mcptoolnaming",
+    "McpToolOverride": ".mcptooloverride",
+    "McpToolOverrideTypedDict": ".mcptooloverride",
     "McpWorkspaceTool": ".mcpworkspacetool",
     "McpWorkspaceToolTypedDict": ".mcpworkspacetool",
     "McpWorkspaceToolInput": ".mcpworkspacetool_input",

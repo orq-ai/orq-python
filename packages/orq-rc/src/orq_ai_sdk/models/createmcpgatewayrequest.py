@@ -10,6 +10,7 @@ from .mcpgatewayplugin import McpGatewayPlugin, McpGatewayPluginTypedDict
 from .mcpgatewayserverlink import McpGatewayServerLink, McpGatewayServerLinkTypedDict
 from .mcpicon import McpIcon, McpIconTypedDict
 from .mcptoolnaming import McpToolNaming
+from .mcptooloverride import McpToolOverride, McpToolOverrideTypedDict
 from .mcpworkspacetool_input import (
     McpWorkspaceToolInput,
     McpWorkspaceToolInputTypedDict,
@@ -52,6 +53,8 @@ class CreateMcpGatewayRequestTypedDict(TypedDict):
     r"""Guardrails run on the arguments and result of every tool call this gateway serves."""
     workspace_tools: NotRequired[List[McpWorkspaceToolInputTypedDict]]
     r"""Agents and deployments of the workspace served as MCP tools."""
+    tool_overrides: NotRequired[List[McpToolOverrideTypedDict]]
+    r"""Replaces the name, title, description or annotations of individual tools for this gateway's clients."""
 
 
 class CreateMcpGatewayRequest(BaseModel):
@@ -92,6 +95,9 @@ class CreateMcpGatewayRequest(BaseModel):
     workspace_tools: Optional[List[McpWorkspaceToolInput]] = None
     r"""Agents and deployments of the workspace served as MCP tools."""
 
+    tool_overrides: Optional[List[McpToolOverride]] = None
+    r"""Replaces the name, title, description or annotations of individual tools for this gateway's clients."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -110,6 +116,7 @@ class CreateMcpGatewayRequest(BaseModel):
                 "website_url",
                 "guardrails",
                 "workspace_tools",
+                "tool_overrides",
             ]
         )
         exclude_none = current_exclude_none()

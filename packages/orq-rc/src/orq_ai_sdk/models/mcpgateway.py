@@ -10,6 +10,7 @@ from .mcpgatewayplugin import McpGatewayPlugin, McpGatewayPluginTypedDict
 from .mcpgatewayserverlink import McpGatewayServerLink, McpGatewayServerLinkTypedDict
 from .mcpicon import McpIcon, McpIconTypedDict
 from .mcptoolnaming import McpToolNaming
+from .mcptooloverride import McpToolOverride, McpToolOverrideTypedDict
 from .mcpworkspacetool import McpWorkspaceTool, McpWorkspaceToolTypedDict
 from .sharing import Sharing, SharingTypedDict
 from orq_ai_sdk.types import (
@@ -61,6 +62,8 @@ class McpGatewayTypedDict(TypedDict):
     r"""Account that created the gateway."""
     workspace_tools: NotRequired[List[McpWorkspaceToolTypedDict]]
     r"""Agents and deployments of the workspace this gateway serves as MCP tools."""
+    tool_overrides: NotRequired[List[McpToolOverrideTypedDict]]
+    r"""Tools whose name, title, description or annotations this gateway replaces."""
 
 
 class McpGateway(BaseModel):
@@ -119,6 +122,9 @@ class McpGateway(BaseModel):
     workspace_tools: Optional[List[McpWorkspaceTool]] = None
     r"""Agents and deployments of the workspace this gateway serves as MCP tools."""
 
+    tool_overrides: Optional[List[McpToolOverride]] = None
+    r"""Tools whose name, title, description or annotations this gateway replaces."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -145,6 +151,7 @@ class McpGateway(BaseModel):
                 "guardrails",
                 "created_by_id",
                 "workspace_tools",
+                "tool_overrides",
             ]
         )
         exclude_none = current_exclude_none()
