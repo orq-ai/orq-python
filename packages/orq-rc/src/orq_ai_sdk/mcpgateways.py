@@ -1451,7 +1451,7 @@ class McpGateways(BaseSDK):
         :param guardrails: Guardrails run on the arguments and result of every tool call this gateway
             serves. An omitted field leaves the list unchanged; an explicit empty array
             removes every guardrail.
-        :param expected_updated: Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources.
+        :param expected_updated: Latest observed `McpGateway.updated` value. Required when sending resource exposure, prompt exposure, or caller context, or re-enabling a link with stored resource or prompt exposure.
         :param workspace_tools: Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all.
         :param clear_workspace_tools: Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`.
         :param tool_overrides: Replaces every tool override. An empty array is treated as no change; use `clear_tool_overrides` to remove them all. Unlinking a server removes the overrides of its tools.
@@ -1678,7 +1678,7 @@ class McpGateways(BaseSDK):
         :param guardrails: Guardrails run on the arguments and result of every tool call this gateway
             serves. An omitted field leaves the list unchanged; an explicit empty array
             removes every guardrail.
-        :param expected_updated: Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources.
+        :param expected_updated: Latest observed `McpGateway.updated` value. Required when sending resource exposure, prompt exposure, or caller context, or re-enabling a link with stored resource or prompt exposure.
         :param workspace_tools: Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all.
         :param clear_workspace_tools: Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`.
         :param tool_overrides: Replaces every tool override. An empty array is treated as no change; use `clear_tool_overrides` to remove them all. Unlinking a server removes the overrides of its tools.

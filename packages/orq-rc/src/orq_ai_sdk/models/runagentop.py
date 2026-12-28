@@ -1875,39 +1875,39 @@ class RunAgentIdentityTypedDict(TypedDict):
     r"""Information about the identity making the request. If the identity does not exist, it will be created automatically."""
 
     id: str
-    r"""Unique identifier for the contact"""
+    r"""Unique identifier for the identity"""
     display_name: NotRequired[str]
-    r"""Display name of the contact"""
+    r"""Display name of the identity"""
     email: NotRequired[str]
-    r"""Email address of the contact"""
+    r"""Email address of the identity"""
     metadata: NotRequired[List[Dict[str, Any]]]
-    r"""A hash of key/value pairs containing any other data about the contact"""
+    r"""A hash of key/value pairs containing any other data about the identity"""
     logo_url: NotRequired[str]
-    r"""URL to the contact's avatar or logo"""
+    r"""URL to the identity's avatar or logo"""
     tags: NotRequired[List[str]]
-    r"""A list of tags associated with the contact"""
+    r"""A list of tags associated with the identity"""
 
 
 class RunAgentIdentity(BaseModel):
     r"""Information about the identity making the request. If the identity does not exist, it will be created automatically."""
 
     id: str
-    r"""Unique identifier for the contact"""
+    r"""Unique identifier for the identity"""
 
     display_name: Optional[str] = None
-    r"""Display name of the contact"""
+    r"""Display name of the identity"""
 
     email: Optional[str] = None
-    r"""Email address of the contact"""
+    r"""Email address of the identity"""
 
     metadata: Optional[List[Dict[str, Any]]] = None
-    r"""A hash of key/value pairs containing any other data about the contact"""
+    r"""A hash of key/value pairs containing any other data about the identity"""
 
     logo_url: Optional[str] = None
-    r"""URL to the contact's avatar or logo"""
+    r"""URL to the identity's avatar or logo"""
 
     tags: Optional[List[str]] = None
-    r"""A list of tags associated with the contact"""
+    r"""A list of tags associated with the identity"""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -2196,7 +2196,7 @@ class RunAgentAgentToolInputRunTools(BaseModel):
 
     schema_: Annotated[AgentToolInputRunSchema, pydantic.Field(alias="schema")]
 
-    id: Optional[str] = "01MAM4S6RJY5VQRX9WJWJXK0QY"
+    id: Optional[str] = "01MAY46MVB6M88TK4C0Y25HQZV"
 
     description: Optional[str] = None
 
@@ -3657,7 +3657,7 @@ class RunAgentA2ATaskResponseTypedDict(TypedDict):
     status: RunAgentTaskStatusTypedDict
     r"""Current task status information"""
     messages: NotRequired[List[ExtendedMessageTypedDict]]
-    r"""Array of messages in the task conversation. Only present when blocking mode is enabled."""
+    r"""This endpoint does not return messages."""
     metadata: NotRequired[Dict[str, Any]]
     r"""Task metadata containing workspace_id and trace_id for feedback and tracking"""
 
@@ -3678,7 +3678,7 @@ class RunAgentA2ATaskResponse(BaseModel):
     r"""Current task status information"""
 
     messages: Optional[List[ExtendedMessage]] = None
-    r"""Array of messages in the task conversation. Only present when blocking mode is enabled."""
+    r"""This endpoint does not return messages."""
 
     metadata: Optional[Dict[str, Any]] = None
     r"""Task metadata containing workspace_id and trace_id for feedback and tracking"""

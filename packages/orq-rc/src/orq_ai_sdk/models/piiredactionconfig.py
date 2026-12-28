@@ -49,6 +49,9 @@ class PiiRedactionConfigTypedDict(TypedDict):
     `entities`.
     """
     redact_tool_calls: NotRequired[bool]
+    r"""When true, tools receive placeholders instead of the original values in
+    tool-call arguments. Defaults to false.
+    """
 
 
 class PiiRedactionConfig(BaseModel):
@@ -93,6 +96,9 @@ class PiiRedactionConfig(BaseModel):
     """
 
     redact_tool_calls: Optional[bool] = None
+    r"""When true, tools receive placeholders instead of the original values in
+    tool-call arguments. Defaults to false.
+    """
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

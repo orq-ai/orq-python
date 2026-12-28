@@ -18,7 +18,7 @@ from orq_ai_sdk.utils import FieldMetadata, MultipartFormMetadata
 import pydantic
 from pydantic import model_serializer
 from typing import IO, List, Literal, Optional, Union
-from typing_extensions import Annotated, NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict, deprecated
 
 
 class ImageTypedDict(TypedDict):
@@ -310,8 +310,11 @@ CreateImageEditVersion = Literal["latest",]
 r"""Version of the prompt to use (currently only \"latest\" supported)"""
 
 
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
 class CreateImageEditPromptTypedDict(TypedDict):
-    r"""Prompt configuration for the request"""
+    r"""Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."""
 
     id: str
     r"""Unique identifier of the prompt to use"""
@@ -319,8 +322,11 @@ class CreateImageEditPromptTypedDict(TypedDict):
     r"""Version of the prompt to use (currently only \"latest\" supported)"""
 
 
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
 class CreateImageEditPrompt(BaseModel):
-    r"""Prompt configuration for the request"""
+    r"""Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."""
 
     id: str
     r"""Unique identifier of the prompt to use"""
@@ -460,7 +466,7 @@ class CreateImageEditOrqTypedDict(TypedDict):
     fallbacks: NotRequired[List[CreateImageEditRouterImagesEditsFallbacksTypedDict]]
     r"""Array of fallback models to use if primary model fails"""
     prompt: NotRequired[CreateImageEditPromptTypedDict]
-    r"""Prompt configuration for the request"""
+    r"""Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."""
     identity: NotRequired[PublicIdentityTypedDict]
     r"""Information about the identity making the request. If the identity does not exist, it will be created automatically."""
     contact: NotRequired[PublicContactTypedDict]
@@ -486,8 +492,13 @@ class CreateImageEditOrq(BaseModel):
     fallbacks: Optional[List[CreateImageEditRouterImagesEditsFallbacks]] = None
     r"""Array of fallback models to use if primary model fails"""
 
-    prompt: Optional[CreateImageEditPrompt] = None
-    r"""Prompt configuration for the request"""
+    prompt: Annotated[
+        Optional[CreateImageEditPrompt],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."""
 
     identity: Optional[PublicIdentity] = None
     r"""Information about the identity making the request. If the identity does not exist, it will be created automatically."""

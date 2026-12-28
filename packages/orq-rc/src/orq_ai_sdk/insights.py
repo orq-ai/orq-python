@@ -17,6 +17,7 @@ class Insights(BaseSDK):
         starting_after: Optional[str] = None,
         ending_before: Optional[str] = None,
         query: Optional[str] = None,
+        all_accessible_projects: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -30,6 +31,7 @@ class Insights(BaseSDK):
         :param ending_before: Cursor for backward pagination. Set to the id of the first item from the
             previous page. Cannot be combined with starting_after.
         :param query:
+        :param all_accessible_projects:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -53,6 +55,7 @@ class Insights(BaseSDK):
             starting_after=starting_after,
             ending_before=ending_before,
             query=query,
+            all_accessible_projects=all_accessible_projects,
         )
 
         req = self._build_request(
@@ -137,6 +140,7 @@ class Insights(BaseSDK):
         starting_after: Optional[str] = None,
         ending_before: Optional[str] = None,
         query: Optional[str] = None,
+        all_accessible_projects: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -150,6 +154,7 @@ class Insights(BaseSDK):
         :param ending_before: Cursor for backward pagination. Set to the id of the first item from the
             previous page. Cannot be combined with starting_after.
         :param query:
+        :param all_accessible_projects:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -173,6 +178,7 @@ class Insights(BaseSDK):
             starting_after=starting_after,
             ending_before=ending_before,
             query=query,
+            all_accessible_projects=all_accessible_projects,
         )
 
         req = self._build_request_async(
@@ -3695,6 +3701,7 @@ class Insights(BaseSDK):
                 Iterable[models_.InsightLabel], Iterable[models_.InsightLabelTypedDict]
             ]
         ] = None,
+        insight_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3708,6 +3715,7 @@ class Insights(BaseSDK):
         :param max_traces:
         :param models: Prices the cost estimate and must set chat, embedding and decision models; omit it to get no estimate.
         :param labels: Prices the decision questions of these labels in the cost estimate.
+        :param insight_id: Optional existing insight ID whose owning project is previewed instead of the caller's active project.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3737,6 +3745,7 @@ class Insights(BaseSDK):
             labels=utils.get_pydantic_model(
                 labels, Optional[List[models_.InsightLabel]]
             ),
+            insight_id=insight_id,
         )
 
         req = self._build_request(
@@ -3830,6 +3839,7 @@ class Insights(BaseSDK):
                 Iterable[models_.InsightLabel], Iterable[models_.InsightLabelTypedDict]
             ]
         ] = None,
+        insight_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3843,6 +3853,7 @@ class Insights(BaseSDK):
         :param max_traces:
         :param models: Prices the cost estimate and must set chat, embedding and decision models; omit it to get no estimate.
         :param labels: Prices the decision questions of these labels in the cost estimate.
+        :param insight_id: Optional existing insight ID whose owning project is previewed instead of the caller's active project.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3872,6 +3883,7 @@ class Insights(BaseSDK):
             labels=utils.get_pydantic_model(
                 labels, Optional[List[models_.InsightLabel]]
             ),
+            insight_id=insight_id,
         )
 
         req = self._build_request_async(

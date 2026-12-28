@@ -18,7 +18,7 @@ class RunSandboxCommandRequestTypedDict(TypedDict):
     argv: List[str]
     r"""Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell."""
     timeout_seconds: NotRequired[int]
-    r"""Defaults to 30 seconds."""
+    r"""Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands."""
     detached: NotRequired[bool]
     suspend_after: NotRequired[bool]
     r"""Start suspension as soon as the command finishes."""
@@ -31,7 +31,7 @@ class RunSandboxCommandRequest(BaseModel):
     r"""Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell."""
 
     timeout_seconds: Optional[int] = None
-    r"""Defaults to 30 seconds."""
+    r"""Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands."""
 
     detached: Optional[bool] = None
 

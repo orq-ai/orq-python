@@ -23,14 +23,14 @@ State = Literal[
     "failed",
     "deleting",
 ]
-r"""A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry."""
+r"""After worker loss, resume can recover a failed sandbox with a verified durable workspace. Other failed sandboxes retain history and usage until deletion or expiry."""
 
 
 class SandboxTypedDict(TypedDict):
     id: str
     project_id: str
     state: State
-    r"""A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry."""
+    r"""After worker loss, resume can recover a failed sandbox with a verified durable workspace. Other failed sandboxes retain history and usage until deletion or expiry."""
     revision: str
     idle_timeout_seconds: int
     created_at: datetime
@@ -38,6 +38,8 @@ class SandboxTypedDict(TypedDict):
     image_id: str
     r"""Project image chosen at creation. Create a new sandbox to change the image."""
     checkpoint_generation: NotRequired[int]
+    durable_workspace: NotRequired[bool]
+    r"""Uses private storage for /workspace independent of compute checkpoints. Recovery requires the original volume."""
 
 
 class Sandbox(BaseModel):
@@ -46,7 +48,7 @@ class Sandbox(BaseModel):
     project_id: str
 
     state: State
-    r"""A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry."""
+    r"""After worker loss, resume can recover a failed sandbox with a verified durable workspace. Other failed sandboxes retain history and usage until deletion or expiry."""
 
     revision: str
 
@@ -61,12 +63,15 @@ class Sandbox(BaseModel):
 
     checkpoint_generation: Optional[int] = None
 
+    durable_workspace: Optional[bool] = None
+    r"""Uses private storage for /workspace independent of compute checkpoints. Recovery requires the original volume."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["checkpoint_generation"])
+        optional_fields = set(["checkpoint_generation", "durable_workspace"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

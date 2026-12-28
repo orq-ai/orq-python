@@ -290,7 +290,7 @@ class GuardrailRules(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateGuardrailRuleResponse:
+    ) -> models.GuardrailRule:
         r"""Create a guardrail rule
 
         Creates a guardrail rule with metadata and optional evaluator, plugin, and matching configuration. Rules default to disabled when `enabled` is omitted.
@@ -384,17 +384,7 @@ class GuardrailRules(BaseSDK):
                             "label": "Core - Create guardrail rule",
                             "lang": "curl",
                             "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/guardrail-rules\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "display_name": "Protect customer data",\n    "description": "Blocks sensitive customer data from model output.",\n    "enabled": true,\n    "guardrails": [{\n      "id": "orq_pii_detection",\n      "execute_on": "output",\n      "sample_rate": 1,\n      "is_guardrail": true\n    }]\n  }\'\n',
-                        },
-                        {
-                            "label": "Python - Create guardrail rule",
-                            "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\nrule = client.guardrail_rules.create(\n    display_name="Protect customer data",\n    description="Blocks sensitive customer data from model output.",\n    enabled=True,\n    guardrails=[{\n        "id": "orq_pii_detection",\n        "execute_on": "output",\n        "sample_rate": 1,\n        "is_guardrail": True,\n    }],\n)\n\nprint(rule._id)\n',
-                        },
-                        {
-                            "label": "Node.js - Create guardrail rule",
-                            "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst rule = await client.guardrailRules.create({\n  displayName: 'Protect customer data',\n  description: 'Blocks sensitive customer data from model output.',\n  enabled: true,\n  guardrails: [{\n    id: 'orq_pii_detection',\n    executeOn: 'output',\n    sampleRate: 1,\n    isGuardrail: true,\n  }],\n});\n\nconsole.log(rule.guardrailRule.id);\n",
-                        },
+                        }
                     ],
                 },
             ),
@@ -404,8 +394,8 @@ class GuardrailRules(BaseSDK):
         )
 
         response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CreateGuardrailRuleResponse, http_res)
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(models.GuardrailRule, http_res)
         if utils.match_response(
             http_res, ["400", "401", "403", "409"], "application/json"
         ):
@@ -448,7 +438,7 @@ class GuardrailRules(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateGuardrailRuleResponse:
+    ) -> models.GuardrailRule:
         r"""Create a guardrail rule
 
         Creates a guardrail rule with metadata and optional evaluator, plugin, and matching configuration. Rules default to disabled when `enabled` is omitted.
@@ -542,17 +532,7 @@ class GuardrailRules(BaseSDK):
                             "label": "Core - Create guardrail rule",
                             "lang": "curl",
                             "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/guardrail-rules\' \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "display_name": "Protect customer data",\n    "description": "Blocks sensitive customer data from model output.",\n    "enabled": true,\n    "guardrails": [{\n      "id": "orq_pii_detection",\n      "execute_on": "output",\n      "sample_rate": 1,\n      "is_guardrail": true\n    }]\n  }\'\n',
-                        },
-                        {
-                            "label": "Python - Create guardrail rule",
-                            "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\nrule = client.guardrail_rules.create(\n    display_name="Protect customer data",\n    description="Blocks sensitive customer data from model output.",\n    enabled=True,\n    guardrails=[{\n        "id": "orq_pii_detection",\n        "execute_on": "output",\n        "sample_rate": 1,\n        "is_guardrail": True,\n    }],\n)\n\nprint(rule._id)\n',
-                        },
-                        {
-                            "label": "Node.js - Create guardrail rule",
-                            "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst rule = await client.guardrailRules.create({\n  displayName: 'Protect customer data',\n  description: 'Blocks sensitive customer data from model output.',\n  enabled: true,\n  guardrails: [{\n    id: 'orq_pii_detection',\n    executeOn: 'output',\n    sampleRate: 1,\n    isGuardrail: true,\n  }],\n});\n\nconsole.log(rule.guardrailRule.id);\n",
-                        },
+                        }
                     ],
                 },
             ),
@@ -562,8 +542,8 @@ class GuardrailRules(BaseSDK):
         )
 
         response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CreateGuardrailRuleResponse, http_res)
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(models.GuardrailRule, http_res)
         if utils.match_response(
             http_res, ["400", "401", "403", "409"], "application/json"
         ):
@@ -800,7 +780,7 @@ class GuardrailRules(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.GetGuardrailRuleResponse:
+    ) -> models.GuardrailRule:
         r"""Retrieve a guardrail rule
 
         Retrieves a guardrail rule by its unique identifier.
@@ -884,7 +864,7 @@ class GuardrailRules(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.GetGuardrailRuleResponse, http_res)
+            return unmarshal_json_response(models.GuardrailRule, http_res)
         if utils.match_response(http_res, ["401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
@@ -905,7 +885,7 @@ class GuardrailRules(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.GetGuardrailRuleResponse:
+    ) -> models.GuardrailRule:
         r"""Retrieve a guardrail rule
 
         Retrieves a guardrail rule by its unique identifier.
@@ -989,7 +969,7 @@ class GuardrailRules(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.GetGuardrailRuleResponse, http_res)
+            return unmarshal_json_response(models.GuardrailRule, http_res)
         if utils.match_response(http_res, ["401", "403"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
@@ -1010,7 +990,7 @@ class GuardrailRules(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.DeleteGuardrailRuleResponse:
+    ):
         r"""Delete a guardrail rule
 
         Permanently deletes a guardrail rule.
@@ -1093,8 +1073,8 @@ class GuardrailRules(BaseSDK):
         )
 
         response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.DeleteGuardrailRuleResponse, http_res)
+        if utils.match_response(http_res, "204", "*"):
+            return
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
@@ -1115,7 +1095,7 @@ class GuardrailRules(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.DeleteGuardrailRuleResponse:
+    ):
         r"""Delete a guardrail rule
 
         Permanently deletes a guardrail rule.
@@ -1198,8 +1178,8 @@ class GuardrailRules(BaseSDK):
         )
 
         response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.DeleteGuardrailRuleResponse, http_res)
+        if utils.match_response(http_res, "204", "*"):
+            return
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
@@ -1240,7 +1220,7 @@ class GuardrailRules(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.UpdateGuardrailRuleResponse:
+    ) -> models.GuardrailRule:
         r"""Update a guardrail rule
 
         Partially updates guardrail-rule metadata or configuration. Project scope is immutable.
@@ -1351,7 +1331,7 @@ class GuardrailRules(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.UpdateGuardrailRuleResponse, http_res)
+            return unmarshal_json_response(models.GuardrailRule, http_res)
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
@@ -1392,7 +1372,7 @@ class GuardrailRules(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.UpdateGuardrailRuleResponse:
+    ) -> models.GuardrailRule:
         r"""Update a guardrail rule
 
         Partially updates guardrail-rule metadata or configuration. Project scope is immutable.
@@ -1503,7 +1483,7 @@ class GuardrailRules(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.UpdateGuardrailRuleResponse, http_res)
+            return unmarshal_json_response(models.GuardrailRule, http_res)
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)

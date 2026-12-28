@@ -7,6 +7,7 @@
 * [list](#list) - List sandboxes
 * [create](#create) - Create sandbox
 * [list_images](#list_images) - List sandbox images
+* [get_limits](#get_limits) - Get sandbox limits
 * [get](#get) - Get sandbox
 * [delete](#delete) - Delete sandbox
 * [update](#update) - Update sandbox
@@ -15,7 +16,8 @@
 * [get_command](#get_command) - Get command status and output
 * [cancel_command](#cancel_command) - Cancel a command
 * [read_file](#read_file) - Read a file
-* [write_file](#write_file) - Write a file
+* [write_file_json](#write_file_json) - Write a file
+* [write_file_raw](#write_file_raw) - Write a file
 * [delete_file](#delete_file) - Delete a file or empty directory
 * [list_files](#list_files) - List a directory
 * [create_directory](#create_directory) - Create a directory
@@ -147,6 +149,47 @@ with Orq(
 ### Response
 
 **[models.ListSandboxImagesResponse](../../models/listsandboximagesresponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models.ErrorResponse   | 401                    | application/json       |
+| models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
+
+## get_limits
+
+Read the quotas and retention policy that apply to a project. This call does not allocate compute. List images for runtime capabilities.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="GetSandboxLimits" method="get" path="/v3/sandboxes/limits" -->
+```python
+from orq_ai_sdk import Orq
+import os
+
+
+with Orq(
+    api_key=os.getenv("ORQ_API_KEY"),
+) as orq:
+
+    res = orq.sandboxes.get_limits(project_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `project_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.GetSandboxLimitsResponse](../../models/getsandboxlimitsresponse.md)**
 
 ### Errors
 
@@ -352,15 +395,15 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `sandbox_id`                                                                         | *str*                                                                                | :heavy_check_mark:                                                                   | N/A                                                                                  |
-| `idempotency_key`                                                                    | *str*                                                                                | :heavy_check_mark:                                                                   | N/A                                                                                  |
-| `argv`                                                                               | List[*str*]                                                                          | :heavy_check_mark:                                                                   | Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell. |
-| `timeout_seconds`                                                                    | *Optional[int]*                                                                      | :heavy_minus_sign:                                                                   | Defaults to 30 seconds.                                                              |
-| `detached`                                                                           | *Optional[bool]*                                                                     | :heavy_minus_sign:                                                                   | N/A                                                                                  |
-| `suspend_after`                                                                      | *Optional[bool]*                                                                     | :heavy_minus_sign:                                                                   | Start suspension as soon as the command finishes.                                    |
-| `retries`                                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                     | :heavy_minus_sign:                                                                   | Configuration to override the default retry behavior of the client.                  |
+| Parameter                                                                                                          | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `sandbox_id`                                                                                                       | *str*                                                                                                              | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
+| `idempotency_key`                                                                                                  | *str*                                                                                                              | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
+| `argv`                                                                                                             | List[*str*]                                                                                                        | :heavy_check_mark:                                                                                                 | Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell.                               |
+| `timeout_seconds`                                                                                                  | *Optional[int]*                                                                                                    | :heavy_minus_sign:                                                                                                 | Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands. |
+| `detached`                                                                                                         | *Optional[bool]*                                                                                                   | :heavy_minus_sign:                                                                                                 | N/A                                                                                                                |
+| `suspend_after`                                                                                                    | *Optional[bool]*                                                                                                   | :heavy_minus_sign:                                                                                                 | Start suspension as soon as the command finishes.                                                                  |
+| `retries`                                                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                   | :heavy_minus_sign:                                                                                                 | Configuration to override the default retry behavior of the client.                                                |
 
 ### Response
 
@@ -459,7 +502,7 @@ with Orq(
 
 ## read_file
 
-Read a regular workspace file of at most 1 MiB. Data uses base64 in JSON.
+Read a regular workspace file. JSON returns up to 1 MiB of Base64-encoded data after decoding. On compatible images, send Accept: application/octet-stream to receive up to 25 MiB as raw bytes.
 
 ### Example Usage
 
@@ -490,22 +533,21 @@ with Orq(
 
 ### Response
 
-**[models.ReadSandboxFileResponse](../../models/readsandboxfileresponse.md)**
+**[models.ReadSandboxFileResponse1](../../models/readsandboxfileresponse1.md)**
 
 ### Errors
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
-## write_file
+## write_file_json
 
-Atomically replace a workspace file with at most 1 MiB. Data uses base64 in JSON.
+Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream.
 
 ### Example Usage
 
-<!-- UsageSnippet language="python" operationID="WriteSandboxFile" method="put" path="/v3/sandboxes/{sandbox_id}/files" -->
+<!-- UsageSnippet language="python" operationID="WriteSandboxFile_json" method="put" path="/v3/sandboxes/{sandbox_id}/files" -->
 ```python
 from orq_ai_sdk import Orq
 import os
@@ -515,7 +557,7 @@ with Orq(
     api_key=os.getenv("ORQ_API_KEY"),
 ) as orq:
 
-    res = orq.sandboxes.write_file(sandbox_id="<id>", path="/Users", data="<value>")
+    res = orq.sandboxes.write_file_json(sandbox_id="<id>", path="/Users", data="<value>")
 
     # Handle response
     print(res)
@@ -529,17 +571,60 @@ with Orq(
 | `sandbox_id`                                                                            | *str*                                                                                   | :heavy_check_mark:                                                                      | N/A                                                                                     |
 | `path`                                                                                  | *str*                                                                                   | :heavy_check_mark:                                                                      | Relative workspace path without parent segments.                                        |
 | `data`                                                                                  | *str*                                                                                   | :heavy_check_mark:                                                                      | Base64-encoded contents, up to 1 MiB decoded. Use an empty string for a zero-byte file. |
+| `path_param`                                                                            | *Optional[str]*                                                                         | :heavy_minus_sign:                                                                      | Required for binary transfers. For JSON, set path in the request body.                  |
 | `retries`                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                        | :heavy_minus_sign:                                                                      | Configuration to override the default retry behavior of the client.                     |
 
 ### Response
 
-**[models.SandboxFileInfo](../../models/sandboxfileinfo.md)**
+**[models.WriteSandboxFileJSONResponse](../../models/writesandboxfilejsonresponse.md)**
 
 ### Errors
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
+
+## write_file_raw
+
+Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="WriteSandboxFile_raw" method="put" path="/v3/sandboxes/{sandbox_id}/files" -->
+```python
+import io
+from orq_ai_sdk import Orq
+import os
+
+
+with Orq(
+    api_key=os.getenv("ORQ_API_KEY"),
+) as orq:
+
+    res = orq.sandboxes.write_file_raw(sandbox_id="<id>", request_body=io.BytesIO("{\"path\":\"/Users\",\"data\":\"<value>\"}".encode()))
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `sandbox_id`                                                           | *str*                                                                  | :heavy_check_mark:                                                     | N/A                                                                    |
+| `request_body`                                                         | *Union[bytes, IO[bytes], io.IOBase]*                                   | :heavy_check_mark:                                                     | N/A                                                                    |
+| `path`                                                                 | *Optional[str]*                                                        | :heavy_minus_sign:                                                     | Required for binary transfers. For JSON, set path in the request body. |
+| `retries`                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)       | :heavy_minus_sign:                                                     | Configuration to override the default retry behavior of the client.    |
+
+### Response
+
+**[models.WriteSandboxFileRawResponse](../../models/writesandboxfilerawresponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## delete_file

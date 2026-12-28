@@ -23,10 +23,10 @@ class McpGatewayServerLinkTypedDict(TypedDict):
     r"""Upstream MCP server this gateway aggregates."""
     alias: str
     r"""Prefix used instead of the server key when namespacing this server's tool names. Must be unique within the gateway."""
+    tool_exposure: McpToolExposureTypedDict
+    r"""Narrows which of the server's tools this gateway exposes."""
     enabled: NotRequired[bool]
     r"""Whether this link contributes tools to the gateway. Defaults to false, so omitting it leaves the link disabled."""
-    tool_exposure: NotRequired[McpToolExposureTypedDict]
-    r"""Narrows which of the server's tools this gateway exposes."""
     skill_exposure: NotRequired[McpSkillExposureTypedDict]
     r"""Which of the server's skills this gateway serves. Unset serves none."""
     resource_exposure: NotRequired[McpResourceExposureTypedDict]
@@ -43,11 +43,11 @@ class McpGatewayServerLink(BaseModel):
     alias: str
     r"""Prefix used instead of the server key when namespacing this server's tool names. Must be unique within the gateway."""
 
+    tool_exposure: McpToolExposure
+    r"""Narrows which of the server's tools this gateway exposes."""
+
     enabled: Optional[bool] = None
     r"""Whether this link contributes tools to the gateway. Defaults to false, so omitting it leaves the link disabled."""
-
-    tool_exposure: Optional[McpToolExposure] = None
-    r"""Narrows which of the server's tools this gateway exposes."""
 
     skill_exposure: Optional[McpSkillExposure] = None
     r"""Which of the server's skills this gateway serves. Unset serves none."""
@@ -68,7 +68,6 @@ class McpGatewayServerLink(BaseModel):
         optional_fields = set(
             [
                 "enabled",
-                "tool_exposure",
                 "skill_exposure",
                 "resource_exposure",
                 "prompt_exposure",

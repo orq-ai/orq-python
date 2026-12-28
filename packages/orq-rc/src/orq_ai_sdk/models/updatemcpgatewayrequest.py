@@ -66,7 +66,7 @@ class UpdateMcpGatewayRequestTypedDict(TypedDict):
     removes every guardrail.
     """
     expected_updated: NotRequired[str]
-    r"""Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources."""
+    r"""Latest observed `McpGateway.updated` value. Required when sending resource exposure, prompt exposure, or caller context, or re-enabling a link with stored resource or prompt exposure."""
     workspace_tools: NotRequired[List[McpWorkspaceToolInputTypedDict]]
     r"""Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all."""
     clear_workspace_tools: NotRequired[bool]
@@ -130,7 +130,7 @@ class UpdateMcpGatewayRequest(BaseModel):
     """
 
     expected_updated: Optional[str] = None
-    r"""Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources."""
+    r"""Latest observed `McpGateway.updated` value. Required when sending resource exposure, prompt exposure, or caller context, or re-enabling a link with stored resource or prompt exposure."""
 
     workspace_tools: Optional[List[McpWorkspaceToolInput]] = None
     r"""Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all."""

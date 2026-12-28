@@ -20,6 +20,10 @@ class InsightTypedDict(TypedDict):
     config: NotRequired[InsightConfigTypedDict]
     created_at: NotRequired[datetime]
     updated_at: NotRequired[datetime]
+    project_id: NotRequired[str]
+    r"""ID of the project that owns the insight. Always set at creation from the
+    authenticated request context and never accepted from the client.
+    """
 
 
 class Insight(BaseModel):
@@ -31,12 +35,19 @@ class Insight(BaseModel):
 
     updated_at: Optional[datetime] = None
 
+    project_id: Optional[str] = None
+    r"""ID of the project that owns the insight. Always set at creation from the
+    authenticated request context and never accepted from the client.
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["insight_id", "config", "created_at", "updated_at"])
+        optional_fields = set(
+            ["insight_id", "config", "created_at", "updated_at", "project_id"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

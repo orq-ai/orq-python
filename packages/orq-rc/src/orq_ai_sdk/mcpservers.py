@@ -300,7 +300,7 @@ class McpServers(BaseSDK):
         :param display_name: Human readable name shown in the workspace.
         :param connection: How the gateway dials the upstream server.
         :param auth: Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
-        :param default_tool_exposure: Fallback exposure used by any gateway link that does not set its own.
+        :param default_tool_exposure: Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
         :param description: Free-form note about what this server is for.
         :param sharing: Which projects in the workspace may use this server. Defaults to every project.
         :param openapi: Required when `connection.type` is `MCP_CONNECTION_TYPE_OPENAPI`; set `document` or `document_url`.
@@ -456,7 +456,7 @@ class McpServers(BaseSDK):
         :param display_name: Human readable name shown in the workspace.
         :param connection: How the gateway dials the upstream server.
         :param auth: Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
-        :param default_tool_exposure: Fallback exposure used by any gateway link that does not set its own.
+        :param default_tool_exposure: Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
         :param description: Free-form note about what this server is for.
         :param sharing: Which projects in the workspace may use this server. Defaults to every project.
         :param openapi: Required when `connection.type` is `MCP_CONNECTION_TYPE_OPENAPI`; set `document` or `document_url`.
@@ -1077,7 +1077,7 @@ class McpServers(BaseSDK):
         :param description: Free-form note about what this server is for.
         :param connection: How the gateway dials the upstream server.
         :param auth: Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
-        :param default_tool_exposure: Fallback exposure used by any gateway link that does not set its own.
+        :param default_tool_exposure: Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
         :param sharing: Which projects in the workspace may use this server. Defaults to every project.
         :param openapi: Recompiles the tools of an OpenAPI server; without `document` the stored `document_url` is fetched again.
         :param health_check: Replaces the stored health check configuration; fields left unset take their defaults.
@@ -1252,7 +1252,7 @@ class McpServers(BaseSDK):
         :param description: Free-form note about what this server is for.
         :param connection: How the gateway dials the upstream server.
         :param auth: Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
-        :param default_tool_exposure: Fallback exposure used by any gateway link that does not set its own.
+        :param default_tool_exposure: Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
         :param sharing: Which projects in the workspace may use this server. Defaults to every project.
         :param openapi: Recompiles the tools of an OpenAPI server; without `document` the stored `document_url` is fetched again.
         :param health_check: Replaces the stored health check configuration; fields left unset take their defaults.

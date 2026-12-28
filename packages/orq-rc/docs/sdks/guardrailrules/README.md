@@ -97,7 +97,7 @@ with Orq(
 
 ### Response
 
-**[models.CreateGuardrailRuleResponse](../../models/createguardrailruleresponse.md)**
+**[models.GuardrailRule](../../models/guardrailrule.md)**
 
 ### Errors
 
@@ -179,7 +179,7 @@ with Orq(
 
 ### Response
 
-**[models.GetGuardrailRuleResponse](../../models/getguardrailruleresponse.md)**
+**[models.GuardrailRule](../../models/guardrailrule.md)**
 
 ### Errors
 
@@ -204,10 +204,9 @@ with Orq(
     api_key=os.getenv("ORQ_API_KEY"),
 ) as orq:
 
-    res = orq.guardrail_rules.delete(guardrail_rule_id="<id>")
+    orq.guardrail_rules.delete(guardrail_rule_id="<id>")
 
-    # Handle response
-    print(res)
+    # Use the SDK ...
 
 ```
 
@@ -217,10 +216,6 @@ with Orq(
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `guardrail_rule_id`                                                 | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
-
-### Response
-
-**[models.DeleteGuardrailRuleResponse](../../models/deleteguardrailruleresponse.md)**
 
 ### Errors
 
@@ -267,7 +262,7 @@ with Orq(
 
 ### Response
 
-**[models.UpdateGuardrailRuleResponse](../../models/updateguardrailruleresponse.md)**
+**[models.GuardrailRule](../../models/guardrailrule.md)**
 
 ### Errors
 

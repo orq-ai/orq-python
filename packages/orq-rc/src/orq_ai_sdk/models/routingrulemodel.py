@@ -15,19 +15,27 @@ from typing_extensions import NotRequired, TypedDict
 
 class RoutingRuleModelTypedDict(TypedDict):
     model: NotRequired[str]
+    r"""Model to route to, in `provider/model` format."""
     display_name: NotRequired[str]
+    r"""Optional display name for the model entry."""
     weight: NotRequired[float]
+    r"""Optional weight for weighted routing. Defaults to 0.5."""
     integration_id: NotRequired[str]
+    r"""Optional provider integration ID to route the model through."""
 
 
 class RoutingRuleModel(BaseModel):
     model: Optional[str] = None
+    r"""Model to route to, in `provider/model` format."""
 
     display_name: Optional[str] = None
+    r"""Optional display name for the model entry."""
 
     weight: Optional[float] = None
+    r"""Optional weight for weighted routing. Defaults to 0.5."""
 
     integration_id: Optional[str] = None
+    r"""Optional provider integration ID to route the model through."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

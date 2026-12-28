@@ -31,7 +31,7 @@ class Identities(BaseSDK):
 
         Retrieves a paginated list of identities in your workspace. Use pagination parameters to navigate through large identity lists efficiently.
 
-        :param limit:
+        :param limit: Page size, 1-200. Unset uses the server default (50).
         :param starting_after: Cursor for forward pagination. Set to the `_id` of the last item from
             the previous page.
         :param ending_before: Cursor for backward pagination. Set to the `_id` of the first item from
@@ -40,11 +40,13 @@ class Identities(BaseSDK):
         :param filter_by_tags: Return only identities that have all of these tags.
         :param filter_by_source:
         :param include_metrics: Include aggregate usage metrics on each returned identity.
-        :param sort_by: Field used to order the list.
+        :param sort_by: Field used to order the list. `IDENTITY_SORT_FIELD_DISPLAY_NAME` sorts by
+            display name, ascending. `IDENTITY_SORT_FIELD_UPDATED` sorts by last update,
+            newest first. Defaults to `IDENTITY_SORT_FIELD_UPDATED`.
         :param include_budget: When true, embed the budget that applies to each identity (its own
-            budget or the Identities budget profile; config and limits only, no
-            live usage) on the returned records. Adds up to two budget lookups for
-            the page; omit to skip them.
+            budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);
+            config and limits only, no live usage) on the returned records. Adds up to
+            two budget lookups for the page; omit to skip them.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -174,7 +176,7 @@ class Identities(BaseSDK):
 
         Retrieves a paginated list of identities in your workspace. Use pagination parameters to navigate through large identity lists efficiently.
 
-        :param limit:
+        :param limit: Page size, 1-200. Unset uses the server default (50).
         :param starting_after: Cursor for forward pagination. Set to the `_id` of the last item from
             the previous page.
         :param ending_before: Cursor for backward pagination. Set to the `_id` of the first item from
@@ -183,11 +185,13 @@ class Identities(BaseSDK):
         :param filter_by_tags: Return only identities that have all of these tags.
         :param filter_by_source:
         :param include_metrics: Include aggregate usage metrics on each returned identity.
-        :param sort_by: Field used to order the list.
+        :param sort_by: Field used to order the list. `IDENTITY_SORT_FIELD_DISPLAY_NAME` sorts by
+            display name, ascending. `IDENTITY_SORT_FIELD_UPDATED` sorts by last update,
+            newest first. Defaults to `IDENTITY_SORT_FIELD_UPDATED`.
         :param include_budget: When true, embed the budget that applies to each identity (its own
-            budget or the Identities budget profile; config and limits only, no
-            live usage) on the returned records. Adds up to two budget lookups for
-            the page; omit to skip them.
+            budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);
+            config and limits only, no live usage) on the returned records. Adds up to
+            two budget lookups for the page; omit to skip them.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -620,8 +624,8 @@ class Identities(BaseSDK):
         :param id: Identity ID to retrieve.
         :param include_metrics: Include aggregate usage metrics on the returned identity.
         :param include_budget: When true, embed the budget that applies to the identity (its own
-            budget or the Identities budget profile; config and limits only, no
-            live usage) on the returned record.
+            budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);
+            config and limits only, no live usage) on the returned record.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -742,8 +746,8 @@ class Identities(BaseSDK):
         :param id: Identity ID to retrieve.
         :param include_metrics: Include aggregate usage metrics on the returned identity.
         :param include_budget: When true, embed the budget that applies to the identity (its own
-            budget or the Identities budget profile; config and limits only, no
-            live usage) on the returned record.
+            budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);
+            config and limits only, no live usage) on the returned record.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

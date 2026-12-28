@@ -191,39 +191,39 @@ class StreamAgentIdentityTypedDict(TypedDict):
     r"""Information about the identity making the request. If the identity does not exist, it will be created automatically."""
 
     id: str
-    r"""Unique identifier for the contact"""
+    r"""Unique identifier for the identity"""
     display_name: NotRequired[str]
-    r"""Display name of the contact"""
+    r"""Display name of the identity"""
     email: NotRequired[str]
-    r"""Email address of the contact"""
+    r"""Email address of the identity"""
     metadata: NotRequired[List[Dict[str, Any]]]
-    r"""A hash of key/value pairs containing any other data about the contact"""
+    r"""A hash of key/value pairs containing any other data about the identity"""
     logo_url: NotRequired[str]
-    r"""URL to the contact's avatar or logo"""
+    r"""URL to the identity's avatar or logo"""
     tags: NotRequired[List[str]]
-    r"""A list of tags associated with the contact"""
+    r"""A list of tags associated with the identity"""
 
 
 class StreamAgentIdentity(BaseModel):
     r"""Information about the identity making the request. If the identity does not exist, it will be created automatically."""
 
     id: str
-    r"""Unique identifier for the contact"""
+    r"""Unique identifier for the identity"""
 
     display_name: Optional[str] = None
-    r"""Display name of the contact"""
+    r"""Display name of the identity"""
 
     email: Optional[str] = None
-    r"""Email address of the contact"""
+    r"""Email address of the identity"""
 
     metadata: Optional[List[Dict[str, Any]]] = None
-    r"""A hash of key/value pairs containing any other data about the contact"""
+    r"""A hash of key/value pairs containing any other data about the identity"""
 
     logo_url: Optional[str] = None
-    r"""URL to the contact's avatar or logo"""
+    r"""URL to the identity's avatar or logo"""
 
     tags: Optional[List[str]] = None
-    r"""A list of tags associated with the contact"""
+    r"""A list of tags associated with the identity"""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

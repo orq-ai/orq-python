@@ -2444,10 +2444,6 @@ if TYPE_CHECKING:
         CreateGuardrailRuleRequest,
         CreateGuardrailRuleRequestTypedDict,
     )
-    from .createguardrailruleresponse import (
-        CreateGuardrailRuleResponse,
-        CreateGuardrailRuleResponseTypedDict,
-    )
     from .createidentityop import (
         CreateIdentityResponse1,
         CreateIdentityResponse1TypedDict,
@@ -3541,10 +3537,6 @@ if TYPE_CHECKING:
     from .deletefilesystemresponse import (
         DeleteFileSystemResponse,
         DeleteFileSystemResponseTypedDict,
-    )
-    from .deleteguardrailruleresponse import (
-        DeleteGuardrailRuleResponse,
-        DeleteGuardrailRuleResponseTypedDict,
     )
     from .deleteidentityop import DeleteIdentityRequest, DeleteIdentityRequestTypedDict
     from .deleteidentityresponse import (
@@ -5313,10 +5305,6 @@ if TYPE_CHECKING:
         GetFileContentResponseTypedDict,
     )
     from .getfileresponse import GetFileResponse, GetFileResponseTypedDict
-    from .getguardrailruleresponse import (
-        GetGuardrailRuleResponse,
-        GetGuardrailRuleResponseTypedDict,
-    )
     from .gethubitemresponse import GetHubItemResponse, GetHubItemResponseTypedDict
     from .getinsightresponse import GetInsightResponse, GetInsightResponseTypedDict
     from .getipallowlistresponse import (
@@ -5751,6 +5739,14 @@ if TYPE_CHECKING:
     from .getsandboxfileinfoop import (
         GetSandboxFileInfoRequest,
         GetSandboxFileInfoRequestTypedDict,
+    )
+    from .getsandboxlimitsop import (
+        GetSandboxLimitsRequest,
+        GetSandboxLimitsRequestTypedDict,
+    )
+    from .getsandboxlimitsresponse import (
+        GetSandboxLimitsResponse,
+        GetSandboxLimitsResponseTypedDict,
     )
     from .getsandboxop import GetSandboxRequest, GetSandboxRequestTypedDict
     from .getsandboxusageop import (
@@ -8103,6 +8099,10 @@ if TYPE_CHECKING:
     from .readsandboxfileop import (
         ReadSandboxFileRequest,
         ReadSandboxFileRequestTypedDict,
+        ReadSandboxFileResponse1,
+        ReadSandboxFileResponse1TypedDict,
+        ReadSandboxFileResponseResult,
+        ReadSandboxFileResponseResultTypedDict,
     )
     from .readsandboxfileresponse import (
         ReadSandboxFileResponse,
@@ -10545,10 +10545,6 @@ if TYPE_CHECKING:
         UpdateGuardrailRuleRequest,
         UpdateGuardrailRuleRequestTypedDict,
     )
-    from .updateguardrailruleresponse import (
-        UpdateGuardrailRuleResponse,
-        UpdateGuardrailRuleResponseTypedDict,
-    )
     from .updateidentityop import (
         UpdateIdentityRequest1,
         UpdateIdentityRequest1TypedDict,
@@ -11283,9 +11279,17 @@ if TYPE_CHECKING:
         WriteMemoryStoreToolInputType,
         WriteMemoryStoreToolInputTypedDict,
     )
-    from .writesandboxfileop import (
-        WriteSandboxFileRequest1,
-        WriteSandboxFileRequest1TypedDict,
+    from .writesandboxfile_jsonop import (
+        WriteSandboxFileJSONRequest,
+        WriteSandboxFileJSONRequestTypedDict,
+        WriteSandboxFileJSONResponse,
+        WriteSandboxFileJSONResponseTypedDict,
+    )
+    from .writesandboxfile_rawop import (
+        WriteSandboxFileRawRequest,
+        WriteSandboxFileRawRequestTypedDict,
+        WriteSandboxFileRawResponse,
+        WriteSandboxFileRawResponseTypedDict,
     )
     from .writesandboxfilerequest import (
         WriteSandboxFileRequest,
@@ -13116,8 +13120,6 @@ __all__ = [
     "CreateFolderRequestTypedDict",
     "CreateGuardrailRuleRequest",
     "CreateGuardrailRuleRequestTypedDict",
-    "CreateGuardrailRuleResponse",
-    "CreateGuardrailRuleResponseTypedDict",
     "CreateIdentityRequest",
     "CreateIdentityRequestTypedDict",
     "CreateIdentityResponse",
@@ -14184,8 +14186,6 @@ __all__ = [
     "DeleteFileSystemRequestTypedDict",
     "DeleteFileSystemResponse",
     "DeleteFileSystemResponseTypedDict",
-    "DeleteGuardrailRuleResponse",
-    "DeleteGuardrailRuleResponseTypedDict",
     "DeleteIdentityRequest",
     "DeleteIdentityRequestTypedDict",
     "DeleteIdentityResponse",
@@ -15703,8 +15703,6 @@ __all__ = [
     "GetFileContentResponseTypedDict",
     "GetFileResponse",
     "GetFileResponseTypedDict",
-    "GetGuardrailRuleResponse",
-    "GetGuardrailRuleResponseTypedDict",
     "GetHubItemResponse",
     "GetHubItemResponseTypedDict",
     "GetIPAllowlistResponse",
@@ -16116,6 +16114,10 @@ __all__ = [
     "GetSandboxCommandRequestTypedDict",
     "GetSandboxFileInfoRequest",
     "GetSandboxFileInfoRequestTypedDict",
+    "GetSandboxLimitsRequest",
+    "GetSandboxLimitsRequestTypedDict",
+    "GetSandboxLimitsResponse",
+    "GetSandboxLimitsResponseTypedDict",
     "GetSandboxRequest",
     "GetSandboxRequestTypedDict",
     "GetSandboxUsageRequest",
@@ -18276,6 +18278,10 @@ __all__ = [
     "ReadSandboxFileRequest",
     "ReadSandboxFileRequestTypedDict",
     "ReadSandboxFileResponse",
+    "ReadSandboxFileResponse1",
+    "ReadSandboxFileResponse1TypedDict",
+    "ReadSandboxFileResponseResult",
+    "ReadSandboxFileResponseResultTypedDict",
     "ReadSandboxFileResponseTypedDict",
     "RealtimeModel",
     "RealtimeModelObject",
@@ -20588,8 +20594,6 @@ __all__ = [
     "UpdateFunctionToolTypedDict",
     "UpdateGuardrailRuleRequest",
     "UpdateGuardrailRuleRequestTypedDict",
-    "UpdateGuardrailRuleResponse",
-    "UpdateGuardrailRuleResponseTypedDict",
     "UpdateHTTPTool",
     "UpdateHTTPToolTypedDict",
     "UpdateIPAllowlistRequest",
@@ -21248,9 +21252,15 @@ __all__ = [
     "WriteMemoryStoreToolInput",
     "WriteMemoryStoreToolInputType",
     "WriteMemoryStoreToolInputTypedDict",
+    "WriteSandboxFileJSONRequest",
+    "WriteSandboxFileJSONRequestTypedDict",
+    "WriteSandboxFileJSONResponse",
+    "WriteSandboxFileJSONResponseTypedDict",
+    "WriteSandboxFileRawRequest",
+    "WriteSandboxFileRawRequestTypedDict",
+    "WriteSandboxFileRawResponse",
+    "WriteSandboxFileRawResponseTypedDict",
     "WriteSandboxFileRequest",
-    "WriteSandboxFileRequest1",
-    "WriteSandboxFileRequest1TypedDict",
     "WriteSandboxFileRequestTypedDict",
 ]
 
@@ -23505,8 +23515,6 @@ _dynamic_imports: dict[str, str] = {
     "CreateFolderRequestTypedDict": ".createfolderop",
     "CreateGuardrailRuleRequest": ".createguardrailrulerequest",
     "CreateGuardrailRuleRequestTypedDict": ".createguardrailrulerequest",
-    "CreateGuardrailRuleResponse": ".createguardrailruleresponse",
-    "CreateGuardrailRuleResponseTypedDict": ".createguardrailruleresponse",
     "CreateIdentityResponse1": ".createidentityop",
     "CreateIdentityResponse1TypedDict": ".createidentityop",
     "CreateIdentityRequest": ".createidentityrequest",
@@ -24483,8 +24491,6 @@ _dynamic_imports: dict[str, str] = {
     "DeleteFileSystemRequestTypedDict": ".deletefilesystemop",
     "DeleteFileSystemResponse": ".deletefilesystemresponse",
     "DeleteFileSystemResponseTypedDict": ".deletefilesystemresponse",
-    "DeleteGuardrailRuleResponse": ".deleteguardrailruleresponse",
-    "DeleteGuardrailRuleResponseTypedDict": ".deleteguardrailruleresponse",
     "DeleteIdentityRequest": ".deleteidentityop",
     "DeleteIdentityRequestTypedDict": ".deleteidentityop",
     "DeleteIdentityResponse": ".deleteidentityresponse",
@@ -26088,8 +26094,6 @@ _dynamic_imports: dict[str, str] = {
     "GetFileContentResponseTypedDict": ".getfilecontentresponse",
     "GetFileResponse": ".getfileresponse",
     "GetFileResponseTypedDict": ".getfileresponse",
-    "GetGuardrailRuleResponse": ".getguardrailruleresponse",
-    "GetGuardrailRuleResponseTypedDict": ".getguardrailruleresponse",
     "GetHubItemResponse": ".gethubitemresponse",
     "GetHubItemResponseTypedDict": ".gethubitemresponse",
     "GetInsightResponse": ".getinsightresponse",
@@ -26501,6 +26505,10 @@ _dynamic_imports: dict[str, str] = {
     "GetSandboxCommandRequestTypedDict": ".getsandboxcommandop",
     "GetSandboxFileInfoRequest": ".getsandboxfileinfoop",
     "GetSandboxFileInfoRequestTypedDict": ".getsandboxfileinfoop",
+    "GetSandboxLimitsRequest": ".getsandboxlimitsop",
+    "GetSandboxLimitsRequestTypedDict": ".getsandboxlimitsop",
+    "GetSandboxLimitsResponse": ".getsandboxlimitsresponse",
+    "GetSandboxLimitsResponseTypedDict": ".getsandboxlimitsresponse",
     "GetSandboxRequest": ".getsandboxop",
     "GetSandboxRequestTypedDict": ".getsandboxop",
     "GetSandboxUsageRequest": ".getsandboxusageop",
@@ -28501,6 +28509,10 @@ _dynamic_imports: dict[str, str] = {
     "RateLimitRestResponseTypedDict": ".ratelimitrestresponse",
     "ReadSandboxFileRequest": ".readsandboxfileop",
     "ReadSandboxFileRequestTypedDict": ".readsandboxfileop",
+    "ReadSandboxFileResponse1": ".readsandboxfileop",
+    "ReadSandboxFileResponse1TypedDict": ".readsandboxfileop",
+    "ReadSandboxFileResponseResult": ".readsandboxfileop",
+    "ReadSandboxFileResponseResultTypedDict": ".readsandboxfileop",
     "ReadSandboxFileResponse": ".readsandboxfileresponse",
     "ReadSandboxFileResponseTypedDict": ".readsandboxfileresponse",
     "RealtimeModel": ".realtimemodel",
@@ -30567,8 +30579,6 @@ _dynamic_imports: dict[str, str] = {
     "UpdateFileSystemRequestTypedDict": ".updatefilesystemrequest",
     "UpdateGuardrailRuleRequest": ".updateguardrailrulerequest",
     "UpdateGuardrailRuleRequestTypedDict": ".updateguardrailrulerequest",
-    "UpdateGuardrailRuleResponse": ".updateguardrailruleresponse",
-    "UpdateGuardrailRuleResponseTypedDict": ".updateguardrailruleresponse",
     "UpdateIdentityRequest1": ".updateidentityop",
     "UpdateIdentityRequest1TypedDict": ".updateidentityop",
     "UpdateIdentityRequest": ".updateidentityrequest",
@@ -31209,8 +31219,14 @@ _dynamic_imports: dict[str, str] = {
     "WriteMemoryStoreToolInput": ".writememorystoretoolinput",
     "WriteMemoryStoreToolInputType": ".writememorystoretoolinput",
     "WriteMemoryStoreToolInputTypedDict": ".writememorystoretoolinput",
-    "WriteSandboxFileRequest1": ".writesandboxfileop",
-    "WriteSandboxFileRequest1TypedDict": ".writesandboxfileop",
+    "WriteSandboxFileJSONRequest": ".writesandboxfile_jsonop",
+    "WriteSandboxFileJSONRequestTypedDict": ".writesandboxfile_jsonop",
+    "WriteSandboxFileJSONResponse": ".writesandboxfile_jsonop",
+    "WriteSandboxFileJSONResponseTypedDict": ".writesandboxfile_jsonop",
+    "WriteSandboxFileRawRequest": ".writesandboxfile_rawop",
+    "WriteSandboxFileRawRequestTypedDict": ".writesandboxfile_rawop",
+    "WriteSandboxFileRawResponse": ".writesandboxfile_rawop",
+    "WriteSandboxFileRawResponseTypedDict": ".writesandboxfile_rawop",
     "WriteSandboxFileRequest": ".writesandboxfilerequest",
     "WriteSandboxFileRequestTypedDict": ".writesandboxfilerequest",
 }

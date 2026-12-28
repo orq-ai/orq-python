@@ -25,6 +25,7 @@ class InsightListRequestTypedDict(TypedDict):
     previous page. Cannot be combined with starting_after.
     """
     query: NotRequired[str]
+    all_accessible_projects: NotRequired[bool]
 
 
 class InsightListRequest(BaseModel):
@@ -54,12 +55,25 @@ class InsightListRequest(BaseModel):
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
 
+    all_accessible_projects: Annotated[
+        Optional[bool],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["limit", "starting_after", "ending_before", "query"])
+        optional_fields = set(
+            [
+                "limit",
+                "starting_after",
+                "ending_before",
+                "query",
+                "all_accessible_projects",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

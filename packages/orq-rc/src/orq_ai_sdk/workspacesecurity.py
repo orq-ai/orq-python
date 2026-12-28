@@ -434,7 +434,7 @@ class WorkspaceSecurity(BaseSDK):
     ):
         r"""Delete a domain
 
-        Permanently removes a domain-verification record.
+        Permanently removes a domain-verification record. Removing a verified domain also removes its verification signal for SSO workspace auto-join and MCP OAuth trusted-domain checks. The call returns HTTP 200 with an empty object.
 
         :param workspace_key:
         :param domain_id:
@@ -510,7 +510,7 @@ class WorkspaceSecurity(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "*"):
             return
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -534,7 +534,7 @@ class WorkspaceSecurity(BaseSDK):
     ):
         r"""Delete a domain
 
-        Permanently removes a domain-verification record.
+        Permanently removes a domain-verification record. Removing a verified domain also removes its verification signal for SSO workspace auto-join and MCP OAuth trusted-domain checks. The call returns HTTP 200 with an empty object.
 
         :param workspace_key:
         :param domain_id:
@@ -610,7 +610,7 @@ class WorkspaceSecurity(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "*"):
             return
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1470,7 +1470,7 @@ class WorkspaceSecurity(BaseSDK):
     ):
         r"""Delete an IP range
 
-        Permanently removes a CIDR range from the workspace allowlist.
+        Permanently removes a CIDR range from the workspace allowlist. When the allowlist is enabled and other ranges remain, subsequent requests are blocked if their source IP does not match any remaining range. The call returns HTTP 200 with an empty object.
 
         :param workspace_key:
         :param range_id:
@@ -1546,7 +1546,7 @@ class WorkspaceSecurity(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "*"):
             return
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1570,7 +1570,7 @@ class WorkspaceSecurity(BaseSDK):
     ):
         r"""Delete an IP range
 
-        Permanently removes a CIDR range from the workspace allowlist.
+        Permanently removes a CIDR range from the workspace allowlist. When the allowlist is enabled and other ranges remain, subsequent requests are blocked if their source IP does not match any remaining range. The call returns HTTP 200 with an empty object.
 
         :param workspace_key:
         :param range_id:
@@ -1646,7 +1646,7 @@ class WorkspaceSecurity(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "*"):
             return
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

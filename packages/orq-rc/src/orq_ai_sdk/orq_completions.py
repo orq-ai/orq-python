@@ -150,7 +150,7 @@ class OrqCompletions(BaseSDK):
     ) -> models.CreateChatCompletionResponse:
         r"""Create chat completion
 
-        Creates a model response for the given chat conversation with support for retries, fallbacks, prompts, and variables.
+        Creates a model response for the given chat conversation with support for retries, fallbacks, and variables.
 
         :param messages: A list of messages comprising the conversation so far.
         :param model: Model ID used to generate the response, like `openai/gpt-5.6-sol` or `anthropic/claude-sonnet-5`. The AI Gateway offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [Supported models](/ai-gateway/supported-models) to browse available models.
@@ -513,7 +513,7 @@ class OrqCompletions(BaseSDK):
     ) -> models.CreateChatCompletionResponse:
         r"""Create chat completion
 
-        Creates a model response for the given chat conversation with support for retries, fallbacks, prompts, and variables.
+        Creates a model response for the given chat conversation with support for retries, fallbacks, and variables.
 
         :param messages: A list of messages comprising the conversation so far.
         :param model: Model ID used to generate the response, like `openai/gpt-5.6-sol` or `anthropic/claude-sonnet-5`. The AI Gateway offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [Supported models](/ai-gateway/supported-models) to browse available models.

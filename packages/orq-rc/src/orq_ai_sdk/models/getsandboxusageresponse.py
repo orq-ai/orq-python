@@ -21,6 +21,8 @@ class GetSandboxUsageResponseTypedDict(TypedDict):
     r"""CPU limit while active. Multiply by reserved_milliseconds and divide by 1000000 to obtain reserved vCPU seconds."""
     memory_bytes: str
     r"""Memory limit while active."""
+    workspace_limit_bytes: str
+    r"""Hard /workspace limit in bytes for this sandbox. Zero means no hard limit is advertised."""
 
 
 class GetSandboxUsageResponse(BaseModel):
@@ -48,3 +50,6 @@ class GetSandboxUsageResponse(BaseModel):
 
     memory_bytes: str
     r"""Memory limit while active."""
+
+    workspace_limit_bytes: str
+    r"""Hard /workspace limit in bytes for this sandbox. Zero means no hard limit is advertised."""

@@ -113,7 +113,7 @@ class RoutingRules(BaseSDK):
                         {
                             "label": "Python - List routing rules",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\npage = client.routing_rules.list(limit=25)\n\nfor rule in page.data:\n    print(rule._id, rule.display_name)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\npage = client.routing_rules.list(limit=25)\n\nfor rule in page.data:\n    print(rule.id, rule.display_name)\n',
                         },
                         {
                             "label": "Node.js - List routing rules",
@@ -246,7 +246,7 @@ class RoutingRules(BaseSDK):
                         {
                             "label": "Python - List routing rules",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\npage = client.routing_rules.list(limit=25)\n\nfor rule in page.data:\n    print(rule._id, rule.display_name)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\npage = client.routing_rules.list(limit=25)\n\nfor rule in page.data:\n    print(rule.id, rule.display_name)\n',
                         },
                         {
                             "label": "Node.js - List routing rules",
@@ -409,7 +409,7 @@ class RoutingRules(BaseSDK):
                         {
                             "label": "Python - Create routing rule",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrule = client.routing_rules.create(\n    display_name="Private customer traffic",\n    description="Routes private customer requests through the guarded model path.",\n)\n\nprint(rule._id)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrule = client.routing_rules.create(\n    display_name="Private customer traffic",\n    description="Routes private customer requests through the guarded model path.",\n)\n\nprint(rule.id)\n',
                         },
                         {
                             "label": "Node.js - Create routing rule",
@@ -572,7 +572,7 @@ class RoutingRules(BaseSDK):
                         {
                             "label": "Python - Create routing rule",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrule = client.routing_rules.create(\n    display_name="Private customer traffic",\n    description="Routes private customer requests through the guarded model path.",\n)\n\nprint(rule._id)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nrule = client.routing_rules.create(\n    display_name="Private customer traffic",\n    description="Routes private customer requests through the guarded model path.",\n)\n\nprint(rule.id)\n',
                         },
                         {
                             "label": "Node.js - Create routing rule",

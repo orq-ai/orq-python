@@ -25,6 +25,8 @@ class PreviewInsightCandidatesRequestTypedDict(TypedDict):
     r"""Prices the cost estimate and must set chat, embedding and decision models; omit it to get no estimate."""
     labels: NotRequired[List[InsightLabelTypedDict]]
     r"""Prices the decision questions of these labels in the cost estimate."""
+    insight_id: NotRequired[str]
+    r"""Optional existing insight ID whose owning project is previewed instead of the caller's active project."""
 
 
 class PreviewInsightCandidatesRequest(BaseModel):
@@ -42,13 +44,24 @@ class PreviewInsightCandidatesRequest(BaseModel):
     labels: Optional[List[InsightLabel]] = None
     r"""Prices the decision questions of these labels in the cost estimate."""
 
+    insight_id: Optional[str] = None
+    r"""Optional existing insight ID whose owning project is previewed instead of the caller's active project."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["window", "filters", "filter_operator", "max_traces", "models", "labels"]
+            [
+                "window",
+                "filters",
+                "filter_operator",
+                "max_traces",
+                "models",
+                "labels",
+                "insight_id",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

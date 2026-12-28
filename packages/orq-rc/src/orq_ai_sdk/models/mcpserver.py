@@ -137,7 +137,7 @@ class McpServerTypedDict(TypedDict):
     auth: NotRequired[McpAuthConfigOutputTypedDict]
     r"""Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers."""
     default_tool_exposure: NotRequired[McpToolExposureTypedDict]
-    r"""Fallback exposure used by any gateway link that does not set its own."""
+    r"""Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."""
     sync_state: NotRequired[McpSyncStateTypedDict]
     r"""Result of the last `:sync`; a new server has no tools until synced."""
     tools: NotRequired[List[McpToolTypedDict]]
@@ -187,7 +187,7 @@ class McpServer(BaseModel):
     r"""Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers."""
 
     default_tool_exposure: Optional[McpToolExposure] = None
-    r"""Fallback exposure used by any gateway link that does not set its own."""
+    r"""Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."""
 
     sync_state: Optional[McpSyncState] = None
     r"""Result of the last `:sync`; a new server has no tools until synced."""

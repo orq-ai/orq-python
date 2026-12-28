@@ -40,7 +40,7 @@ class UpdateMcpServerRequestTypedDict(TypedDict):
     auth: NotRequired[McpAuthConfigTypedDict]
     r"""Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers."""
     default_tool_exposure: NotRequired[McpToolExposureTypedDict]
-    r"""Fallback exposure used by any gateway link that does not set its own."""
+    r"""Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."""
     sharing: NotRequired[SharingTypedDict]
     r"""Which projects in the workspace may use this server. Defaults to every project."""
     openapi: NotRequired[McpOpenAPIConfigInputTypedDict]
@@ -69,7 +69,7 @@ class UpdateMcpServerRequest(BaseModel):
     r"""Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers."""
 
     default_tool_exposure: Optional[McpToolExposure] = None
-    r"""Fallback exposure used by any gateway link that does not set its own."""
+    r"""Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."""
 
     sharing: Optional[Sharing] = None
     r"""Which projects in the workspace may use this server. Defaults to every project."""

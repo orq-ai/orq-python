@@ -22,10 +22,8 @@ class RoutingRulePluginTypedDict(TypedDict):
     id: NotRequired[str]
     r"""Plugin discriminator."""
     language: NotRequired[str]
-    r"""Languages, regions and entity types are checked against the live
-    pii-detection capabilities catalog when the rule is saved, not pinned
-    here, so a language or region the detector gains becomes writable without
-    a future update.
+    r"""Language to detect. Use `auto` or a language code returned by
+    `GET /v2/pii/capabilities`. Omitting the field defaults to `auto`.
     """
     entities: NotRequired[List[str]]
     r"""Entity types to redact. On their own a strict allowlist; alongside regions they add to the region coverage."""
@@ -47,10 +45,8 @@ class RoutingRulePlugin(BaseModel):
     r"""Plugin discriminator."""
 
     language: Optional[str] = None
-    r"""Languages, regions and entity types are checked against the live
-    pii-detection capabilities catalog when the rule is saved, not pinned
-    here, so a language or region the detector gains becomes writable without
-    a future update.
+    r"""Language to detect. Use `auto` or a language code returned by
+    `GET /v2/pii/capabilities`. Omitting the field defaults to `auto`.
     """
 
     entities: Optional[List[str]] = None

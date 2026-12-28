@@ -59,10 +59,6 @@ with Orq(
                 "model": "openai/gpt-4o-mini",
             },
         ],
-        "prompt": {
-            "id": "prompt_01ARZ3NDEKTSV4RRFFQ69G5FAV",
-            "version": "latest",
-        },
         "identity": {
             "id": "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV",
             "display_name": "Jane Doe",

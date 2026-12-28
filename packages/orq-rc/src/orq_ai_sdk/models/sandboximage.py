@@ -11,6 +11,15 @@ class SandboxImageTypedDict(TypedDict):
     is_default: bool
     cpu_millicores: str
     memory_bytes: str
+    max_command_seconds: int
+    max_transfer_bytes: int
+    r"""Maximum file size for a single transfer. Use binary REST transfers above the inline limit."""
+    concurrent_file_access: bool
+    r"""Allows a file operation during a running command."""
+    durable_workspace: bool
+    r"""Provides a private /workspace volume that retains synced files across worker loss."""
+    workspace_limit_bytes: str
+    r"""Hard /workspace limit shared by uploads and scripts, in bytes. Zero means this image advertises no hard limit."""
 
 
 class SandboxImage(BaseModel):
@@ -22,3 +31,17 @@ class SandboxImage(BaseModel):
     cpu_millicores: str
 
     memory_bytes: str
+
+    max_command_seconds: int
+
+    max_transfer_bytes: int
+    r"""Maximum file size for a single transfer. Use binary REST transfers above the inline limit."""
+
+    concurrent_file_access: bool
+    r"""Allows a file operation during a running command."""
+
+    durable_workspace: bool
+    r"""Provides a private /workspace volume that retains synced files across worker loss."""
+
+    workspace_limit_bytes: str
+    r"""Hard /workspace limit shared by uploads and scripts, in bytes. Zero means this image advertises no hard limit."""

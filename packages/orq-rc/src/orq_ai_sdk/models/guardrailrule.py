@@ -18,9 +18,10 @@ from orq_ai_sdk.types import (
     serialize_with_info,
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import List, Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class GuardrailRuleTypedDict(TypedDict):
@@ -41,7 +42,7 @@ class GuardrailRuleTypedDict(TypedDict):
 
 
 class GuardrailRule(BaseModel):
-    id: str
+    id: Annotated[str, pydantic.Field(alias="_id")]
 
     created_at: datetime
 
@@ -89,3 +90,9 @@ class GuardrailRule(BaseModel):
                     m[k] = val
 
         return m
+
+
+try:
+    GuardrailRule.model_rebuild()
+except NameError:
+    pass

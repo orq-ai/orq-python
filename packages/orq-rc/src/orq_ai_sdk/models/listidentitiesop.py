@@ -18,6 +18,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class ListIdentitiesRequestTypedDict(TypedDict):
     limit: NotRequired[int]
+    r"""Page size, 1-200. Unset uses the server default (50)."""
     starting_after: NotRequired[str]
     r"""Cursor for forward pagination. Set to the `_id` of the last item from
     the previous page.
@@ -34,12 +35,15 @@ class ListIdentitiesRequestTypedDict(TypedDict):
     include_metrics: NotRequired[bool]
     r"""Include aggregate usage metrics on each returned identity."""
     sort_by: NotRequired[IdentitySortField]
-    r"""Field used to order the list."""
+    r"""Field used to order the list. `IDENTITY_SORT_FIELD_DISPLAY_NAME` sorts by
+    display name, ascending. `IDENTITY_SORT_FIELD_UPDATED` sorts by last update,
+    newest first. Defaults to `IDENTITY_SORT_FIELD_UPDATED`.
+    """
     include_budget: NotRequired[bool]
     r"""When true, embed the budget that applies to each identity (its own
-    budget or the Identities budget profile; config and limits only, no
-    live usage) on the returned records. Adds up to two budget lookups for
-    the page; omit to skip them.
+    budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);
+    config and limits only, no live usage) on the returned records. Adds up to
+    two budget lookups for the page; omit to skip them.
     """
 
 
@@ -48,6 +52,7 @@ class ListIdentitiesRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
+    r"""Page size, 1-200. Unset uses the server default (50)."""
 
     starting_after: Annotated[
         Optional[str],
@@ -94,16 +99,19 @@ class ListIdentitiesRequest(BaseModel):
         Optional[IdentitySortField],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Field used to order the list."""
+    r"""Field used to order the list. `IDENTITY_SORT_FIELD_DISPLAY_NAME` sorts by
+    display name, ascending. `IDENTITY_SORT_FIELD_UPDATED` sorts by last update,
+    newest first. Defaults to `IDENTITY_SORT_FIELD_UPDATED`.
+    """
 
     include_budget: Annotated[
         Optional[bool],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
     r"""When true, embed the budget that applies to each identity (its own
-    budget or the Identities budget profile; config and limits only, no
-    live usage) on the returned records. Adds up to two budget lookups for
-    the page; omit to skip them.
+    budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);
+    config and limits only, no live usage) on the returned records. Adds up to
+    two budget lookups for the page; omit to skip them.
     """
 
     @model_serializer(mode="wrap")

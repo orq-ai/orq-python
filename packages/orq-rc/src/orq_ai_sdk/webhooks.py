@@ -124,7 +124,7 @@ class Webhooks(BaseSDK):
                         {
                             "label": "Python - List filtered webhooks",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.webhooks.list(\n    search="production",\n    event="llm.response",\n    content_type="application/json",\n    enabled=True,\n    page=1,\n    limit=20,\n    sort="created",\n    direction="desc",\n)\n\nprint(f"{page.count} matching webhooks")\nfor webhook in page.items:\n    print(webhook._id, webhook.display_name)\nprint(f"Has more: {page.has_more}")\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.webhooks.list(\n    search="production",\n    event="llm.response",\n    content_type="application/json",\n    enabled=True,\n    page=1,\n    limit=20,\n    sort="created",\n    direction="desc",\n)\n\nprint(f"{page.count} matching webhooks")\nfor webhook in page.items:\n    print(webhook.id, webhook.display_name)\nprint(f"Has more: {page.has_more}")\n',
                         },
                         {
                             "label": "Node.js - List filtered webhooks",
@@ -267,7 +267,7 @@ class Webhooks(BaseSDK):
                         {
                             "label": "Python - List filtered webhooks",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.webhooks.list(\n    search="production",\n    event="llm.response",\n    content_type="application/json",\n    enabled=True,\n    page=1,\n    limit=20,\n    sort="created",\n    direction="desc",\n)\n\nprint(f"{page.count} matching webhooks")\nfor webhook in page.items:\n    print(webhook._id, webhook.display_name)\nprint(f"Has more: {page.has_more}")\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\npage = client.webhooks.list(\n    search="production",\n    event="llm.response",\n    content_type="application/json",\n    enabled=True,\n    page=1,\n    limit=20,\n    sort="created",\n    direction="desc",\n)\n\nprint(f"{page.count} matching webhooks")\nfor webhook in page.items:\n    print(webhook.id, webhook.display_name)\nprint(f"Has more: {page.has_more}")\n',
                         },
                         {
                             "label": "Node.js - List filtered webhooks",

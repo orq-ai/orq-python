@@ -35,7 +35,7 @@ class CreateMcpServerRequestTypedDict(TypedDict):
     auth: McpAuthConfigTypedDict
     r"""Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers."""
     default_tool_exposure: McpToolExposureTypedDict
-    r"""Fallback exposure used by any gateway link that does not set its own."""
+    r"""Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."""
     description: NotRequired[str]
     r"""Free-form note about what this server is for."""
     sharing: NotRequired[SharingTypedDict]
@@ -59,7 +59,7 @@ class CreateMcpServerRequest(BaseModel):
     r"""Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers."""
 
     default_tool_exposure: McpToolExposure
-    r"""Fallback exposure used by any gateway link that does not set its own."""
+    r"""Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."""
 
     description: Optional[str] = None
     r"""Free-form note about what this server is for."""

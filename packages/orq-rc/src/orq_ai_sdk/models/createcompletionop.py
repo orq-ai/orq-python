@@ -34,7 +34,13 @@ from orq_ai_sdk.utils import eventstreaming, get_discriminator
 import pydantic
 from pydantic import Discriminator, SerializeAsAny, Tag, model_serializer
 from typing import Any, Dict, List, Literal, Optional, Union
-from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
+from typing_extensions import (
+    Annotated,
+    NotRequired,
+    TypeAliasType,
+    TypedDict,
+    deprecated,
+)
 
 
 CreateCompletionStopTypedDict = TypeAliasType(
@@ -296,8 +302,11 @@ CreateCompletionVersion = Literal["latest",]
 r"""Version of the prompt to use (currently only \"latest\" supported)"""
 
 
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
 class CreateCompletionPromptTypedDict(TypedDict):
-    r"""Prompt configuration for the request"""
+    r"""Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."""
 
     id: str
     r"""Unique identifier of the prompt to use"""
@@ -305,8 +314,11 @@ class CreateCompletionPromptTypedDict(TypedDict):
     r"""Version of the prompt to use (currently only \"latest\" supported)"""
 
 
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
 class CreateCompletionPrompt(BaseModel):
-    r"""Prompt configuration for the request"""
+    r"""Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."""
 
     id: str
     r"""Unique identifier of the prompt to use"""
@@ -1305,7 +1317,7 @@ class CreateCompletionOrqTypedDict(TypedDict):
     fallbacks: NotRequired[List[CreateCompletionRouterCompletionsFallbacksTypedDict]]
     r"""Array of fallback models to use if primary model fails"""
     prompt: NotRequired[CreateCompletionPromptTypedDict]
-    r"""Prompt configuration for the request"""
+    r"""Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."""
     identity: NotRequired[PublicIdentityTypedDict]
     r"""Information about the identity making the request. If the identity does not exist, it will be created automatically."""
     contact: NotRequired[PublicContactTypedDict]
@@ -1338,8 +1350,13 @@ class CreateCompletionOrq(BaseModel):
     fallbacks: Optional[List[CreateCompletionRouterCompletionsFallbacks]] = None
     r"""Array of fallback models to use if primary model fails"""
 
-    prompt: Optional[CreateCompletionPrompt] = None
-    r"""Prompt configuration for the request"""
+    prompt: Annotated[
+        Optional[CreateCompletionPrompt],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."""
 
     identity: Optional[PublicIdentity] = None
     r"""Information about the identity making the request. If the identity does not exist, it will be created automatically."""
