@@ -2351,7 +2351,7 @@ CreateRouterResponseToolsResponsesRequestRequestBody4Type = Literal["mcp",]
 
 
 class OpenAIMCPToolTypedDict(TypedDict):
-    r"""A remote MCP server or connector called by the native OpenAI Responses API."""
+    r"""An MCP server or connector called by native OpenAI Responses. For other model routes, the Router can call a remote server specified by server_url when require_approval is explicitly set to never."""
 
     server_label: str
     type: CreateRouterResponseToolsResponsesRequestRequestBody4Type
@@ -2367,7 +2367,7 @@ class OpenAIMCPToolTypedDict(TypedDict):
 
 
 class OpenAIMCPTool(BaseModel):
-    r"""A remote MCP server or connector called by the native OpenAI Responses API."""
+    r"""An MCP server or connector called by native OpenAI Responses. For other model routes, the Router can call a remote server specified by server_url when require_approval is explicitly set to never."""
 
     server_label: str
 
