@@ -215,7 +215,7 @@ class CreateLiveSessionLiveResponse502ResponseBodyData(BaseModel):
 
 @dataclass(unsafe_hash=True)
 class CreateLiveSessionLiveResponse502ResponseBody(OrqError):
-    r"""OpenAI could not create the session or the gateway could not connect to its usage events."""
+    r"""The upstream provider could not establish the session."""
 
     data: CreateLiveSessionLiveResponse502ResponseBodyData = field(hash=False)
 

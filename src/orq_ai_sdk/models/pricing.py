@@ -19,10 +19,12 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class PricingTypedDict(TypedDict):
+    audio_cache_read: NotRequired[PriceTypedDict]
     audio_input: NotRequired[PriceTypedDict]
     audio_output: NotRequired[PriceTypedDict]
     audio_session: NotRequired[PriceTypedDict]
     audio_session_standby: NotRequired[PriceTypedDict]
+    audio_video_session: NotRequired[PriceTypedDict]
     cache_read: NotRequired[PriceTypedDict]
     cache_write_12h: NotRequired[PriceTypedDict]
     cache_write_1h: NotRequired[PriceTypedDict]
@@ -37,9 +39,13 @@ class PricingTypedDict(TypedDict):
     search: NotRequired[PriceTypedDict]
     text_input: NotRequired[PriceTypedDict]
     variants: NotRequired[Nullable[List[PricingVariantTypedDict]]]
+    video_cache_read: NotRequired[PriceTypedDict]
+    video_input: NotRequired[PriceTypedDict]
 
 
 class Pricing(BaseModel):
+    audio_cache_read: Optional[Price] = None
+
     audio_input: Optional[Price] = None
 
     audio_output: Optional[Price] = None
@@ -47,6 +53,8 @@ class Pricing(BaseModel):
     audio_session: Optional[Price] = None
 
     audio_session_standby: Optional[Price] = None
+
+    audio_video_session: Optional[Price] = None
 
     cache_read: Optional[Price] = None
 
@@ -76,6 +84,10 @@ class Pricing(BaseModel):
 
     variants: OptionalNullable[List[PricingVariant]] = UNSET
 
+    video_cache_read: Optional[Price] = None
+
+    video_input: Optional[Price] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -83,10 +95,12 @@ class Pricing(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "audio_cache_read",
                 "audio_input",
                 "audio_output",
                 "audio_session",
                 "audio_session_standby",
+                "audio_video_session",
                 "cache_read",
                 "cache_write_12h",
                 "cache_write_1h",
@@ -101,6 +115,8 @@ class Pricing(BaseModel):
                 "search",
                 "text_input",
                 "variants",
+                "video_cache_read",
+                "video_input",
             ]
         )
         nullable_fields = set(["variants"])
