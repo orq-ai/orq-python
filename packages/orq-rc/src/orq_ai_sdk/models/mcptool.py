@@ -10,9 +10,10 @@ from orq_ai_sdk.types import (
     serialize_with_info,
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import List, Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class McpToolInputSchemaTypedDict(TypedDict):
@@ -119,7 +120,7 @@ class McpTool(BaseModel):
     status: Optional[str] = None
     r"""`ACTIVE`, or `MISSING` when the last sync no longer found the tool upstream."""
 
-    id: Optional[str] = None
+    id: Annotated[Optional[str], pydantic.Field(alias="_id")] = None
     r"""Assigned once on first discovery and preserved across sync."""
 
     title: Optional[str] = None
@@ -151,7 +152,7 @@ class McpTool(BaseModel):
                 "description",
                 "input_schema",
                 "status",
-                "id",
+                "_id",
                 "title",
                 "annotations",
                 "http_operation",
@@ -176,3 +177,9 @@ class McpTool(BaseModel):
                     m[k] = val
 
         return m
+
+
+try:
+    McpTool.model_rebuild()
+except NameError:
+    pass

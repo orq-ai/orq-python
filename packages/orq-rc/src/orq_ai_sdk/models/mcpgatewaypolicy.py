@@ -10,9 +10,10 @@ from orq_ai_sdk.types import (
     serialize_with_info,
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class ConditionConfigTypedDict(TypedDict):
@@ -47,7 +48,7 @@ class McpGatewayPolicyTypedDict(TypedDict):
 class McpGatewayPolicy(BaseModel):
     r"""McpGatewayPolicy blocks or monitors what callers use inside an MCP gateway. Everything a caller reaches through the gateway stays usable unless a BLOCK policy matches."""
 
-    id: Optional[str] = None
+    id: Annotated[Optional[str], pydantic.Field(alias="_id")] = None
     r"""Unique identifier of the policy."""
 
     workspace_id: Optional[str] = None
@@ -82,7 +83,7 @@ class McpGatewayPolicy(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
-                "id",
+                "_id",
                 "workspace_id",
                 "gateway_id",
                 "display_name",
@@ -112,3 +113,9 @@ class McpGatewayPolicy(BaseModel):
                     m[k] = val
 
         return m
+
+
+try:
+    McpGatewayPolicy.model_rebuild()
+except NameError:
+    pass

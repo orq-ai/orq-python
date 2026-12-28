@@ -9,6 +9,7 @@ from .mcpgatewaymode import McpGatewayMode
 from .mcpgatewayplugin import McpGatewayPlugin, McpGatewayPluginTypedDict
 from .mcpgatewayserverlink import McpGatewayServerLink, McpGatewayServerLinkTypedDict
 from .mcpicon import McpIcon, McpIconTypedDict
+from .mcpruntimelimits import McpRuntimeLimits, McpRuntimeLimitsTypedDict
 from .mcptoolnaming import McpToolNaming
 from .mcptooloverride import McpToolOverride, McpToolOverrideTypedDict
 from .mcpworkspacetool_input import (
@@ -38,6 +39,8 @@ class CreateMcpGatewayRequestTypedDict(TypedDict):
     server_links: NotRequired[List[McpGatewayServerLinkTypedDict]]
     r"""Upstream servers this gateway aggregates."""
     tool_naming: NotRequired[McpToolNaming]
+    runtime_limits: NotRequired[McpRuntimeLimitsTypedDict]
+    r"""Limits applied to the traffic this gateway serves. An omitted limit gets its default."""
     mode: NotRequired[McpGatewayMode]
     sharing: NotRequired[SharingTypedDict]
     r"""Which projects in the workspace may use this gateway. Defaults to every project."""
@@ -71,6 +74,9 @@ class CreateMcpGatewayRequest(BaseModel):
     r"""Upstream servers this gateway aggregates."""
 
     tool_naming: Optional[McpToolNaming] = None
+
+    runtime_limits: Optional[McpRuntimeLimits] = None
+    r"""Limits applied to the traffic this gateway serves. An omitted limit gets its default."""
 
     mode: Optional[McpGatewayMode] = None
 
@@ -108,6 +114,7 @@ class CreateMcpGatewayRequest(BaseModel):
                 "description",
                 "server_links",
                 "tool_naming",
+                "runtime_limits",
                 "mode",
                 "sharing",
                 "plugins",

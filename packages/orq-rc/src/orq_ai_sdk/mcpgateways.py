@@ -279,6 +279,9 @@ class McpGateways(BaseSDK):
             ]
         ] = None,
         tool_naming: Optional[models.McpToolNaming] = None,
+        runtime_limits: Optional[
+            Union[models.McpRuntimeLimits, models.McpRuntimeLimitsTypedDict]
+        ] = None,
         mode: Optional[models.McpGatewayMode] = None,
         sharing: Optional[Union[models.Sharing, models.SharingTypedDict]] = None,
         plugins: Optional[
@@ -324,6 +327,7 @@ class McpGateways(BaseSDK):
         :param description: Free-form note about what this gateway is for.
         :param server_links: Upstream servers this gateway aggregates.
         :param tool_naming:
+        :param runtime_limits: Limits applied to the traffic this gateway serves. An omitted limit gets its default.
         :param mode:
         :param sharing: Which projects in the workspace may use this gateway. Defaults to every project.
         :param plugins: Plugins run on every tool call this gateway serves.
@@ -359,6 +363,9 @@ class McpGateways(BaseSDK):
                 server_links, Optional[List[models.McpGatewayServerLink]]
             ),
             tool_naming=tool_naming,
+            runtime_limits=utils.get_pydantic_model(
+                runtime_limits, Optional[models.McpRuntimeLimits]
+            ),
             mode=mode,
             sharing=utils.get_pydantic_model(sharing, Optional[models.Sharing]),
             plugins=utils.get_pydantic_model(
@@ -472,6 +479,9 @@ class McpGateways(BaseSDK):
             ]
         ] = None,
         tool_naming: Optional[models.McpToolNaming] = None,
+        runtime_limits: Optional[
+            Union[models.McpRuntimeLimits, models.McpRuntimeLimitsTypedDict]
+        ] = None,
         mode: Optional[models.McpGatewayMode] = None,
         sharing: Optional[Union[models.Sharing, models.SharingTypedDict]] = None,
         plugins: Optional[
@@ -517,6 +527,7 @@ class McpGateways(BaseSDK):
         :param description: Free-form note about what this gateway is for.
         :param server_links: Upstream servers this gateway aggregates.
         :param tool_naming:
+        :param runtime_limits: Limits applied to the traffic this gateway serves. An omitted limit gets its default.
         :param mode:
         :param sharing: Which projects in the workspace may use this gateway. Defaults to every project.
         :param plugins: Plugins run on every tool call this gateway serves.
@@ -552,6 +563,9 @@ class McpGateways(BaseSDK):
                 server_links, Optional[List[models.McpGatewayServerLink]]
             ),
             tool_naming=tool_naming,
+            runtime_limits=utils.get_pydantic_model(
+                runtime_limits, Optional[models.McpRuntimeLimits]
+            ),
             mode=mode,
             sharing=utils.get_pydantic_model(sharing, Optional[models.Sharing]),
             plugins=utils.get_pydantic_model(
@@ -1384,6 +1398,9 @@ class McpGateways(BaseSDK):
             ]
         ] = None,
         tool_naming: Optional[models.McpToolNaming] = None,
+        runtime_limits: Optional[
+            Union[models.McpRuntimeLimits, models.McpRuntimeLimitsTypedDict]
+        ] = None,
         mode: Optional[models.McpGatewayMode] = None,
         sharing: Optional[Union[models.Sharing, models.SharingTypedDict]] = None,
         clear_server_links: Optional[bool] = None,
@@ -1438,6 +1455,7 @@ class McpGateways(BaseSDK):
         :param description: Free-form note about what this gateway is for.
         :param server_links: Replaces the current links. An empty array is treated as no change; use `clear_server_links` to remove them all.
         :param tool_naming:
+        :param runtime_limits: Limits applied to the traffic this gateway serves. An omitted limit keeps its current value.
         :param mode:
         :param sharing: Which projects in the workspace may use this gateway. Omit to keep the current setting.
         :param clear_server_links: Set true to remove every link; cannot be combined with `server_links`.
@@ -1484,6 +1502,9 @@ class McpGateways(BaseSDK):
                     server_links, Optional[List[models.McpGatewayServerLink]]
                 ),
                 tool_naming=tool_naming,
+                runtime_limits=utils.get_pydantic_model(
+                    runtime_limits, Optional[models.McpRuntimeLimits]
+                ),
                 mode=mode,
                 sharing=utils.get_pydantic_model(sharing, Optional[models.Sharing]),
                 clear_server_links=clear_server_links,
@@ -1611,6 +1632,9 @@ class McpGateways(BaseSDK):
             ]
         ] = None,
         tool_naming: Optional[models.McpToolNaming] = None,
+        runtime_limits: Optional[
+            Union[models.McpRuntimeLimits, models.McpRuntimeLimitsTypedDict]
+        ] = None,
         mode: Optional[models.McpGatewayMode] = None,
         sharing: Optional[Union[models.Sharing, models.SharingTypedDict]] = None,
         clear_server_links: Optional[bool] = None,
@@ -1665,6 +1689,7 @@ class McpGateways(BaseSDK):
         :param description: Free-form note about what this gateway is for.
         :param server_links: Replaces the current links. An empty array is treated as no change; use `clear_server_links` to remove them all.
         :param tool_naming:
+        :param runtime_limits: Limits applied to the traffic this gateway serves. An omitted limit keeps its current value.
         :param mode:
         :param sharing: Which projects in the workspace may use this gateway. Omit to keep the current setting.
         :param clear_server_links: Set true to remove every link; cannot be combined with `server_links`.
@@ -1711,6 +1736,9 @@ class McpGateways(BaseSDK):
                     server_links, Optional[List[models.McpGatewayServerLink]]
                 ),
                 tool_naming=tool_naming,
+                runtime_limits=utils.get_pydantic_model(
+                    runtime_limits, Optional[models.McpRuntimeLimits]
+                ),
                 mode=mode,
                 sharing=utils.get_pydantic_model(sharing, Optional[models.Sharing]),
                 clear_server_links=clear_server_links,

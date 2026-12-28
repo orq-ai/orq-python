@@ -23,9 +23,10 @@ from orq_ai_sdk.types import (
     serialize_with_info,
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import List, Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CapabilitiesTypedDict(TypedDict):
@@ -168,7 +169,7 @@ class McpServerTypedDict(TypedDict):
 
 
 class McpServer(BaseModel):
-    id: Optional[str] = None
+    id: Annotated[Optional[str], pydantic.Field(alias="_id")] = None
     r"""Unique identifier of the MCP server."""
 
     key: Optional[str] = None
@@ -238,7 +239,7 @@ class McpServer(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
-                "id",
+                "_id",
                 "key",
                 "display_name",
                 "description",
@@ -278,3 +279,9 @@ class McpServer(BaseModel):
                     m[k] = val
 
         return m
+
+
+try:
+    McpServer.model_rebuild()
+except NameError:
+    pass

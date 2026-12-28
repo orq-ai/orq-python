@@ -9,6 +9,7 @@ from .mcpgatewaymode import McpGatewayMode
 from .mcpgatewayplugin import McpGatewayPlugin, McpGatewayPluginTypedDict
 from .mcpgatewayserverlink import McpGatewayServerLink, McpGatewayServerLinkTypedDict
 from .mcpicon import McpIcon, McpIconTypedDict
+from .mcpruntimelimits import McpRuntimeLimits, McpRuntimeLimitsTypedDict
 from .mcptoolnaming import McpToolNaming
 from .mcptooloverride import McpToolOverride, McpToolOverrideTypedDict
 from .mcpworkspacetool import McpWorkspaceTool, McpWorkspaceToolTypedDict
@@ -20,9 +21,10 @@ from orq_ai_sdk.types import (
     serialize_with_info,
 )
 from orq_ai_sdk.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import List, Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class McpGatewayTypedDict(TypedDict):
@@ -37,6 +39,8 @@ class McpGatewayTypedDict(TypedDict):
     server_links: NotRequired[List[McpGatewayServerLinkTypedDict]]
     r"""Upstream servers this gateway aggregates."""
     tool_naming: NotRequired[McpToolNaming]
+    runtime_limits: NotRequired[McpRuntimeLimitsTypedDict]
+    r"""Limits applied to the traffic this gateway serves."""
     public_url: NotRequired[str]
     r"""Endpoint MCP clients connect to; relative when the deployment has no public base URL configured."""
     created: NotRequired[str]
@@ -67,7 +71,7 @@ class McpGatewayTypedDict(TypedDict):
 
 
 class McpGateway(BaseModel):
-    id: Optional[str] = None
+    id: Annotated[Optional[str], pydantic.Field(alias="_id")] = None
     r"""Unique identifier of the MCP gateway."""
 
     key: Optional[str] = None
@@ -83,6 +87,9 @@ class McpGateway(BaseModel):
     r"""Upstream servers this gateway aggregates."""
 
     tool_naming: Optional[McpToolNaming] = None
+
+    runtime_limits: Optional[McpRuntimeLimits] = None
+    r"""Limits applied to the traffic this gateway serves."""
 
     public_url: Optional[str] = None
     r"""Endpoint MCP clients connect to; relative when the deployment has no public base URL configured."""
@@ -132,12 +139,13 @@ class McpGateway(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
-                "id",
+                "_id",
                 "key",
                 "display_name",
                 "description",
                 "server_links",
                 "tool_naming",
+                "runtime_limits",
                 "public_url",
                 "created",
                 "updated",
@@ -170,3 +178,9 @@ class McpGateway(BaseModel):
                     m[k] = val
 
         return m
+
+
+try:
+    McpGateway.model_rebuild()
+except NameError:
+    pass

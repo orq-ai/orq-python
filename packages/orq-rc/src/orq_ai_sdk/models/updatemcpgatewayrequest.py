@@ -9,6 +9,7 @@ from .mcpgatewaymode import McpGatewayMode
 from .mcpgatewayplugin import McpGatewayPlugin, McpGatewayPluginTypedDict
 from .mcpgatewayserverlink import McpGatewayServerLink, McpGatewayServerLinkTypedDict
 from .mcpicon import McpIcon, McpIconTypedDict
+from .mcpruntimelimits import McpRuntimeLimits, McpRuntimeLimitsTypedDict
 from .mcptoolnaming import McpToolNaming
 from .mcptooloverride import McpToolOverride, McpToolOverrideTypedDict
 from .mcpworkspacetool_input import (
@@ -41,6 +42,8 @@ class UpdateMcpGatewayRequestTypedDict(TypedDict):
     server_links: NotRequired[List[McpGatewayServerLinkTypedDict]]
     r"""Replaces the current links. An empty array is treated as no change; use `clear_server_links` to remove them all."""
     tool_naming: NotRequired[McpToolNaming]
+    runtime_limits: NotRequired[McpRuntimeLimitsTypedDict]
+    r"""Limits applied to the traffic this gateway serves. An omitted limit keeps its current value."""
     mode: NotRequired[McpGatewayMode]
     sharing: NotRequired[SharingTypedDict]
     r"""Which projects in the workspace may use this gateway. Omit to keep the current setting."""
@@ -94,6 +97,9 @@ class UpdateMcpGatewayRequest(BaseModel):
     r"""Replaces the current links. An empty array is treated as no change; use `clear_server_links` to remove them all."""
 
     tool_naming: Optional[McpToolNaming] = None
+
+    runtime_limits: Optional[McpRuntimeLimits] = None
+    r"""Limits applied to the traffic this gateway serves. An omitted limit keeps its current value."""
 
     mode: Optional[McpGatewayMode] = None
 
@@ -156,6 +162,7 @@ class UpdateMcpGatewayRequest(BaseModel):
                 "description",
                 "server_links",
                 "tool_naming",
+                "runtime_limits",
                 "mode",
                 "sharing",
                 "clear_server_links",

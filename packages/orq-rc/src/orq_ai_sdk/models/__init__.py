@@ -6925,6 +6925,10 @@ if TYPE_CHECKING:
         ListManagementKeysResponse,
         ListManagementKeysResponseTypedDict,
     )
+    from .listmcpgatewayclientsresponse import (
+        ListMcpGatewayClientsResponse,
+        ListMcpGatewayClientsResponseTypedDict,
+    )
     from .listmcpgatewaypoliciesresponse import (
         ListMcpGatewayPoliciesResponse,
         ListMcpGatewayPoliciesResponseTypedDict,
@@ -7330,6 +7334,15 @@ if TYPE_CHECKING:
     from .mcpconnectiontype import McpConnectionType
     from .mcpdiscoverystatus import McpDiscoveryStatus
     from .mcpgateway import McpGateway, McpGatewayTypedDict
+    from .mcpgatewayclient import McpGatewayClient, McpGatewayClientTypedDict
+    from .mcpgatewayclientlistop import (
+        McpGatewayClientListRequest,
+        McpGatewayClientListRequestTypedDict,
+    )
+    from .mcpgatewayclientrevokeop import (
+        McpGatewayClientRevokeRequest,
+        McpGatewayClientRevokeRequestTypedDict,
+    )
     from .mcpgatewaydeleteop import (
         McpGatewayDeleteRequest,
         McpGatewayDeleteRequestTypedDict,
@@ -7445,6 +7458,7 @@ if TYPE_CHECKING:
         McpResourceTemplateMetaTypedDict,
         McpResourceTemplateTypedDict,
     )
+    from .mcpruntimelimits import McpRuntimeLimits, McpRuntimeLimitsTypedDict
     from .mcpserver import (
         Capabilities,
         CapabilitiesTypedDict,
@@ -8956,6 +8970,10 @@ if TYPE_CHECKING:
         RetrieveToolResponseBodyTypedDict,
     )
     from .reviewoutcome import ReviewOutcome
+    from .revokemcpgatewayclientresponse import (
+        RevokeMcpGatewayClientResponse,
+        RevokeMcpGatewayClientResponseTypedDict,
+    )
     from .rotateauditlogdestinationsecretresponse import (
         RotateAuditLogDestinationSecretResponse,
         RotateAuditLogDestinationSecretResponseTypedDict,
@@ -17064,6 +17082,8 @@ __all__ = [
     "ListManagementCapabilitiesResponseTypedDict",
     "ListManagementKeysResponse",
     "ListManagementKeysResponseTypedDict",
+    "ListMcpGatewayClientsResponse",
+    "ListMcpGatewayClientsResponseTypedDict",
     "ListMcpGatewayPoliciesResponse",
     "ListMcpGatewayPoliciesResponseTypedDict",
     "ListMcpGatewayToolsResponse",
@@ -17432,6 +17452,12 @@ __all__ = [
     "McpConnectionTypedDict",
     "McpDiscoveryStatus",
     "McpGateway",
+    "McpGatewayClient",
+    "McpGatewayClientListRequest",
+    "McpGatewayClientListRequestTypedDict",
+    "McpGatewayClientRevokeRequest",
+    "McpGatewayClientRevokeRequestTypedDict",
+    "McpGatewayClientTypedDict",
     "McpGatewayDeleteRequest",
     "McpGatewayDeleteRequestTypedDict",
     "McpGatewayGetRequest",
@@ -17507,6 +17533,8 @@ __all__ = [
     "McpResourceTemplateMetaTypedDict",
     "McpResourceTemplateTypedDict",
     "McpResourceTypedDict",
+    "McpRuntimeLimits",
+    "McpRuntimeLimitsTypedDict",
     "McpServer",
     "McpServerDeleteRequest",
     "McpServerDeleteRequestTypedDict",
@@ -19056,6 +19084,8 @@ __all__ = [
     "ReturnType",
     "Review",
     "ReviewOutcome",
+    "RevokeMcpGatewayClientResponse",
+    "RevokeMcpGatewayClientResponseTypedDict",
     "Role",
     "RoleToolMessage",
     "RoleUserMessage",
@@ -27532,6 +27562,8 @@ _dynamic_imports: dict[str, str] = {
     "ListManagementCapabilitiesResponseTypedDict": ".listmanagementcapabilitiesresponse",
     "ListManagementKeysResponse": ".listmanagementkeysresponse",
     "ListManagementKeysResponseTypedDict": ".listmanagementkeysresponse",
+    "ListMcpGatewayClientsResponse": ".listmcpgatewayclientsresponse",
+    "ListMcpGatewayClientsResponseTypedDict": ".listmcpgatewayclientsresponse",
     "ListMcpGatewayPoliciesResponse": ".listmcpgatewaypoliciesresponse",
     "ListMcpGatewayPoliciesResponseTypedDict": ".listmcpgatewaypoliciesresponse",
     "ListMcpGatewaysResponse": ".listmcpgatewaysresponse",
@@ -27860,6 +27892,12 @@ _dynamic_imports: dict[str, str] = {
     "McpDiscoveryStatus": ".mcpdiscoverystatus",
     "McpGateway": ".mcpgateway",
     "McpGatewayTypedDict": ".mcpgateway",
+    "McpGatewayClient": ".mcpgatewayclient",
+    "McpGatewayClientTypedDict": ".mcpgatewayclient",
+    "McpGatewayClientListRequest": ".mcpgatewayclientlistop",
+    "McpGatewayClientListRequestTypedDict": ".mcpgatewayclientlistop",
+    "McpGatewayClientRevokeRequest": ".mcpgatewayclientrevokeop",
+    "McpGatewayClientRevokeRequestTypedDict": ".mcpgatewayclientrevokeop",
     "McpGatewayDeleteRequest": ".mcpgatewaydeleteop",
     "McpGatewayDeleteRequestTypedDict": ".mcpgatewaydeleteop",
     "McpGatewayGetRequest": ".mcpgatewaygetop",
@@ -27944,6 +27982,8 @@ _dynamic_imports: dict[str, str] = {
     "McpResourceTemplateMeta": ".mcpresourcetemplate",
     "McpResourceTemplateMetaTypedDict": ".mcpresourcetemplate",
     "McpResourceTemplateTypedDict": ".mcpresourcetemplate",
+    "McpRuntimeLimits": ".mcpruntimelimits",
+    "McpRuntimeLimitsTypedDict": ".mcpruntimelimits",
     "Capabilities": ".mcpserver",
     "CapabilitiesTypedDict": ".mcpserver",
     "McpServer": ".mcpserver",
@@ -29154,6 +29194,8 @@ _dynamic_imports: dict[str, str] = {
     "RetrieveToolResponseBodyType": ".retrievetoolop",
     "RetrieveToolResponseBodyTypedDict": ".retrievetoolop",
     "ReviewOutcome": ".reviewoutcome",
+    "RevokeMcpGatewayClientResponse": ".revokemcpgatewayclientresponse",
+    "RevokeMcpGatewayClientResponseTypedDict": ".revokemcpgatewayclientresponse",
     "RotateAuditLogDestinationSecretResponse": ".rotateauditlogdestinationsecretresponse",
     "RotateAuditLogDestinationSecretResponseTypedDict": ".rotateauditlogdestinationsecretresponse",
     "RoutingRule": ".routingrule",

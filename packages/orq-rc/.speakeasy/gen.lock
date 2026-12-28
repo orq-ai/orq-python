@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: 85e129dc-bc42-49d7-a540-14c82344db7c
 management:
-  docChecksum: dcc6541b0658db13641c050dafcffe32
+  docChecksum: e97cd77bd972c126a3998256bce65a30
   docVersion: "2.0"
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 4.20.0-rc.82
-  configChecksum: 0840ba91e590acec4c1963cc86f684a3
+  releaseVersion: 4.20.0-rc.83
+  configChecksum: db8c44ced3527ec291b2536afcf6f35f
   repoURL: https://github.com/orq-ai/orq-python.git
   repoSubDirectory: packages/orq-rc
   installationURL: https://github.com/orq-ai/orq-python.git#subdirectory=packages/orq-rc
   published: true
 persistentEdits:
-  generation_id: 77d97b3b-97fc-4d4c-ac7d-1016600d37b9
-  pristine_commit_hash: 5836fcabc2054c33957091f550c7513aaaf6c8da
-  pristine_tree_hash: cf1aea38661d3b48aca12d66cadc0efdad50df22
+  generation_id: b8b5a0e5-aa18-48f5-b881-bb389f0a644a
+  pristine_commit_hash: 77cde64a1cb0f6746e1237c9a63d86b0bbe11625
+  pristine_tree_hash: 323e929bd737cda6a70aff837e01755583618c22
 features:
   python:
     acceptHeaders: 3.0.0
@@ -4768,8 +4768,8 @@ trackedFiles:
     pristine_git_object: 1eb6f51b30b564fb2de825c8824fc8a786988d8d
   docs/models/createmcpgatewayrequest.md:
     id: 1820ed02af49
-    last_write_checksum: sha1:a053ce89b7abfd8ec0fa6aaae728ab5c35d40e1c
-    pristine_git_object: 592cb6daa7101677dd90a9df498822dd27118778
+    last_write_checksum: sha1:72450956af779e0aa31162296de0614d7f5f3e2e
+    pristine_git_object: b3f9b80085df4db515096b701bfc49c8cd1369b3
   docs/models/createmcpgatewayresponse.md:
     id: 44ebaf7dc049
     last_write_checksum: sha1:f2a68634873fddca87008410bc1e7bd361fdfc23
@@ -13754,6 +13754,10 @@ trackedFiles:
     id: 4ad7c1c11fd8
     last_write_checksum: sha1:05d01a6adaaa34c97bd14f4680bf13793036d404
     pristine_git_object: e9568214366f46338f51a2d8092c5eaa2fed0707
+  docs/models/listmcpgatewayclientsresponse.md:
+    id: 75426d92e0bc
+    last_write_checksum: sha1:b30e6ea28df3125ec8ac62c721cb5acb269a0049
+    pristine_git_object: 00874ab93e90f6090d3eda0381ebb322407a2ef7
   docs/models/listmcpgatewaypoliciesresponse.md:
     id: 21e9f4f27dd2
     last_write_checksum: sha1:0128d025d6344b9026e3fabb5034155189c2adb8
@@ -14620,8 +14624,20 @@ trackedFiles:
     pristine_git_object: 9baeb7b52cc6e65a50df74cc6b910d9e34f64e9a
   docs/models/mcpgateway.md:
     id: f42f7d1b9a40
-    last_write_checksum: sha1:ef372caae05cb0108adf1629313bff8de6d0aebe
-    pristine_git_object: fa21e074d7d7c12ad21d98cf02c4090b2971be0e
+    last_write_checksum: sha1:89f50b9d94b32c13a142a1b62298086ae5827f38
+    pristine_git_object: b848c7b83841cdbcd151a85f45f1908f621625a7
+  docs/models/mcpgatewayclient.md:
+    id: 9902b756f9e4
+    last_write_checksum: sha1:f6e6fefac2bc5de7eae6ace96e390f6e8c386723
+    pristine_git_object: 00f9da2667cfaeea78010ad5a7d374e66b58e707
+  docs/models/mcpgatewayclientlistrequest.md:
+    id: c78ace1319a7
+    last_write_checksum: sha1:7eddff7de6c01eb4a52fd024a4970a869238d5c0
+    pristine_git_object: aa30352000a339f6463da92961e62b83ffdb6273
+  docs/models/mcpgatewayclientrevokerequest.md:
+    id: 9cabff75e178
+    last_write_checksum: sha1:1975a8e9b7bf86614bcfcc53d390de824e6d6ab3
+    pristine_git_object: 1c9276e10d6b1ddbaea4c5263904e910bbc66ced
   docs/models/mcpgatewaydeleterequest.md:
     id: 0d4a8cedc744
     last_write_checksum: sha1:93e4ade476ca7664237d5a6c34a724edf907a06b
@@ -14778,6 +14794,10 @@ trackedFiles:
     id: eaa8b48b95ce
     last_write_checksum: sha1:d9503f057a06c9ba7dc3be043d4abe5b8081d043
     pristine_git_object: 3205dde9521c64980ae304367c3d652baf72424d
+  docs/models/mcpruntimelimits.md:
+    id: dd933dcf9f68
+    last_write_checksum: sha1:ef04338b1c2edb10c5c7993a5227d8ae12f1a976
+    pristine_git_object: 0b384299503964bea31a8ff4d9589c9e1c5cfd41
   docs/models/mcpserver.md:
     id: ff3e5d6d6fef
     last_write_checksum: sha1:006a997f8e4e928a305fc1dfde3d42a2a67136be
@@ -18406,6 +18426,10 @@ trackedFiles:
     id: 51c064bf4ace
     last_write_checksum: sha1:34bb6d7571a8752379a5c09aa3591c00cc29e07b
     pristine_git_object: c7994b738549e1143ee8a250fc178f8baf3aa027
+  docs/models/revokemcpgatewayclientresponse.md:
+    id: bf969c62f51c
+    last_write_checksum: sha1:66398657e5101464f54a4f1377b093da1fa7c458
+    pristine_git_object: d8afafa99e39e567d5124f0f14476d9a633e2227
   docs/models/role.md:
     id: b694540a5b1e
     last_write_checksum: sha1:8e8f0ec67f7eec377c33f11f359fb94e42e2d599
@@ -22044,8 +22068,8 @@ trackedFiles:
     pristine_git_object: 5faebced228edd3ab4aa5bd2d49596d51e9510fe
   docs/models/updatemcpgatewayrequest.md:
     id: 8c1b209804ec
-    last_write_checksum: sha1:48a3c9f8952bc748c5385fc84c00e4db9376c66d
-    pristine_git_object: 1d1e4f84ac89fb5223f6e3484213696958220232
+    last_write_checksum: sha1:9b2163d1305b95cfd913bea1fdf4d0899542a4a2
+    pristine_git_object: 3f7edcb3f3e203133e5506a541bc08f5f561a4e7
   docs/models/updatemcpgatewayresponse.md:
     id: 1ffc2e5801b5
     last_write_checksum: sha1:3e13cf1d84ae4b8a5bb2d1c934ff2d6aaad1f1da
@@ -23694,14 +23718,18 @@ trackedFiles:
     id: 18eab06f9ba7
     last_write_checksum: sha1:e6882b4ed8cabaed327b623b3782c93345f3403d
     pristine_git_object: 26b80f89a3d3570b73ac66ff98d825013a2ad5ae
+  docs/sdks/mcpgatewayclients/README.md:
+    id: 9938244e954a
+    last_write_checksum: sha1:dc7d1809f27074345a870c0da41628b3a33b933e
+    pristine_git_object: 5aab15bc7d511245d4f51ff2094df20ce170cf66
   docs/sdks/mcpgatewaypolicies/README.md:
     id: 5ed5871b45df
     last_write_checksum: sha1:f4ea88cf0fd3ee0f58f584812fcd6da9f2637017
     pristine_git_object: 90173c21340f1d99c18fdf605037c9d0f730bec2
   docs/sdks/mcpgateways/README.md:
     id: d9bc34951e0c
-    last_write_checksum: sha1:c1db871844a6fff95e5462a0859a4b9c51e6b59d
-    pristine_git_object: 9695b1ccba47acfb944e642a72ec606115452daf
+    last_write_checksum: sha1:1ddc9c7c788c88cd96864fabcee3be001f8d1b10
+    pristine_git_object: 54d4b8d9d039c3bf881c431d2185c2c9c0b938bd
   docs/sdks/mcpservers/README.md:
     id: 62795e24b6e9
     last_write_checksum: sha1:985b3b213087364becef79ea0fc01b7d8e6a5a19
@@ -23872,8 +23900,8 @@ trackedFiles:
     pristine_git_object: 9f5143e7262d712a41a6c5f0443e1c7441ca75db
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:3743e15394b3b10f5a94d4ca7ce0f42043de2188
-    pristine_git_object: eb060479dbecc2118b8dc8a3ffdb5a58eb8664ee
+    last_write_checksum: sha1:7ae2390e795c2e2f371cb3f071ad2fbb0a5ff328
+    pristine_git_object: cd66aef91e73b16cc76d15c0f5fc43596be2aff6
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:30f41b7d73fd74c428cb4ad396f9aa5c05bc3834
@@ -23900,8 +23928,8 @@ trackedFiles:
     pristine_git_object: 49cd4b6f26e476b46eeaa59590a4a7a90a831143
   src/orq_ai_sdk/_version.py:
     id: e5532addd656
-    last_write_checksum: sha1:c3a7e84d34b69ce6960da964fffb7c8e316ee2e7
-    pristine_git_object: 9c1b366c17147e3d89886ea5940bd97be33c4fa9
+    last_write_checksum: sha1:c1b5b97f43f53c3b8286e5ef5b26a0842f767c22
+    pristine_git_object: f236cba172d81690c561a6f41df8d6bb1f5d1d6e
   src/orq_ai_sdk/agentdeployments.py:
     id: 733d6fef4851
     last_write_checksum: sha1:b58053ff6b9f2211e1267e894ef754595d374d40
@@ -24054,14 +24082,18 @@ trackedFiles:
     id: acab0f9da0b2
     last_write_checksum: sha1:818be02dadffd48d99f3ab5452945980ef762634
     pristine_git_object: daa90de2ba1ba80620b5f973394eaea654d0036a
+  src/orq_ai_sdk/mcpgatewayclients.py:
+    id: a4454c2ffee9
+    last_write_checksum: sha1:801293118ab6e00b87813973231017010e97e5c9
+    pristine_git_object: 93c6c955ecea0815c1311f1051e76d044b6c3c47
   src/orq_ai_sdk/mcpgatewaypolicies.py:
     id: 3cb70fc75ffe
     last_write_checksum: sha1:690b13af921410c74a026e90e9b177824e39794a
     pristine_git_object: 50b6a4929e4d511d1d3f92e6a9340f8a61739ce3
   src/orq_ai_sdk/mcpgateways.py:
     id: afd85b13382e
-    last_write_checksum: sha1:c30c9009401fcc41ea250289bc9afe5b34c5f58c
-    pristine_git_object: d71f1ebd0cb1d9b0b69c17e4cbd267d3e06004bc
+    last_write_checksum: sha1:f7e5713f89c59d98a6fe221ec036465c7e9442d7
+    pristine_git_object: 9c877a34ed3272724b954a778ddb902d4cbbbe60
   src/orq_ai_sdk/mcpservers.py:
     id: fd82a3b246ae
     last_write_checksum: sha1:38d51487cbdf3bb87d0d3cc856142b6cd2c61746
@@ -24080,8 +24112,8 @@ trackedFiles:
     pristine_git_object: 3e8b0043070d158235611116079ac9b143b3ba47
   src/orq_ai_sdk/models/__init__.py:
     id: ee0a74817059
-    last_write_checksum: sha1:2f8734586b814fa389f4e5b7c3f6afc743c6a8f2
-    pristine_git_object: 1cd114b889b990d1e94a6012db926bcdd66820c8
+    last_write_checksum: sha1:ebb7ef0f2940ce50d00103e681df35b7d1d039b7
+    pristine_git_object: 784109902634aa9c1056e6d0591f2c4ada344027
   src/orq_ai_sdk/models/accesslevel.py:
     id: 81812a8d9140
     last_write_checksum: sha1:228fe4491e1cb3829a56f464689d762efc2cf342
@@ -25032,8 +25064,8 @@ trackedFiles:
     pristine_git_object: 1192f4dac33d6df3489fc005a4de1528dca1c0b4
   src/orq_ai_sdk/models/createmcpgatewayrequest.py:
     id: 7a03bc110e4d
-    last_write_checksum: sha1:bdb384752a799aab9f966be8af07ed1e312a28e9
-    pristine_git_object: e8ac21f1c386063e2907428a0bece3f311677cfa
+    last_write_checksum: sha1:8f283a9c3ff96d5b5683716636a3a786b1f7c176
+    pristine_git_object: 0264243684db362fa1f6761ecee73bf192e0771c
   src/orq_ai_sdk/models/createmcpgatewayresponse.py:
     id: 99baa0628c89
     last_write_checksum: sha1:addceb97f22cee30109eb7e99f0dace546dfe091
@@ -26840,8 +26872,8 @@ trackedFiles:
     pristine_git_object: 90c012b35324a5ab0b5c599459bb769f081522c9
   src/orq_ai_sdk/models/listdeploymentversionsop.py:
     id: 934404dbac9f
-    last_write_checksum: sha1:8ada1c0c79de3067dc49c1353629bbeb6bfe2a72
-    pristine_git_object: bd366f65231fdea45a2e68471923f7f33fbe074d
+    last_write_checksum: sha1:88757f675238e6f45473b4af14edc00aee857683
+    pristine_git_object: 92c0df6df2596e18786a24e08a9d457d8e555d78
   src/orq_ai_sdk/models/listdomainsresponse.py:
     id: 48876f937c29
     last_write_checksum: sha1:11063e92b89ecd1ab467644f9f3f2113cfaf7bcf
@@ -26942,6 +26974,10 @@ trackedFiles:
     id: 9f799906d7c9
     last_write_checksum: sha1:313be6a0476488321a4dbbfe350fad5d531f91bb
     pristine_git_object: ec7a71f575b5d06c683e41758f38c414c756064f
+  src/orq_ai_sdk/models/listmcpgatewayclientsresponse.py:
+    id: 52a12f998831
+    last_write_checksum: sha1:7633212d37d6f276a47d54d719d4251f5654c804
+    pristine_git_object: 93c076a1faa5b3706fd913bbd59e9c77dacf481f
   src/orq_ai_sdk/models/listmcpgatewaypoliciesresponse.py:
     id: 74acbbb71f38
     last_write_checksum: sha1:eed58e73dac8ace677c2a9f70aea09b576126320
@@ -27232,8 +27268,20 @@ trackedFiles:
     pristine_git_object: 9e48d467907fefe834f01cda6ca0792fff52444c
   src/orq_ai_sdk/models/mcpgateway.py:
     id: 20532f3b2a65
-    last_write_checksum: sha1:61a1088fd984a162bbc0f09affa80c74d51eb4c7
-    pristine_git_object: 359e12e500f353c317fef9d9aeeb765e7207f1ef
+    last_write_checksum: sha1:0f28a612e3fbbcf8531552b6cc84de4c55e1768b
+    pristine_git_object: e9baba4e4622f2837abfc83054126baf7e9ee5ae
+  src/orq_ai_sdk/models/mcpgatewayclient.py:
+    id: 3d591b786c75
+    last_write_checksum: sha1:8d8abc4b5b48724ccb8438990e317b59509496fc
+    pristine_git_object: 4441799cf86736eff66f9d48cadb62d9a89802be
+  src/orq_ai_sdk/models/mcpgatewayclientlistop.py:
+    id: e54e9fb10944
+    last_write_checksum: sha1:b5ccf62eb6c13fb74b94f93a94d31542dbb8dd99
+    pristine_git_object: 567b6516bc5eb7d2109207ea7ed915b26116547c
+  src/orq_ai_sdk/models/mcpgatewayclientrevokeop.py:
+    id: 485c284a3113
+    last_write_checksum: sha1:4be8305e8bcf7d085417ece96c7659b6fb0ed410
+    pristine_git_object: 5d34dc96f78ae1f46f929ba6946c304bd78df404
   src/orq_ai_sdk/models/mcpgatewaydeleteop.py:
     id: d691d12ab2a7
     last_write_checksum: sha1:ca9f4ec4e4456303b6577c0cbae5c884fe6ca71f
@@ -27260,8 +27308,8 @@ trackedFiles:
     pristine_git_object: e2c3d33cb74b2c063799331e349b3dddc583d853
   src/orq_ai_sdk/models/mcpgatewaypolicy.py:
     id: 7ceb4c97f085
-    last_write_checksum: sha1:d66d317274aea5589e9da9e5430f125bceb15af4
-    pristine_git_object: ce05d9ca64e7f42fba9e8c30c352304227a107cc
+    last_write_checksum: sha1:756f53f3920ab25abfebb54d707d21865e3fa971
+    pristine_git_object: 04eac2e864d51c61c3b738600713c6a81868ba80
   src/orq_ai_sdk/models/mcpgatewaypolicyaction.py:
     id: 4779a7358dc0
     last_write_checksum: sha1:5b16c3504b4b49e7f123911f79443a3389525415
@@ -27378,10 +27426,14 @@ trackedFiles:
     id: 699539d5189d
     last_write_checksum: sha1:cdf23d4b22d14c3119d9788dcb6ccf7b9759574b
     pristine_git_object: f66be3a5c5087a9c6db42844454ff07c31f40a81
+  src/orq_ai_sdk/models/mcpruntimelimits.py:
+    id: 3036497297ea
+    last_write_checksum: sha1:2349bbe82f6bc9cc679f3039f12452ab811ada13
+    pristine_git_object: 84738c86eb78f6c39a02b8412bb8b640b64346f3
   src/orq_ai_sdk/models/mcpserver.py:
     id: a94e9eb1d703
-    last_write_checksum: sha1:a9ea7a1dbb64c2af4bad3450942be45c0b436766
-    pristine_git_object: a5a6f42b33a49c9989135e6d38339af61fb689ef
+    last_write_checksum: sha1:5bb429e4b5886ee102b4663ca3e720081bc0bb20
+    pristine_git_object: b548d8953cf72a3f3f4f9a9f6549a4331c285023
   src/orq_ai_sdk/models/mcpserverdeleteop.py:
     id: 9e67fe0409fd
     last_write_checksum: sha1:aae1d77cb7c4095bc053ebc82204d903eaa13b50
@@ -27428,8 +27480,8 @@ trackedFiles:
     pristine_git_object: ec4fbaba04b666464aec7cf57a125dd740414603
   src/orq_ai_sdk/models/mcptool.py:
     id: 4d9dc12cb460
-    last_write_checksum: sha1:467c8c973f523a87fab9a802261b4d8ece843214
-    pristine_git_object: adb6ea740eaa010104568ae3be4ea08d1a67f597
+    last_write_checksum: sha1:ab6be5af34d51577d8dd6476592ec6e69b98aded
+    pristine_git_object: bcad6818ece699e907f6a0bafd2384c6848c5a3d
   src/orq_ai_sdk/models/mcptoolannotationoverrides.py:
     id: 0e597be503bf
     last_write_checksum: sha1:150980833826f45184311bfe616b8d7cea9e3f9c
@@ -28148,8 +28200,8 @@ trackedFiles:
     pristine_git_object: a8da86b4fe9671b4d07dcdd3bc3ef7e3c2530b71
   src/orq_ai_sdk/models/reasoningpart.py:
     id: d26c94bac9d8
-    last_write_checksum: sha1:7bbe667eb7bf5fa6465bc7adf0640bb0be9d5d1c
-    pristine_git_object: d07ff244128a9a8acc4c196d835310c7ac1aae33
+    last_write_checksum: sha1:84232fac0b1f4cf1c155499826305c6f096d0c14
+    pristine_git_object: 385e4f1ddb5058ed6c1dfb8f44cd3776d3fa662c
   src/orq_ai_sdk/models/reasoningpartschema.py:
     id: f17894686338
     last_write_checksum: sha1:8868765590fad28a390b581ef46af3bd35959149
@@ -28658,6 +28710,10 @@ trackedFiles:
     id: f0c99a404b06
     last_write_checksum: sha1:3d1f8415a9712cf19803c7ea5c602a6eb6f94dc1
     pristine_git_object: ba8466fe64f9b474c4dc18a36a810622cacdbb2d
+  src/orq_ai_sdk/models/revokemcpgatewayclientresponse.py:
+    id: 3faa6436a478
+    last_write_checksum: sha1:49e7f8bc39b3cf517629c3e03e72592b69c8339f
+    pristine_git_object: 424b87b4aad7f9d1aba9bfa563e20f1527085b32
   src/orq_ai_sdk/models/rotateauditlogdestinationsecretresponse.py:
     id: 493ebb06c8c8
     last_write_checksum: sha1:f5b86364c8deda066f494f63c66c2372a40a3a57
@@ -28728,8 +28784,8 @@ trackedFiles:
     pristine_git_object: f9e95991472a28d0af42c2c8e2105259c4fd8d1c
   src/orq_ai_sdk/models/runagentop.py:
     id: f40d45b6bd36
-    last_write_checksum: sha1:9fc9d84843f12bdd39f65bb2cff8c18743589b80
-    pristine_git_object: 366d136206b201de690b157487912e9d6d5cdd09
+    last_write_checksum: sha1:0e609c567d79370d37632caa1701608872bb09b5
+    pristine_git_object: e3cd1aaedfd8e190314c7c7db2a7bb86ec016160
   src/orq_ai_sdk/models/runanalysisrequest.py:
     id: c74b3a33cc99
     last_write_checksum: sha1:fb140690bfeb794831a1dba153b5807afce265d2
@@ -29036,8 +29092,8 @@ trackedFiles:
     pristine_git_object: c79320a97f223bf87fccbc5269d865ccc430037e
   src/orq_ai_sdk/models/streamrunagentop.py:
     id: 1c0108f5e738
-    last_write_checksum: sha1:150a2c5878eb454e6a95910612e465755807b693
-    pristine_git_object: e1b1a16fd06a0d34039e28df55e919f1527f9f74
+    last_write_checksum: sha1:f1bdc8be8d3cb82c347a1b76d44a6800eb9d5ff9
+    pristine_git_object: 682b08fc9607683e282f7833eb1db73074352c0f
   src/orq_ai_sdk/models/structuredinput.py:
     id: ab3008de70c6
     last_write_checksum: sha1:8a237072824f430dbd8bc3ad3deef27ded32631b
@@ -29540,8 +29596,8 @@ trackedFiles:
     pristine_git_object: 6ee4ac1ec725ed3532a9d2dde65f16e2debac560
   src/orq_ai_sdk/models/updatemcpgatewayrequest.py:
     id: f5ce192a9aeb
-    last_write_checksum: sha1:1769e925204c832f709dfefaa2590dfa6b78e119
-    pristine_git_object: cc9187d282653cae4caa9a126aee59a4dd0405c9
+    last_write_checksum: sha1:8e0771aeda87b5bba7e3b70a614026e204a18477
+    pristine_git_object: 498479ec18ee0efbbf2f968e32f739fdcbbd79bf
   src/orq_ai_sdk/models/updatemcpgatewayresponse.py:
     id: 2e59812edeed
     last_write_checksum: sha1:bef71b7d76a0a6a33f57892987d5ed2127f1f94d
@@ -30008,8 +30064,8 @@ trackedFiles:
     pristine_git_object: 16aa6cfda9b0b1b1befcbeff873e0725bf2bf4cd
   src/orq_ai_sdk/sdk.py:
     id: b2cc039d2207
-    last_write_checksum: sha1:64a4de24c90da3bcb626dc8d99f3a2adae55e97f
-    pristine_git_object: a1079a7d80e5c15926e2e4c56ca4bbed950a3f4a
+    last_write_checksum: sha1:d5fb329a3e6c791bb0a75faed0df4a42c1365db8
+    pristine_git_object: 1e7088be75b359111421b1829b1ee917c7adb025
   src/orq_ai_sdk/sdkconfiguration.py:
     id: a12eb40e5fd9
     last_write_checksum: sha1:86d0e368b2241c0083b2ef572068868127fc5a6e
@@ -36909,9 +36965,30 @@ examples:
           application/json: {"max_active": 599230, "max_retained": 267435, "retention_hours": 174177, "sliding_retention": false, "workspace_wide": true, "max_inline_file_bytes": 55815}
         "401":
           application/json: {"message": "<value>"}
+  McpGatewayClientList:
+    speakeasy-default-mcp-gateway-client-list:
+      parameters:
+        path:
+          mcp_gateway_id: "<id>"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  McpGatewayClientRevoke:
+    speakeasy-default-mcp-gateway-client-revoke:
+      parameters:
+        path:
+          mcp_gateway_id: "<id>"
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {}
+        "401":
+          application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Python SDK Changes:\n* `orq.guardrail_rules.list()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `orq.sandboxes.read_file()`: \n  *  `response.status[200].content[application/octet-stream` **Added**\n  *  `error` **Changed** (Breaking ⚠️)\n* `orq.mcp_gateways.update()`: \n  *  `request.server_links[].tool_exposure` **Changed** (Breaking ⚠️)\n  *  `response.mcp_gateway.server_links[].tool_exposure` **Changed**\n* `orq.mcp_gateways.create()`: \n  *  `request.server_links[].tool_exposure` **Changed** (Breaking ⚠️)\n  *  `response.mcp_gateway.server_links[].tool_exposure` **Changed**\n* `orq.guardrail_rules.update()`:  `response` **Changed** (Breaking ⚠️)\n* `orq.guardrail_rules.delete()`:  `response` **Changed** (Breaking ⚠️)\n* `orq.guardrail_rules.retrieve()`:  `response` **Changed** (Breaking ⚠️)\n* `orq.guardrail_rules.create()`:  `response` **Changed** (Breaking ⚠️)\n* `orq.insights.list()`: \n  *  `request.all_accessible_projects` **Added**\n  *  `response.data[].project_id` **Added**\n* `orq.sandboxes.write_file_raw()`: **Added**\n* `orq.insights.get()`:  `response.insight.project_id` **Added**\n* `orq.insights.update()`:  `response.insight.project_id` **Added**\n* `orq.insights.preview_candidates()`:  `request.insight_id` **Added**\n* `orq.sandboxes.get_limits()`: **Added**\n* `orq.router.images.variations.create()`: \n  *  `request.orq.prompt` **Deprecated**\n* `orq.router.images.edits.create()`: \n  *  `request.orq.prompt` **Deprecated**\n* `orq.router.completions.create()`: \n  *  `request.orq.prompt` **Deprecated**\n* `orq.router.chat.completions.create()`: \n  *  `request.orq.prompt` **Deprecated**\n* `orq.mcp_gateways.list()`:  `response.data[].server_links[].tool_exposure` **Changed**\n* `orq.sandboxes.write_file()`: **Removed** (Breaking ⚠️)\n* `orq.mcp_gateways.retrieve()`:  `response.mcp_gateway.server_links[].tool_exposure` **Changed**\n* `orq.insights.create()`:  `response.insight.project_id` **Added**\n* `orq.sandboxes.list()`:  `response.data[].durable_workspace` **Added**\n* `orq.sandboxes.create()`:  `response.durable_workspace` **Added**\n* `orq.sandboxes.list_images()`:  `response.data[]` **Changed**\n* `orq.sandboxes.get()`:  `response.durable_workspace` **Added**\n* `orq.sandboxes.update()`:  `response.durable_workspace` **Added**\n* `orq.sandboxes.write_file_json()`: **Added**\n* `orq.sandboxes.resume()`:  `response.durable_workspace` **Added**\n* `orq.sandboxes.stop()`:  `response.durable_workspace` **Added**\n* `orq.sandboxes.get_usage()`:  `response.workspace_limit_bytes` **Added**\n* `orq.workspace_security.delete_domain()`:  `error.status[404]` **Added**\n* `orq.workspace_security.delete_ip_range()`:  `error.status[404]` **Added**\n"
+releaseNotes: "## Python SDK Changes:\n* `orq.mcp_gateways.create()`: \n  *  `request.runtime_limits` **Added**\n  *  `response.mcp_gateway` **Changed** (Breaking ⚠️)\n* `orq.mcp_servers.update()`:  `response.mcp_server` **Changed** (Breaking ⚠️)\n* `orq.mcp_gateway_policies.list()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `orq.mcp_gateway_policies.create()`:  `response.policy` **Changed** (Breaking ⚠️)\n* `orq.mcp_gateway_policies.update()`:  `response.policy` **Changed** (Breaking ⚠️)\n* `orq.mcp_gateways.list()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `orq.mcp_gateways.update()`: \n  *  `request.runtime_limits` **Added**\n  *  `response.mcp_gateway` **Changed** (Breaking ⚠️)\n* `orq.mcp_servers.sync()`:  `response.mcp_server` **Changed** (Breaking ⚠️)\n* `orq.mcp_gateways.retrieve()`:  `response.mcp_gateway` **Changed** (Breaking ⚠️)\n* `orq.mcp_servers.list()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `orq.mcp_servers.create()`:  `response.mcp_server` **Changed** (Breaking ⚠️)\n* `orq.mcp_servers.retrieve()`:  `response.mcp_server` **Changed** (Breaking ⚠️)\n* `orq.mcp_gateway_clients.revoke()`: **Added**\n* `orq.mcp_gateway_clients.list()`: **Added**\n"
 generatedFiles:
   - .gitattributes
   - .vscode/settings.json
