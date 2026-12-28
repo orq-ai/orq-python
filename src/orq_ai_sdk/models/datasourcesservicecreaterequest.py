@@ -27,6 +27,7 @@ class DatasourcesServiceCreateRequestTypedDict(TypedDict):
     description: NotRequired[Nullable[str]]
     r"""The description of the datasource"""
     file_id: NotRequired[str]
+    r"""The `file_id` of a file in the Files API (`/v2/files`)."""
     chunking_options: NotRequired[DatasourceChunkingOptionsTypedDict]
     id: NotRequired[str]
     r"""Optional datasource ID. When omitted, the server generates one."""
@@ -41,6 +42,7 @@ class DatasourcesServiceCreateRequest(BaseModel):
     r"""The description of the datasource"""
 
     file_id: Optional[str] = None
+    r"""The `file_id` of a file in the Files API (`/v2/files`)."""
 
     chunking_options: Optional[DatasourceChunkingOptions] = None
 

@@ -1376,7 +1376,7 @@ class KnowledgeSDK(BaseSDK):
         :param knowledge_id:
         :param display_name:
         :param description: The description of the datasource
-        :param file_id:
+        :param file_id: The `file_id` of a file in the Files API (`/v2/files`).
         :param chunking_options:
         :param id: Optional datasource ID. When omitted, the server generates one.
         :param attachment:
@@ -1525,7 +1525,7 @@ class KnowledgeSDK(BaseSDK):
         :param knowledge_id:
         :param display_name:
         :param description: The description of the datasource
-        :param file_id:
+        :param file_id: The `file_id` of a file in the Files API (`/v2/files`).
         :param chunking_options:
         :param id: Optional datasource ID. When omitted, the server generates one.
         :param attachment:
@@ -1663,7 +1663,7 @@ class KnowledgeSDK(BaseSDK):
         Parses an uploaded file and returns the chunks it would produce for the given chunking options without creating a datasource.
 
         :param knowledge_id:
-        :param file_id:
+        :param file_id: The `file_id` of a file in the Files API (`/v2/files`).
         :param chunking_options:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1784,7 +1784,7 @@ class KnowledgeSDK(BaseSDK):
         Parses an uploaded file and returns the chunks it would produce for the given chunking options without creating a datasource.
 
         :param knowledge_id:
-        :param file_id:
+        :param file_id: The `file_id` of a file in the Files API (`/v2/files`).
         :param chunking_options:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
