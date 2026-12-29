@@ -231,7 +231,7 @@ CreateCompletionThinkingTypedDict = TypeAliasType(
         ThinkingConfigEnabledSchemaTypedDict,
     ],
 )
-r"""Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking (e.g. Claude Opus 4.6, Sonnet 4.6), or `enabled` with `budget_tokens` for manual control."""
+r"""Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking, or `enabled` with `budget_tokens` for manual control."""
 
 
 CreateCompletionThinking = Annotated[
@@ -243,7 +243,7 @@ CreateCompletionThinking = Annotated[
     ],
     Discriminator(lambda m: get_discriminator(m, "type", "type")),
 ]
-r"""Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking (e.g. Claude Opus 4.6, Sonnet 4.6), or `enabled` with `budget_tokens` for manual control."""
+r"""Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking, or `enabled` with `budget_tokens` for manual control."""
 
 
 class CreateCompletionRouterCompletionsRetryTypedDict(TypedDict):
@@ -1471,7 +1471,7 @@ class CreateCompletionRequestBodyTypedDict(TypedDict):
     timeout: NotRequired[CreateCompletionTimeoutTypedDict]
     r"""Timeout configuration to apply to the request. If the request exceeds the timeout, it will be retried or fallback to the next model if configured."""
     thinking: NotRequired[Nullable[CreateCompletionThinkingTypedDict]]
-    r"""Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking (e.g. Claude Opus 4.6, Sonnet 4.6), or `enabled` with `budget_tokens` for manual control."""
+    r"""Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking, or `enabled` with `budget_tokens` for manual control."""
     plugins: NotRequired[List[PIIRedactionPluginTypedDict]]
     r"""Request-scoped transforms applied to the text exchanged with the model. Currently supports `pii_redaction`, which replaces PII with placeholders before the provider sees it and restores the original values in the response."""
     orq: NotRequired[CreateCompletionOrqTypedDict]
@@ -1538,7 +1538,7 @@ class CreateCompletionRequestBody(BaseModel):
     r"""Timeout configuration to apply to the request. If the request exceeds the timeout, it will be retried or fallback to the next model if configured."""
 
     thinking: SerializeAsAny[OptionalNullable[CreateCompletionThinking]] = UNSET
-    r"""Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking (e.g. Claude Opus 4.6, Sonnet 4.6), or `enabled` with `budget_tokens` for manual control."""
+    r"""Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking, or `enabled` with `budget_tokens` for manual control."""
 
     plugins: Optional[List[PIIRedactionPlugin]] = None
     r"""Request-scoped transforms applied to the text exchanged with the model. Currently supports `pii_redaction`, which replaces PII with placeholders before the provider sees it and restores the original values in the response."""

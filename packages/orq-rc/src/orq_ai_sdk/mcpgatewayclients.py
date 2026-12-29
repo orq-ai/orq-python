@@ -101,17 +101,17 @@ class McpGatewayClients(BaseSDK):
                         {
                             "label": "Core - List MCP gateway clients",
                             "lang": "curl",
-                            "source": "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                            "source": "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n",
                         },
                         {
                             "label": "Python - List MCP gateway clients",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nclients = client.mcp_gateway_clients.list(mcp_gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD")\n\nfor gateway_client in clients.data:\n    print(gateway_client.client_name, gateway_client.authorized_by)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nclients = client.mcp_gateway_clients.list(mcp_gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD")\n\nfor gateway_client in clients.data:\n    print(gateway_client.client_name, gateway_client.authorized_by)\n',
                         },
                         {
                             "label": "Node.js - List MCP gateway clients",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst clients = await client.mcpGatewayClients.list({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const gatewayClient of clients.data) {\n  console.log(gatewayClient.clientName, gatewayClient.authorizedBy);\n}\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst clients = await client.mcpGatewayClients.list({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const gatewayClient of clients.data) {\n  console.log(gatewayClient.clientName, gatewayClient.authorizedBy);\n}\n",
                         },
                     ],
                 },
@@ -229,17 +229,17 @@ class McpGatewayClients(BaseSDK):
                         {
                             "label": "Core - List MCP gateway clients",
                             "lang": "curl",
-                            "source": "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                            "source": "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n",
                         },
                         {
                             "label": "Python - List MCP gateway clients",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nclients = client.mcp_gateway_clients.list(mcp_gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD")\n\nfor gateway_client in clients.data:\n    print(gateway_client.client_name, gateway_client.authorized_by)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nclients = client.mcp_gateway_clients.list(mcp_gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD")\n\nfor gateway_client in clients.data:\n    print(gateway_client.client_name, gateway_client.authorized_by)\n',
                         },
                         {
                             "label": "Node.js - List MCP gateway clients",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst clients = await client.mcpGatewayClients.list({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const gatewayClient of clients.data) {\n  console.log(gatewayClient.clientName, gatewayClient.authorizedBy);\n}\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst clients = await client.mcpGatewayClients.list({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const gatewayClient of clients.data) {\n  console.log(gatewayClient.clientName, gatewayClient.authorizedBy);\n}\n",
                         },
                     ],
                 },
@@ -348,17 +348,17 @@ class McpGatewayClients(BaseSDK):
                         {
                             "label": "Core - Revoke MCP gateway client",
                             "lang": "curl",
-                            "source": "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients/67d9f2c4a1b8e35f70c61d2a' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                            "source": "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients/67d9f2c4a1b8e35f70c61d2a' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n",
                         },
                         {
                             "label": "Python - Revoke MCP gateway client",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nresult = client.mcp_gateway_clients.revoke(\n    mcp_gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n    id="67d9f2c4a1b8e35f70c61d2a",\n)\n\nprint(result.mcp_gateway_client.client_name)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nresult = client.mcp_gateway_clients.revoke(\n    mcp_gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n    id="67d9f2c4a1b8e35f70c61d2a",\n)\n\nprint(result.mcp_gateway_client.client_name)\n',
                         },
                         {
                             "label": "Node.js - Revoke MCP gateway client",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpGatewayClients.revoke({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: '67d9f2c4a1b8e35f70c61d2a',\n});\n\nconsole.log(result.mcpGatewayClient?.clientName);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpGatewayClients.revoke({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: '67d9f2c4a1b8e35f70c61d2a',\n});\n\nconsole.log(result.mcpGatewayClient?.clientName);\n",
                         },
                     ],
                 },
@@ -467,17 +467,17 @@ class McpGatewayClients(BaseSDK):
                         {
                             "label": "Core - Revoke MCP gateway client",
                             "lang": "curl",
-                            "source": "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients/67d9f2c4a1b8e35f70c61d2a' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n",
+                            "source": "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients/67d9f2c4a1b8e35f70c61d2a' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n",
                         },
                         {
                             "label": "Python - Revoke MCP gateway client",
                             "lang": "python",
-                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_API_KEY"])\n\nresult = client.mcp_gateway_clients.revoke(\n    mcp_gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n    id="67d9f2c4a1b8e35f70c61d2a",\n)\n\nprint(result.mcp_gateway_client.client_name)\n',
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nresult = client.mcp_gateway_clients.revoke(\n    mcp_gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n    id="67d9f2c4a1b8e35f70c61d2a",\n)\n\nprint(result.mcp_gateway_client.client_name)\n',
                         },
                         {
                             "label": "Node.js - Revoke MCP gateway client",
                             "lang": "typescript",
-                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpGatewayClients.revoke({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: '67d9f2c4a1b8e35f70c61d2a',\n});\n\nconsole.log(result.mcpGatewayClient?.clientName);\n",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpGatewayClients.revoke({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: '67d9f2c4a1b8e35f70c61d2a',\n});\n\nconsole.log(result.mcpGatewayClient?.clientName);\n",
                         },
                     ],
                 },

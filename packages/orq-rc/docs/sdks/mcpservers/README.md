@@ -9,7 +9,6 @@
 * [retrieve](#retrieve) - Retrieve an MCP server
 * [delete](#delete) - Delete an MCP server
 * [update](#update) - Update an MCP server
-* [test_tool](#test_tool) - Test an MCP server tool
 * [sync](#sync) - Sync an MCP server
 
 ## list
@@ -243,50 +242,6 @@ with Orq(
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
 | models.ErrorResponse   | 400, 401, 404, 409     | application/json       |
-| models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
-
-## test_tool
-
-Executes a single tool on an upstream MCP server for testing. Connects to the server, invokes the tool with the provided arguments, and returns the result.
-
-### Example Usage
-
-<!-- UsageSnippet language="python" operationID="McpServerTestTool" method="post" path="/v2/mcp-servers/{id}/tools:test" -->
-```python
-from orq_ai_sdk import Orq
-import os
-
-
-with Orq(
-    api_key=os.getenv("ORQ_API_KEY"),
-) as orq:
-
-    res = orq.mcp_servers.test_tool(id="<id>", tool_name="<value>")
-
-    # Handle response
-    print(res)
-
-```
-
-### Parameters
-
-| Parameter                                                                             | Type                                                                                  | Required                                                                              | Description                                                                           |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `id`                                                                                  | *str*                                                                                 | :heavy_check_mark:                                                                    | Unique identifier of the MCP server.                                                  |
-| `tool_name`                                                                           | *str*                                                                                 | :heavy_check_mark:                                                                    | Bare upstream tool name, not a gateway's namespaced `exposed_name`.                   |
-| `arguments`                                                                           | [Optional[models.Arguments]](../../models/arguments.md)                               | :heavy_minus_sign:                                                                    | Arguments passed to the tool, matching its `input_schema`.                            |
-| `discovery_variables`                                                                 | Dict[str, *str*]                                                                      | :heavy_minus_sign:                                                                    | Values for the server's `template_variables`; treated as sensitive and not persisted. |
-| `retries`                                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                      | :heavy_minus_sign:                                                                    | Configuration to override the default retry behavior of the client.                   |
-
-### Response
-
-**[models.TestMcpServerToolResponse](../../models/testmcpservertoolresponse.md)**
-
-### Errors
-
-| Error Type             | Status Code            | Content Type           |
-| ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 400, 401, 404          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## sync

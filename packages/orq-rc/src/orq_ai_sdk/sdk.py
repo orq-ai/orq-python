@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from orq_ai_sdk.agentdeployments import AgentDeployments
     from orq_ai_sdk.agents import Agents
     from orq_ai_sdk.alerts import Alerts
+    from orq_ai_sdk.annotationdefinitions import AnnotationDefinitions
     from orq_ai_sdk.annotationqueues import AnnotationQueues
     from orq_ai_sdk.annotations import Annotations
     from orq_ai_sdk.anthropic import Anthropic
@@ -94,6 +95,7 @@ class Orq(BaseSDK):
     evals: "Evals"
     pii: "Pii"
     api_keys: "APIKeys"
+    annotation_definitions: "AnnotationDefinitions"
     annotations: "Annotations"
     feedback: "Feedback"
     insights: "Insights"
@@ -156,6 +158,10 @@ class Orq(BaseSDK):
         "evals": ("orq_ai_sdk.evals", "Evals"),
         "pii": ("orq_ai_sdk.pii", "Pii"),
         "api_keys": ("orq_ai_sdk.apikeys", "APIKeys"),
+        "annotation_definitions": (
+            "orq_ai_sdk.annotationdefinitions",
+            "AnnotationDefinitions",
+        ),
         "annotations": ("orq_ai_sdk.annotations", "Annotations"),
         "feedback": ("orq_ai_sdk.feedback", "Feedback"),
         "insights": ("orq_ai_sdk.insights", "Insights"),

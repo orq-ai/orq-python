@@ -16,7 +16,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class TracesListFiltersRequestTypedDict(TypedDict):
     include_all: NotRequired[bool]
-    r"""Every evaluator and human review in the workspace, not only recent ones."""
+    r"""Every evaluator and annotation definition in the workspace, not only recent ones."""
 
 
 class TracesListFiltersRequest(BaseModel):
@@ -24,7 +24,7 @@ class TracesListFiltersRequest(BaseModel):
         Optional[bool],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Every evaluator and human review in the workspace, not only recent ones."""
+    r"""Every evaluator and annotation definition in the workspace, not only recent ones."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

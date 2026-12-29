@@ -194,7 +194,7 @@ with Orq(
 
 ## list_filters
 
-List the evaluators, human reviews and metadata keys a trace filter can address.
+List the evaluators, annotations and metadata keys a trace filter can address.
 
 ### Example Usage
 
@@ -217,10 +217,10 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                                | Type                                                                     | Required                                                                 | Description                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `include_all`                                                            | *Optional[bool]*                                                         | :heavy_minus_sign:                                                       | Every evaluator and human review in the workspace, not only recent ones. |
-| `retries`                                                                | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)         | :heavy_minus_sign:                                                       | Configuration to override the default retry behavior of the client.      |
+| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `include_all`                                                                     | *Optional[bool]*                                                                  | :heavy_minus_sign:                                                                | Every evaluator and annotation definition in the workspace, not only recent ones. |
+| `retries`                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                  | :heavy_minus_sign:                                                                | Configuration to override the default retry behavior of the client.               |
 
 ### Response
 

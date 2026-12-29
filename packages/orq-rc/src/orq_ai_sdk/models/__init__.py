@@ -328,6 +328,26 @@ if TYPE_CHECKING:
         AnnotationColumnConfig,
         AnnotationColumnConfigTypedDict,
     )
+    from .annotationdefinition import (
+        AnnotationDefinition,
+        AnnotationDefinitionType,
+        AnnotationDefinitionTypedDict,
+    )
+    from .annotationdefinitionrangeconfig import (
+        AnnotationDefinitionRangeConfig,
+        AnnotationDefinitionRangeConfigTypedDict,
+    )
+    from .annotationdefinitionselectoption import (
+        AnnotationDefinitionSelectOption,
+        AnnotationDefinitionSelectOptionTypedDict,
+        Icon,
+        Sentiment,
+    )
+    from .annotationdefinitionselectoptioninput import (
+        AnnotationDefinitionSelectOptionInput,
+        AnnotationDefinitionSelectOptionInputSentiment,
+        AnnotationDefinitionSelectOptionInputTypedDict,
+    )
     from .annotationfilter import AnnotationFilter, AnnotationFilterTypedDict
     from .annotationqueue import AnnotationQueue, AnnotationQueueTypedDict
     from .annotationqueueitem import AnnotationQueueItem, AnnotationQueueItemTypedDict
@@ -338,6 +358,19 @@ if TYPE_CHECKING:
     from .annotationqueuemetadata import (
         AnnotationQueueMetadata,
         AnnotationQueueMetadataTypedDict,
+    )
+    from .annotationsdeleteop import (
+        AnnotationsDeleteRequest,
+        AnnotationsDeleteRequestTypedDict,
+    )
+    from .annotationsgetop import AnnotationsGetRequest, AnnotationsGetRequestTypedDict
+    from .annotationslistop import (
+        AnnotationsListRequest,
+        AnnotationsListRequestTypedDict,
+    )
+    from .annotationsupdateop import (
+        AnnotationsUpdateRequest,
+        AnnotationsUpdateRequestTypedDict,
     )
     from .apidefaulterror import APIDefaultError
     from .apierror import APIError, APIErrorTypedDict
@@ -1689,6 +1722,11 @@ if TYPE_CHECKING:
     from .createannotationcolumnrequest import (
         CreateAnnotationColumnRequest,
         CreateAnnotationColumnRequestTypedDict,
+    )
+    from .createannotationdefinitionrequest import (
+        CreateAnnotationDefinitionRequest,
+        CreateAnnotationDefinitionRequestType,
+        CreateAnnotationDefinitionRequestTypedDict,
     )
     from .createannotationop import (
         Annotations1,
@@ -3472,6 +3510,10 @@ if TYPE_CHECKING:
         Force,
     )
     from .deletealertresponse import DeleteAlertResponse, DeleteAlertResponseTypedDict
+    from .deleteannotationdefinitionresponse import (
+        DeleteAnnotationDefinitionResponse,
+        DeleteAnnotationDefinitionResponseTypedDict,
+    )
     from .deleteannotationop import (
         DeleteAnnotationMetadata,
         DeleteAnnotationMetadataTypedDict,
@@ -7392,12 +7434,6 @@ if TYPE_CHECKING:
         WorkspaceTool,
         WorkspaceToolTypedDict,
     )
-    from .mcpgatewaytooltestresult import (
-        McpGatewayToolTestResult,
-        McpGatewayToolTestResultTypedDict,
-        Result,
-        ResultTypedDict,
-    )
     from .mcpgatewayupdateop import (
         McpGatewayUpdateRequest,
         McpGatewayUpdateRequestTypedDict,
@@ -7475,10 +7511,6 @@ if TYPE_CHECKING:
     from .mcpserverhealth import McpServerHealth, McpServerHealthTypedDict
     from .mcpserverlistop import McpServerListRequest, McpServerListRequestTypedDict
     from .mcpserversyncop import McpServerSyncRequest, McpServerSyncRequestTypedDict
-    from .mcpservertesttoolop import (
-        McpServerTestToolRequest,
-        McpServerTestToolRequestTypedDict,
-    )
     from .mcpserverupdateop import (
         McpServerUpdateRequest,
         McpServerUpdateRequestTypedDict,
@@ -9040,6 +9072,8 @@ if TYPE_CHECKING:
         AgentToolInputRunSchemaTypedDict,
         AgentToolInputRunType,
         AgentToolInputRunTypedDict,
+        Arguments,
+        ArgumentsTypedDict,
         Auth,
         AuthTypedDict,
         Blueprint,
@@ -9078,8 +9112,6 @@ if TYPE_CHECKING:
         RunAgentAgentToolInputRunAgentsRequestRequestBodyType,
         RunAgentAgentToolInputRunAgentsRequestType,
         RunAgentAgentToolInputRunAgentsType,
-        RunAgentAgentToolInputRunArguments,
-        RunAgentAgentToolInputRunArgumentsTypedDict,
         RunAgentAgentToolInputRunHeaders,
         RunAgentAgentToolInputRunHeadersTypedDict,
         RunAgentAgentToolInputRunMethod,
@@ -9927,16 +9959,6 @@ if TYPE_CHECKING:
         TestExternalAgentConnectionResponse,
         TestExternalAgentConnectionResponseTypedDict,
     )
-    from .testmcpservertoolrequest import (
-        Arguments,
-        ArgumentsTypedDict,
-        TestMcpServerToolRequest,
-        TestMcpServerToolRequestTypedDict,
-    )
-    from .testmcpservertoolresponse import (
-        TestMcpServerToolResponse,
-        TestMcpServerToolResponseTypedDict,
-    )
     from .textcontentpartschema import (
         CacheControl,
         CacheControlTypedDict,
@@ -10463,6 +10485,11 @@ if TYPE_CHECKING:
     from .updateannotationcolumnrequest import (
         UpdateAnnotationColumnRequest,
         UpdateAnnotationColumnRequestTypedDict,
+    )
+    from .updateannotationdefinitionrequest import (
+        UpdateAnnotationDefinitionRequest,
+        UpdateAnnotationDefinitionRequestType,
+        UpdateAnnotationDefinitionRequestTypedDict,
     )
     from .updateannotationqueueop import (
         UpdateAnnotationQueueRequest1,
@@ -11636,6 +11663,16 @@ __all__ = [
     "AndTypedDict",
     "AnnotationColumnConfig",
     "AnnotationColumnConfigTypedDict",
+    "AnnotationDefinition",
+    "AnnotationDefinitionRangeConfig",
+    "AnnotationDefinitionRangeConfigTypedDict",
+    "AnnotationDefinitionSelectOption",
+    "AnnotationDefinitionSelectOptionInput",
+    "AnnotationDefinitionSelectOptionInputSentiment",
+    "AnnotationDefinitionSelectOptionInputTypedDict",
+    "AnnotationDefinitionSelectOptionTypedDict",
+    "AnnotationDefinitionType",
+    "AnnotationDefinitionTypedDict",
     "AnnotationFilter",
     "AnnotationFilterTypedDict",
     "AnnotationQueue",
@@ -11650,6 +11687,14 @@ __all__ = [
     "Annotations1TypedDict",
     "Annotations2",
     "Annotations2TypedDict",
+    "AnnotationsDeleteRequest",
+    "AnnotationsDeleteRequestTypedDict",
+    "AnnotationsGetRequest",
+    "AnnotationsGetRequestTypedDict",
+    "AnnotationsListRequest",
+    "AnnotationsListRequestTypedDict",
+    "AnnotationsUpdateRequest",
+    "AnnotationsUpdateRequestTypedDict",
     "AnnotationsValue",
     "AnnotationsValueTypedDict",
     "AnyT",
@@ -12390,6 +12435,9 @@ __all__ = [
     "CreateAnnotationAnnotationsTypedDict",
     "CreateAnnotationColumnRequest",
     "CreateAnnotationColumnRequestTypedDict",
+    "CreateAnnotationDefinitionRequest",
+    "CreateAnnotationDefinitionRequestType",
+    "CreateAnnotationDefinitionRequestTypedDict",
     "CreateAnnotationMetadata",
     "CreateAnnotationMetadataTypedDict",
     "CreateAnnotationQueueRequest",
@@ -14159,6 +14207,8 @@ __all__ = [
     "DeleteAgentScheduleResponseBodyData",
     "DeleteAlertResponse",
     "DeleteAlertResponseTypedDict",
+    "DeleteAnnotationDefinitionResponse",
+    "DeleteAnnotationDefinitionResponseTypedDict",
     "DeleteAnnotationMetadata",
     "DeleteAnnotationMetadataTypedDict",
     "DeleteAnnotationQueueRequest",
@@ -16253,6 +16303,7 @@ __all__ = [
     "IPAllowlistTypedDict",
     "IPRange",
     "IPRangeTypedDict",
+    "Icon",
     "Identity",
     "IdentityBudgetScope",
     "IdentityBudgetScopeRestResponse",
@@ -17483,8 +17534,6 @@ __all__ = [
     "McpGatewayServerLink",
     "McpGatewayServerLinkTypedDict",
     "McpGatewayTool",
-    "McpGatewayToolTestResult",
-    "McpGatewayToolTestResultTypedDict",
     "McpGatewayToolTypedDict",
     "McpGatewayTypedDict",
     "McpGatewayUpdateRequest",
@@ -17546,8 +17595,6 @@ __all__ = [
     "McpServerListRequestTypedDict",
     "McpServerSyncRequest",
     "McpServerSyncRequestTypedDict",
-    "McpServerTestToolRequest",
-    "McpServerTestToolRequestTypedDict",
     "McpServerTypedDict",
     "McpServerUpdateRequest",
     "McpServerUpdateRequestTypedDict",
@@ -18753,8 +18800,6 @@ __all__ = [
     "RestoreSkillVersionRequestTypedDict",
     "RestoreSkillVersionResponse",
     "RestoreSkillVersionResponseTypedDict",
-    "Result",
-    "ResultTypedDict",
     "Results",
     "Results1",
     "Results1TypedDict",
@@ -19131,8 +19176,6 @@ __all__ = [
     "RunAgentAgentToolInputRunAgentsRequestRequestBodyType",
     "RunAgentAgentToolInputRunAgentsRequestType",
     "RunAgentAgentToolInputRunAgentsType",
-    "RunAgentAgentToolInputRunArguments",
-    "RunAgentAgentToolInputRunArgumentsTypedDict",
     "RunAgentAgentToolInputRunHeaders",
     "RunAgentAgentToolInputRunHeadersTypedDict",
     "RunAgentAgentToolInputRunMethod",
@@ -19490,6 +19533,7 @@ __all__ = [
     "SentenceChunker",
     "SentenceChunkerStrategy",
     "SentenceChunkerStrategyTypedDict",
+    "Sentiment",
     "ServerTool",
     "ServerToolTypedDict",
     "ServerToolUse",
@@ -19912,10 +19956,6 @@ __all__ = [
     "TestExternalAgentConnectionRequestTypedDict",
     "TestExternalAgentConnectionResponse",
     "TestExternalAgentConnectionResponseTypedDict",
-    "TestMcpServerToolRequest",
-    "TestMcpServerToolRequestTypedDict",
-    "TestMcpServerToolResponse",
-    "TestMcpServerToolResponseTypedDict",
     "Text",
     "TextContentPartSchema",
     "TextContentPartSchemaTTL",
@@ -20550,6 +20590,9 @@ __all__ = [
     "UpdateAlertResponseTypedDict",
     "UpdateAnnotationColumnRequest",
     "UpdateAnnotationColumnRequestTypedDict",
+    "UpdateAnnotationDefinitionRequest",
+    "UpdateAnnotationDefinitionRequestType",
+    "UpdateAnnotationDefinitionRequestTypedDict",
     "UpdateAnnotationQueueRequest",
     "UpdateAnnotationQueueRequest1",
     "UpdateAnnotationQueueRequest1TypedDict",
@@ -21564,6 +21607,18 @@ _dynamic_imports: dict[str, str] = {
     "AllProjectsScopeTypedDict": ".allprojectsscope",
     "AnnotationColumnConfig": ".annotationcolumnconfig",
     "AnnotationColumnConfigTypedDict": ".annotationcolumnconfig",
+    "AnnotationDefinition": ".annotationdefinition",
+    "AnnotationDefinitionType": ".annotationdefinition",
+    "AnnotationDefinitionTypedDict": ".annotationdefinition",
+    "AnnotationDefinitionRangeConfig": ".annotationdefinitionrangeconfig",
+    "AnnotationDefinitionRangeConfigTypedDict": ".annotationdefinitionrangeconfig",
+    "AnnotationDefinitionSelectOption": ".annotationdefinitionselectoption",
+    "AnnotationDefinitionSelectOptionTypedDict": ".annotationdefinitionselectoption",
+    "Icon": ".annotationdefinitionselectoption",
+    "Sentiment": ".annotationdefinitionselectoption",
+    "AnnotationDefinitionSelectOptionInput": ".annotationdefinitionselectoptioninput",
+    "AnnotationDefinitionSelectOptionInputSentiment": ".annotationdefinitionselectoptioninput",
+    "AnnotationDefinitionSelectOptionInputTypedDict": ".annotationdefinitionselectoptioninput",
     "AnnotationFilter": ".annotationfilter",
     "AnnotationFilterTypedDict": ".annotationfilter",
     "AnnotationQueue": ".annotationqueue",
@@ -21574,6 +21629,14 @@ _dynamic_imports: dict[str, str] = {
     "AnnotationQueueItemRefTypedDict": ".annotationqueueitemref",
     "AnnotationQueueMetadata": ".annotationqueuemetadata",
     "AnnotationQueueMetadataTypedDict": ".annotationqueuemetadata",
+    "AnnotationsDeleteRequest": ".annotationsdeleteop",
+    "AnnotationsDeleteRequestTypedDict": ".annotationsdeleteop",
+    "AnnotationsGetRequest": ".annotationsgetop",
+    "AnnotationsGetRequestTypedDict": ".annotationsgetop",
+    "AnnotationsListRequest": ".annotationslistop",
+    "AnnotationsListRequestTypedDict": ".annotationslistop",
+    "AnnotationsUpdateRequest": ".annotationsupdateop",
+    "AnnotationsUpdateRequestTypedDict": ".annotationsupdateop",
     "APIDefaultError": ".apidefaulterror",
     "APIError": ".apierror",
     "APIErrorTypedDict": ".apierror",
@@ -22831,6 +22894,9 @@ _dynamic_imports: dict[str, str] = {
     "CreateAlertResponseTypedDict": ".createalertresponse",
     "CreateAnnotationColumnRequest": ".createannotationcolumnrequest",
     "CreateAnnotationColumnRequestTypedDict": ".createannotationcolumnrequest",
+    "CreateAnnotationDefinitionRequest": ".createannotationdefinitionrequest",
+    "CreateAnnotationDefinitionRequestType": ".createannotationdefinitionrequest",
+    "CreateAnnotationDefinitionRequestTypedDict": ".createannotationdefinitionrequest",
     "Annotations1": ".createannotationop",
     "Annotations1TypedDict": ".createannotationop",
     "Annotations2": ".createannotationop",
@@ -24476,6 +24542,8 @@ _dynamic_imports: dict[str, str] = {
     "Force": ".deleteagentop",
     "DeleteAlertResponse": ".deletealertresponse",
     "DeleteAlertResponseTypedDict": ".deletealertresponse",
+    "DeleteAnnotationDefinitionResponse": ".deleteannotationdefinitionresponse",
+    "DeleteAnnotationDefinitionResponseTypedDict": ".deleteannotationdefinitionresponse",
     "DeleteAnnotationMetadata": ".deleteannotationop",
     "DeleteAnnotationMetadataTypedDict": ".deleteannotationop",
     "DeleteAnnotationRequest": ".deleteannotationop",
@@ -27932,10 +28000,6 @@ _dynamic_imports: dict[str, str] = {
     "UpstreamTypedDict": ".mcpgatewaytool",
     "WorkspaceTool": ".mcpgatewaytool",
     "WorkspaceToolTypedDict": ".mcpgatewaytool",
-    "McpGatewayToolTestResult": ".mcpgatewaytooltestresult",
-    "McpGatewayToolTestResultTypedDict": ".mcpgatewaytooltestresult",
-    "Result": ".mcpgatewaytooltestresult",
-    "ResultTypedDict": ".mcpgatewaytooltestresult",
     "McpGatewayUpdateRequest": ".mcpgatewayupdateop",
     "McpGatewayUpdateRequestTypedDict": ".mcpgatewayupdateop",
     "McpHeaderSecret": ".mcpheadersecret",
@@ -28000,8 +28064,6 @@ _dynamic_imports: dict[str, str] = {
     "McpServerListRequestTypedDict": ".mcpserverlistop",
     "McpServerSyncRequest": ".mcpserversyncop",
     "McpServerSyncRequestTypedDict": ".mcpserversyncop",
-    "McpServerTestToolRequest": ".mcpservertesttoolop",
-    "McpServerTestToolRequestTypedDict": ".mcpservertesttoolop",
     "McpServerUpdateRequest": ".mcpserverupdateop",
     "McpServerUpdateRequestTypedDict": ".mcpserverupdateop",
     "Frontmatter": ".mcpskill",
@@ -29244,6 +29306,8 @@ _dynamic_imports: dict[str, str] = {
     "AgentToolInputRunSchemaTypedDict": ".runagentop",
     "AgentToolInputRunType": ".runagentop",
     "AgentToolInputRunTypedDict": ".runagentop",
+    "Arguments": ".runagentop",
+    "ArgumentsTypedDict": ".runagentop",
     "Auth": ".runagentop",
     "AuthTypedDict": ".runagentop",
     "Blueprint": ".runagentop",
@@ -29282,8 +29346,6 @@ _dynamic_imports: dict[str, str] = {
     "RunAgentAgentToolInputRunAgentsRequestRequestBodyType": ".runagentop",
     "RunAgentAgentToolInputRunAgentsRequestType": ".runagentop",
     "RunAgentAgentToolInputRunAgentsType": ".runagentop",
-    "RunAgentAgentToolInputRunArguments": ".runagentop",
-    "RunAgentAgentToolInputRunArgumentsTypedDict": ".runagentop",
     "RunAgentAgentToolInputRunHeaders": ".runagentop",
     "RunAgentAgentToolInputRunHeadersTypedDict": ".runagentop",
     "RunAgentAgentToolInputRunMethod": ".runagentop",
@@ -30054,12 +30116,6 @@ _dynamic_imports: dict[str, str] = {
     "TestExternalAgentConnectionRequestTypedDict": ".testexternalagentconnectionrequest",
     "TestExternalAgentConnectionResponse": ".testexternalagentconnectionresponse",
     "TestExternalAgentConnectionResponseTypedDict": ".testexternalagentconnectionresponse",
-    "Arguments": ".testmcpservertoolrequest",
-    "ArgumentsTypedDict": ".testmcpservertoolrequest",
-    "TestMcpServerToolRequest": ".testmcpservertoolrequest",
-    "TestMcpServerToolRequestTypedDict": ".testmcpservertoolrequest",
-    "TestMcpServerToolResponse": ".testmcpservertoolresponse",
-    "TestMcpServerToolResponseTypedDict": ".testmcpservertoolresponse",
     "CacheControl": ".textcontentpartschema",
     "CacheControlTypedDict": ".textcontentpartschema",
     "TextContentPartSchema": ".textcontentpartschema",
@@ -30551,6 +30607,9 @@ _dynamic_imports: dict[str, str] = {
     "UpdateAlertResponseTypedDict": ".updatealertresponse",
     "UpdateAnnotationColumnRequest": ".updateannotationcolumnrequest",
     "UpdateAnnotationColumnRequestTypedDict": ".updateannotationcolumnrequest",
+    "UpdateAnnotationDefinitionRequest": ".updateannotationdefinitionrequest",
+    "UpdateAnnotationDefinitionRequestType": ".updateannotationdefinitionrequest",
+    "UpdateAnnotationDefinitionRequestTypedDict": ".updateannotationdefinitionrequest",
     "UpdateAnnotationQueueRequest1": ".updateannotationqueueop",
     "UpdateAnnotationQueueRequest1TypedDict": ".updateannotationqueueop",
     "UpdateAnnotationQueueRequest": ".updateannotationqueuerequest",

@@ -32,7 +32,7 @@ class Annotations(BaseSDK):
     ):
         r"""Annotate a span
 
-        Attach one or more annotations to a specific span. A standard annotation references a human review by key and supplies a value. A correction references an existing evaluator output by parent_annotation_id and supplies the corrected value, validated against that evaluator's output schema.
+        Attach one or more annotations to a specific span. A standard annotation references an annotation definition by key and supplies a value. A correction references an existing evaluator output by parent_annotation_id and supplies the corrected value, validated against that evaluator's output schema.
 
         :param trace_id: Unique identifier of the trace
         :param span_id: Unique identifier of the span
@@ -110,7 +110,7 @@ class Annotations(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
-                tags=None,
+                tags=["Annotations"],
                 extensions={
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
@@ -176,7 +176,7 @@ class Annotations(BaseSDK):
     ):
         r"""Annotate a span
 
-        Attach one or more annotations to a specific span. A standard annotation references a human review by key and supplies a value. A correction references an existing evaluator output by parent_annotation_id and supplies the corrected value, validated against that evaluator's output schema.
+        Attach one or more annotations to a specific span. A standard annotation references an annotation definition by key and supplies a value. A correction references an existing evaluator output by parent_annotation_id and supplies the corrected value, validated against that evaluator's output schema.
 
         :param trace_id: Unique identifier of the trace
         :param span_id: Unique identifier of the span
@@ -254,7 +254,7 @@ class Annotations(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
-                tags=None,
+                tags=["Annotations"],
                 extensions={
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
@@ -398,7 +398,7 @@ class Annotations(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
-                tags=None,
+                tags=["Annotations"],
                 extensions={
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",
@@ -542,7 +542,7 @@ class Annotations(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
-                tags=None,
+                tags=["Annotations"],
                 extensions={
                     "x-cli-group": "traces",
                     "x-cli-help-section": "Observability",

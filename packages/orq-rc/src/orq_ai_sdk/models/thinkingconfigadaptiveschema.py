@@ -14,7 +14,7 @@ from typing_extensions import NotRequired, TypedDict
 
 
 ThinkingConfigAdaptiveSchemaType = Literal["adaptive",]
-r"""Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request. Supported on Claude Opus 4.6 and Sonnet 4.6."""
+r"""Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request."""
 
 
 ThinkingConfigAdaptiveSchemaDisplay = Literal[
@@ -29,7 +29,7 @@ class ThinkingConfigAdaptiveSchemaTypedDict(TypedDict):
     r"""Enables adaptive thinking mode where the model dynamically determines thinking depth"""
 
     type: ThinkingConfigAdaptiveSchemaType
-    r"""Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request. Supported on Claude Opus 4.6 and Sonnet 4.6."""
+    r"""Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request."""
     display: NotRequired[ThinkingConfigAdaptiveSchemaDisplay]
     r"""Controls how Anthropic thinking content appears in the response. Use updates for progress summaries on supported models."""
 
@@ -38,7 +38,7 @@ class ThinkingConfigAdaptiveSchema(BaseModel):
     r"""Enables adaptive thinking mode where the model dynamically determines thinking depth"""
 
     type: ThinkingConfigAdaptiveSchemaType
-    r"""Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request. Supported on Claude Opus 4.6 and Sonnet 4.6."""
+    r"""Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request."""
 
     display: Optional[ThinkingConfigAdaptiveSchemaDisplay] = None
     r"""Controls how Anthropic thinking content appears in the response. Use updates for progress summaries on supported models."""

@@ -2196,7 +2196,7 @@ class RunAgentAgentToolInputRunTools(BaseModel):
 
     schema_: Annotated[AgentToolInputRunSchema, pydantic.Field(alias="schema")]
 
-    id: Optional[str] = "01MB0KJNE5BWF3Z96WDFR3J9GR"
+    id: Optional[str] = "01MB0RXMXSAH4HRZH7Y7CNZ809"
 
     description: Optional[str] = None
 
@@ -2939,7 +2939,7 @@ DefaultValue = TypeAliasType("DefaultValue", Union[str, float, bool])
 r"""The default value of the argument."""
 
 
-class RunAgentAgentToolInputRunArgumentsTypedDict(TypedDict):
+class ArgumentsTypedDict(TypedDict):
     type: RunAgentAgentToolInputRunAgentsType
     r"""The type of the argument."""
     description: str
@@ -2950,7 +2950,7 @@ class RunAgentAgentToolInputRunArgumentsTypedDict(TypedDict):
     r"""The default value of the argument."""
 
 
-class RunAgentAgentToolInputRunArguments(BaseModel):
+class Arguments(BaseModel):
     type: RunAgentAgentToolInputRunAgentsType
     r"""The type of the argument."""
 
@@ -2990,7 +2990,7 @@ class RunAgentAgentToolInputRunArguments(BaseModel):
 class HTTPTypedDict(TypedDict):
     blueprint: BlueprintTypedDict
     r"""The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields."""
-    arguments: NotRequired[Dict[str, RunAgentAgentToolInputRunArgumentsTypedDict]]
+    arguments: NotRequired[Dict[str, ArgumentsTypedDict]]
     r"""The arguments to send with the request. The keys will be used to replace the placeholders in the `blueprint` field."""
 
 
@@ -2998,7 +2998,7 @@ class HTTP(BaseModel):
     blueprint: Blueprint
     r"""The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields."""
 
-    arguments: Optional[Dict[str, RunAgentAgentToolInputRunArguments]] = None
+    arguments: Optional[Dict[str, Arguments]] = None
     r"""The arguments to send with the request. The keys will be used to replace the placeholders in the `blueprint` field."""
 
     @model_serializer(mode="wrap")

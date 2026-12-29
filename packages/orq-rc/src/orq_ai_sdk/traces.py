@@ -1020,9 +1020,9 @@ class Traces(BaseSDK):
     ) -> models.ListTraceFiltersResponse:
         r"""List trace filters
 
-        List the evaluators, human reviews and metadata keys a trace filter can address.
+        List the evaluators, annotations and metadata keys a trace filter can address.
 
-        :param include_all: Every evaluator and human review in the workspace, not only recent ones.
+        :param include_all: Every evaluator and annotation definition in the workspace, not only recent ones.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1134,9 +1134,9 @@ class Traces(BaseSDK):
     ) -> models.ListTraceFiltersResponse:
         r"""List trace filters
 
-        List the evaluators, human reviews and metadata keys a trace filter can address.
+        List the evaluators, annotations and metadata keys a trace filter can address.
 
-        :param include_all: Every evaluator and human review in the workspace, not only recent ones.
+        :param include_all: Every evaluator and annotation definition in the workspace, not only recent ones.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
