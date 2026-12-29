@@ -21,7 +21,7 @@ class McpRuntimeLimitsTypedDict(TypedDict):
     max_request_bytes: NotRequired[int]
     r"""Largest request body in bytes. Defaults to 1048576. Bodies above 4194304 bytes are rejected whatever the value, including 0."""
     max_response_bytes: NotRequired[int]
-    r"""Largest response in bytes accepted from an MCP server, and largest tools/list result returned. Defaults to 1048576. 0 turns this limit off."""
+    r"""Largest response in bytes accepted from an MCP server, and largest tools/list result returned. Defaults to 1048576. The maximum is 16777216, which also applies when it is 0."""
     max_tools_per_gateway: NotRequired[int]
     r"""Number of tools exposed across all linked servers; the rest are left out of the catalog. Defaults to 0, which exposes every tool."""
     per_token_requests_per_minute: NotRequired[int]
@@ -41,7 +41,7 @@ class McpRuntimeLimits(BaseModel):
     r"""Largest request body in bytes. Defaults to 1048576. Bodies above 4194304 bytes are rejected whatever the value, including 0."""
 
     max_response_bytes: Optional[int] = None
-    r"""Largest response in bytes accepted from an MCP server, and largest tools/list result returned. Defaults to 1048576. 0 turns this limit off."""
+    r"""Largest response in bytes accepted from an MCP server, and largest tools/list result returned. Defaults to 1048576. The maximum is 16777216, which also applies when it is 0."""
 
     max_tools_per_gateway: Optional[int] = None
     r"""Number of tools exposed across all linked servers; the rest are left out of the catalog. Defaults to 0, which exposes every tool."""

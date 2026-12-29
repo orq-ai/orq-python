@@ -15,7 +15,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class UpdateExperimentRequestTypedDict(TypedDict):
     display_name: NotRequired[str]
-    r"""New experiment name, 1 to 255 characters."""
+    r"""New experiment name, 1 to 255 characters. Must be unique in the workspace."""
     selected_run_id: NotRequired[str]
     r"""Run to show by default. Must be a run of this experiment."""
     row_height_level: NotRequired[int]
@@ -28,7 +28,7 @@ class UpdateExperimentRequestTypedDict(TypedDict):
 
 class UpdateExperimentRequest(BaseModel):
     display_name: Optional[str] = None
-    r"""New experiment name, 1 to 255 characters."""
+    r"""New experiment name, 1 to 255 characters. Must be unique in the workspace."""
 
     selected_run_id: Optional[str] = None
     r"""Run to show by default. Must be a run of this experiment."""

@@ -16,65 +16,61 @@ from typing import Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
-class ConditionConfigTypedDict(TypedDict):
-    r"""Policy builder state that produced `condition`, kept so Studio can edit it again."""
-
-
-class ConditionConfig(BaseModel):
-    r"""Policy builder state that produced `condition`, kept so Studio can edit it again."""
-
-
 class McpGatewayPolicyTypedDict(TypedDict):
-    r"""McpGatewayPolicy blocks or monitors what callers use inside an MCP gateway. Everything a caller reaches through the gateway stays usable unless a BLOCK policy matches."""
+    r"""Blocks or monitors the use of a gateway's tools, prompts, resources and skills. They stay available unless a BLOCK policy matches."""
 
     id: NotRequired[str]
     r"""Unique identifier of the policy."""
-    workspace_id: NotRequired[str]
     gateway_id: NotRequired[str]
     r"""Gateway the policy belongs to."""
     display_name: NotRequired[str]
+    r"""Name of the policy."""
     description: NotRequired[str]
+    r"""Note about what the policy is for."""
     action: NotRequired[McpGatewayPolicyAction]
     condition: NotRequired[str]
     r"""CEL expression that decides when the policy matches. It reads `caller.principals`, `caller.claims`, `item.id`, `item.refs`, `item.name`, `item.kind`, `item.server`, `item.annotations`, `args` and `project`."""
-    condition_config: NotRequired[ConditionConfigTypedDict]
-    r"""Policy builder state that produced `condition`, kept so Studio can edit it again."""
     created_at: NotRequired[datetime]
+    r"""Time when the policy was created, in RFC 3339 format."""
     updated_at: NotRequired[datetime]
+    r"""Time of the last change to the policy, in RFC 3339 format."""
     created_by_id: NotRequired[str]
+    r"""ID of the user or Management Key that created the policy."""
     updated_by_id: NotRequired[str]
+    r"""ID of the user or Management Key that last changed the policy."""
 
 
 class McpGatewayPolicy(BaseModel):
-    r"""McpGatewayPolicy blocks or monitors what callers use inside an MCP gateway. Everything a caller reaches through the gateway stays usable unless a BLOCK policy matches."""
+    r"""Blocks or monitors the use of a gateway's tools, prompts, resources and skills. They stay available unless a BLOCK policy matches."""
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = None
     r"""Unique identifier of the policy."""
-
-    workspace_id: Optional[str] = None
 
     gateway_id: Optional[str] = None
     r"""Gateway the policy belongs to."""
 
     display_name: Optional[str] = None
+    r"""Name of the policy."""
 
     description: Optional[str] = None
+    r"""Note about what the policy is for."""
 
     action: Optional[McpGatewayPolicyAction] = None
 
     condition: Optional[str] = None
     r"""CEL expression that decides when the policy matches. It reads `caller.principals`, `caller.claims`, `item.id`, `item.refs`, `item.name`, `item.kind`, `item.server`, `item.annotations`, `args` and `project`."""
 
-    condition_config: Optional[ConditionConfig] = None
-    r"""Policy builder state that produced `condition`, kept so Studio can edit it again."""
-
     created_at: Optional[datetime] = None
+    r"""Time when the policy was created, in RFC 3339 format."""
 
     updated_at: Optional[datetime] = None
+    r"""Time of the last change to the policy, in RFC 3339 format."""
 
     created_by_id: Optional[str] = None
+    r"""ID of the user or Management Key that created the policy."""
 
     updated_by_id: Optional[str] = None
+    r"""ID of the user or Management Key that last changed the policy."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -84,13 +80,11 @@ class McpGatewayPolicy(BaseModel):
         optional_fields = set(
             [
                 "_id",
-                "workspace_id",
                 "gateway_id",
                 "display_name",
                 "description",
                 "action",
                 "condition",
-                "condition_config",
                 "created_at",
                 "updated_at",
                 "created_by_id",

@@ -17,6 +17,7 @@ value: ListDeploymentVersionsModelType = "chat"
 - `"embedding"`
 - `"image"`
 - `"video"`
+- `"realtime"`
 - `"tts"`
 - `"stt"`
 - `"rerank"`

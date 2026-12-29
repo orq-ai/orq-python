@@ -8,10 +8,11 @@
 * [create](#create) - Create an MCP gateway policy
 * [delete](#delete) - Delete an MCP gateway policy
 * [update](#update) - Update an MCP gateway policy
+* [test](#test) - Test MCP gateway policies
 
 ## list
 
-Returns the policies that block or monitor what callers use inside a gateway.
+Returns all the policies of an MCP gateway, oldest first. The list is not paginated.
 
 ### Example Usage
 
@@ -36,7 +37,7 @@ with Orq(
 
 | Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `gateway_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | Unique identifier of the MCP gateway.                               |
+| `gateway_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | Unique identifier or key of the MCP gateway.                        |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Response
@@ -47,7 +48,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 401, 403, 404          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## create
@@ -75,15 +76,14 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                                                                                     | Type                                                                                                                          | Required                                                                                                                      | Description                                                                                                                   |
-| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `gateway_id`                                                                                                                  | *str*                                                                                                                         | :heavy_check_mark:                                                                                                            | Unique identifier of the MCP gateway.                                                                                         |
-| `display_name`                                                                                                                | *str*                                                                                                                         | :heavy_check_mark:                                                                                                            | N/A                                                                                                                           |
-| `action`                                                                                                                      | [models.McpGatewayPolicyAction](../../models/mcpgatewaypolicyaction.md)                                                       | :heavy_check_mark:                                                                                                            | N/A                                                                                                                           |
-| `condition`                                                                                                                   | *str*                                                                                                                         | :heavy_check_mark:                                                                                                            | CEL expression that decides when the policy matches. It must compile and return a boolean.                                    |
-| `description`                                                                                                                 | *Optional[str]*                                                                                                               | :heavy_minus_sign:                                                                                                            | N/A                                                                                                                           |
-| `condition_config`                                                                                                            | [Optional[models.CreateMcpGatewayPolicyRequestConditionConfig]](../../models/createmcpgatewaypolicyrequestconditionconfig.md) | :heavy_minus_sign:                                                                                                            | Policy builder state that produced `condition`.                                                                               |
-| `retries`                                                                                                                     | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                              | :heavy_minus_sign:                                                                                                            | Configuration to override the default retry behavior of the client.                                                           |
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `gateway_id`                                                                               | *str*                                                                                      | :heavy_check_mark:                                                                         | Unique identifier or key of the MCP gateway.                                               |
+| `display_name`                                                                             | *str*                                                                                      | :heavy_check_mark:                                                                         | Name of the policy.                                                                        |
+| `action`                                                                                   | [models.McpGatewayPolicyAction](../../models/mcpgatewaypolicyaction.md)                    | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `condition`                                                                                | *str*                                                                                      | :heavy_check_mark:                                                                         | CEL expression that decides when the policy matches. It must compile and return a boolean. |
+| `description`                                                                              | *Optional[str]*                                                                            | :heavy_minus_sign:                                                                         | Note about what the policy is for.                                                         |
+| `retries`                                                                                  | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                           | :heavy_minus_sign:                                                                         | Configuration to override the default retry behavior of the client.                        |
 
 ### Response
 
@@ -93,7 +93,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403, 404     | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## delete
@@ -123,7 +123,7 @@ with Orq(
 
 | Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `gateway_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | Unique identifier of the MCP gateway.                               |
+| `gateway_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | Unique identifier or key of the MCP gateway.                        |
 | `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Unique identifier of the policy.                                    |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
@@ -135,7 +135,7 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 401, 403, 404          | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## update
@@ -163,16 +163,15 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                                                                                     | Type                                                                                                                          | Required                                                                                                                      | Description                                                                                                                   |
-| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `gateway_id`                                                                                                                  | *str*                                                                                                                         | :heavy_check_mark:                                                                                                            | Unique identifier of the MCP gateway.                                                                                         |
-| `id`                                                                                                                          | *str*                                                                                                                         | :heavy_check_mark:                                                                                                            | Unique identifier of the policy.                                                                                              |
-| `display_name`                                                                                                                | *Optional[str]*                                                                                                               | :heavy_minus_sign:                                                                                                            | N/A                                                                                                                           |
-| `description`                                                                                                                 | *Optional[str]*                                                                                                               | :heavy_minus_sign:                                                                                                            | N/A                                                                                                                           |
-| `action`                                                                                                                      | [Optional[models.McpGatewayPolicyAction]](../../models/mcpgatewaypolicyaction.md)                                             | :heavy_minus_sign:                                                                                                            | N/A                                                                                                                           |
-| `condition`                                                                                                                   | *Optional[str]*                                                                                                               | :heavy_minus_sign:                                                                                                            | Replaces the condition. It must compile and return a boolean.                                                                 |
-| `condition_config`                                                                                                            | [Optional[models.UpdateMcpGatewayPolicyRequestConditionConfig]](../../models/updatemcpgatewaypolicyrequestconditionconfig.md) | :heavy_minus_sign:                                                                                                            | Replaces the policy builder state; sent together with `condition`.                                                            |
-| `retries`                                                                                                                     | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                              | :heavy_minus_sign:                                                                                                            | Configuration to override the default retry behavior of the client.                                                           |
+| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `gateway_id`                                                                      | *str*                                                                             | :heavy_check_mark:                                                                | Unique identifier or key of the MCP gateway.                                      |
+| `id`                                                                              | *str*                                                                             | :heavy_check_mark:                                                                | Unique identifier of the policy.                                                  |
+| `display_name`                                                                    | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | Name of the policy.                                                               |
+| `description`                                                                     | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | Note about what the policy is for.                                                |
+| `action`                                                                          | [Optional[models.McpGatewayPolicyAction]](../../models/mcpgatewaypolicyaction.md) | :heavy_minus_sign:                                                                | N/A                                                                               |
+| `condition`                                                                       | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | Replaces the condition. It must compile and return a boolean.                     |
+| `retries`                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                  | :heavy_minus_sign:                                                                | Configuration to override the default retry behavior of the client.               |
 
 ### Response
 
@@ -182,5 +181,52 @@ with Orq(
 
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
-| models.ErrorResponse   | 401                    | application/json       |
+| models.ErrorResponse   | 400, 401, 403, 404     | application/json       |
+| models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
+
+## test
+
+Evaluates the saved policies of an MCP gateway for one caller and returns the decision for each item. The items are not called.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="McpGatewayPolicyTest" method="post" path="/v2/mcp-gateways/{gateway_id}/policies:test" -->
+```python
+from orq_ai_sdk import Orq
+import os
+
+
+with Orq(
+    api_key=os.getenv("ORQ_API_KEY"),
+) as orq:
+
+    res = orq.mcp_gateway_policies.test(gateway_id="<id>", caller={
+        "kind": "MCP_ACCESS_CALLER_KIND_GATEWAY_USER",
+        "id": "<id>",
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                             | Type                                                                                                                                                                  | Required                                                                                                                                                              | Description                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gateway_id`                                                                                                                                                          | *str*                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                    | Unique identifier or key of the MCP gateway.                                                                                                                          |
+| `caller`                                                                                                                                                              | [models.McpAccessCaller](../../models/mcpaccesscaller.md)                                                                                                             | :heavy_check_mark:                                                                                                                                                    | Caller to test; API keys cannot be tested. The test does not check that an IdP group, agent or identity exists.                                                       |
+| `item`                                                                                                                                                                | [Optional[models.McpGatewayPolicyTestItem]](../../models/mcpgatewaypolicytestitem.md)                                                                                 | :heavy_minus_sign:                                                                                                                                                    | Tool, prompt, resource or skill to test, even if the gateway does not expose it. Omit it to test every exposed tool, prompt and resource, and the skills in `skills`. |
+| `skills`                                                                                                                                                              | List[[models.McpAccessSkillRef](../../models/mcpaccessskillref.md)]                                                                                                   | :heavy_minus_sign:                                                                                                                                                    | Skills to test when `item` is omitted. A skill that is not listed here is not tested.                                                                                 |
+| `retries`                                                                                                                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                      | :heavy_minus_sign:                                                                                                                                                    | Configuration to override the default retry behavior of the client.                                                                                                   |
+
+### Response
+
+**[models.TestMcpGatewayPoliciesResponse](../../models/testmcpgatewaypoliciesresponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models.ErrorResponse   | 400, 401, 403, 404     | application/json       |
 | models.APIDefaultError | 4XX, 5XX               | \*/\*                  |

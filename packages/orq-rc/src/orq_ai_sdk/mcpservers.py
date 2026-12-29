@@ -17,7 +17,6 @@ class McpServers(BaseSDK):
         starting_after: Optional[str] = None,
         ending_before: Optional[str] = None,
         search: Optional[str] = None,
-        all_accessible_projects: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -31,9 +30,6 @@ class McpServers(BaseSDK):
         :param starting_after: Cursor for the page after the given item id. Mutually exclusive with `ending_before`.
         :param ending_before: Cursor for the page before the given item id. Mutually exclusive with `starting_after`.
         :param search: Case-insensitive match against the server key and display name.
-        :param all_accessible_projects: Spans every project the caller belongs to instead of a single active
-            project. An API key uses its `project_scope`, not a header; a key created
-            without one reaches every project.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -57,7 +53,6 @@ class McpServers(BaseSDK):
             starting_after=starting_after,
             ending_before=ending_before,
             search=search,
-            all_accessible_projects=all_accessible_projects,
         )
 
         req = self._build_request(
@@ -126,7 +121,7 @@ class McpServers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListMcpServersResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -145,7 +140,6 @@ class McpServers(BaseSDK):
         starting_after: Optional[str] = None,
         ending_before: Optional[str] = None,
         search: Optional[str] = None,
-        all_accessible_projects: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -159,9 +153,6 @@ class McpServers(BaseSDK):
         :param starting_after: Cursor for the page after the given item id. Mutually exclusive with `ending_before`.
         :param ending_before: Cursor for the page before the given item id. Mutually exclusive with `starting_after`.
         :param search: Case-insensitive match against the server key and display name.
-        :param all_accessible_projects: Spans every project the caller belongs to instead of a single active
-            project. An API key uses its `project_scope`, not a header; a key created
-            without one reaches every project.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -185,7 +176,6 @@ class McpServers(BaseSDK):
             starting_after=starting_after,
             ending_before=ending_before,
             search=search,
-            all_accessible_projects=all_accessible_projects,
         )
 
         req = self._build_request_async(
@@ -254,7 +244,7 @@ class McpServers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ListMcpServersResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["400", "401"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -272,20 +262,17 @@ class McpServers(BaseSDK):
         key: str,
         display_name: str,
         connection: Union[models.McpConnection, models.McpConnectionTypedDict],
-        auth: Union[models.McpAuthConfig, models.McpAuthConfigTypedDict],
-        default_tool_exposure: Union[
-            models.McpToolExposure, models.McpToolExposureTypedDict
-        ],
+        auth: Union[models.McpAuthConfigInput, models.McpAuthConfigInputTypedDict],
         description: Optional[str] = None,
+        default_tool_exposure: Optional[
+            Union[models.McpToolExposure, models.McpToolExposureTypedDict]
+        ] = None,
         sharing: Optional[Union[models.Sharing, models.SharingTypedDict]] = None,
         openapi: Optional[
             Union[models.McpOpenAPIConfigInput, models.McpOpenAPIConfigInputTypedDict]
         ] = None,
         health_check: Optional[
-            Union[
-                models.McpHealthCheckConfigInput,
-                models.McpHealthCheckConfigInputTypedDict,
-            ]
+            Union[models.McpHealthCheckConfig, models.McpHealthCheckConfigTypedDict]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -294,17 +281,17 @@ class McpServers(BaseSDK):
     ) -> models.CreateMcpServerResponse:
         r"""Create an MCP server
 
-        Creates a new upstream MCP server connection in the workspace.
+        Adds an MCP server to the workspace without connecting to it. Its tools are available after the first sync, or immediately for an OPENAPI server.
 
         :param key: Lowercase slug of letters, digits, hyphens and underscores, max 64 characters, unique per workspace; prefixes this server's tool names in gateways.
         :param display_name: Human readable name shown in the workspace.
-        :param connection: How the gateway dials the upstream server.
-        :param auth: Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
-        :param default_tool_exposure: Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
+        :param connection: How the gateway connects to the server.
+        :param auth: Credentials the gateway sends upstream; send `type: MCP_AUTH_TYPE_NONE` explicitly for public servers.
         :param description: Free-form note about what this server is for.
+        :param default_tool_exposure: Tools a gateway exposes when its link to this server has no `tool_exposure`. Defaults to every tool. New links must set `tool_exposure`.
         :param sharing: Which projects in the workspace may use this server. Defaults to every project.
         :param openapi: Required when `connection.type` is `MCP_CONNECTION_TYPE_OPENAPI`; set `document` or `document_url`.
-        :param health_check:
+        :param health_check: Scheduled health checks of the server. Omit it to leave them off.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -328,16 +315,16 @@ class McpServers(BaseSDK):
             display_name=display_name,
             description=description,
             connection=utils.get_pydantic_model(connection, models.McpConnection),
-            auth=utils.get_pydantic_model(auth, models.McpAuthConfig),
+            auth=utils.get_pydantic_model(auth, models.McpAuthConfigInput),
             default_tool_exposure=utils.get_pydantic_model(
-                default_tool_exposure, models.McpToolExposure
+                default_tool_exposure, Optional[models.McpToolExposure]
             ),
             sharing=utils.get_pydantic_model(sharing, Optional[models.Sharing]),
             openapi=utils.get_pydantic_model(
                 openapi, Optional[models.McpOpenAPIConfigInput]
             ),
             health_check=utils.get_pydantic_model(
-                health_check, Optional[models.McpHealthCheckConfigInput]
+                health_check, Optional[models.McpHealthCheckConfig]
             ),
         )
 
@@ -410,7 +397,9 @@ class McpServers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CreateMcpServerResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "409"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -428,20 +417,17 @@ class McpServers(BaseSDK):
         key: str,
         display_name: str,
         connection: Union[models.McpConnection, models.McpConnectionTypedDict],
-        auth: Union[models.McpAuthConfig, models.McpAuthConfigTypedDict],
-        default_tool_exposure: Union[
-            models.McpToolExposure, models.McpToolExposureTypedDict
-        ],
+        auth: Union[models.McpAuthConfigInput, models.McpAuthConfigInputTypedDict],
         description: Optional[str] = None,
+        default_tool_exposure: Optional[
+            Union[models.McpToolExposure, models.McpToolExposureTypedDict]
+        ] = None,
         sharing: Optional[Union[models.Sharing, models.SharingTypedDict]] = None,
         openapi: Optional[
             Union[models.McpOpenAPIConfigInput, models.McpOpenAPIConfigInputTypedDict]
         ] = None,
         health_check: Optional[
-            Union[
-                models.McpHealthCheckConfigInput,
-                models.McpHealthCheckConfigInputTypedDict,
-            ]
+            Union[models.McpHealthCheckConfig, models.McpHealthCheckConfigTypedDict]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -450,17 +436,17 @@ class McpServers(BaseSDK):
     ) -> models.CreateMcpServerResponse:
         r"""Create an MCP server
 
-        Creates a new upstream MCP server connection in the workspace.
+        Adds an MCP server to the workspace without connecting to it. Its tools are available after the first sync, or immediately for an OPENAPI server.
 
         :param key: Lowercase slug of letters, digits, hyphens and underscores, max 64 characters, unique per workspace; prefixes this server's tool names in gateways.
         :param display_name: Human readable name shown in the workspace.
-        :param connection: How the gateway dials the upstream server.
-        :param auth: Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
-        :param default_tool_exposure: Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
+        :param connection: How the gateway connects to the server.
+        :param auth: Credentials the gateway sends upstream; send `type: MCP_AUTH_TYPE_NONE` explicitly for public servers.
         :param description: Free-form note about what this server is for.
+        :param default_tool_exposure: Tools a gateway exposes when its link to this server has no `tool_exposure`. Defaults to every tool. New links must set `tool_exposure`.
         :param sharing: Which projects in the workspace may use this server. Defaults to every project.
         :param openapi: Required when `connection.type` is `MCP_CONNECTION_TYPE_OPENAPI`; set `document` or `document_url`.
-        :param health_check:
+        :param health_check: Scheduled health checks of the server. Omit it to leave them off.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -484,16 +470,16 @@ class McpServers(BaseSDK):
             display_name=display_name,
             description=description,
             connection=utils.get_pydantic_model(connection, models.McpConnection),
-            auth=utils.get_pydantic_model(auth, models.McpAuthConfig),
+            auth=utils.get_pydantic_model(auth, models.McpAuthConfigInput),
             default_tool_exposure=utils.get_pydantic_model(
-                default_tool_exposure, models.McpToolExposure
+                default_tool_exposure, Optional[models.McpToolExposure]
             ),
             sharing=utils.get_pydantic_model(sharing, Optional[models.Sharing]),
             openapi=utils.get_pydantic_model(
                 openapi, Optional[models.McpOpenAPIConfigInput]
             ),
             health_check=utils.get_pydantic_model(
-                health_check, Optional[models.McpHealthCheckConfigInput]
+                health_check, Optional[models.McpHealthCheckConfig]
             ),
         )
 
@@ -566,7 +552,9 @@ class McpServers(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CreateMcpServerResponse, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "409"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1038,14 +1026,13 @@ class McpServers(BaseSDK):
         self,
         *,
         id: str,
-        key: Optional[str] = None,
         display_name: Optional[str] = None,
         description: Optional[str] = None,
         connection: Optional[
             Union[models.McpConnection, models.McpConnectionTypedDict]
         ] = None,
         auth: Optional[
-            Union[models.McpAuthConfig, models.McpAuthConfigTypedDict]
+            Union[models.McpAuthConfigInput, models.McpAuthConfigInputTypedDict]
         ] = None,
         default_tool_exposure: Optional[
             Union[models.McpToolExposure, models.McpToolExposureTypedDict]
@@ -1055,10 +1042,7 @@ class McpServers(BaseSDK):
             Union[models.McpOpenAPIConfigInput, models.McpOpenAPIConfigInputTypedDict]
         ] = None,
         health_check: Optional[
-            Union[
-                models.McpHealthCheckConfigInput,
-                models.McpHealthCheckConfigInputTypedDict,
-            ]
+            Union[models.McpHealthCheckConfig, models.McpHealthCheckConfigTypedDict]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1070,15 +1054,12 @@ class McpServers(BaseSDK):
         Updates mutable fields of an existing MCP server. Omitted optional fields keep their current values.
 
         :param id: Unique identifier of the MCP server.
-        :param key: Rejected with INVALID_ARGUMENT: the key prefixes this server's tools in
-            every gateway that exposes it, so it is immutable after creation. Retained
-            so callers get an error rather than a silently ignored field.
         :param display_name: Human readable name shown in the workspace.
         :param description: Free-form note about what this server is for.
-        :param connection: How the gateway dials the upstream server.
-        :param auth: Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
-        :param default_tool_exposure: Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
-        :param sharing: Which projects in the workspace may use this server. Defaults to every project.
+        :param connection: How the gateway connects to the server.
+        :param auth: Credentials the gateway sends upstream; send `type: MCP_AUTH_TYPE_NONE` explicitly for public servers.
+        :param default_tool_exposure: Tools a gateway exposes when its link to this server has no `tool_exposure`. New links must set `tool_exposure`.
+        :param sharing: Which projects in the workspace may use this server. Omit to keep the current setting.
         :param openapi: Recompiles the tools of an OpenAPI server; without `document` the stored `document_url` is fetched again.
         :param health_check: Replaces the stored health check configuration; fields left unset take their defaults.
         :param retries: Override the default retry configuration for this method
@@ -1102,13 +1083,14 @@ class McpServers(BaseSDK):
         request = models.McpServerUpdateRequest(
             id=id,
             update_mcp_server_request=models.UpdateMcpServerRequest(
-                key=key,
                 display_name=display_name,
                 description=description,
                 connection=utils.get_pydantic_model(
                     connection, Optional[models.McpConnection]
                 ),
-                auth=utils.get_pydantic_model(auth, Optional[models.McpAuthConfig]),
+                auth=utils.get_pydantic_model(
+                    auth, Optional[models.McpAuthConfigInput]
+                ),
                 default_tool_exposure=utils.get_pydantic_model(
                     default_tool_exposure, Optional[models.McpToolExposure]
                 ),
@@ -1117,7 +1099,7 @@ class McpServers(BaseSDK):
                     openapi, Optional[models.McpOpenAPIConfigInput]
                 ),
                 health_check=utils.get_pydantic_model(
-                    health_check, Optional[models.McpHealthCheckConfigInput]
+                    health_check, Optional[models.McpHealthCheckConfig]
                 ),
             ),
         )
@@ -1213,14 +1195,13 @@ class McpServers(BaseSDK):
         self,
         *,
         id: str,
-        key: Optional[str] = None,
         display_name: Optional[str] = None,
         description: Optional[str] = None,
         connection: Optional[
             Union[models.McpConnection, models.McpConnectionTypedDict]
         ] = None,
         auth: Optional[
-            Union[models.McpAuthConfig, models.McpAuthConfigTypedDict]
+            Union[models.McpAuthConfigInput, models.McpAuthConfigInputTypedDict]
         ] = None,
         default_tool_exposure: Optional[
             Union[models.McpToolExposure, models.McpToolExposureTypedDict]
@@ -1230,10 +1211,7 @@ class McpServers(BaseSDK):
             Union[models.McpOpenAPIConfigInput, models.McpOpenAPIConfigInputTypedDict]
         ] = None,
         health_check: Optional[
-            Union[
-                models.McpHealthCheckConfigInput,
-                models.McpHealthCheckConfigInputTypedDict,
-            ]
+            Union[models.McpHealthCheckConfig, models.McpHealthCheckConfigTypedDict]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1245,15 +1223,12 @@ class McpServers(BaseSDK):
         Updates mutable fields of an existing MCP server. Omitted optional fields keep their current values.
 
         :param id: Unique identifier of the MCP server.
-        :param key: Rejected with INVALID_ARGUMENT: the key prefixes this server's tools in
-            every gateway that exposes it, so it is immutable after creation. Retained
-            so callers get an error rather than a silently ignored field.
         :param display_name: Human readable name shown in the workspace.
         :param description: Free-form note about what this server is for.
-        :param connection: How the gateway dials the upstream server.
-        :param auth: Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
-        :param default_tool_exposure: Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
-        :param sharing: Which projects in the workspace may use this server. Defaults to every project.
+        :param connection: How the gateway connects to the server.
+        :param auth: Credentials the gateway sends upstream; send `type: MCP_AUTH_TYPE_NONE` explicitly for public servers.
+        :param default_tool_exposure: Tools a gateway exposes when its link to this server has no `tool_exposure`. New links must set `tool_exposure`.
+        :param sharing: Which projects in the workspace may use this server. Omit to keep the current setting.
         :param openapi: Recompiles the tools of an OpenAPI server; without `document` the stored `document_url` is fetched again.
         :param health_check: Replaces the stored health check configuration; fields left unset take their defaults.
         :param retries: Override the default retry configuration for this method
@@ -1277,13 +1252,14 @@ class McpServers(BaseSDK):
         request = models.McpServerUpdateRequest(
             id=id,
             update_mcp_server_request=models.UpdateMcpServerRequest(
-                key=key,
                 display_name=display_name,
                 description=description,
                 connection=utils.get_pydantic_model(
                     connection, Optional[models.McpConnection]
                 ),
-                auth=utils.get_pydantic_model(auth, Optional[models.McpAuthConfig]),
+                auth=utils.get_pydantic_model(
+                    auth, Optional[models.McpAuthConfigInput]
+                ),
                 default_tool_exposure=utils.get_pydantic_model(
                     default_tool_exposure, Optional[models.McpToolExposure]
                 ),
@@ -1292,7 +1268,7 @@ class McpServers(BaseSDK):
                     openapi, Optional[models.McpOpenAPIConfigInput]
                 ),
                 health_check=utils.get_pydantic_model(
-                    health_check, Optional[models.McpHealthCheckConfigInput]
+                    health_check, Optional[models.McpHealthCheckConfig]
                 ),
             ),
         )
@@ -1396,7 +1372,7 @@ class McpServers(BaseSDK):
     ) -> models.SyncMcpServerResponse:
         r"""Sync an MCP server
 
-        Syncs the upstream catalogs and returns discovery outcomes. Resource catalogs and capabilities discovered with user-specific credentials or discovery variables are returned only to the caller. A discovery failure that comes from the upstream server, such as a refused connection or rejected credentials, does not fail the request: the call answers 200 with sync_state.status SYNC_STATUS_FAILED and the reason in sync_state.errors, and the server's tools stay out of every gateway until a sync succeeds.
+        Reads the tools, skills, prompts, resources and capabilities of an MCP server and stores them. If the server cannot be reached or rejects the credentials, the call returns 200 with SYNC_STATUS_FAILED in `sync_state.status`, and gateways leave out its tools and skills until a sync succeeds.
 
         :param id: Unique identifier of the MCP server.
         :param discovery_variables: Values for the server's `template_variables`; treated as sensitive and not persisted.
@@ -1531,7 +1507,7 @@ class McpServers(BaseSDK):
     ) -> models.SyncMcpServerResponse:
         r"""Sync an MCP server
 
-        Syncs the upstream catalogs and returns discovery outcomes. Resource catalogs and capabilities discovered with user-specific credentials or discovery variables are returned only to the caller. A discovery failure that comes from the upstream server, such as a refused connection or rejected credentials, does not fail the request: the call answers 200 with sync_state.status SYNC_STATUS_FAILED and the reason in sync_state.errors, and the server's tools stay out of every gateway until a sync succeeds.
+        Reads the tools, skills, prompts, resources and capabilities of an MCP server and stores them. If the server cannot be reached or rejects the credentials, the call returns 200 with SYNC_STATUS_FAILED in `sync_state.status`, and gateways leave out its tools and skills until a sync succeeds.
 
         :param id: Unique identifier of the MCP server.
         :param discovery_variables: Values for the server's `template_variables`; treated as sensitive and not persisted.

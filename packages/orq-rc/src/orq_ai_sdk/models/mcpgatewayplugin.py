@@ -15,34 +15,44 @@ from typing_extensions import NotRequired, TypedDict
 
 class McpGatewayPluginTypedDict(TypedDict):
     id: NotRequired[str]
-    r"""Plugin discriminator."""
+    r"""Which plugin runs: `pii_redaction` masks personal data, and `trace_scrubbing` hides fields of the stored traces."""
     language: NotRequired[str]
+    r"""Language of the text for `pii_redaction`: `en` or `nl`. Detected automatically when omitted."""
     entities: NotRequired[List[str]]
+    r"""Types of personal data that `pii_redaction` masks."""
     on_failure: NotRequired[str]
+    r"""What `pii_redaction` does when it cannot run: `block` stops the call, and `passthrough` lets it through unmasked. Defaults to `block`."""
     threshold: NotRequired[float]
+    r"""Minimum confidence, from 0 to 1, for `pii_redaction` to mask a value."""
     mask: NotRequired[List[str]]
+    r"""Trace fields that `trace_scrubbing` hides: `system`, `input`, `output`, `metadata`, `variables` or `all`."""
     regions: NotRequired[List[str]]
-    r"""Regions of coverage by ISO 3166-1 alpha-2 code, or [\"all\"]. Combines with entities: the two selections are unioned."""
+    r"""Regions whose personal data formats `pii_redaction` detects, by ISO 3166-1 alpha-2 code, or [\"all\"]. Adds to `entities`."""
     entity_thresholds: NotRequired[Dict[str, float]]
     r"""Per-entity-type confidence cutoff. Every key must also appear in entities."""
 
 
 class McpGatewayPlugin(BaseModel):
     id: Optional[str] = None
-    r"""Plugin discriminator."""
+    r"""Which plugin runs: `pii_redaction` masks personal data, and `trace_scrubbing` hides fields of the stored traces."""
 
     language: Optional[str] = None
+    r"""Language of the text for `pii_redaction`: `en` or `nl`. Detected automatically when omitted."""
 
     entities: Optional[List[str]] = None
+    r"""Types of personal data that `pii_redaction` masks."""
 
     on_failure: Optional[str] = None
+    r"""What `pii_redaction` does when it cannot run: `block` stops the call, and `passthrough` lets it through unmasked. Defaults to `block`."""
 
     threshold: Optional[float] = None
+    r"""Minimum confidence, from 0 to 1, for `pii_redaction` to mask a value."""
 
     mask: Optional[List[str]] = None
+    r"""Trace fields that `trace_scrubbing` hides: `system`, `input`, `output`, `metadata`, `variables` or `all`."""
 
     regions: Optional[List[str]] = None
-    r"""Regions of coverage by ISO 3166-1 alpha-2 code, or [\"all\"]. Combines with entities: the two selections are unioned."""
+    r"""Regions whose personal data formats `pii_redaction` detects, by ISO 3166-1 alpha-2 code, or [\"all\"]. Adds to `entities`."""
 
     entity_thresholds: Optional[Dict[str, float]] = None
     r"""Per-entity-type confidence cutoff. Every key must also appear in entities."""

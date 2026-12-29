@@ -17,12 +17,14 @@ from typing_extensions import NotRequired, TypedDict
 class McpPromptExposureTypedDict(TypedDict):
     mode: McpToolExposureMode
     prompt_ids: NotRequired[List[str]]
+    r"""`McpPrompt.selection_id` values to expose when mode is SELECTED."""
 
 
 class McpPromptExposure(BaseModel):
     mode: McpToolExposureMode
 
     prompt_ids: Optional[List[str]] = None
+    r"""`McpPrompt.selection_id` values to expose when mode is SELECTED."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

@@ -14,26 +14,19 @@ from typing import Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-class CreateMcpGatewayPolicyRequestConditionConfigTypedDict(TypedDict):
-    r"""Policy builder state that produced `condition`."""
-
-
-class CreateMcpGatewayPolicyRequestConditionConfig(BaseModel):
-    r"""Policy builder state that produced `condition`."""
-
-
 class CreateMcpGatewayPolicyRequestTypedDict(TypedDict):
     display_name: str
+    r"""Name of the policy."""
     action: McpGatewayPolicyAction
     condition: str
     r"""CEL expression that decides when the policy matches. It must compile and return a boolean."""
     description: NotRequired[str]
-    condition_config: NotRequired[CreateMcpGatewayPolicyRequestConditionConfigTypedDict]
-    r"""Policy builder state that produced `condition`."""
+    r"""Note about what the policy is for."""
 
 
 class CreateMcpGatewayPolicyRequest(BaseModel):
     display_name: str
+    r"""Name of the policy."""
 
     action: McpGatewayPolicyAction
 
@@ -41,16 +34,14 @@ class CreateMcpGatewayPolicyRequest(BaseModel):
     r"""CEL expression that decides when the policy matches. It must compile and return a boolean."""
 
     description: Optional[str] = None
-
-    condition_config: Optional[CreateMcpGatewayPolicyRequestConditionConfig] = None
-    r"""Policy builder state that produced `condition`."""
+    r"""Note about what the policy is for."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["description", "condition_config"])
+        optional_fields = set(["description"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

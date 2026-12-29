@@ -17,6 +17,7 @@ value: GetAllPromptsModelType = "chat"
 - `"embedding"`
 - `"image"`
 - `"video"`
+- `"realtime"`
 - `"tts"`
 - `"stt"`
 - `"rerank"`

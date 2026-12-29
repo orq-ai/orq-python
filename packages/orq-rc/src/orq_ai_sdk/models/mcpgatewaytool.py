@@ -69,60 +69,13 @@ class WorkspaceTool(BaseModel):
         return m
 
 
-class UpstreamTypedDict(TypedDict):
-    r"""Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool."""
-
-    title: NotRequired[str]
-    r"""Human-readable label, when the source sends one."""
-    description: NotRequired[str]
-    r"""Tool description."""
-    annotations: NotRequired[McpToolAnnotationsTypedDict]
-    r"""Behaviour hints."""
-
-
-class Upstream(BaseModel):
-    r"""Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool."""
-
-    title: Optional[str] = None
-    r"""Human-readable label, when the source sends one."""
-
-    description: Optional[str] = None
-    r"""Tool description."""
-
-    annotations: Optional[McpToolAnnotations] = None
-    r"""Behaviour hints."""
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(["title", "description", "annotations"])
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
 class McpGatewayToolTypedDict(TypedDict):
     server_key: NotRequired[str]
     r"""Key of the upstream server the tool comes from."""
     alias: NotRequired[str]
     r"""Alias configured on the gateway link the tool comes from."""
     exposed_name: NotRequired[str]
-    r"""Name MCP clients call; namespaced per the gateway's `tool_naming` and capped at 64 characters."""
+    r"""Name that MCP clients call, built with the gateway's `tool_naming` and shortened to 64 characters."""
     description: NotRequired[str]
     r"""Tool description sent to MCP clients: the one in the gateway's `tool_overrides`, or the one advertised upstream."""
     input_schema: NotRequired[InputSchemaTypedDict]
@@ -130,7 +83,7 @@ class McpGatewayToolTypedDict(TypedDict):
     mcp_server_id: NotRequired[str]
     r"""Upstream server the exposed tool resolves to, or `workspace` for an agent or deployment."""
     upstream_tool_name: NotRequired[str]
-    r"""Bare tool name on the upstream server, before namespacing."""
+    r"""Name of the tool on its server."""
     title: NotRequired[str]
     r"""Human-readable label sent to MCP clients, when `tool_overrides` or the server sets one."""
     annotations: NotRequired[McpToolAnnotationsTypedDict]
@@ -141,8 +94,6 @@ class McpGatewayToolTypedDict(TypedDict):
     r"""The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server."""
     tool_id: NotRequired[str]
     r"""`McpTool.id` of the tool, or the ID of the agent or deployment; identifies the tool in `tool_overrides`."""
-    upstream: NotRequired[UpstreamTypedDict]
-    r"""Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool."""
 
 
 class McpGatewayTool(BaseModel):
@@ -153,7 +104,7 @@ class McpGatewayTool(BaseModel):
     r"""Alias configured on the gateway link the tool comes from."""
 
     exposed_name: Optional[str] = None
-    r"""Name MCP clients call; namespaced per the gateway's `tool_naming` and capped at 64 characters."""
+    r"""Name that MCP clients call, built with the gateway's `tool_naming` and shortened to 64 characters."""
 
     description: Optional[str] = None
     r"""Tool description sent to MCP clients: the one in the gateway's `tool_overrides`, or the one advertised upstream."""
@@ -165,7 +116,7 @@ class McpGatewayTool(BaseModel):
     r"""Upstream server the exposed tool resolves to, or `workspace` for an agent or deployment."""
 
     upstream_tool_name: Optional[str] = None
-    r"""Bare tool name on the upstream server, before namespacing."""
+    r"""Name of the tool on its server."""
 
     title: Optional[str] = None
     r"""Human-readable label sent to MCP clients, when `tool_overrides` or the server sets one."""
@@ -181,9 +132,6 @@ class McpGatewayTool(BaseModel):
 
     tool_id: Optional[str] = None
     r"""`McpTool.id` of the tool, or the ID of the agent or deployment; identifies the tool in `tool_overrides`."""
-
-    upstream: Optional[Upstream] = None
-    r"""Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -204,7 +152,6 @@ class McpGatewayTool(BaseModel):
                 "icons",
                 "workspace_tool",
                 "tool_id",
-                "upstream",
             ]
         )
         exclude_none = current_exclude_none()

@@ -4,10 +4,10 @@
 
 ```python
 from orq_ai_sdk.models import CreateRouterResponseToolChoiceResponsesType
-value: CreateRouterResponseToolChoiceResponsesType = "allowed_tools"
+value: CreateRouterResponseToolChoiceResponsesType = "mcp"
 ```
 
 
 ## Values
 
-- `"allowed_tools"`
+- `"mcp"`

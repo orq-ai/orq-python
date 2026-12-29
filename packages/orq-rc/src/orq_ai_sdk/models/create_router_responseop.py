@@ -1385,6 +1385,7 @@ InputStatus = Literal[
     "in_progress",
     "completed",
     "incomplete",
+    "failed",
 ]
 r"""The status of a model-generated input item."""
 
@@ -1542,6 +1543,10 @@ r"""The type of item."""
 class CreateRouterResponseInput2TypedDict(TypedDict):
     r"""An input item. The \"type\" field determines the item kind: \"message\", \"function_call\", \"function_call_output\", \"item_reference\", etc."""
 
+    approval_request_id: NotRequired[str]
+    r"""ID of the MCP approval request being answered."""
+    approve: NotRequired[bool]
+    r"""Approve or decline this MCP tool call."""
     arguments: NotRequired[InputArgumentsTypedDict]
     r"""A JSON string for function calls, or an object for OpenAI tool search calls."""
     async_: NotRequired[bool]
@@ -1554,6 +1559,8 @@ class CreateRouterResponseInput2TypedDict(TypedDict):
     r"""The content of the item: a string or an array of content parts."""
     encrypted_content: NotRequired[str]
     r"""Encrypted reasoning or compaction content. Send the item back unchanged to continue the turn."""
+    error: NotRequired[str]
+    r"""Error reported by MCP discovery or a tool call."""
     execution: NotRequired[Execution]
     r"""Execution mode of a tool search item."""
     id: NotRequired[str]
@@ -1564,12 +1571,16 @@ class CreateRouterResponseInput2TypedDict(TypedDict):
     r"""Namespace of the function call."""
     output: NotRequired[str]
     r"""The output of the function call (for function_call_output type)."""
+    reason: NotRequired[str]
+    r"""Optional reason for the approval decision."""
     reasoning: NotRequired[InputReasoningTypedDict]
     r"""Reasoning settings applied by a configuration_update item."""
     recipient: NotRequired[str]
     r"""The path of the agent the message is addressed to (for agent_message items)."""
     role: NotRequired[CreateRouterResponseInputRole]
     r"""The role of the message sender (for message items)."""
+    server_label: NotRequired[str]
+    r"""Label of the MCP server."""
     signature: NotRequired[str]
     r"""A provider signature over the reasoning content (for reasoning items)."""
     status: NotRequired[InputStatus]
@@ -1581,13 +1592,19 @@ class CreateRouterResponseInput2TypedDict(TypedDict):
     thought_signature: NotRequired[str]
     r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
     tools: NotRequired[List[Dict[str, Any]]]
-    r"""Tool definitions returned in tool_search_output or provided by additional_tools."""
+    r"""Tool definitions returned in tool_search_output or mcp_list_tools, or provided by additional_tools."""
     type: NotRequired[CreateRouterResponseInputResponsesType]
     r"""The type of item."""
 
 
 class CreateRouterResponseInput2(BaseModel):
     r"""An input item. The \"type\" field determines the item kind: \"message\", \"function_call\", \"function_call_output\", \"item_reference\", etc."""
+
+    approval_request_id: Optional[str] = None
+    r"""ID of the MCP approval request being answered."""
+
+    approve: Optional[bool] = None
+    r"""Approve or decline this MCP tool call."""
 
     arguments: Optional[InputArguments] = None
     r"""A JSON string for function calls, or an object for OpenAI tool search calls."""
@@ -1607,6 +1624,9 @@ class CreateRouterResponseInput2(BaseModel):
     encrypted_content: Optional[str] = None
     r"""Encrypted reasoning or compaction content. Send the item back unchanged to continue the turn."""
 
+    error: Optional[str] = None
+    r"""Error reported by MCP discovery or a tool call."""
+
     execution: Optional[Execution] = None
     r"""Execution mode of a tool search item."""
 
@@ -1622,6 +1642,9 @@ class CreateRouterResponseInput2(BaseModel):
     output: Optional[str] = None
     r"""The output of the function call (for function_call_output type)."""
 
+    reason: Optional[str] = None
+    r"""Optional reason for the approval decision."""
+
     reasoning: Optional[InputReasoning] = None
     r"""Reasoning settings applied by a configuration_update item."""
 
@@ -1630,6 +1653,9 @@ class CreateRouterResponseInput2(BaseModel):
 
     role: Optional[CreateRouterResponseInputRole] = None
     r"""The role of the message sender (for message items)."""
+
+    server_label: Optional[str] = None
+    r"""Label of the MCP server."""
 
     signature: Optional[str] = None
     r"""A provider signature over the reasoning content (for reasoning items)."""
@@ -1647,7 +1673,7 @@ class CreateRouterResponseInput2(BaseModel):
     r"""An opaque signature some providers, such as Google Gemini, attach to their output. Send it back unchanged with the item so the model can continue its reasoning."""
 
     tools: Optional[List[Dict[str, Any]]] = None
-    r"""Tool definitions returned in tool_search_output or provided by additional_tools."""
+    r"""Tool definitions returned in tool_search_output or mcp_list_tools, or provided by additional_tools."""
 
     type: Optional[CreateRouterResponseInputResponsesType] = None
     r"""The type of item."""
@@ -1659,20 +1685,25 @@ class CreateRouterResponseInput2(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "approval_request_id",
+                "approve",
                 "arguments",
                 "async",
                 "author",
                 "call_id",
                 "content",
                 "encrypted_content",
+                "error",
                 "execution",
                 "id",
                 "name",
                 "namespace",
                 "output",
+                "reason",
                 "reasoning",
                 "recipient",
                 "role",
+                "server_label",
                 "signature",
                 "status",
                 "summary",
@@ -1945,7 +1976,7 @@ class ToolChoiceTools(BaseModel):
         return m
 
 
-CreateRouterResponseToolChoiceResponsesType = Literal["allowed_tools",]
+CreateRouterResponseToolChoiceResponsesRequestType = Literal["allowed_tools",]
 
 
 class AllowedToolsTypedDict(TypedDict):
@@ -1953,7 +1984,7 @@ class AllowedToolsTypedDict(TypedDict):
 
     mode: ToolChoiceMode
     tools: List[ToolChoiceToolsTypedDict]
-    type: CreateRouterResponseToolChoiceResponsesType
+    type: CreateRouterResponseToolChoiceResponsesRequestType
 
 
 class AllowedTools(BaseModel):
@@ -1963,7 +1994,55 @@ class AllowedTools(BaseModel):
 
     tools: List[ToolChoiceTools]
 
+    type: CreateRouterResponseToolChoiceResponsesRequestType
+
+
+CreateRouterResponseToolChoiceResponsesType = Literal["mcp",]
+
+
+class ToolChoiceMCPToolTypedDict(TypedDict):
+    r"""Select an MCP server and optionally a specific tool."""
+
+    server_label: str
+    r"""Label of the MCP server."""
     type: CreateRouterResponseToolChoiceResponsesType
+    name: NotRequired[str]
+    r"""Name of the tool to call on this server."""
+
+
+class ToolChoiceMCPTool(BaseModel):
+    r"""Select an MCP server and optionally a specific tool."""
+
+    server_label: str
+    r"""Label of the MCP server."""
+
+    type: CreateRouterResponseToolChoiceResponsesType
+
+    name: Optional[str] = None
+    r"""Name of the tool to call on this server."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["name"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
 
 
 CreateRouterResponseToolChoiceType = Literal["function",]
@@ -1996,13 +2075,19 @@ r"""Shorthand: \"auto\" lets the model decide, \"none\" disables tools, \"requir
 
 CreateRouterResponseToolChoiceTypedDict = TypeAliasType(
     "CreateRouterResponseToolChoiceTypedDict",
-    Union[SpecificFunctionTypedDict, AllowedToolsTypedDict, Shorthand],
+    Union[
+        SpecificFunctionTypedDict,
+        ToolChoiceMCPToolTypedDict,
+        AllowedToolsTypedDict,
+        Shorthand,
+    ],
 )
 r"""How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools."""
 
 
 CreateRouterResponseToolChoice = TypeAliasType(
-    "CreateRouterResponseToolChoice", Union[SpecificFunction, AllowedTools, Shorthand]
+    "CreateRouterResponseToolChoice",
+    Union[SpecificFunction, ToolChoiceMCPTool, AllowedTools, Shorthand],
 )
 r"""How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools."""
 
@@ -2351,7 +2436,7 @@ CreateRouterResponseToolsResponsesRequestRequestBody4Type = Literal["mcp",]
 
 
 class OpenAIMCPToolTypedDict(TypedDict):
-    r"""An MCP server or connector called by native OpenAI Responses. For other model routes, the Router can call a remote server specified by server_url when require_approval is explicitly set to never."""
+    r"""An MCP server or connector. On compatible non-native routes, use server_url. The Router requests approval by default. Resend the server declarations and credentials with one or more mcp_approval_response items. Use previous_response_id or include prior output items in input, including mcp_list_tools to reuse discovery. Unanswered approvals remain pending. Approvals are single-use and expire with workspace retention. Set require_approval to never to allow automatic calls."""
 
     server_label: str
     type: CreateRouterResponseToolsResponsesRequestRequestBody4Type
@@ -2367,7 +2452,7 @@ class OpenAIMCPToolTypedDict(TypedDict):
 
 
 class OpenAIMCPTool(BaseModel):
-    r"""An MCP server or connector called by native OpenAI Responses. For other model routes, the Router can call a remote server specified by server_url when require_approval is explicitly set to never."""
+    r"""An MCP server or connector. On compatible non-native routes, use server_url. The Router requests approval by default. Resend the server declarations and credentials with one or more mcp_approval_response items. Use previous_response_id or include prior output items in input, including mcp_list_tools to reuse discovery. Unanswered approvals remain pending. Approvals are single-use and expire with workspace retention. Set require_approval to never to allow automatic calls."""
 
     server_label: str
 

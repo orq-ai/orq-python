@@ -17,34 +17,34 @@ class McpToolAnnotationsTypedDict(TypedDict):
     r"""Hints claimed by the upstream server; the gateway does not enforce them."""
 
     read_only: NotRequired[bool]
-    r"""Upstream claims the tool does not modify state."""
+    r"""The tool does not modify state."""
     destructive: NotRequired[bool]
-    r"""Upstream claims the tool can perform destructive updates; unset when the upstream sent no hint, which MCP reads as true."""
+    r"""The tool can perform destructive updates; unset when no hint was sent, which MCP reads as true."""
     idempotent: NotRequired[bool]
-    r"""Upstream claims repeated calls with the same arguments have no extra effect."""
+    r"""Repeated calls with the same arguments have no extra effect."""
     open_world: NotRequired[bool]
-    r"""Upstream claims the tool reaches systems outside its own domain; unset when the upstream sent no hint, which MCP reads as true."""
+    r"""The tool reaches systems outside its own domain; unset when no hint was sent, which MCP reads as true."""
     title: NotRequired[str]
-    r"""Display name the upstream sent in its annotations."""
+    r"""Display name sent in the tool's annotations."""
 
 
 class McpToolAnnotations(BaseModel):
     r"""Hints claimed by the upstream server; the gateway does not enforce them."""
 
     read_only: Optional[bool] = None
-    r"""Upstream claims the tool does not modify state."""
+    r"""The tool does not modify state."""
 
     destructive: Optional[bool] = None
-    r"""Upstream claims the tool can perform destructive updates; unset when the upstream sent no hint, which MCP reads as true."""
+    r"""The tool can perform destructive updates; unset when no hint was sent, which MCP reads as true."""
 
     idempotent: Optional[bool] = None
-    r"""Upstream claims repeated calls with the same arguments have no extra effect."""
+    r"""Repeated calls with the same arguments have no extra effect."""
 
     open_world: Optional[bool] = None
-    r"""Upstream claims the tool reaches systems outside its own domain; unset when the upstream sent no hint, which MCP reads as true."""
+    r"""The tool reaches systems outside its own domain; unset when no hint was sent, which MCP reads as true."""
 
     title: Optional[str] = None
-    r"""Display name the upstream sent in its annotations."""
+    r"""Display name sent in the tool's annotations."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

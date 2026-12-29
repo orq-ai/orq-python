@@ -34,9 +34,7 @@ class McpGatewayClientTypedDict(TypedDict):
     authorized_at: NotRequired[str]
     r"""Time when the user approved the client, in RFC 3339 format."""
     project_id: NotRequired[str]
-    r"""Project the client's calls run in."""
-    project_unavailable: NotRequired[bool]
-    r"""True when calls are refused until another project is chosen, because the project is unset, deleted, not shared with the gateway or out of reach for the user who approved the client. Set only when listing clients."""
+    r"""Project that the client's usage is attributed to."""
 
 
 class McpGatewayClient(BaseModel):
@@ -67,10 +65,7 @@ class McpGatewayClient(BaseModel):
     r"""Time when the user approved the client, in RFC 3339 format."""
 
     project_id: Optional[str] = None
-    r"""Project the client's calls run in."""
-
-    project_unavailable: Optional[bool] = None
-    r"""True when calls are refused until another project is chosen, because the project is unset, deleted, not shared with the gateway or out of reach for the user who approved the client. Set only when listing clients."""
+    r"""Project that the client's usage is attributed to."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -88,7 +83,6 @@ class McpGatewayClient(BaseModel):
                 "scope",
                 "authorized_at",
                 "project_id",
-                "project_unavailable",
             ]
         )
         exclude_none = current_exclude_none()

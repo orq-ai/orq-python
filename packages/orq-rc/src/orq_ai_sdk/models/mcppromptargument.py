@@ -15,16 +15,22 @@ from typing_extensions import NotRequired, TypedDict
 
 class McpPromptArgumentTypedDict(TypedDict):
     name: NotRequired[str]
+    r"""Name of the argument."""
     description: NotRequired[str]
+    r"""What the argument is for."""
     required: NotRequired[bool]
+    r"""Whether the argument is required."""
 
 
 class McpPromptArgument(BaseModel):
     name: Optional[str] = None
+    r"""Name of the argument."""
 
     description: Optional[str] = None
+    r"""What the argument is for."""
 
     required: Optional[bool] = None
+    r"""Whether the argument is required."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

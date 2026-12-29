@@ -15,3 +15,4 @@ value: InputStatus = "in_progress"
 - `"in_progress"`
 - `"completed"`
 - `"incomplete"`
+- `"failed"`

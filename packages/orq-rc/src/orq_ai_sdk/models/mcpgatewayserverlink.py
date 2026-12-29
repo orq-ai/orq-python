@@ -20,34 +20,35 @@ from typing_extensions import NotRequired, TypedDict
 
 class McpGatewayServerLinkTypedDict(TypedDict):
     mcp_server_id: str
-    r"""Upstream MCP server this gateway aggregates."""
+    r"""Unique identifier of the linked MCP server. It must be synced before it is linked, and shared with every project of the gateway."""
     alias: str
-    r"""Prefix used instead of the server key when namespacing this server's tool names. Must be unique within the gateway."""
+    r"""Name of the link, unique within the gateway. It prefixes the URIs of the server's skills; tool names use the server key."""
     tool_exposure: McpToolExposureTypedDict
     r"""Narrows which of the server's tools this gateway exposes."""
     enabled: NotRequired[bool]
-    r"""Whether this link contributes tools to the gateway. Defaults to false, so omitting it leaves the link disabled."""
+    r"""Whether the gateway exposes this server's tools, prompts, resources and skills. Defaults to false."""
     skill_exposure: NotRequired[McpSkillExposureTypedDict]
     r"""Which of the server's skills this gateway serves. Unset serves none."""
     resource_exposure: NotRequired[McpResourceExposureTypedDict]
     r"""Which upstream resources and templates this gateway exposes. Omission preserves an existing link's selection and exposes none on a new link."""
     prompt_exposure: NotRequired[McpPromptExposureTypedDict]
+    r"""Which of the server's prompts this gateway exposes. Omission preserves an existing link's selection and exposes none on a new link."""
     caller_context: NotRequired[McpCallerContextTypedDict]
     r"""What this server learns about the caller of each request. Omission preserves an existing link's setting and sends nothing on a new link."""
 
 
 class McpGatewayServerLink(BaseModel):
     mcp_server_id: str
-    r"""Upstream MCP server this gateway aggregates."""
+    r"""Unique identifier of the linked MCP server. It must be synced before it is linked, and shared with every project of the gateway."""
 
     alias: str
-    r"""Prefix used instead of the server key when namespacing this server's tool names. Must be unique within the gateway."""
+    r"""Name of the link, unique within the gateway. It prefixes the URIs of the server's skills; tool names use the server key."""
 
     tool_exposure: McpToolExposure
     r"""Narrows which of the server's tools this gateway exposes."""
 
     enabled: Optional[bool] = None
-    r"""Whether this link contributes tools to the gateway. Defaults to false, so omitting it leaves the link disabled."""
+    r"""Whether the gateway exposes this server's tools, prompts, resources and skills. Defaults to false."""
 
     skill_exposure: Optional[McpSkillExposure] = None
     r"""Which of the server's skills this gateway serves. Unset serves none."""
@@ -56,6 +57,7 @@ class McpGatewayServerLink(BaseModel):
     r"""Which upstream resources and templates this gateway exposes. Omission preserves an existing link's selection and exposes none on a new link."""
 
     prompt_exposure: Optional[McpPromptExposure] = None
+    r"""Which of the server's prompts this gateway exposes. Omission preserves an existing link's selection and exposes none on a new link."""
 
     caller_context: Optional[McpCallerContext] = None
     r"""What this server learns about the caller of each request. Omission preserves an existing link's setting and sends nothing on a new link."""

@@ -16,10 +16,12 @@ from typing_extensions import NotRequired, TypedDict
 
 class CreateMcpGatewayResponseTypedDict(TypedDict):
     mcp_gateway: NotRequired[McpGatewayTypedDict]
+    r"""The MCP gateway."""
 
 
 class CreateMcpGatewayResponse(BaseModel):
     mcp_gateway: Optional[McpGateway] = None
+    r"""The MCP gateway."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

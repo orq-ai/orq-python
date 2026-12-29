@@ -1,0 +1,10 @@
+# McpGatewayPolicyTestItem
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                  | [models.McpAccessItemType](../models/mcpaccessitemtype.md)                                              | :heavy_check_mark:                                                                                      | N/A                                                                                                     |
+| `server_id`                                                                                             | *Optional[str]*                                                                                         | :heavy_minus_sign:                                                                                      | MCP server the item comes from, or `workspace` for an agent or deployment. Empty for a workspace skill. |
+| `name`                                                                                                  | *str*                                                                                                   | :heavy_check_mark:                                                                                      | Name of the tool on its server, name of the prompt or skill, or URI of the resource.                    |

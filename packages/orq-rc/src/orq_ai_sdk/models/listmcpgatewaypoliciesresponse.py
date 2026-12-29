@@ -16,13 +16,17 @@ from typing_extensions import NotRequired, TypedDict
 
 class ListMcpGatewayPoliciesResponseTypedDict(TypedDict):
     object: NotRequired[str]
+    r"""Always \"list\"."""
     data: NotRequired[List[McpGatewayPolicyTypedDict]]
+    r"""Policies of the gateway."""
 
 
 class ListMcpGatewayPoliciesResponse(BaseModel):
     object: Optional[str] = None
+    r"""Always \"list\"."""
 
     data: Optional[List[McpGatewayPolicy]] = None
+    r"""Policies of the gateway."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

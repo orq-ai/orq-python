@@ -16,7 +16,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class CreateExperimentRequestTypedDict(TypedDict):
     display_name: str
-    r"""Experiment name, 1 to 255 characters."""
+    r"""Experiment name, 1 to 255 characters. Must be unique in the workspace."""
     project_id: NotRequired[str]
     r"""Project the experiment is created in. Defaults to the caller's project:
     the API key's project, or the project open in the AI Studio. Required for
@@ -35,7 +35,7 @@ class CreateExperimentRequestTypedDict(TypedDict):
 
 class CreateExperimentRequest(BaseModel):
     display_name: str
-    r"""Experiment name, 1 to 255 characters."""
+    r"""Experiment name, 1 to 255 characters. Must be unique in the workspace."""
 
     project_id: Optional[str] = None
     r"""Project the experiment is created in. Defaults to the caller's project:

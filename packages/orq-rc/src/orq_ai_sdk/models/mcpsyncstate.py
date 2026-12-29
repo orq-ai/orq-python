@@ -17,15 +17,15 @@ from typing_extensions import NotRequired, TypedDict
 class McpSyncStateTypedDict(TypedDict):
     status: NotRequired[SyncStatus]
     tools_total: NotRequired[int]
-    r"""Tools in the catalog after the last sync."""
+    r"""Active tools in the catalog after the last sync."""
     tools_added: NotRequired[int]
-    r"""Tools the last sync discovered for the first time."""
+    r"""Tools that the last sync added."""
     tools_removed: NotRequired[int]
-    r"""Tools the last sync no longer found upstream and marked MISSING."""
+    r"""Tools that the last sync no longer found on the server."""
     last_synced_at: NotRequired[str]
     r"""ISO 8601 timestamp of the last sync attempt."""
     errors: NotRequired[List[str]]
-    r"""Failures reported by the last sync."""
+    r"""Problems found in the last sync. A successful sync can report some too."""
     skills_total: NotRequired[int]
     r"""Skills in the catalog after the last sync."""
 
@@ -34,19 +34,19 @@ class McpSyncState(BaseModel):
     status: Optional[SyncStatus] = None
 
     tools_total: Optional[int] = None
-    r"""Tools in the catalog after the last sync."""
+    r"""Active tools in the catalog after the last sync."""
 
     tools_added: Optional[int] = None
-    r"""Tools the last sync discovered for the first time."""
+    r"""Tools that the last sync added."""
 
     tools_removed: Optional[int] = None
-    r"""Tools the last sync no longer found upstream and marked MISSING."""
+    r"""Tools that the last sync no longer found on the server."""
 
     last_synced_at: Optional[str] = None
     r"""ISO 8601 timestamp of the last sync attempt."""
 
     errors: Optional[List[str]] = None
-    r"""Failures reported by the last sync."""
+    r"""Problems found in the last sync. A successful sync can report some too."""
 
     skills_total: Optional[int] = None
     r"""Skills in the catalog after the last sync."""

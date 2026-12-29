@@ -37,7 +37,7 @@ class McpGatewayTypedDict(TypedDict):
     description: NotRequired[str]
     r"""Free-form note about what this gateway is for."""
     server_links: NotRequired[List[McpGatewayServerLinkTypedDict]]
-    r"""Upstream servers this gateway aggregates."""
+    r"""MCP servers linked to this gateway."""
     tool_naming: NotRequired[McpToolNaming]
     runtime_limits: NotRequired[McpRuntimeLimitsTypedDict]
     r"""Limits applied to the traffic this gateway serves."""
@@ -48,7 +48,7 @@ class McpGatewayTypedDict(TypedDict):
     updated: NotRequired[str]
     r"""ISO 8601 timestamp of the most recent change to the gateway."""
     exposed_tools_count: NotRequired[int]
-    r"""Number of tools currently exposed across all enabled links."""
+    r"""Number of tools exposed across all enabled links, capped at `runtime_limits.max_tools_per_gateway`."""
     mode: NotRequired[McpGatewayMode]
     sharing: NotRequired[SharingTypedDict]
     r"""Which projects in the workspace may use this gateway."""
@@ -63,7 +63,7 @@ class McpGatewayTypedDict(TypedDict):
     guardrails: NotRequired[List[GuardrailRuleGuardrailTypedDict]]
     r"""Guardrails run on the arguments and result of every tool call this gateway serves."""
     created_by_id: NotRequired[str]
-    r"""Account that created the gateway."""
+    r"""ID of the user or Management Key that created the gateway."""
     workspace_tools: NotRequired[List[McpWorkspaceToolTypedDict]]
     r"""Agents and deployments of the workspace this gateway serves as MCP tools."""
     tool_overrides: NotRequired[List[McpToolOverrideTypedDict]]
@@ -84,7 +84,7 @@ class McpGateway(BaseModel):
     r"""Free-form note about what this gateway is for."""
 
     server_links: Optional[List[McpGatewayServerLink]] = None
-    r"""Upstream servers this gateway aggregates."""
+    r"""MCP servers linked to this gateway."""
 
     tool_naming: Optional[McpToolNaming] = None
 
@@ -101,7 +101,7 @@ class McpGateway(BaseModel):
     r"""ISO 8601 timestamp of the most recent change to the gateway."""
 
     exposed_tools_count: Optional[int] = None
-    r"""Number of tools currently exposed across all enabled links."""
+    r"""Number of tools exposed across all enabled links, capped at `runtime_limits.max_tools_per_gateway`."""
 
     mode: Optional[McpGatewayMode] = None
 
@@ -124,7 +124,7 @@ class McpGateway(BaseModel):
     r"""Guardrails run on the arguments and result of every tool call this gateway serves."""
 
     created_by_id: Optional[str] = None
-    r"""Account that created the gateway."""
+    r"""ID of the user or Management Key that created the gateway."""
 
     workspace_tools: Optional[List[McpWorkspaceTool]] = None
     r"""Agents and deployments of the workspace this gateway serves as MCP tools."""

@@ -28,40 +28,52 @@ class McpResourceTemplateMeta(BaseModel):
 
 class McpResourceTemplateTypedDict(TypedDict):
     uri_template: NotRequired[str]
+    r"""URI template (RFC 6570) of the resources."""
     name: NotRequired[str]
+    r"""Name of the template."""
     title: NotRequired[str]
+    r"""Human-readable name of the template."""
     description: NotRequired[str]
+    r"""What the template's resources contain."""
     mime_type: NotRequired[str]
+    r"""MIME type of the template's resources."""
     annotations: NotRequired[McpResourceAnnotationsTypedDict]
-    r"""Upstream annotations shared by resource and resource template descriptors."""
+    r"""Hints about who the resources are for and how important they are."""
     icons: NotRequired[List[McpIconTypedDict]]
+    r"""Icons of the template."""
     meta: NotRequired[McpResourceTemplateMetaTypedDict]
     r"""Resource template `_meta` advertised upstream."""
     selection_id: NotRequired[str]
-    r"""Opaque ID for strict selection on a saved server. Omitted on probes and when template variables cannot be matched unambiguously."""
+    r"""Opaque ID that selects this template in `resource_template_ids` of a gateway link. Omitted when the template cannot be selected."""
 
 
 class McpResourceTemplate(BaseModel):
     uri_template: Optional[str] = None
+    r"""URI template (RFC 6570) of the resources."""
 
     name: Optional[str] = None
+    r"""Name of the template."""
 
     title: Optional[str] = None
+    r"""Human-readable name of the template."""
 
     description: Optional[str] = None
+    r"""What the template's resources contain."""
 
     mime_type: Optional[str] = None
+    r"""MIME type of the template's resources."""
 
     annotations: Optional[McpResourceAnnotations] = None
-    r"""Upstream annotations shared by resource and resource template descriptors."""
+    r"""Hints about who the resources are for and how important they are."""
 
     icons: Optional[List[McpIcon]] = None
+    r"""Icons of the template."""
 
     meta: Optional[McpResourceTemplateMeta] = None
     r"""Resource template `_meta` advertised upstream."""
 
     selection_id: Optional[str] = None
-    r"""Opaque ID for strict selection on a saved server. Omitted on probes and when template variables cannot be matched unambiguously."""
+    r"""Opaque ID that selects this template in `resource_template_ids` of a gateway link. Omitted when the template cannot be selected."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

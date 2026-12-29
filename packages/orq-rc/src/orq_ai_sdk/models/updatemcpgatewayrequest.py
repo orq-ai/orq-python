@@ -30,11 +30,6 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class UpdateMcpGatewayRequestTypedDict(TypedDict):
-    key: NotRequired[str]
-    r"""Rejected with INVALID_ARGUMENT: the key backs the gateway's public MCP URL
-    and is immutable after creation. Retained so callers get an error rather
-    than a silently ignored field.
-    """
     display_name: NotRequired[str]
     r"""Human readable name shown in the workspace."""
     description: NotRequired[str]
@@ -50,9 +45,7 @@ class UpdateMcpGatewayRequestTypedDict(TypedDict):
     clear_server_links: NotRequired[bool]
     r"""Set true to remove every link; cannot be combined with `server_links`."""
     plugins: NotRequired[List[McpGatewayPluginTypedDict]]
-    r"""Plugins run on every tool call this gateway serves. An omitted field leaves
-    the list unchanged; an explicit empty array removes every plugin.
-    """
+    r"""Plugins run on every tool call this gateway serves. An omitted field leaves the list unchanged, and an explicit empty array removes every plugin."""
     skill_ids: NotRequired[List[str]]
     r"""Replaces the served workspace skills. An empty array is treated as no change; use `clear_skill_ids` to remove them all."""
     clear_skill_ids: NotRequired[bool]
@@ -60,33 +53,20 @@ class UpdateMcpGatewayRequestTypedDict(TypedDict):
     icons: NotRequired[List[McpIconTypedDict]]
     r"""Replaces the advertised icons when nonempty or when replace_icons is true."""
     replace_icons: NotRequired[bool]
-    r"""Set true with an empty icons list to restore default ORQ branding."""
+    r"""Set true with an empty `icons` list to restore the default orq.ai icons."""
     website_url: NotRequired[str]
     r"""Empty restores the default ORQ documentation website."""
     guardrails: NotRequired[List[GuardrailRuleGuardrailTypedDict]]
-    r"""Guardrails run on the arguments and result of every tool call this gateway
-    serves. An omitted field leaves the list unchanged; an explicit empty array
-    removes every guardrail.
-    """
+    r"""Guardrails run on the arguments and result of every tool call this gateway serves. An omitted field leaves the list unchanged, and an explicit empty array removes every guardrail."""
     expected_updated: NotRequired[str]
     r"""Latest observed `McpGateway.updated` value. Required when sending resource exposure, prompt exposure, or caller context, or re-enabling a link with stored resource or prompt exposure."""
     workspace_tools: NotRequired[List[McpWorkspaceToolInputTypedDict]]
-    r"""Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all."""
-    clear_workspace_tools: NotRequired[bool]
-    r"""Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`."""
+    r"""Replaces the served agents and deployments. An omitted field leaves the list unchanged, and an explicit empty array removes them all."""
     tool_overrides: NotRequired[List[McpToolOverrideTypedDict]]
-    r"""Replaces every tool override. An empty array is treated as no change; use `clear_tool_overrides` to remove them all. Unlinking a server removes the overrides of its tools."""
-    clear_tool_overrides: NotRequired[bool]
-    r"""Set true to restore the upstream values of every tool; cannot be combined with `tool_overrides`."""
+    r"""Replaces every tool override. An omitted field leaves the list unchanged, and an explicit empty array removes them all. Unlinking a server removes the overrides of its tools."""
 
 
 class UpdateMcpGatewayRequest(BaseModel):
-    key: Optional[str] = None
-    r"""Rejected with INVALID_ARGUMENT: the key backs the gateway's public MCP URL
-    and is immutable after creation. Retained so callers get an error rather
-    than a silently ignored field.
-    """
-
     display_name: Optional[str] = None
     r"""Human readable name shown in the workspace."""
 
@@ -110,9 +90,7 @@ class UpdateMcpGatewayRequest(BaseModel):
     r"""Set true to remove every link; cannot be combined with `server_links`."""
 
     plugins: Optional[List[McpGatewayPlugin]] = None
-    r"""Plugins run on every tool call this gateway serves. An omitted field leaves
-    the list unchanged; an explicit empty array removes every plugin.
-    """
+    r"""Plugins run on every tool call this gateway serves. An omitted field leaves the list unchanged, and an explicit empty array removes every plugin."""
 
     skill_ids: Optional[List[str]] = None
     r"""Replaces the served workspace skills. An empty array is treated as no change; use `clear_skill_ids` to remove them all."""
@@ -124,31 +102,22 @@ class UpdateMcpGatewayRequest(BaseModel):
     r"""Replaces the advertised icons when nonempty or when replace_icons is true."""
 
     replace_icons: Optional[bool] = None
-    r"""Set true with an empty icons list to restore default ORQ branding."""
+    r"""Set true with an empty `icons` list to restore the default orq.ai icons."""
 
     website_url: Optional[str] = None
     r"""Empty restores the default ORQ documentation website."""
 
     guardrails: Optional[List[GuardrailRuleGuardrail]] = None
-    r"""Guardrails run on the arguments and result of every tool call this gateway
-    serves. An omitted field leaves the list unchanged; an explicit empty array
-    removes every guardrail.
-    """
+    r"""Guardrails run on the arguments and result of every tool call this gateway serves. An omitted field leaves the list unchanged, and an explicit empty array removes every guardrail."""
 
     expected_updated: Optional[str] = None
     r"""Latest observed `McpGateway.updated` value. Required when sending resource exposure, prompt exposure, or caller context, or re-enabling a link with stored resource or prompt exposure."""
 
     workspace_tools: Optional[List[McpWorkspaceToolInput]] = None
-    r"""Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all."""
-
-    clear_workspace_tools: Optional[bool] = None
-    r"""Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`."""
+    r"""Replaces the served agents and deployments. An omitted field leaves the list unchanged, and an explicit empty array removes them all."""
 
     tool_overrides: Optional[List[McpToolOverride]] = None
-    r"""Replaces every tool override. An empty array is treated as no change; use `clear_tool_overrides` to remove them all. Unlinking a server removes the overrides of its tools."""
-
-    clear_tool_overrides: Optional[bool] = None
-    r"""Set true to restore the upstream values of every tool; cannot be combined with `tool_overrides`."""
+    r"""Replaces every tool override. An omitted field leaves the list unchanged, and an explicit empty array removes them all. Unlinking a server removes the overrides of its tools."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -157,7 +126,6 @@ class UpdateMcpGatewayRequest(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
-                "key",
                 "display_name",
                 "description",
                 "server_links",
@@ -175,9 +143,7 @@ class UpdateMcpGatewayRequest(BaseModel):
                 "guardrails",
                 "expected_updated",
                 "workspace_tools",
-                "clear_workspace_tools",
                 "tool_overrides",
-                "clear_tool_overrides",
             ]
         )
         exclude_none = current_exclude_none()

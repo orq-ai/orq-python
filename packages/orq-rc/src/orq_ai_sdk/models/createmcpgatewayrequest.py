@@ -37,7 +37,7 @@ class CreateMcpGatewayRequestTypedDict(TypedDict):
     description: NotRequired[str]
     r"""Free-form note about what this gateway is for."""
     server_links: NotRequired[List[McpGatewayServerLinkTypedDict]]
-    r"""Upstream servers this gateway aggregates."""
+    r"""MCP servers linked to this gateway."""
     tool_naming: NotRequired[McpToolNaming]
     runtime_limits: NotRequired[McpRuntimeLimitsTypedDict]
     r"""Limits applied to the traffic this gateway serves. An omitted limit gets its default."""
@@ -71,7 +71,7 @@ class CreateMcpGatewayRequest(BaseModel):
     r"""Free-form note about what this gateway is for."""
 
     server_links: Optional[List[McpGatewayServerLink]] = None
-    r"""Upstream servers this gateway aggregates."""
+    r"""MCP servers linked to this gateway."""
 
     tool_naming: Optional[McpToolNaming] = None
 

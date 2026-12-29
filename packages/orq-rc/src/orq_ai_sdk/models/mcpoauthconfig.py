@@ -14,14 +14,10 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class McpOAuthConfigTypedDict(TypedDict):
-    r"""McpOAuthConfig is the OAuth client orq presents to the upstream authorization
-    server for OAUTH_CLIENT_CREDENTIALS, PER_USER_OAUTH and ENTERPRISE_MANAGED.
-    """
+    r"""OAuth client the gateway uses to get access tokens for the server."""
 
     client_id: NotRequired[str]
     r"""OAuth client identifier presented to the upstream authorization server."""
-    client_secret: NotRequired[str]
-    r"""OAuth client secret; accepted on write and never returned."""
     token_url: NotRequired[str]
     r"""Token endpoint for OAUTH_CLIENT_CREDENTIALS; PER_USER_OAUTH and ENTERPRISE_MANAGED discover it from `resource`."""
     scopes: NotRequired[List[str]]
@@ -29,21 +25,16 @@ class McpOAuthConfigTypedDict(TypedDict):
     masked_value: NotRequired[str]
     r"""Redacted preview of `client_secret`, returned in its place."""
     issuer: NotRequired[str]
-    r"""Exact authorization-server issuer; pins discovery for PER_USER_OAUTH and ENTERPRISE_MANAGED."""
+    r"""Issuer URL of the authorization server, for PER_USER_OAUTH and ENTERPRISE_MANAGED. When omitted, it is discovered from `resource`."""
     resource: NotRequired[str]
     r"""Protected resource identifier; defaults to the upstream connection URL."""
 
 
 class McpOAuthConfig(BaseModel):
-    r"""McpOAuthConfig is the OAuth client orq presents to the upstream authorization
-    server for OAUTH_CLIENT_CREDENTIALS, PER_USER_OAUTH and ENTERPRISE_MANAGED.
-    """
+    r"""OAuth client the gateway uses to get access tokens for the server."""
 
     client_id: Optional[str] = None
     r"""OAuth client identifier presented to the upstream authorization server."""
-
-    client_secret: Optional[str] = None
-    r"""OAuth client secret; accepted on write and never returned."""
 
     token_url: Optional[str] = None
     r"""Token endpoint for OAUTH_CLIENT_CREDENTIALS; PER_USER_OAUTH and ENTERPRISE_MANAGED discover it from `resource`."""
@@ -55,7 +46,7 @@ class McpOAuthConfig(BaseModel):
     r"""Redacted preview of `client_secret`, returned in its place."""
 
     issuer: Optional[str] = None
-    r"""Exact authorization-server issuer; pins discovery for PER_USER_OAUTH and ENTERPRISE_MANAGED."""
+    r"""Issuer URL of the authorization server, for PER_USER_OAUTH and ENTERPRISE_MANAGED. When omitted, it is discovered from `resource`."""
 
     resource: Optional[str] = None
     r"""Protected resource identifier; defaults to the upstream connection URL."""
@@ -66,15 +57,7 @@ class McpOAuthConfig(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            [
-                "client_id",
-                "client_secret",
-                "token_url",
-                "scopes",
-                "masked_value",
-                "issuer",
-                "resource",
-            ]
+            ["client_id", "token_url", "scopes", "masked_value", "issuer", "resource"]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

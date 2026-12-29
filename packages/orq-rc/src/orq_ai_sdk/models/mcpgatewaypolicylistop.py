@@ -8,11 +8,11 @@ from typing_extensions import Annotated, TypedDict
 
 class McpGatewayPolicyListRequestTypedDict(TypedDict):
     gateway_id: str
-    r"""Unique identifier of the MCP gateway."""
+    r"""Unique identifier or key of the MCP gateway."""
 
 
 class McpGatewayPolicyListRequest(BaseModel):
     gateway_id: Annotated[
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
-    r"""Unique identifier of the MCP gateway."""
+    r"""Unique identifier or key of the MCP gateway."""

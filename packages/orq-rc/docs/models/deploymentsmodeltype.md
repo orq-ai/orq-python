@@ -17,6 +17,7 @@ value: DeploymentsModelType = "chat"
 - `"embedding"`
 - `"image"`
 - `"video"`
+- `"realtime"`
 - `"tts"`
 - `"stt"`
 - `"rerank"`

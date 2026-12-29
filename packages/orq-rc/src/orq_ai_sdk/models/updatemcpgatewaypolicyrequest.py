@@ -14,45 +14,34 @@ from typing import Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-class UpdateMcpGatewayPolicyRequestConditionConfigTypedDict(TypedDict):
-    r"""Replaces the policy builder state; sent together with `condition`."""
-
-
-class UpdateMcpGatewayPolicyRequestConditionConfig(BaseModel):
-    r"""Replaces the policy builder state; sent together with `condition`."""
-
-
 class UpdateMcpGatewayPolicyRequestTypedDict(TypedDict):
     display_name: NotRequired[str]
+    r"""Name of the policy."""
     description: NotRequired[str]
+    r"""Note about what the policy is for."""
     action: NotRequired[McpGatewayPolicyAction]
     condition: NotRequired[str]
     r"""Replaces the condition. It must compile and return a boolean."""
-    condition_config: NotRequired[UpdateMcpGatewayPolicyRequestConditionConfigTypedDict]
-    r"""Replaces the policy builder state; sent together with `condition`."""
 
 
 class UpdateMcpGatewayPolicyRequest(BaseModel):
     display_name: Optional[str] = None
+    r"""Name of the policy."""
 
     description: Optional[str] = None
+    r"""Note about what the policy is for."""
 
     action: Optional[McpGatewayPolicyAction] = None
 
     condition: Optional[str] = None
     r"""Replaces the condition. It must compile and return a boolean."""
 
-    condition_config: Optional[UpdateMcpGatewayPolicyRequestConditionConfig] = None
-    r"""Replaces the policy builder state; sent together with `condition`."""
-
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(
-            ["display_name", "description", "action", "condition", "condition_config"]
-        )
+        optional_fields = set(["display_name", "description", "action", "condition"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

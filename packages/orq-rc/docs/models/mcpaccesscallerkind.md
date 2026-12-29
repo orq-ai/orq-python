@@ -1,0 +1,19 @@
+# McpAccessCallerKind
+
+## Example Usage
+
+```python
+from orq_ai_sdk.models import McpAccessCallerKind
+value: McpAccessCallerKind = "MCP_ACCESS_CALLER_KIND_MEMBER"
+```
+
+
+## Values
+
+- `"MCP_ACCESS_CALLER_KIND_MEMBER"`
+- `"MCP_ACCESS_CALLER_KIND_TEAM"`
+- `"MCP_ACCESS_CALLER_KIND_IDP_GROUP"`
+- `"MCP_ACCESS_CALLER_KIND_GATEWAY_USER"`
+- `"MCP_ACCESS_CALLER_KIND_API_KEY"`
+- `"MCP_ACCESS_CALLER_KIND_AGENT"`
+- `"MCP_ACCESS_CALLER_KIND_IDENTITY"`

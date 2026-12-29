@@ -17,6 +17,12 @@ value: models.Shorthand = /* values here */
 value: models.SpecificFunction = /* values here */
 ```
 
+### `models.ToolChoiceMCPTool`
+
+```python
+value: models.ToolChoiceMCPTool = /* values here */
+```
+
 ### `models.AllowedTools`
 
 ```python

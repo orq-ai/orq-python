@@ -284,9 +284,9 @@ class Experiments(BaseSDK):
     ) -> models.Experiment:
         r"""Create an experiment
 
-        Creates an experiment and its first run, a draft named Run 1. When dataset_id is set, the run gets one row per datapoint, up to 1000. project_id defaults to the caller's project and is required for API keys that span several projects.
+        Creates an experiment and its first run, a draft named Run 1. When dataset_id is set, the run gets one row per datapoint, up to 1000. project_id defaults to the caller's project and is required for API keys that span several projects. Returns 409 when another experiment in the workspace has the same display_name.
 
-        :param display_name: Experiment name, 1 to 255 characters.
+        :param display_name: Experiment name, 1 to 255 characters. Must be unique in the workspace.
         :param project_id: Project the experiment is created in. Defaults to the caller's project:
             the API key's project, or the project open in the AI Studio. Required for
             API keys that span several projects.
@@ -415,9 +415,9 @@ class Experiments(BaseSDK):
     ) -> models.Experiment:
         r"""Create an experiment
 
-        Creates an experiment and its first run, a draft named Run 1. When dataset_id is set, the run gets one row per datapoint, up to 1000. project_id defaults to the caller's project and is required for API keys that span several projects.
+        Creates an experiment and its first run, a draft named Run 1. When dataset_id is set, the run gets one row per datapoint, up to 1000. project_id defaults to the caller's project and is required for API keys that span several projects. Returns 409 when another experiment in the workspace has the same display_name.
 
-        :param display_name: Experiment name, 1 to 255 characters.
+        :param display_name: Experiment name, 1 to 255 characters. Must be unique in the workspace.
         :param project_id: Project the experiment is created in. Defaults to the caller's project:
             the API key's project, or the project open in the AI Studio. Required for
             API keys that span several projects.
@@ -1003,10 +1003,10 @@ class Experiments(BaseSDK):
     ) -> models.Experiment:
         r"""Update an experiment
 
-        Updates experiment metadata. Omitted optional fields keep their current values.
+        Updates experiment metadata. Omitted optional fields keep their current values. Returns 409 when another experiment in the workspace already has the new display_name.
 
         :param experiment_id: ID of the experiment.
-        :param display_name: New experiment name, 1 to 255 characters.
+        :param display_name: New experiment name, 1 to 255 characters. Must be unique in the workspace.
         :param selected_run_id: Run to show by default. Must be a run of this experiment.
         :param row_height_level: Row height in the AI Studio grid: 1 (compact), 2 or 3 (tallest).
         :param project_id: Moves the experiment to another project the caller can access. The
@@ -1139,10 +1139,10 @@ class Experiments(BaseSDK):
     ) -> models.Experiment:
         r"""Update an experiment
 
-        Updates experiment metadata. Omitted optional fields keep their current values.
+        Updates experiment metadata. Omitted optional fields keep their current values. Returns 409 when another experiment in the workspace already has the new display_name.
 
         :param experiment_id: ID of the experiment.
-        :param display_name: New experiment name, 1 to 255 characters.
+        :param display_name: New experiment name, 1 to 255 characters. Must be unique in the workspace.
         :param selected_run_id: Run to show by default. Must be a run of this experiment.
         :param row_height_level: Row height in the AI Studio grid: 1 (compact), 2 or 3 (tallest).
         :param project_id: Moves the experiment to another project the caller can access. The

@@ -15,10 +15,9 @@ from typing_extensions import NotRequired, TypedDict
 
 class McpHealthCheckConfigTypedDict(TypedDict):
     enabled: NotRequired[bool]
+    r"""Whether the server is checked on a schedule. Defaults to false."""
     interval: NotRequired[str]
-    r"""Defaults to 5m. Intervals below 5m require Enterprise."""
-    min_interval: NotRequired[str]
-    default_interval: NotRequired[str]
+    r"""Time between checks, 5m by default. Intervals below 5m require Enterprise."""
     notifier_ids: NotRequired[List[str]]
     r"""Workspace notifiers told when the server becomes unhealthy or recovers."""
     recovery_period: NotRequired[str]
@@ -27,13 +26,10 @@ class McpHealthCheckConfigTypedDict(TypedDict):
 
 class McpHealthCheckConfig(BaseModel):
     enabled: Optional[bool] = None
+    r"""Whether the server is checked on a schedule. Defaults to false."""
 
     interval: Optional[str] = None
-    r"""Defaults to 5m. Intervals below 5m require Enterprise."""
-
-    min_interval: Optional[str] = None
-
-    default_interval: Optional[str] = None
+    r"""Time between checks, 5m by default. Intervals below 5m require Enterprise."""
 
     notifier_ids: Optional[List[str]] = None
     r"""Workspace notifiers told when the server becomes unhealthy or recovers."""
@@ -47,14 +43,7 @@ class McpHealthCheckConfig(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            [
-                "enabled",
-                "interval",
-                "min_interval",
-                "default_interval",
-                "notifier_ids",
-                "recovery_period",
-            ]
+            ["enabled", "interval", "notifier_ids", "recovery_period"]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

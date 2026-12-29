@@ -20,9 +20,9 @@ class McpGatewayClientListRequestTypedDict(TypedDict):
     limit: NotRequired[int]
     r"""Page size between 1 and 200. Defaults to 25."""
     starting_after: NotRequired[str]
-    r"""Cursor for the page after the given client ID."""
+    r"""Cursor for the page after the given client ID. Mutually exclusive with `ending_before`."""
     ending_before: NotRequired[str]
-    r"""Cursor for the page before the given client ID."""
+    r"""Cursor for the page before the given client ID. Mutually exclusive with `starting_after`."""
     search: NotRequired[str]
     r"""Case-insensitive match against the client name and the email of the user who approved it."""
 
@@ -43,13 +43,13 @@ class McpGatewayClientListRequest(BaseModel):
         Optional[str],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Cursor for the page after the given client ID."""
+    r"""Cursor for the page after the given client ID. Mutually exclusive with `ending_before`."""
 
     ending_before: Annotated[
         Optional[str],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Cursor for the page before the given client ID."""
+    r"""Cursor for the page before the given client ID. Mutually exclusive with `starting_after`."""
 
     search: Annotated[
         Optional[str],

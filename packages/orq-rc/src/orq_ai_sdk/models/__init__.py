@@ -1301,6 +1301,7 @@ if TYPE_CHECKING:
         CreateRouterResponseText,
         CreateRouterResponseTextTypedDict,
         CreateRouterResponseToolChoice,
+        CreateRouterResponseToolChoiceResponsesRequestType,
         CreateRouterResponseToolChoiceResponsesType,
         CreateRouterResponseToolChoiceType,
         CreateRouterResponseToolChoiceTypedDict,
@@ -1370,6 +1371,8 @@ if TYPE_CHECKING:
         TemplateEngine,
         ThreeEncryptedContent,
         ThreeEncryptedContentTypedDict,
+        ToolChoiceMCPTool,
+        ToolChoiceMCPToolTypedDict,
         ToolChoiceMode,
         ToolChoiceTools,
         ToolChoiceToolsTypedDict,
@@ -2666,8 +2669,6 @@ if TYPE_CHECKING:
     )
     from .createmcpgatewaypolicyrequest import (
         CreateMcpGatewayPolicyRequest,
-        CreateMcpGatewayPolicyRequestConditionConfig,
-        CreateMcpGatewayPolicyRequestConditionConfigTypedDict,
         CreateMcpGatewayPolicyRequestTypedDict,
     )
     from .createmcpgatewaypolicyresponse import (
@@ -7358,18 +7359,12 @@ if TYPE_CHECKING:
         ManagementKeyUpdateRequestTypedDict,
     )
     from .managementpermissionmode import ManagementPermissionMode
-    from .mcpauthconfig import (
-        Enterprise,
-        EnterpriseTypedDict,
-        McpAuthConfig,
-        McpAuthConfigTypedDict,
-    )
-    from .mcpauthconfig_output import (
-        McpAuthConfigEnterprise,
-        McpAuthConfigEnterpriseTypedDict,
-        McpAuthConfigOutput,
-        McpAuthConfigOutputTypedDict,
-    )
+    from .mcpaccesscaller import McpAccessCaller, McpAccessCallerTypedDict
+    from .mcpaccesscallerkind import McpAccessCallerKind
+    from .mcpaccessitemtype import McpAccessItemType
+    from .mcpaccessskillref import McpAccessSkillRef, McpAccessSkillRefTypedDict
+    from .mcpauthconfig import McpAuthConfig, McpAuthConfigTypedDict
+    from .mcpauthconfig_input import McpAuthConfigInput, McpAuthConfigInputTypedDict
     from .mcpauthtype import McpAuthType
     from .mcpcallercontext import McpCallerContext, McpCallerContextTypedDict
     from .mcpconnection import McpConnection, McpConnectionTypedDict
@@ -7397,12 +7392,7 @@ if TYPE_CHECKING:
     )
     from .mcpgatewaymode import McpGatewayMode
     from .mcpgatewayplugin import McpGatewayPlugin, McpGatewayPluginTypedDict
-    from .mcpgatewaypolicy import (
-        ConditionConfig,
-        ConditionConfigTypedDict,
-        McpGatewayPolicy,
-        McpGatewayPolicyTypedDict,
-    )
+    from .mcpgatewaypolicy import McpGatewayPolicy, McpGatewayPolicyTypedDict
     from .mcpgatewaypolicyaction import McpGatewayPolicyAction
     from .mcpgatewaypolicycreateop import (
         McpGatewayPolicyCreateRequest,
@@ -7415,6 +7405,24 @@ if TYPE_CHECKING:
     from .mcpgatewaypolicylistop import (
         McpGatewayPolicyListRequest,
         McpGatewayPolicyListRequestTypedDict,
+    )
+    from .mcpgatewaypolicytestdecision import McpGatewayPolicyTestDecision
+    from .mcpgatewaypolicytestitem import (
+        McpGatewayPolicyTestItem,
+        McpGatewayPolicyTestItemTypedDict,
+    )
+    from .mcpgatewaypolicytestmatch import (
+        McpGatewayPolicyTestMatch,
+        McpGatewayPolicyTestMatchTypedDict,
+    )
+    from .mcpgatewaypolicytestop import (
+        McpGatewayPolicyTestRequest,
+        McpGatewayPolicyTestRequestTypedDict,
+    )
+    from .mcpgatewaypolicytestoutcome import McpGatewayPolicyTestOutcome
+    from .mcpgatewaypolicytestresult import (
+        McpGatewayPolicyTestResult,
+        McpGatewayPolicyTestResultTypedDict,
     )
     from .mcpgatewaypolicyupdateop import (
         McpGatewayPolicyUpdateRequest,
@@ -7429,8 +7437,6 @@ if TYPE_CHECKING:
         InputSchemaTypedDict,
         McpGatewayTool,
         McpGatewayToolTypedDict,
-        Upstream,
-        UpstreamTypedDict,
         WorkspaceTool,
         WorkspaceToolTypedDict,
     )
@@ -7439,17 +7445,13 @@ if TYPE_CHECKING:
         McpGatewayUpdateRequestTypedDict,
     )
     from .mcpheadersecret import McpHeaderSecret, McpHeaderSecretTypedDict
-    from .mcpheadersecret_output import (
-        McpHeaderSecretOutput,
-        McpHeaderSecretOutputTypedDict,
+    from .mcpheadersecret_input import (
+        McpHeaderSecretInput,
+        McpHeaderSecretInputTypedDict,
     )
     from .mcphealthcheckconfig import (
         McpHealthCheckConfig,
         McpHealthCheckConfigTypedDict,
-    )
-    from .mcphealthcheckconfig_input import (
-        McpHealthCheckConfigInput,
-        McpHealthCheckConfigInputTypedDict,
     )
     from .mcphealthcheckresult import (
         McpHealthCheckResult,
@@ -7459,10 +7461,7 @@ if TYPE_CHECKING:
     from .mcphealthstatus import McpHealthStatus
     from .mcpicon import McpIcon, McpIconTypedDict
     from .mcpoauthconfig import McpOAuthConfig, McpOAuthConfigTypedDict
-    from .mcpoauthconfig_output import (
-        McpOAuthConfigOutput,
-        McpOAuthConfigOutputTypedDict,
-    )
+    from .mcpoauthconfig_input import McpOAuthConfigInput, McpOAuthConfigInputTypedDict
     from .mcpopenapiconfig import McpOpenAPIConfig, McpOpenAPIConfigTypedDict
     from .mcpopenapiconfig_input import (
         McpOpenAPIConfigInput,
@@ -7475,7 +7474,6 @@ if TYPE_CHECKING:
         McpPromptTypedDict,
     )
     from .mcppromptargument import McpPromptArgument, McpPromptArgumentTypedDict
-    from .mcppromptcatalog import McpPromptCatalog, McpPromptCatalogTypedDict
     from .mcppromptexposure import McpPromptExposure, McpPromptExposureTypedDict
     from .mcpresource import (
         McpResource,
@@ -7498,8 +7496,12 @@ if TYPE_CHECKING:
     from .mcpserver import (
         Capabilities,
         CapabilitiesTypedDict,
+        Health,
+        HealthTypedDict,
         McpServer,
         McpServerTypedDict,
+        PromptCatalog,
+        PromptCatalogTypedDict,
         ResourceCatalog,
         ResourceCatalogTypedDict,
     )
@@ -7508,7 +7510,6 @@ if TYPE_CHECKING:
         McpServerDeleteRequestTypedDict,
     )
     from .mcpservergetop import McpServerGetRequest, McpServerGetRequestTypedDict
-    from .mcpserverhealth import McpServerHealth, McpServerHealthTypedDict
     from .mcpserverlistop import McpServerListRequest, McpServerListRequestTypedDict
     from .mcpserversyncop import McpServerSyncRequest, McpServerSyncRequestTypedDict
     from .mcpserverupdateop import (
@@ -9959,6 +9960,14 @@ if TYPE_CHECKING:
         TestExternalAgentConnectionResponse,
         TestExternalAgentConnectionResponseTypedDict,
     )
+    from .testmcpgatewaypoliciesrequest import (
+        TestMcpGatewayPoliciesRequest,
+        TestMcpGatewayPoliciesRequestTypedDict,
+    )
+    from .testmcpgatewaypoliciesresponse import (
+        TestMcpGatewayPoliciesResponse,
+        TestMcpGatewayPoliciesResponseTypedDict,
+    )
     from .textcontentpartschema import (
         CacheControl,
         CacheControlTypedDict,
@@ -10628,8 +10637,6 @@ if TYPE_CHECKING:
     )
     from .updatemcpgatewaypolicyrequest import (
         UpdateMcpGatewayPolicyRequest,
-        UpdateMcpGatewayPolicyRequestConditionConfig,
-        UpdateMcpGatewayPolicyRequestConditionConfigTypedDict,
         UpdateMcpGatewayPolicyRequestTypedDict,
     )
     from .updatemcpgatewaypolicyresponse import (
@@ -12068,8 +12075,6 @@ __all__ = [
     "CompletionTokensDetails",
     "CompletionTokensDetailsTypedDict",
     "CompletionWindow",
-    "ConditionConfig",
-    "ConditionConfigTypedDict",
     "Conditions",
     "ConditionsTypedDict",
     "Config",
@@ -13368,8 +13373,6 @@ __all__ = [
     "CreateManagementKeyResponse",
     "CreateManagementKeyResponseTypedDict",
     "CreateMcpGatewayPolicyRequest",
-    "CreateMcpGatewayPolicyRequestConditionConfig",
-    "CreateMcpGatewayPolicyRequestConditionConfigTypedDict",
     "CreateMcpGatewayPolicyRequestTypedDict",
     "CreateMcpGatewayPolicyResponse",
     "CreateMcpGatewayPolicyResponseTypedDict",
@@ -13876,6 +13879,7 @@ __all__ = [
     "CreateRouterResponseText",
     "CreateRouterResponseTextTypedDict",
     "CreateRouterResponseToolChoice",
+    "CreateRouterResponseToolChoiceResponsesRequestType",
     "CreateRouterResponseToolChoiceResponsesType",
     "CreateRouterResponseToolChoiceType",
     "CreateRouterResponseToolChoiceTypedDict",
@@ -14985,8 +14989,6 @@ __all__ = [
     "EncryptedContentTypedDict",
     "Endpoint",
     "Engine",
-    "Enterprise",
-    "EnterpriseTypedDict",
     "EntityList",
     "EntityListTypedDict",
     "Eq",
@@ -16285,6 +16287,8 @@ __all__ = [
     "Headers2",
     "Headers2TypedDict",
     "HeadersTypedDict",
+    "Health",
+    "HealthTypedDict",
     "HonoAPIError",
     "HonoAPIErrorData",
     "HubGetRequest",
@@ -17489,11 +17493,15 @@ __all__ = [
     "ManualBudgetTypedDict",
     "Mask",
     "Mcp",
+    "McpAccessCaller",
+    "McpAccessCallerKind",
+    "McpAccessCallerTypedDict",
+    "McpAccessItemType",
+    "McpAccessSkillRef",
+    "McpAccessSkillRefTypedDict",
     "McpAuthConfig",
-    "McpAuthConfigEnterprise",
-    "McpAuthConfigEnterpriseTypedDict",
-    "McpAuthConfigOutput",
-    "McpAuthConfigOutputTypedDict",
+    "McpAuthConfigInput",
+    "McpAuthConfigInputTypedDict",
     "McpAuthConfigTypedDict",
     "McpAuthType",
     "McpCallerContext",
@@ -17528,6 +17536,16 @@ __all__ = [
     "McpGatewayPolicyDeleteRequestTypedDict",
     "McpGatewayPolicyListRequest",
     "McpGatewayPolicyListRequestTypedDict",
+    "McpGatewayPolicyTestDecision",
+    "McpGatewayPolicyTestItem",
+    "McpGatewayPolicyTestItemTypedDict",
+    "McpGatewayPolicyTestMatch",
+    "McpGatewayPolicyTestMatchTypedDict",
+    "McpGatewayPolicyTestOutcome",
+    "McpGatewayPolicyTestRequest",
+    "McpGatewayPolicyTestRequestTypedDict",
+    "McpGatewayPolicyTestResult",
+    "McpGatewayPolicyTestResultTypedDict",
     "McpGatewayPolicyTypedDict",
     "McpGatewayPolicyUpdateRequest",
     "McpGatewayPolicyUpdateRequestTypedDict",
@@ -17539,12 +17557,10 @@ __all__ = [
     "McpGatewayUpdateRequest",
     "McpGatewayUpdateRequestTypedDict",
     "McpHeaderSecret",
-    "McpHeaderSecretOutput",
-    "McpHeaderSecretOutputTypedDict",
+    "McpHeaderSecretInput",
+    "McpHeaderSecretInputTypedDict",
     "McpHeaderSecretTypedDict",
     "McpHealthCheckConfig",
-    "McpHealthCheckConfigInput",
-    "McpHealthCheckConfigInputTypedDict",
     "McpHealthCheckConfigTypedDict",
     "McpHealthCheckResult",
     "McpHealthCheckResultTypedDict",
@@ -17553,8 +17569,8 @@ __all__ = [
     "McpIcon",
     "McpIconTypedDict",
     "McpOAuthConfig",
-    "McpOAuthConfigOutput",
-    "McpOAuthConfigOutputTypedDict",
+    "McpOAuthConfigInput",
+    "McpOAuthConfigInputTypedDict",
     "McpOAuthConfigTypedDict",
     "McpOpenAPIConfig",
     "McpOpenAPIConfigInput",
@@ -17563,8 +17579,6 @@ __all__ = [
     "McpPrompt",
     "McpPromptArgument",
     "McpPromptArgumentTypedDict",
-    "McpPromptCatalog",
-    "McpPromptCatalogTypedDict",
     "McpPromptExposure",
     "McpPromptExposureTypedDict",
     "McpPromptMeta",
@@ -17589,8 +17603,6 @@ __all__ = [
     "McpServerDeleteRequestTypedDict",
     "McpServerGetRequest",
     "McpServerGetRequestTypedDict",
-    "McpServerHealth",
-    "McpServerHealthTypedDict",
     "McpServerListRequest",
     "McpServerListRequestTypedDict",
     "McpServerSyncRequest",
@@ -18166,6 +18178,8 @@ __all__ = [
     "PromptCacheDiagnostics",
     "PromptCacheDiagnosticsType",
     "PromptCacheDiagnosticsTypedDict",
+    "PromptCatalog",
+    "PromptCatalogTypedDict",
     "PromptConfig",
     "PromptConfigMessages",
     "PromptConfigMessagesTypedDict",
@@ -19956,6 +19970,10 @@ __all__ = [
     "TestExternalAgentConnectionRequestTypedDict",
     "TestExternalAgentConnectionResponse",
     "TestExternalAgentConnectionResponseTypedDict",
+    "TestMcpGatewayPoliciesRequest",
+    "TestMcpGatewayPoliciesRequestTypedDict",
+    "TestMcpGatewayPoliciesResponse",
+    "TestMcpGatewayPoliciesResponseTypedDict",
     "Text",
     "TextContentPartSchema",
     "TextContentPartSchemaTTL",
@@ -20064,6 +20082,8 @@ __all__ = [
     "ToolChoiceAutoTypedDict",
     "ToolChoiceFunction",
     "ToolChoiceFunctionTypedDict",
+    "ToolChoiceMCPTool",
+    "ToolChoiceMCPToolTypedDict",
     "ToolChoiceMode",
     "ToolChoiceNone",
     "ToolChoiceNoneTypedDict",
@@ -20690,8 +20710,6 @@ __all__ = [
     "UpdateManagementKeyResponse",
     "UpdateManagementKeyResponseTypedDict",
     "UpdateMcpGatewayPolicyRequest",
-    "UpdateMcpGatewayPolicyRequestConditionConfig",
-    "UpdateMcpGatewayPolicyRequestConditionConfigTypedDict",
     "UpdateMcpGatewayPolicyRequestTypedDict",
     "UpdateMcpGatewayPolicyResponse",
     "UpdateMcpGatewayPolicyResponseTypedDict",
@@ -21189,8 +21207,6 @@ __all__ = [
     "UpsertChunkMetadata",
     "UpsertChunkMetadataTypedDict",
     "UpsertChunkTypedDict",
-    "Upstream",
-    "UpstreamTypedDict",
     "Usage",
     "Usage1",
     "Usage1TypedDict",
@@ -22485,6 +22501,7 @@ _dynamic_imports: dict[str, str] = {
     "CreateRouterResponseText": ".create_router_responseop",
     "CreateRouterResponseTextTypedDict": ".create_router_responseop",
     "CreateRouterResponseToolChoice": ".create_router_responseop",
+    "CreateRouterResponseToolChoiceResponsesRequestType": ".create_router_responseop",
     "CreateRouterResponseToolChoiceResponsesType": ".create_router_responseop",
     "CreateRouterResponseToolChoiceType": ".create_router_responseop",
     "CreateRouterResponseToolChoiceTypedDict": ".create_router_responseop",
@@ -22554,6 +22571,8 @@ _dynamic_imports: dict[str, str] = {
     "TemplateEngine": ".create_router_responseop",
     "ThreeEncryptedContent": ".create_router_responseop",
     "ThreeEncryptedContentTypedDict": ".create_router_responseop",
+    "ToolChoiceMCPTool": ".create_router_responseop",
+    "ToolChoiceMCPToolTypedDict": ".create_router_responseop",
     "ToolChoiceMode": ".create_router_responseop",
     "ToolChoiceTools": ".create_router_responseop",
     "ToolChoiceToolsTypedDict": ".create_router_responseop",
@@ -23776,8 +23795,6 @@ _dynamic_imports: dict[str, str] = {
     "CreateManagementKeyResponse": ".createmanagementkeyresponse",
     "CreateManagementKeyResponseTypedDict": ".createmanagementkeyresponse",
     "CreateMcpGatewayPolicyRequest": ".createmcpgatewaypolicyrequest",
-    "CreateMcpGatewayPolicyRequestConditionConfig": ".createmcpgatewaypolicyrequest",
-    "CreateMcpGatewayPolicyRequestConditionConfigTypedDict": ".createmcpgatewaypolicyrequest",
     "CreateMcpGatewayPolicyRequestTypedDict": ".createmcpgatewaypolicyrequest",
     "CreateMcpGatewayPolicyResponse": ".createmcpgatewaypolicyresponse",
     "CreateMcpGatewayPolicyResponseTypedDict": ".createmcpgatewaypolicyresponse",
@@ -27943,14 +27960,16 @@ _dynamic_imports: dict[str, str] = {
     "ManagementKeyUpdateRequest": ".managementkeyupdateop",
     "ManagementKeyUpdateRequestTypedDict": ".managementkeyupdateop",
     "ManagementPermissionMode": ".managementpermissionmode",
-    "Enterprise": ".mcpauthconfig",
-    "EnterpriseTypedDict": ".mcpauthconfig",
+    "McpAccessCaller": ".mcpaccesscaller",
+    "McpAccessCallerTypedDict": ".mcpaccesscaller",
+    "McpAccessCallerKind": ".mcpaccesscallerkind",
+    "McpAccessItemType": ".mcpaccessitemtype",
+    "McpAccessSkillRef": ".mcpaccessskillref",
+    "McpAccessSkillRefTypedDict": ".mcpaccessskillref",
     "McpAuthConfig": ".mcpauthconfig",
     "McpAuthConfigTypedDict": ".mcpauthconfig",
-    "McpAuthConfigEnterprise": ".mcpauthconfig_output",
-    "McpAuthConfigEnterpriseTypedDict": ".mcpauthconfig_output",
-    "McpAuthConfigOutput": ".mcpauthconfig_output",
-    "McpAuthConfigOutputTypedDict": ".mcpauthconfig_output",
+    "McpAuthConfigInput": ".mcpauthconfig_input",
+    "McpAuthConfigInputTypedDict": ".mcpauthconfig_input",
     "McpAuthType": ".mcpauthtype",
     "McpCallerContext": ".mcpcallercontext",
     "McpCallerContextTypedDict": ".mcpcallercontext",
@@ -27977,8 +27996,6 @@ _dynamic_imports: dict[str, str] = {
     "McpGatewayMode": ".mcpgatewaymode",
     "McpGatewayPlugin": ".mcpgatewayplugin",
     "McpGatewayPluginTypedDict": ".mcpgatewayplugin",
-    "ConditionConfig": ".mcpgatewaypolicy",
-    "ConditionConfigTypedDict": ".mcpgatewaypolicy",
     "McpGatewayPolicy": ".mcpgatewaypolicy",
     "McpGatewayPolicyTypedDict": ".mcpgatewaypolicy",
     "McpGatewayPolicyAction": ".mcpgatewaypolicyaction",
@@ -27988,6 +28005,16 @@ _dynamic_imports: dict[str, str] = {
     "McpGatewayPolicyDeleteRequestTypedDict": ".mcpgatewaypolicydeleteop",
     "McpGatewayPolicyListRequest": ".mcpgatewaypolicylistop",
     "McpGatewayPolicyListRequestTypedDict": ".mcpgatewaypolicylistop",
+    "McpGatewayPolicyTestDecision": ".mcpgatewaypolicytestdecision",
+    "McpGatewayPolicyTestItem": ".mcpgatewaypolicytestitem",
+    "McpGatewayPolicyTestItemTypedDict": ".mcpgatewaypolicytestitem",
+    "McpGatewayPolicyTestMatch": ".mcpgatewaypolicytestmatch",
+    "McpGatewayPolicyTestMatchTypedDict": ".mcpgatewaypolicytestmatch",
+    "McpGatewayPolicyTestRequest": ".mcpgatewaypolicytestop",
+    "McpGatewayPolicyTestRequestTypedDict": ".mcpgatewaypolicytestop",
+    "McpGatewayPolicyTestOutcome": ".mcpgatewaypolicytestoutcome",
+    "McpGatewayPolicyTestResult": ".mcpgatewaypolicytestresult",
+    "McpGatewayPolicyTestResultTypedDict": ".mcpgatewaypolicytestresult",
     "McpGatewayPolicyUpdateRequest": ".mcpgatewaypolicyupdateop",
     "McpGatewayPolicyUpdateRequestTypedDict": ".mcpgatewaypolicyupdateop",
     "McpGatewayServerLink": ".mcpgatewayserverlink",
@@ -27996,20 +28023,16 @@ _dynamic_imports: dict[str, str] = {
     "InputSchemaTypedDict": ".mcpgatewaytool",
     "McpGatewayTool": ".mcpgatewaytool",
     "McpGatewayToolTypedDict": ".mcpgatewaytool",
-    "Upstream": ".mcpgatewaytool",
-    "UpstreamTypedDict": ".mcpgatewaytool",
     "WorkspaceTool": ".mcpgatewaytool",
     "WorkspaceToolTypedDict": ".mcpgatewaytool",
     "McpGatewayUpdateRequest": ".mcpgatewayupdateop",
     "McpGatewayUpdateRequestTypedDict": ".mcpgatewayupdateop",
     "McpHeaderSecret": ".mcpheadersecret",
     "McpHeaderSecretTypedDict": ".mcpheadersecret",
-    "McpHeaderSecretOutput": ".mcpheadersecret_output",
-    "McpHeaderSecretOutputTypedDict": ".mcpheadersecret_output",
+    "McpHeaderSecretInput": ".mcpheadersecret_input",
+    "McpHeaderSecretInputTypedDict": ".mcpheadersecret_input",
     "McpHealthCheckConfig": ".mcphealthcheckconfig",
     "McpHealthCheckConfigTypedDict": ".mcphealthcheckconfig",
-    "McpHealthCheckConfigInput": ".mcphealthcheckconfig_input",
-    "McpHealthCheckConfigInputTypedDict": ".mcphealthcheckconfig_input",
     "McpHealthCheckResult": ".mcphealthcheckresult",
     "McpHealthCheckResultTypedDict": ".mcphealthcheckresult",
     "McpHealthCoverage": ".mcphealthcoverage",
@@ -28018,8 +28041,8 @@ _dynamic_imports: dict[str, str] = {
     "McpIconTypedDict": ".mcpicon",
     "McpOAuthConfig": ".mcpoauthconfig",
     "McpOAuthConfigTypedDict": ".mcpoauthconfig",
-    "McpOAuthConfigOutput": ".mcpoauthconfig_output",
-    "McpOAuthConfigOutputTypedDict": ".mcpoauthconfig_output",
+    "McpOAuthConfigInput": ".mcpoauthconfig_input",
+    "McpOAuthConfigInputTypedDict": ".mcpoauthconfig_input",
     "McpOpenAPIConfig": ".mcpopenapiconfig",
     "McpOpenAPIConfigTypedDict": ".mcpopenapiconfig",
     "McpOpenAPIConfigInput": ".mcpopenapiconfig_input",
@@ -28030,8 +28053,6 @@ _dynamic_imports: dict[str, str] = {
     "McpPromptTypedDict": ".mcpprompt",
     "McpPromptArgument": ".mcppromptargument",
     "McpPromptArgumentTypedDict": ".mcppromptargument",
-    "McpPromptCatalog": ".mcppromptcatalog",
-    "McpPromptCatalogTypedDict": ".mcppromptcatalog",
     "McpPromptExposure": ".mcppromptexposure",
     "McpPromptExposureTypedDict": ".mcppromptexposure",
     "McpResource": ".mcpresource",
@@ -28050,16 +28071,18 @@ _dynamic_imports: dict[str, str] = {
     "McpRuntimeLimitsTypedDict": ".mcpruntimelimits",
     "Capabilities": ".mcpserver",
     "CapabilitiesTypedDict": ".mcpserver",
+    "Health": ".mcpserver",
+    "HealthTypedDict": ".mcpserver",
     "McpServer": ".mcpserver",
     "McpServerTypedDict": ".mcpserver",
+    "PromptCatalog": ".mcpserver",
+    "PromptCatalogTypedDict": ".mcpserver",
     "ResourceCatalog": ".mcpserver",
     "ResourceCatalogTypedDict": ".mcpserver",
     "McpServerDeleteRequest": ".mcpserverdeleteop",
     "McpServerDeleteRequestTypedDict": ".mcpserverdeleteop",
     "McpServerGetRequest": ".mcpservergetop",
     "McpServerGetRequestTypedDict": ".mcpservergetop",
-    "McpServerHealth": ".mcpserverhealth",
-    "McpServerHealthTypedDict": ".mcpserverhealth",
     "McpServerListRequest": ".mcpserverlistop",
     "McpServerListRequestTypedDict": ".mcpserverlistop",
     "McpServerSyncRequest": ".mcpserversyncop",
@@ -30116,6 +30139,10 @@ _dynamic_imports: dict[str, str] = {
     "TestExternalAgentConnectionRequestTypedDict": ".testexternalagentconnectionrequest",
     "TestExternalAgentConnectionResponse": ".testexternalagentconnectionresponse",
     "TestExternalAgentConnectionResponseTypedDict": ".testexternalagentconnectionresponse",
+    "TestMcpGatewayPoliciesRequest": ".testmcpgatewaypoliciesrequest",
+    "TestMcpGatewayPoliciesRequestTypedDict": ".testmcpgatewaypoliciesrequest",
+    "TestMcpGatewayPoliciesResponse": ".testmcpgatewaypoliciesresponse",
+    "TestMcpGatewayPoliciesResponseTypedDict": ".testmcpgatewaypoliciesresponse",
     "CacheControl": ".textcontentpartschema",
     "CacheControlTypedDict": ".textcontentpartschema",
     "TextContentPartSchema": ".textcontentpartschema",
@@ -30699,8 +30726,6 @@ _dynamic_imports: dict[str, str] = {
     "UpdateManagementKeyResponse": ".updatemanagementkeyresponse",
     "UpdateManagementKeyResponseTypedDict": ".updatemanagementkeyresponse",
     "UpdateMcpGatewayPolicyRequest": ".updatemcpgatewaypolicyrequest",
-    "UpdateMcpGatewayPolicyRequestConditionConfig": ".updatemcpgatewaypolicyrequest",
-    "UpdateMcpGatewayPolicyRequestConditionConfigTypedDict": ".updatemcpgatewaypolicyrequest",
     "UpdateMcpGatewayPolicyRequestTypedDict": ".updatemcpgatewaypolicyrequest",
     "UpdateMcpGatewayPolicyResponse": ".updatemcpgatewaypolicyresponse",
     "UpdateMcpGatewayPolicyResponseTypedDict": ".updatemcpgatewaypolicyresponse",

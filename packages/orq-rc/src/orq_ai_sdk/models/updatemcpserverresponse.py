@@ -16,10 +16,12 @@ from typing_extensions import NotRequired, TypedDict
 
 class UpdateMcpServerResponseTypedDict(TypedDict):
     mcp_server: NotRequired[McpServerTypedDict]
+    r"""The MCP server."""
 
 
 class UpdateMcpServerResponse(BaseModel):
     mcp_server: Optional[McpServer] = None
+    r"""The MCP server."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

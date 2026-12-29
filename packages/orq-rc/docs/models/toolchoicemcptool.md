@@ -1,0 +1,12 @@
+# ToolChoiceMCPTool
+
+Select an MCP server and optionally a specific tool.
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                                         | *Optional[str]*                                                                                                | :heavy_minus_sign:                                                                                             | Name of the tool to call on this server.                                                                       |
+| `server_label`                                                                                                 | *str*                                                                                                          | :heavy_check_mark:                                                                                             | Label of the MCP server.                                                                                       |
+| `type`                                                                                                         | [models.CreateRouterResponseToolChoiceResponsesType](../models/createrouterresponsetoolchoiceresponsestype.md) | :heavy_check_mark:                                                                                             | N/A                                                                                                            |

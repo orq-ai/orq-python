@@ -80,6 +80,7 @@ GetOnePromptModelType = Literal[
     "embedding",
     "image",
     "video",
+    "realtime",
     "tts",
     "stt",
     "rerank",

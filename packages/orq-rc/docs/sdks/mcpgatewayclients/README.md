@@ -36,8 +36,8 @@ with Orq(
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `mcp_gateway_id`                                                                          | *str*                                                                                     | :heavy_check_mark:                                                                        | Unique identifier of the MCP gateway.                                                     |
 | `limit`                                                                                   | *Optional[int]*                                                                           | :heavy_minus_sign:                                                                        | Page size between 1 and 200. Defaults to 25.                                              |
-| `starting_after`                                                                          | *Optional[str]*                                                                           | :heavy_minus_sign:                                                                        | Cursor for the page after the given client ID.                                            |
-| `ending_before`                                                                           | *Optional[str]*                                                                           | :heavy_minus_sign:                                                                        | Cursor for the page before the given client ID.                                           |
+| `starting_after`                                                                          | *Optional[str]*                                                                           | :heavy_minus_sign:                                                                        | Cursor for the page after the given client ID. Mutually exclusive with `ending_before`.   |
+| `ending_before`                                                                           | *Optional[str]*                                                                           | :heavy_minus_sign:                                                                        | Cursor for the page before the given client ID. Mutually exclusive with `starting_after`. |
 | `search`                                                                                  | *Optional[str]*                                                                           | :heavy_minus_sign:                                                                        | Case-insensitive match against the client name and the email of the user who approved it. |
 | `retries`                                                                                 | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                          | :heavy_minus_sign:                                                                        | Configuration to override the default retry behavior of the client.                       |
 
@@ -54,7 +54,7 @@ with Orq(
 
 ## revoke
 
-Revokes an MCP client's OAuth access to a gateway. The client cannot refresh, and its current access token stops working once it expires.
+Revokes an MCP client's OAuth access to a gateway. Its access token and refresh token stop working immediately.
 
 ### Example Usage
 

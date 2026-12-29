@@ -16,37 +16,51 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class McpPromptMetaTypedDict(TypedDict):
-    pass
+    r"""Prompt `_meta` sent by the server."""
 
 
 class McpPromptMeta(BaseModel):
-    pass
+    r"""Prompt `_meta` sent by the server."""
 
 
 class McpPromptTypedDict(TypedDict):
     name: NotRequired[str]
+    r"""Name of the prompt on its server."""
     title: NotRequired[str]
+    r"""Human-readable name of the prompt."""
     description: NotRequired[str]
+    r"""What the prompt does."""
     arguments: NotRequired[List[McpPromptArgumentTypedDict]]
+    r"""Arguments that the prompt accepts."""
     icons: NotRequired[List[McpIconTypedDict]]
+    r"""Icons of the prompt."""
     meta: NotRequired[McpPromptMetaTypedDict]
+    r"""Prompt `_meta` sent by the server."""
     selection_id: NotRequired[str]
+    r"""ID that selects this prompt in `prompt_ids` of a gateway link."""
 
 
 class McpPrompt(BaseModel):
     name: Optional[str] = None
+    r"""Name of the prompt on its server."""
 
     title: Optional[str] = None
+    r"""Human-readable name of the prompt."""
 
     description: Optional[str] = None
+    r"""What the prompt does."""
 
     arguments: Optional[List[McpPromptArgument]] = None
+    r"""Arguments that the prompt accepts."""
 
     icons: Optional[List[McpIcon]] = None
+    r"""Icons of the prompt."""
 
     meta: Optional[McpPromptMeta] = None
+    r"""Prompt `_meta` sent by the server."""
 
     selection_id: Optional[str] = None
+    r"""ID that selects this prompt in `prompt_ids` of a gateway link."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

@@ -16,8 +16,6 @@ from typing_extensions import NotRequired, TypedDict
 class McpHeaderSecretTypedDict(TypedDict):
     key: NotRequired[str]
     r"""Header name sent to the upstream server."""
-    value: NotRequired[str]
-    r"""Header value; accepted on write and never returned."""
     masked_value: NotRequired[str]
     r"""Redacted preview of `value`, returned in its place."""
 
@@ -25,9 +23,6 @@ class McpHeaderSecretTypedDict(TypedDict):
 class McpHeaderSecret(BaseModel):
     key: Optional[str] = None
     r"""Header name sent to the upstream server."""
-
-    value: Optional[str] = None
-    r"""Header value; accepted on write and never returned."""
 
     masked_value: Optional[str] = None
     r"""Redacted preview of `value`, returned in its place."""
@@ -37,7 +32,7 @@ class McpHeaderSecret(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["key", "value", "masked_value"])
+        optional_fields = set(["key", "masked_value"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

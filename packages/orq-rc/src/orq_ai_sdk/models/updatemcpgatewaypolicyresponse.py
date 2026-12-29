@@ -16,12 +16,12 @@ from typing_extensions import NotRequired, TypedDict
 
 class UpdateMcpGatewayPolicyResponseTypedDict(TypedDict):
     policy: NotRequired[McpGatewayPolicyTypedDict]
-    r"""McpGatewayPolicy blocks or monitors what callers use inside an MCP gateway. Everything a caller reaches through the gateway stays usable unless a BLOCK policy matches."""
+    r"""The updated policy."""
 
 
 class UpdateMcpGatewayPolicyResponse(BaseModel):
     policy: Optional[McpGatewayPolicy] = None
-    r"""McpGatewayPolicy blocks or monitors what callers use inside an MCP gateway. Everything a caller reaches through the gateway stays usable unless a BLOCK policy matches."""
+    r"""The updated policy."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

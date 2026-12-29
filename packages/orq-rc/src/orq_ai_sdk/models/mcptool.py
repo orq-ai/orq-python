@@ -89,8 +89,6 @@ class McpToolTypedDict(TypedDict):
     r"""Tool description advertised upstream, passed through to MCP clients."""
     input_schema: NotRequired[McpToolInputSchemaTypedDict]
     r"""JSON Schema for the tool arguments, as advertised upstream."""
-    status: NotRequired[str]
-    r"""`ACTIVE`, or `MISSING` when the last sync no longer found the tool upstream."""
     id: NotRequired[str]
     r"""Assigned once on first discovery and preserved across sync."""
     title: NotRequired[str]
@@ -116,9 +114,6 @@ class McpTool(BaseModel):
 
     input_schema: Optional[McpToolInputSchema] = None
     r"""JSON Schema for the tool arguments, as advertised upstream."""
-
-    status: Optional[str] = None
-    r"""`ACTIVE`, or `MISSING` when the last sync no longer found the tool upstream."""
 
     id: Annotated[Optional[str], pydantic.Field(alias="_id")] = None
     r"""Assigned once on first discovery and preserved across sync."""
@@ -151,7 +146,6 @@ class McpTool(BaseModel):
                 "name",
                 "description",
                 "input_schema",
-                "status",
                 "_id",
                 "title",
                 "annotations",

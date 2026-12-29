@@ -17,6 +17,7 @@ value: GetPromptVersionModelType = "chat"
 - `"embedding"`
 - `"image"`
 - `"video"`
+- `"realtime"`
 - `"tts"`
 - `"stt"`
 - `"rerank"`

@@ -12,7 +12,7 @@ from typing_extensions import Annotated, TypedDict
 
 class McpGatewayPolicyCreateRequestTypedDict(TypedDict):
     gateway_id: str
-    r"""Unique identifier of the MCP gateway."""
+    r"""Unique identifier or key of the MCP gateway."""
     create_mcp_gateway_policy_request: CreateMcpGatewayPolicyRequestTypedDict
 
 
@@ -20,7 +20,7 @@ class McpGatewayPolicyCreateRequest(BaseModel):
     gateway_id: Annotated[
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
-    r"""Unique identifier of the MCP gateway."""
+    r"""Unique identifier or key of the MCP gateway."""
 
     create_mcp_gateway_policy_request: Annotated[
         CreateMcpGatewayPolicyRequest,

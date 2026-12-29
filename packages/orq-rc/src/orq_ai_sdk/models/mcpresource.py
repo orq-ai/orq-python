@@ -28,43 +28,57 @@ class McpResourceMeta(BaseModel):
 
 class McpResourceTypedDict(TypedDict):
     uri: NotRequired[str]
+    r"""URI of the resource."""
     name: NotRequired[str]
+    r"""Name of the resource."""
     title: NotRequired[str]
+    r"""Human-readable name of the resource."""
     description: NotRequired[str]
+    r"""What the resource contains."""
     mime_type: NotRequired[str]
+    r"""MIME type of the resource."""
     size: NotRequired[str]
+    r"""Size of the resource in bytes."""
     annotations: NotRequired[McpResourceAnnotationsTypedDict]
-    r"""Upstream annotations shared by resource and resource template descriptors."""
+    r"""Hints about who the resource is for and how important it is."""
     icons: NotRequired[List[McpIconTypedDict]]
+    r"""Icons of the resource."""
     meta: NotRequired[McpResourceMetaTypedDict]
     r"""Resource `_meta` advertised upstream."""
     selection_id: NotRequired[str]
-    r"""Opaque selection ID scoped to this saved server and its upstream origin. Omitted on connection probes."""
+    r"""Opaque ID that selects this resource in `resource_ids` of a gateway link."""
 
 
 class McpResource(BaseModel):
     uri: Optional[str] = None
+    r"""URI of the resource."""
 
     name: Optional[str] = None
+    r"""Name of the resource."""
 
     title: Optional[str] = None
+    r"""Human-readable name of the resource."""
 
     description: Optional[str] = None
+    r"""What the resource contains."""
 
     mime_type: Optional[str] = None
+    r"""MIME type of the resource."""
 
     size: Optional[str] = None
+    r"""Size of the resource in bytes."""
 
     annotations: Optional[McpResourceAnnotations] = None
-    r"""Upstream annotations shared by resource and resource template descriptors."""
+    r"""Hints about who the resource is for and how important it is."""
 
     icons: Optional[List[McpIcon]] = None
+    r"""Icons of the resource."""
 
     meta: Optional[McpResourceMeta] = None
     r"""Resource `_meta` advertised upstream."""
 
     selection_id: Optional[str] = None
-    r"""Opaque selection ID scoped to this saved server and its upstream origin. Omitted on connection probes."""
+    r"""Opaque ID that selects this resource in `resource_ids` of a gateway link."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

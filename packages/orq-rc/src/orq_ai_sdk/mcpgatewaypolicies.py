@@ -6,7 +6,7 @@ from orq_ai_sdk._hooks import HookContext
 from orq_ai_sdk.types import OptionalNullable, UNSET
 from orq_ai_sdk.utils import get_security_from_env
 from orq_ai_sdk.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Any, Mapping, Optional, Union
+from typing import Any, Iterable, List, Mapping, Optional, Union
 
 
 class McpGatewayPolicies(BaseSDK):
@@ -21,9 +21,9 @@ class McpGatewayPolicies(BaseSDK):
     ) -> models.ListMcpGatewayPoliciesResponse:
         r"""List MCP gateway policies
 
-        Returns the policies that block or monitor what callers use inside a gateway.
+        Returns all the policies of an MCP gateway, oldest first. The list is not paginated.
 
-        :param gateway_id: Unique identifier of the MCP gateway.
+        :param gateway_id: Unique identifier or key of the MCP gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -114,7 +114,7 @@ class McpGatewayPolicies(BaseSDK):
             return unmarshal_json_response(
                 models.ListMcpGatewayPoliciesResponse, http_res
             )
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -137,9 +137,9 @@ class McpGatewayPolicies(BaseSDK):
     ) -> models.ListMcpGatewayPoliciesResponse:
         r"""List MCP gateway policies
 
-        Returns the policies that block or monitor what callers use inside a gateway.
+        Returns all the policies of an MCP gateway, oldest first. The list is not paginated.
 
-        :param gateway_id: Unique identifier of the MCP gateway.
+        :param gateway_id: Unique identifier or key of the MCP gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -230,7 +230,7 @@ class McpGatewayPolicies(BaseSDK):
             return unmarshal_json_response(
                 models.ListMcpGatewayPoliciesResponse, http_res
             )
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -250,12 +250,6 @@ class McpGatewayPolicies(BaseSDK):
         action: models.McpGatewayPolicyAction,
         condition: str,
         description: Optional[str] = None,
-        condition_config: Optional[
-            Union[
-                models.CreateMcpGatewayPolicyRequestConditionConfig,
-                models.CreateMcpGatewayPolicyRequestConditionConfigTypedDict,
-            ]
-        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -265,12 +259,11 @@ class McpGatewayPolicies(BaseSDK):
 
         Creates a policy that blocks or monitors calls to a gateway when its condition matches. The change applies to the next call.
 
-        :param gateway_id: Unique identifier of the MCP gateway.
-        :param display_name:
+        :param gateway_id: Unique identifier or key of the MCP gateway.
+        :param display_name: Name of the policy.
         :param action:
         :param condition: CEL expression that decides when the policy matches. It must compile and return a boolean.
-        :param description:
-        :param condition_config: Policy builder state that produced `condition`.
+        :param description: Note about what the policy is for.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -296,10 +289,6 @@ class McpGatewayPolicies(BaseSDK):
                 description=description,
                 action=action,
                 condition=condition,
-                condition_config=utils.get_pydantic_model(
-                    condition_config,
-                    Optional[models.CreateMcpGatewayPolicyRequestConditionConfig],
-                ),
             ),
         )
 
@@ -378,7 +367,9 @@ class McpGatewayPolicies(BaseSDK):
             return unmarshal_json_response(
                 models.CreateMcpGatewayPolicyResponse, http_res
             )
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -398,12 +389,6 @@ class McpGatewayPolicies(BaseSDK):
         action: models.McpGatewayPolicyAction,
         condition: str,
         description: Optional[str] = None,
-        condition_config: Optional[
-            Union[
-                models.CreateMcpGatewayPolicyRequestConditionConfig,
-                models.CreateMcpGatewayPolicyRequestConditionConfigTypedDict,
-            ]
-        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -413,12 +398,11 @@ class McpGatewayPolicies(BaseSDK):
 
         Creates a policy that blocks or monitors calls to a gateway when its condition matches. The change applies to the next call.
 
-        :param gateway_id: Unique identifier of the MCP gateway.
-        :param display_name:
+        :param gateway_id: Unique identifier or key of the MCP gateway.
+        :param display_name: Name of the policy.
         :param action:
         :param condition: CEL expression that decides when the policy matches. It must compile and return a boolean.
-        :param description:
-        :param condition_config: Policy builder state that produced `condition`.
+        :param description: Note about what the policy is for.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -444,10 +428,6 @@ class McpGatewayPolicies(BaseSDK):
                 description=description,
                 action=action,
                 condition=condition,
-                condition_config=utils.get_pydantic_model(
-                    condition_config,
-                    Optional[models.CreateMcpGatewayPolicyRequestConditionConfig],
-                ),
             ),
         )
 
@@ -526,7 +506,9 @@ class McpGatewayPolicies(BaseSDK):
             return unmarshal_json_response(
                 models.CreateMcpGatewayPolicyResponse, http_res
             )
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -552,7 +534,7 @@ class McpGatewayPolicies(BaseSDK):
 
         Deletes a policy. The response body is empty when the delete succeeds.
 
-        :param gateway_id: Unique identifier of the MCP gateway.
+        :param gateway_id: Unique identifier or key of the MCP gateway.
         :param id: Unique identifier of the policy.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -645,7 +627,7 @@ class McpGatewayPolicies(BaseSDK):
             return unmarshal_json_response(
                 models.DeleteMcpGatewayPolicyResponse, http_res
             )
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -671,7 +653,7 @@ class McpGatewayPolicies(BaseSDK):
 
         Deletes a policy. The response body is empty when the delete succeeds.
 
-        :param gateway_id: Unique identifier of the MCP gateway.
+        :param gateway_id: Unique identifier or key of the MCP gateway.
         :param id: Unique identifier of the policy.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -764,7 +746,7 @@ class McpGatewayPolicies(BaseSDK):
             return unmarshal_json_response(
                 models.DeleteMcpGatewayPolicyResponse, http_res
             )
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -785,12 +767,6 @@ class McpGatewayPolicies(BaseSDK):
         description: Optional[str] = None,
         action: Optional[models.McpGatewayPolicyAction] = None,
         condition: Optional[str] = None,
-        condition_config: Optional[
-            Union[
-                models.UpdateMcpGatewayPolicyRequestConditionConfig,
-                models.UpdateMcpGatewayPolicyRequestConditionConfigTypedDict,
-            ]
-        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -800,13 +776,12 @@ class McpGatewayPolicies(BaseSDK):
 
         Updates a policy. Omitted fields keep their current values.
 
-        :param gateway_id: Unique identifier of the MCP gateway.
+        :param gateway_id: Unique identifier or key of the MCP gateway.
         :param id: Unique identifier of the policy.
-        :param display_name:
-        :param description:
+        :param display_name: Name of the policy.
+        :param description: Note about what the policy is for.
         :param action:
         :param condition: Replaces the condition. It must compile and return a boolean.
-        :param condition_config: Replaces the policy builder state; sent together with `condition`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -833,10 +808,6 @@ class McpGatewayPolicies(BaseSDK):
                 description=description,
                 action=action,
                 condition=condition,
-                condition_config=utils.get_pydantic_model(
-                    condition_config,
-                    Optional[models.UpdateMcpGatewayPolicyRequestConditionConfig],
-                ),
             ),
         )
 
@@ -915,7 +886,9 @@ class McpGatewayPolicies(BaseSDK):
             return unmarshal_json_response(
                 models.UpdateMcpGatewayPolicyResponse, http_res
             )
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -936,12 +909,6 @@ class McpGatewayPolicies(BaseSDK):
         description: Optional[str] = None,
         action: Optional[models.McpGatewayPolicyAction] = None,
         condition: Optional[str] = None,
-        condition_config: Optional[
-            Union[
-                models.UpdateMcpGatewayPolicyRequestConditionConfig,
-                models.UpdateMcpGatewayPolicyRequestConditionConfigTypedDict,
-            ]
-        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -951,13 +918,12 @@ class McpGatewayPolicies(BaseSDK):
 
         Updates a policy. Omitted fields keep their current values.
 
-        :param gateway_id: Unique identifier of the MCP gateway.
+        :param gateway_id: Unique identifier or key of the MCP gateway.
         :param id: Unique identifier of the policy.
-        :param display_name:
-        :param description:
+        :param display_name: Name of the policy.
+        :param description: Note about what the policy is for.
         :param action:
         :param condition: Replaces the condition. It must compile and return a boolean.
-        :param condition_config: Replaces the policy builder state; sent together with `condition`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -984,10 +950,6 @@ class McpGatewayPolicies(BaseSDK):
                 description=description,
                 action=action,
                 condition=condition,
-                condition_config=utils.get_pydantic_model(
-                    condition_config,
-                    Optional[models.UpdateMcpGatewayPolicyRequestConditionConfig],
-                ),
             ),
         )
 
@@ -1066,7 +1028,309 @@ class McpGatewayPolicies(BaseSDK):
             return unmarshal_json_response(
                 models.UpdateMcpGatewayPolicyResponse, http_res
             )
-        if utils.match_response(http_res, "401", "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
+            response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
+            raise models.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+
+        raise models.APIDefaultError("Unexpected response received", http_res)
+
+    def test(
+        self,
+        *,
+        gateway_id: str,
+        caller: Union[models.McpAccessCaller, models.McpAccessCallerTypedDict],
+        item: Optional[
+            Union[
+                models.McpGatewayPolicyTestItem,
+                models.McpGatewayPolicyTestItemTypedDict,
+            ]
+        ] = None,
+        skills: Optional[
+            Union[
+                Iterable[models.McpAccessSkillRef],
+                Iterable[models.McpAccessSkillRefTypedDict],
+            ]
+        ] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.TestMcpGatewayPoliciesResponse:
+        r"""Test MCP gateway policies
+
+        Evaluates the saved policies of an MCP gateway for one caller and returns the decision for each item. The items are not called.
+
+        :param gateway_id: Unique identifier or key of the MCP gateway.
+        :param caller: Caller to test; API keys cannot be tested. The test does not check that an IdP group, agent or identity exists.
+        :param item: Tool, prompt, resource or skill to test, even if the gateway does not expose it. Omit it to test every exposed tool, prompt and resource, and the skills in `skills`.
+        :param skills: Skills to test when `item` is omitted. A skill that is not listed here is not tested.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 600000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.McpGatewayPolicyTestRequest(
+            gateway_id=gateway_id,
+            test_mcp_gateway_policies_request=models.TestMcpGatewayPoliciesRequest(
+                caller=utils.get_pydantic_model(caller, models.McpAccessCaller),
+                item=utils.get_pydantic_model(
+                    item, Optional[models.McpGatewayPolicyTestItem]
+                ),
+                skills=utils.get_pydantic_model(
+                    skills, Optional[List[models.McpAccessSkillRef]]
+                ),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v2/mcp-gateways/{gateway_id}/policies:test",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.test_mcp_gateway_policies_request,
+                False,
+                False,
+                "json",
+                models.TestMcpGatewayPoliciesRequest,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="McpGatewayPolicyTest",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["MCP Gateway"],
+                extensions={
+                    "x-cli-group": "mcpGatewayPolicies",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "test",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Test MCP gateway policies",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies:test\' \\\n  --header "Authorization: Bearer $ORQ_MANAGEMENT_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "caller": {\n      "kind": "MCP_ACCESS_CALLER_KIND_TEAM",\n      "id": "3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10"\n    },\n    "item": {\n      "type": "MCP_ACCESS_ITEM_TYPE_TOOL",\n      "server_id": "mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n      "name": "delete_issue"\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python - Test MCP gateway policies",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nresult = client.mcp_gateway_policies.test(\n    gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n    caller={\n        "kind": "MCP_ACCESS_CALLER_KIND_TEAM",\n        "id": "3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10",\n    },\n    item={\n        "type": "MCP_ACCESS_ITEM_TYPE_TOOL",\n        "server_id": "mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n        "name": "delete_issue",\n    },\n)\n\nprint(result.results[0].decision)\n',
+                        },
+                        {
+                            "label": "Node.js - Test MCP gateway policies",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpGatewayPolicies.test({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  testMcpGatewayPoliciesRequest: {\n    caller: {\n      kind: 'MCP_ACCESS_CALLER_KIND_TEAM',\n      id: '3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10',\n    },\n    item: {\n      type: 'MCP_ACCESS_ITEM_TYPE_TOOL',\n      serverId: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n      name: 'delete_issue',\n    },\n  },\n});\n\nconsole.log(result.results?.[0]?.decision);\n",
+                        },
+                    ],
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.TestMcpGatewayPoliciesResponse, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
+            response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
+            raise models.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+
+        raise models.APIDefaultError("Unexpected response received", http_res)
+
+    async def test_async(
+        self,
+        *,
+        gateway_id: str,
+        caller: Union[models.McpAccessCaller, models.McpAccessCallerTypedDict],
+        item: Optional[
+            Union[
+                models.McpGatewayPolicyTestItem,
+                models.McpGatewayPolicyTestItemTypedDict,
+            ]
+        ] = None,
+        skills: Optional[
+            Union[
+                Iterable[models.McpAccessSkillRef],
+                Iterable[models.McpAccessSkillRefTypedDict],
+            ]
+        ] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.TestMcpGatewayPoliciesResponse:
+        r"""Test MCP gateway policies
+
+        Evaluates the saved policies of an MCP gateway for one caller and returns the decision for each item. The items are not called.
+
+        :param gateway_id: Unique identifier or key of the MCP gateway.
+        :param caller: Caller to test; API keys cannot be tested. The test does not check that an IdP group, agent or identity exists.
+        :param item: Tool, prompt, resource or skill to test, even if the gateway does not expose it. Omit it to test every exposed tool, prompt and resource, and the skills in `skills`.
+        :param skills: Skills to test when `item` is omitted. A skill that is not listed here is not tested.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 600000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.McpGatewayPolicyTestRequest(
+            gateway_id=gateway_id,
+            test_mcp_gateway_policies_request=models.TestMcpGatewayPoliciesRequest(
+                caller=utils.get_pydantic_model(caller, models.McpAccessCaller),
+                item=utils.get_pydantic_model(
+                    item, Optional[models.McpGatewayPolicyTestItem]
+                ),
+                skills=utils.get_pydantic_model(
+                    skills, Optional[List[models.McpAccessSkillRef]]
+                ),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v2/mcp-gateways/{gateway_id}/policies:test",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.test_mcp_gateway_policies_request,
+                False,
+                False,
+                "json",
+                models.TestMcpGatewayPoliciesRequest,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="McpGatewayPolicyTest",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["MCP Gateway"],
+                extensions={
+                    "x-cli-group": "mcpGatewayPolicies",
+                    "x-cli-help-section": "AI Gateway",
+                    "x-cli-name": "test",
+                    "x-code-samples": [
+                        {
+                            "label": "Core - Test MCP gateway policies",
+                            "lang": "curl",
+                            "source": 'curl --request POST \\\n  --url \'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies:test\' \\\n  --header "Authorization: Bearer $ORQ_MANAGEMENT_KEY" \\\n  --header \'Content-Type: application/json\' \\\n  --data \'{\n    "caller": {\n      "kind": "MCP_ACCESS_CALLER_KIND_TEAM",\n      "id": "3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10"\n    },\n    "item": {\n      "type": "MCP_ACCESS_ITEM_TYPE_TOOL",\n      "server_id": "mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n      "name": "delete_issue"\n    }\n  }\'\n',
+                        },
+                        {
+                            "label": "Python - Test MCP gateway policies",
+                            "lang": "python",
+                            "source": 'import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ["ORQ_MANAGEMENT_KEY"])\n\nresult = client.mcp_gateway_policies.test(\n    gateway_id="mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n    caller={\n        "kind": "MCP_ACCESS_CALLER_KIND_TEAM",\n        "id": "3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10",\n    },\n    item={\n        "type": "MCP_ACCESS_ITEM_TYPE_TOOL",\n        "server_id": "mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD",\n        "name": "delete_issue",\n    },\n)\n\nprint(result.results[0].decision)\n',
+                        },
+                        {
+                            "label": "Node.js - Test MCP gateway policies",
+                            "lang": "typescript",
+                            "source": "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpGatewayPolicies.test({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  testMcpGatewayPoliciesRequest: {\n    caller: {\n      kind: 'MCP_ACCESS_CALLER_KIND_TEAM',\n      id: '3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10',\n    },\n    item: {\n      type: 'MCP_ACCESS_ITEM_TYPE_TOOL',\n      serverId: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n      name: 'delete_issue',\n    },\n  },\n});\n\nconsole.log(result.results?.[0]?.decision);\n",
+                        },
+                    ],
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.TestMcpGatewayPoliciesResponse, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

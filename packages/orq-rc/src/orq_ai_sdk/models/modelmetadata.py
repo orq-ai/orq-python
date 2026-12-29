@@ -80,6 +80,7 @@ class ModelMetadataTypedDict(TypedDict):
     per_video_second_cost: NotRequired[float]
     per_video_second_cost_1080p: NotRequired[float]
     pricing: NotRequired[PricingTypedDict]
+    primary_pricing_modality: NotRequired[str]
     reasoning_cost: NotRequired[float]
     reasoning_tokens: NotRequired[int]
     region: NotRequired[str]
@@ -275,6 +276,8 @@ class ModelMetadata(BaseModel):
     per_video_second_cost_1080p: Optional[float] = None
 
     pricing: Optional[Pricing] = None
+
+    primary_pricing_modality: Optional[str] = None
 
     reasoning_cost: Optional[float] = None
 
@@ -503,6 +506,7 @@ class ModelMetadata(BaseModel):
                 "per_video_second_cost",
                 "per_video_second_cost_1080p",
                 "pricing",
+                "primary_pricing_modality",
                 "reasoning_cost",
                 "reasoning_tokens",
                 "region",

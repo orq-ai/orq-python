@@ -9,11 +9,11 @@ from typing_extensions import TypedDict
 class McpConnectionTypedDict(TypedDict):
     type: McpConnectionType
     url: str
-    r"""Upstream endpoint; must use the http or https scheme."""
+    r"""URL of the MCP server, or base URL of the API for OPENAPI. Must use the http or https scheme."""
 
 
 class McpConnection(BaseModel):
     type: McpConnectionType
 
     url: str
-    r"""Upstream endpoint; must use the http or https scheme."""
+    r"""URL of the MCP server, or base URL of the API for OPENAPI. Must use the http or https scheme."""

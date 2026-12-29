@@ -15,16 +15,22 @@ from typing_extensions import NotRequired, TypedDict
 
 class McpHealthCheckResultTypedDict(TypedDict):
     checked_at: NotRequired[str]
+    r"""Time of the check, in RFC 3339 format."""
     ok: NotRequired[bool]
+    r"""Whether the check passed."""
     latency_ms: NotRequired[int]
+    r"""Duration of the check in milliseconds."""
 
 
 class McpHealthCheckResult(BaseModel):
     checked_at: Optional[str] = None
+    r"""Time of the check, in RFC 3339 format."""
 
     ok: Optional[bool] = None
+    r"""Whether the check passed."""
 
     latency_ms: Optional[int] = None
+    r"""Duration of the check in milliseconds."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

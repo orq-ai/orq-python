@@ -17,18 +17,24 @@ class McpResourceAnnotationsTypedDict(TypedDict):
     r"""Upstream annotations shared by resource and resource template descriptors."""
 
     audience: NotRequired[List[str]]
+    r"""Who the resource is for: `user`, `assistant` or both."""
     last_modified: NotRequired[str]
+    r"""Time of the last change to the resource, in ISO 8601 format."""
     priority: NotRequired[float]
+    r"""Importance of the resource, from 0 to 1. Omitted when the server sent none or 0."""
 
 
 class McpResourceAnnotations(BaseModel):
     r"""Upstream annotations shared by resource and resource template descriptors."""
 
     audience: Optional[List[str]] = None
+    r"""Who the resource is for: `user`, `assistant` or both."""
 
     last_modified: Optional[str] = None
+    r"""Time of the last change to the resource, in ISO 8601 format."""
 
     priority: Optional[float] = None
+    r"""Importance of the resource, from 0 to 1. Omitted when the server sent none or 0."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
