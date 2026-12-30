@@ -24,3 +24,20 @@ jobs:
     with:
       target: orq-ai-sdk-prerelease-python
       force: ${{ inputs.force }}
+
+  bartolo-rc:
+    name: Generate Bartolo RC
+    permissions:
+      contents: read
+    uses: ./.github/workflows/bartolo-rc.yml
+    with:
+      phase: generate
+
+  compare-rc:
+    name: Check RC parity
+    needs: [publish, bartolo-rc]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/bartolo-rc.yml
+    with:
+      phase: compare
