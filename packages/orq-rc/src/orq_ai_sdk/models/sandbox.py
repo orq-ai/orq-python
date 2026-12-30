@@ -36,7 +36,7 @@ class SandboxTypedDict(TypedDict):
     created_at: datetime
     expires_at: datetime
     image_id: str
-    r"""Project image chosen at creation. Create a new sandbox to change the image."""
+    r"""Current project-approved image. Stops and resumes preserve this selection."""
     checkpoint_generation: NotRequired[int]
     durable_workspace: NotRequired[bool]
     r"""Uses private storage for /workspace independent of compute checkpoints. Recovery requires the original volume."""
@@ -59,7 +59,7 @@ class Sandbox(BaseModel):
     expires_at: datetime
 
     image_id: str
-    r"""Project image chosen at creation. Create a new sandbox to change the image."""
+    r"""Current project-approved image. Stops and resumes preserve this selection."""
 
     checkpoint_generation: Optional[int] = None
 

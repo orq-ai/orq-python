@@ -96,13 +96,15 @@ class ModelCreateVertexResponseBodyTypedDict(TypedDict):
     pricing_url: Nullable[str]
     provider: str
     ref_id: str
-    r"""Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."""
+    r"""Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."""
     updated: str
     auto_model_pool: NotRequired[AutoModelPoolTypedDict]
     legacy_uuid: NotRequired[str]
     r"""Identifier this model had in the legacy model catalog. Deprecated: use id."""
     model_developer: NotRequired[str]
     model_family: NotRequired[str]
+    ref_id_verified: NotRequired[bool]
+    r"""The workspace-qualified reference was verified against the model registration."""
     sharing: NotRequired[ModelSharingConfigTypedDict]
 
 
@@ -156,7 +158,7 @@ class ModelCreateVertexResponseBody(BaseModel):
     provider: str
 
     ref_id: Annotated[str, pydantic.Field(alias="refId")]
-    r"""Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."""
+    r"""Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."""
 
     updated: str
 
@@ -174,6 +176,11 @@ class ModelCreateVertexResponseBody(BaseModel):
 
     model_family: Optional[str] = None
 
+    ref_id_verified: Annotated[
+        Optional[bool], pydantic.Field(alias="refIdVerified")
+    ] = None
+    r"""The workspace-qualified reference was verified against the model registration."""
+
     sharing: Optional[ModelSharingConfig] = None
 
     @model_serializer(mode="wrap")
@@ -187,6 +194,7 @@ class ModelCreateVertexResponseBody(BaseModel):
                 "legacy_uuid",
                 "model_developer",
                 "model_family",
+                "refIdVerified",
                 "sharing",
             ]
         )

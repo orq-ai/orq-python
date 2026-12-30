@@ -15,6 +15,7 @@
 * [run_command](#run_command) - Run a command
 * [get_command](#get_command) - Get command status and output
 * [cancel_command](#cancel_command) - Cancel a command
+* [write_command_input](#write_command_input) - Write command input
 * [read_file](#read_file) - Read a file
 * [write_file_json](#write_file_json) - Write a file
 * [write_file_raw](#write_file_raw) - Write a file
@@ -241,7 +242,7 @@ with Orq(
 
 ## delete
 
-Delete the sandbox and its checkpoints. A busy sandbox must finish or cancel its command first.
+Delete the sandbox, its workspace and its checkpoints. Wait for all commands to finish or cancel them first.
 
 ### Example Usage
 
@@ -282,7 +283,7 @@ with Orq(
 
 ## update
 
-Change the idle timeout using the current sandbox revision.
+Send the current revision and at least one of idle_timeout_seconds or image_id. To change images, stop the sandbox first. Both images must support interactive commands and the same durable workspace. Changing images preserves /workspace and replaces the rest of the filesystem. Requires sandbox.update and, for image changes, sandbox.execute.
 
 ### Example Usage
 
@@ -296,7 +297,7 @@ with Orq(
     api_key=os.getenv("ORQ_API_KEY"),
 ) as orq:
 
-    res = orq.sandboxes.update(sandbox_id="<id>", idle_timeout_seconds=586043, revision="<value>")
+    res = orq.sandboxes.update(sandbox_id="<id>", revision="<value>")
 
     # Handle response
     print(res)
@@ -305,12 +306,13 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `sandbox_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `idle_timeout_seconds`                                              | *int*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `revision`                                                          | *str*                                                               | :heavy_check_mark:                                                  | Use the revision from the latest sandbox response.                  |
-| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+| Parameter                                                                                                                 | Type                                                                                                                      | Required                                                                                                                  | Description                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `sandbox_id`                                                                                                              | *str*                                                                                                                     | :heavy_check_mark:                                                                                                        | N/A                                                                                                                       |
+| `revision`                                                                                                                | *str*                                                                                                                     | :heavy_check_mark:                                                                                                        | Use the revision from the latest sandbox response.                                                                        |
+| `idle_timeout_seconds`                                                                                                    | *Optional[int]*                                                                                                           | :heavy_minus_sign:                                                                                                        | N/A                                                                                                                       |
+| `image_id`                                                                                                                | *Optional[str]*                                                                                                           | :heavy_minus_sign:                                                                                                        | Approved image with the same durable workspace class and disk size. Switching images discards changes outside /workspace. |
+| `retries`                                                                                                                 | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                          | :heavy_minus_sign:                                                                                                        | Configuration to override the default retry behavior of the client.                                                       |
 
 ### Response
 
@@ -368,7 +370,7 @@ with Orq(
 
 ## run_command
 
-Run one program with arguments in the workspace. A detached command continues after the request returns. Reuse the same API key, idempotency key and arguments for up to 24 hours to retrieve the result while the sandbox exists. If capacity was refused before dispatch, retry with the same key.
+Run one program in the shared workspace. A detached command continues after the request returns. At the image's max_concurrent_commands limit, additional commands receive a busy error. Retry with the same API key, idempotency key and settings to retrieve an accepted command for up to 24 hours while the sandbox exists.
 
 ### Example Usage
 
@@ -395,15 +397,16 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                                                                          | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `sandbox_id`                                                                                                       | *str*                                                                                                              | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
-| `idempotency_key`                                                                                                  | *str*                                                                                                              | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
-| `argv`                                                                                                             | List[*str*]                                                                                                        | :heavy_check_mark:                                                                                                 | Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell.                               |
-| `timeout_seconds`                                                                                                  | *Optional[int]*                                                                                                    | :heavy_minus_sign:                                                                                                 | Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands. |
-| `detached`                                                                                                         | *Optional[bool]*                                                                                                   | :heavy_minus_sign:                                                                                                 | N/A                                                                                                                |
-| `suspend_after`                                                                                                    | *Optional[bool]*                                                                                                   | :heavy_minus_sign:                                                                                                 | Start suspension as soon as the command finishes.                                                                  |
-| `retries`                                                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                   | :heavy_minus_sign:                                                                                                 | Configuration to override the default retry behavior of the client.                                                |
+| Parameter                                                                                                            | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `sandbox_id`                                                                                                         | *str*                                                                                                                | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `idempotency_key`                                                                                                    | *str*                                                                                                                | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `argv`                                                                                                               | List[*str*]                                                                                                          | :heavy_check_mark:                                                                                                   | Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell.                                 |
+| `timeout_seconds`                                                                                                    | *Optional[int]*                                                                                                      | :heavy_minus_sign:                                                                                                   | Defaults to 30 seconds. Check max_command_seconds on the selected image. Set detached for commands over 600 seconds. |
+| `detached`                                                                                                           | *Optional[bool]*                                                                                                     | :heavy_minus_sign:                                                                                                   | N/A                                                                                                                  |
+| `suspend_after`                                                                                                      | *Optional[bool]*                                                                                                     | :heavy_minus_sign:                                                                                                   | Suspend as soon as no commands remain after this one finishes. Other commands can still start while work is running. |
+| `stdin`                                                                                                              | *Optional[bool]*                                                                                                     | :heavy_minus_sign:                                                                                                   | Keep standard input open. Requires detached execution and an image with interactive_commands.                        |
+| `retries`                                                                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                     | :heavy_minus_sign:                                                                                                   | Configuration to override the default retry behavior of the client.                                                  |
 
 ### Response
 
@@ -418,7 +421,7 @@ with Orq(
 
 ## get_command
 
-Read the status and bounded final output of a command for 24 hours.
+Read status and bounded final output for 24 hours. On interactive images, request text/event-stream for live output. Each connection lasts up to 10 minutes. Reconnect with Last-Event-ID until the done event.
 
 ### Example Usage
 
@@ -441,15 +444,16 @@ with Orq(
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `sandbox_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `command_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+| Parameter                                                             | Type                                                                  | Required                                                              | Description                                                           |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `sandbox_id`                                                          | *str*                                                                 | :heavy_check_mark:                                                    | N/A                                                                   |
+| `command_id`                                                          | *str*                                                                 | :heavy_check_mark:                                                    | N/A                                                                   |
+| `last_event_id`                                                       | *Optional[int]*                                                       | :heavy_minus_sign:                                                    | Last event received when reconnecting with Accept: text/event-stream. |
+| `retries`                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)      | :heavy_minus_sign:                                                    | Configuration to override the default retry behavior of the client.   |
 
 ### Response
 
-**[models.SandboxCommand](../../models/sandboxcommand.md)**
+**[models.GetSandboxCommandResponse](../../models/getsandboxcommandresponse.md)**
 
 ### Errors
 
@@ -492,6 +496,51 @@ with Orq(
 ### Response
 
 **[models.SandboxCommand](../../models/sandboxcommand.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models.ErrorResponse   | 401                    | application/json       |
+| models.APIDefaultError | 4XX, 5XX               | \*/\*                  |
+
+## write_command_input
+
+Queue up to 16 KiB for a running command started with stdin enabled. Start at sequence zero. Retry the last write with identical data and sequence while the command is running.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="WriteSandboxCommandInput" method="put" path="/v3/sandboxes/{sandbox_id}/commands/{command_id}/stdin" -->
+```python
+from orq_ai_sdk import Orq
+import os
+
+
+with Orq(
+    api_key=os.getenv("ORQ_API_KEY"),
+) as orq:
+
+    res = orq.sandboxes.write_command_input(sandbox_id="<id>", command_id="<id>", sequence=600437)
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `sandbox_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `command_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `sequence`                                                          | *int*                                                               | :heavy_check_mark:                                                  | Start at zero and use next_sequence after each accepted write.      |
+| `data`                                                              | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Base64 input, up to 16 KiB decoded. Required unless eof is true.    |
+| `eof`                                                               | *Optional[bool]*                                                    | :heavy_minus_sign:                                                  | Close stdin after the final bytes.                                  |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.WriteSandboxCommandInputResponse](../../models/writesandboxcommandinputresponse.md)**
 
 ### Errors
 

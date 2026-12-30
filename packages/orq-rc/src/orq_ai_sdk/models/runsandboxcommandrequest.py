@@ -18,10 +18,12 @@ class RunSandboxCommandRequestTypedDict(TypedDict):
     argv: List[str]
     r"""Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell."""
     timeout_seconds: NotRequired[int]
-    r"""Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands."""
+    r"""Defaults to 30 seconds. Check max_command_seconds on the selected image. Set detached for commands over 600 seconds."""
     detached: NotRequired[bool]
     suspend_after: NotRequired[bool]
-    r"""Start suspension as soon as the command finishes."""
+    r"""Suspend as soon as no commands remain after this one finishes. Other commands can still start while work is running."""
+    stdin: NotRequired[bool]
+    r"""Keep standard input open. Requires detached execution and an image with interactive_commands."""
 
 
 class RunSandboxCommandRequest(BaseModel):
@@ -31,19 +33,22 @@ class RunSandboxCommandRequest(BaseModel):
     r"""Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell."""
 
     timeout_seconds: Optional[int] = None
-    r"""Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands."""
+    r"""Defaults to 30 seconds. Check max_command_seconds on the selected image. Set detached for commands over 600 seconds."""
 
     detached: Optional[bool] = None
 
     suspend_after: Optional[bool] = None
-    r"""Start suspension as soon as the command finishes."""
+    r"""Suspend as soon as no commands remain after this one finishes. Other commands can still start while work is running."""
+
+    stdin: Optional[bool] = None
+    r"""Keep standard input open. Requires detached execution and an image with interactive_commands."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["timeout_seconds", "detached", "suspend_after"])
+        optional_fields = set(["timeout_seconds", "detached", "suspend_after", "stdin"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

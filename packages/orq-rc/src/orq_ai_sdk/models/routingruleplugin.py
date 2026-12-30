@@ -38,6 +38,8 @@ class RoutingRulePluginTypedDict(TypedDict):
     checks: NotRequired[Dict[str, SignalsCheckTypedDict]]
     redact_tool_calls: NotRequired[bool]
     r"""pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."""
+    coding_auto_detect: NotRequired[bool]
+    r"""Signals only. When true or unset, coding checks run only for requests from a recognized coding assistant. When false, enabled coding checks run on every request."""
 
 
 class RoutingRulePlugin(BaseModel):
@@ -71,6 +73,9 @@ class RoutingRulePlugin(BaseModel):
     redact_tool_calls: Optional[bool] = None
     r"""pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."""
 
+    coding_auto_detect: Optional[bool] = None
+    r"""Signals only. When true or unset, coding checks run only for requests from a recognized coding assistant. When false, enabled coding checks run on every request."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -89,6 +94,7 @@ class RoutingRulePlugin(BaseModel):
                 "models_config",
                 "checks",
                 "redact_tool_calls",
+                "coding_auto_detect",
             ]
         )
         exclude_none = current_exclude_none()

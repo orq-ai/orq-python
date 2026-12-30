@@ -1,0 +1,10 @@
+# WriteSandboxCommandInputRequest1
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `sandbox_id`                                                                           | *str*                                                                                  | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `command_id`                                                                           | *str*                                                                                  | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `write_sandbox_command_input_request`                                                  | [models.WriteSandboxCommandInputRequest](../models/writesandboxcommandinputrequest.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |

@@ -5778,6 +5778,8 @@ if TYPE_CHECKING:
     from .getsandboxcommandop import (
         GetSandboxCommandRequest,
         GetSandboxCommandRequestTypedDict,
+        GetSandboxCommandResponse,
+        GetSandboxCommandResponseTypedDict,
     )
     from .getsandboxfileinfoop import (
         GetSandboxFileInfoRequest,
@@ -11331,6 +11333,18 @@ if TYPE_CHECKING:
         WriteMemoryStoreToolInputType,
         WriteMemoryStoreToolInputTypedDict,
     )
+    from .writesandboxcommandinputop import (
+        WriteSandboxCommandInputRequest1,
+        WriteSandboxCommandInputRequest1TypedDict,
+    )
+    from .writesandboxcommandinputrequest import (
+        WriteSandboxCommandInputRequest,
+        WriteSandboxCommandInputRequestTypedDict,
+    )
+    from .writesandboxcommandinputresponse import (
+        WriteSandboxCommandInputResponse,
+        WriteSandboxCommandInputResponseTypedDict,
+    )
     from .writesandboxfile_jsonop import (
         WriteSandboxFileJSONRequest,
         WriteSandboxFileJSONRequestTypedDict,
@@ -16182,6 +16196,8 @@ __all__ = [
     "GetRunResponseTypedDict",
     "GetSandboxCommandRequest",
     "GetSandboxCommandRequestTypedDict",
+    "GetSandboxCommandResponse",
+    "GetSandboxCommandResponseTypedDict",
     "GetSandboxFileInfoRequest",
     "GetSandboxFileInfoRequestTypedDict",
     "GetSandboxLimitsRequest",
@@ -21341,6 +21357,12 @@ __all__ = [
     "WriteMemoryStoreToolInput",
     "WriteMemoryStoreToolInputType",
     "WriteMemoryStoreToolInputTypedDict",
+    "WriteSandboxCommandInputRequest",
+    "WriteSandboxCommandInputRequest1",
+    "WriteSandboxCommandInputRequest1TypedDict",
+    "WriteSandboxCommandInputRequestTypedDict",
+    "WriteSandboxCommandInputResponse",
+    "WriteSandboxCommandInputResponseTypedDict",
     "WriteSandboxFileJSONRequest",
     "WriteSandboxFileJSONRequestTypedDict",
     "WriteSandboxFileJSONResponse",
@@ -26618,6 +26640,8 @@ _dynamic_imports: dict[str, str] = {
     "GetRunResponseTypedDict": ".getrunresponse",
     "GetSandboxCommandRequest": ".getsandboxcommandop",
     "GetSandboxCommandRequestTypedDict": ".getsandboxcommandop",
+    "GetSandboxCommandResponse": ".getsandboxcommandop",
+    "GetSandboxCommandResponseTypedDict": ".getsandboxcommandop",
     "GetSandboxFileInfoRequest": ".getsandboxfileinfoop",
     "GetSandboxFileInfoRequestTypedDict": ".getsandboxfileinfoop",
     "GetSandboxLimitsRequest": ".getsandboxlimitsop",
@@ -31345,6 +31369,12 @@ _dynamic_imports: dict[str, str] = {
     "WriteMemoryStoreToolInput": ".writememorystoretoolinput",
     "WriteMemoryStoreToolInputType": ".writememorystoretoolinput",
     "WriteMemoryStoreToolInputTypedDict": ".writememorystoretoolinput",
+    "WriteSandboxCommandInputRequest1": ".writesandboxcommandinputop",
+    "WriteSandboxCommandInputRequest1TypedDict": ".writesandboxcommandinputop",
+    "WriteSandboxCommandInputRequest": ".writesandboxcommandinputrequest",
+    "WriteSandboxCommandInputRequestTypedDict": ".writesandboxcommandinputrequest",
+    "WriteSandboxCommandInputResponse": ".writesandboxcommandinputresponse",
+    "WriteSandboxCommandInputResponseTypedDict": ".writesandboxcommandinputresponse",
     "WriteSandboxFileJSONRequest": ".writesandboxfile_jsonop",
     "WriteSandboxFileJSONRequestTypedDict": ".writesandboxfile_jsonop",
     "WriteSandboxFileJSONResponse": ".writesandboxfile_jsonop",

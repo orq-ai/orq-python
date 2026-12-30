@@ -11,6 +11,11 @@ from orq_ai_sdk.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Any, IO, Iterable, List, Mapping, Optional, Union
 
 
+class GetCommandAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    TEXT_EVENT_STREAM = "text/event-stream"
+
+
 class ReadFileAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_OCTET_STREAM = "application/octet-stream"
@@ -1070,7 +1075,7 @@ class Sandboxes(BaseSDK):
     ) -> models.DeleteSandboxResponse:
         r"""Delete sandbox
 
-        Delete the sandbox and its checkpoints. A busy sandbox must finish or cancel its command first.
+        Delete the sandbox, its workspace and its checkpoints. Wait for all commands to finish or cancel them first.
 
         :param sandbox_id:
         :param retries: Override the default retry configuration for this method
@@ -1163,7 +1168,7 @@ class Sandboxes(BaseSDK):
     ) -> models.DeleteSandboxResponse:
         r"""Delete sandbox
 
-        Delete the sandbox and its checkpoints. A busy sandbox must finish or cancel its command first.
+        Delete the sandbox, its workspace and its checkpoints. Wait for all commands to finish or cancel them first.
 
         :param sandbox_id:
         :param retries: Override the default retry configuration for this method
@@ -1249,8 +1254,9 @@ class Sandboxes(BaseSDK):
         self,
         *,
         sandbox_id: str,
-        idle_timeout_seconds: int,
         revision: str,
+        idle_timeout_seconds: Optional[int] = None,
+        image_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1258,11 +1264,12 @@ class Sandboxes(BaseSDK):
     ) -> models.Sandbox:
         r"""Update sandbox
 
-        Change the idle timeout using the current sandbox revision.
+        Send the current revision and at least one of idle_timeout_seconds or image_id. To change images, stop the sandbox first. Both images must support interactive commands and the same durable workspace. Changing images preserves /workspace and replaces the rest of the filesystem. Requires sandbox.update and, for image changes, sandbox.execute.
 
         :param sandbox_id:
-        :param idle_timeout_seconds:
         :param revision: Use the revision from the latest sandbox response.
+        :param idle_timeout_seconds:
+        :param image_id: Approved image with the same durable workspace class and disk size. Switching images discards changes outside /workspace.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1286,6 +1293,7 @@ class Sandboxes(BaseSDK):
             update_sandbox_request=models.UpdateSandboxRequest(
                 idle_timeout_seconds=idle_timeout_seconds,
                 revision=revision,
+                image_id=image_id,
             ),
         )
 
@@ -1331,7 +1339,15 @@ class Sandboxes(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Sandboxes"],
-                extensions=None,
+                extensions={
+                    "x-code-samples": [
+                        {
+                            "label": "Switch a stopped sandbox to a compatible approved image",
+                            "lang": "curl",
+                            "source": 'curl --request PATCH "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --json "{\\"revision\\":\\"$REVISION\\",\\"image_id\\":\\"$IMAGE_ID\\"}"\n',
+                        }
+                    ]
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1357,8 +1373,9 @@ class Sandboxes(BaseSDK):
         self,
         *,
         sandbox_id: str,
-        idle_timeout_seconds: int,
         revision: str,
+        idle_timeout_seconds: Optional[int] = None,
+        image_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1366,11 +1383,12 @@ class Sandboxes(BaseSDK):
     ) -> models.Sandbox:
         r"""Update sandbox
 
-        Change the idle timeout using the current sandbox revision.
+        Send the current revision and at least one of idle_timeout_seconds or image_id. To change images, stop the sandbox first. Both images must support interactive commands and the same durable workspace. Changing images preserves /workspace and replaces the rest of the filesystem. Requires sandbox.update and, for image changes, sandbox.execute.
 
         :param sandbox_id:
-        :param idle_timeout_seconds:
         :param revision: Use the revision from the latest sandbox response.
+        :param idle_timeout_seconds:
+        :param image_id: Approved image with the same durable workspace class and disk size. Switching images discards changes outside /workspace.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1394,6 +1412,7 @@ class Sandboxes(BaseSDK):
             update_sandbox_request=models.UpdateSandboxRequest(
                 idle_timeout_seconds=idle_timeout_seconds,
                 revision=revision,
+                image_id=image_id,
             ),
         )
 
@@ -1439,7 +1458,15 @@ class Sandboxes(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["Sandboxes"],
-                extensions=None,
+                extensions={
+                    "x-code-samples": [
+                        {
+                            "label": "Switch a stopped sandbox to a compatible approved image",
+                            "lang": "curl",
+                            "source": 'curl --request PATCH "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --json "{\\"revision\\":\\"$REVISION\\",\\"image_id\\":\\"$IMAGE_ID\\"}"\n',
+                        }
+                    ]
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1668,6 +1695,7 @@ class Sandboxes(BaseSDK):
         timeout_seconds: Optional[int] = None,
         detached: Optional[bool] = None,
         suspend_after: Optional[bool] = None,
+        stdin: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1675,14 +1703,15 @@ class Sandboxes(BaseSDK):
     ) -> models.SandboxCommand:
         r"""Run a command
 
-        Run one program with arguments in the workspace. A detached command continues after the request returns. Reuse the same API key, idempotency key and arguments for up to 24 hours to retrieve the result while the sandbox exists. If capacity was refused before dispatch, retry with the same key.
+        Run one program in the shared workspace. A detached command continues after the request returns. At the image's max_concurrent_commands limit, additional commands receive a busy error. Retry with the same API key, idempotency key and settings to retrieve an accepted command for up to 24 hours while the sandbox exists.
 
         :param sandbox_id:
         :param idempotency_key:
         :param argv: Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell.
-        :param timeout_seconds: Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands.
+        :param timeout_seconds: Defaults to 30 seconds. Check max_command_seconds on the selected image. Set detached for commands over 600 seconds.
         :param detached:
-        :param suspend_after: Start suspension as soon as the command finishes.
+        :param suspend_after: Suspend as soon as no commands remain after this one finishes. Other commands can still start while work is running.
+        :param stdin: Keep standard input open. Requires detached execution and an image with interactive_commands.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1709,6 +1738,7 @@ class Sandboxes(BaseSDK):
                 timeout_seconds=timeout_seconds,
                 detached=detached,
                 suspend_after=suspend_after,
+                stdin=stdin,
             ),
         )
 
@@ -1765,6 +1795,11 @@ class Sandboxes(BaseSDK):
                             "label": "Run an uploaded script in the background",
                             "lang": "curl",
                             "source": 'curl --request POST "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --json \'{\n    "idempotency_key": "report-318-step-2",\n    "argv": ["python3", "report.py"],\n    "timeout_seconds": 600,\n    "detached": true\n  }\'\n',
+                        },
+                        {
+                            "label": "Run an interactive command on a compatible image",
+                            "lang": "curl",
+                            "source": 'curl --request POST "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --json \'{\n    "idempotency_key": "report-318-step-3",\n    "argv": ["python3", "-u", "-c", "print(input())"],\n    "timeout_seconds": 1800,\n    "detached": true,\n    "stdin": true\n  }\'\n',
                         },
                     ]
                 },
@@ -1798,6 +1833,7 @@ class Sandboxes(BaseSDK):
         timeout_seconds: Optional[int] = None,
         detached: Optional[bool] = None,
         suspend_after: Optional[bool] = None,
+        stdin: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1805,14 +1841,15 @@ class Sandboxes(BaseSDK):
     ) -> models.SandboxCommand:
         r"""Run a command
 
-        Run one program with arguments in the workspace. A detached command continues after the request returns. Reuse the same API key, idempotency key and arguments for up to 24 hours to retrieve the result while the sandbox exists. If capacity was refused before dispatch, retry with the same key.
+        Run one program in the shared workspace. A detached command continues after the request returns. At the image's max_concurrent_commands limit, additional commands receive a busy error. Retry with the same API key, idempotency key and settings to retrieve an accepted command for up to 24 hours while the sandbox exists.
 
         :param sandbox_id:
         :param idempotency_key:
         :param argv: Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell.
-        :param timeout_seconds: Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands.
+        :param timeout_seconds: Defaults to 30 seconds. Check max_command_seconds on the selected image. Set detached for commands over 600 seconds.
         :param detached:
-        :param suspend_after: Start suspension as soon as the command finishes.
+        :param suspend_after: Suspend as soon as no commands remain after this one finishes. Other commands can still start while work is running.
+        :param stdin: Keep standard input open. Requires detached execution and an image with interactive_commands.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1839,6 +1876,7 @@ class Sandboxes(BaseSDK):
                 timeout_seconds=timeout_seconds,
                 detached=detached,
                 suspend_after=suspend_after,
+                stdin=stdin,
             ),
         )
 
@@ -1896,6 +1934,11 @@ class Sandboxes(BaseSDK):
                             "lang": "curl",
                             "source": 'curl --request POST "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --json \'{\n    "idempotency_key": "report-318-step-2",\n    "argv": ["python3", "report.py"],\n    "timeout_seconds": 600,\n    "detached": true\n  }\'\n',
                         },
+                        {
+                            "label": "Run an interactive command on a compatible image",
+                            "lang": "curl",
+                            "source": 'curl --request POST "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --json \'{\n    "idempotency_key": "report-318-step-3",\n    "argv": ["python3", "-u", "-c", "print(input())"],\n    "timeout_seconds": 1800,\n    "detached": true,\n    "stdin": true\n  }\'\n',
+                        },
                     ]
                 },
             ),
@@ -1924,20 +1967,24 @@ class Sandboxes(BaseSDK):
         *,
         sandbox_id: str,
         command_id: str,
+        last_event_id: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
+        accept_header_override: Optional[GetCommandAcceptEnum] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.SandboxCommand:
+    ) -> models.GetSandboxCommandResponse:
         r"""Get command status and output
 
-        Read the status and bounded final output of a command for 24 hours.
+        Read status and bounded final output for 24 hours. On interactive images, request text/event-stream for live output. Each connection lasts up to 10 minutes. Reconnect with Last-Event-ID until the done event.
 
         :param sandbox_id:
         :param command_id:
+        :param last_event_id: Last event received when reconnecting with Accept: text/event-stream.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
         :param http_headers: Additional headers to set or replace on requests.
         """
         base_url = None
@@ -1956,6 +2003,7 @@ class Sandboxes(BaseSDK):
         request = models.GetSandboxCommandRequest(
             sandbox_id=sandbox_id,
             command_id=command_id,
+            last_event_id=last_event_id,
         )
 
         req = self._build_request(
@@ -1968,7 +2016,9 @@ class Sandboxes(BaseSDK):
             request_has_path_params=True,
             request_has_query_params=True,
             user_agent_header="user-agent",
-            accept_header_value="application/json",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, text/event-stream;q=0",
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
@@ -1999,7 +2049,12 @@ class Sandboxes(BaseSDK):
                             "label": "Fetch the result of a detached command",
                             "lang": "curl",
                             "source": 'curl "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID" \\\n  --header "Authorization: Bearer $ORQ_API_KEY"\n',
-                        }
+                        },
+                        {
+                            "label": "Follow output as the command runs",
+                            "lang": "curl",
+                            "source": 'curl --no-buffer "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Accept: text/event-stream\'\n',
+                        },
                     ]
                 },
             ),
@@ -2011,6 +2066,8 @@ class Sandboxes(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SandboxCommand, http_res)
+        if utils.match_response(http_res, "200", "text/event-stream"):
+            return http_res.text
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
@@ -2028,20 +2085,24 @@ class Sandboxes(BaseSDK):
         *,
         sandbox_id: str,
         command_id: str,
+        last_event_id: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
+        accept_header_override: Optional[GetCommandAcceptEnum] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.SandboxCommand:
+    ) -> models.GetSandboxCommandResponse:
         r"""Get command status and output
 
-        Read the status and bounded final output of a command for 24 hours.
+        Read status and bounded final output for 24 hours. On interactive images, request text/event-stream for live output. Each connection lasts up to 10 minutes. Reconnect with Last-Event-ID until the done event.
 
         :param sandbox_id:
         :param command_id:
+        :param last_event_id: Last event received when reconnecting with Accept: text/event-stream.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
         :param http_headers: Additional headers to set or replace on requests.
         """
         base_url = None
@@ -2060,6 +2121,7 @@ class Sandboxes(BaseSDK):
         request = models.GetSandboxCommandRequest(
             sandbox_id=sandbox_id,
             command_id=command_id,
+            last_event_id=last_event_id,
         )
 
         req = self._build_request_async(
@@ -2072,7 +2134,9 @@ class Sandboxes(BaseSDK):
             request_has_path_params=True,
             request_has_query_params=True,
             user_agent_header="user-agent",
-            accept_header_value="application/json",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, text/event-stream;q=0",
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
@@ -2103,7 +2167,12 @@ class Sandboxes(BaseSDK):
                             "label": "Fetch the result of a detached command",
                             "lang": "curl",
                             "source": 'curl "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID" \\\n  --header "Authorization: Bearer $ORQ_API_KEY"\n',
-                        }
+                        },
+                        {
+                            "label": "Follow output as the command runs",
+                            "lang": "curl",
+                            "source": 'curl --no-buffer "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --header \'Accept: text/event-stream\'\n',
+                        },
                     ]
                 },
             ),
@@ -2115,6 +2184,8 @@ class Sandboxes(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SandboxCommand, http_res)
+        if utils.match_response(http_res, "200", "text/event-stream"):
+            return http_res.text
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
@@ -2307,6 +2378,254 @@ class Sandboxes(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SandboxCommand, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
+            raise models.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+
+        raise models.APIDefaultError("Unexpected response received", http_res)
+
+    def write_command_input(
+        self,
+        *,
+        sandbox_id: str,
+        command_id: str,
+        sequence: int,
+        data: Optional[str] = None,
+        eof: Optional[bool] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.WriteSandboxCommandInputResponse:
+        r"""Write command input
+
+        Queue up to 16 KiB for a running command started with stdin enabled. Start at sequence zero. Retry the last write with identical data and sequence while the command is running.
+
+        :param sandbox_id:
+        :param command_id:
+        :param sequence: Start at zero and use next_sequence after each accepted write.
+        :param data: Base64 input, up to 16 KiB decoded. Required unless eof is true.
+        :param eof: Close stdin after the final bytes.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 600000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.WriteSandboxCommandInputRequest1(
+            sandbox_id=sandbox_id,
+            command_id=command_id,
+            write_sandbox_command_input_request=models.WriteSandboxCommandInputRequest(
+                sequence=sequence,
+                data=data,
+                eof=eof,
+            ),
+        )
+
+        req = self._build_request(
+            method="PUT",
+            path="/v3/sandboxes/{sandbox_id}/commands/{command_id}/stdin",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.write_sandbox_command_input_request,
+                False,
+                False,
+                "json",
+                models.WriteSandboxCommandInputRequest,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="WriteSandboxCommandInput",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Sandboxes"],
+                extensions={
+                    "x-code-samples": [
+                        {
+                            "label": "Send a line and close standard input",
+                            "lang": "curl",
+                            "source": 'curl --request PUT "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID/stdin" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --json \'{"sequence":0,"data":"aGVsbG8K","eof":true}\'\n',
+                        }
+                    ]
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.WriteSandboxCommandInputResponse, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
+            raise models.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.APIDefaultError("API error occurred", http_res, http_res_text)
+
+        raise models.APIDefaultError("Unexpected response received", http_res)
+
+    async def write_command_input_async(
+        self,
+        *,
+        sandbox_id: str,
+        command_id: str,
+        sequence: int,
+        data: Optional[str] = None,
+        eof: Optional[bool] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.WriteSandboxCommandInputResponse:
+        r"""Write command input
+
+        Queue up to 16 KiB for a running command started with stdin enabled. Start at sequence zero. Retry the last write with identical data and sequence while the command is running.
+
+        :param sandbox_id:
+        :param command_id:
+        :param sequence: Start at zero and use next_sequence after each accepted write.
+        :param data: Base64 input, up to 16 KiB decoded. Required unless eof is true.
+        :param eof: Close stdin after the final bytes.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 600000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.WriteSandboxCommandInputRequest1(
+            sandbox_id=sandbox_id,
+            command_id=command_id,
+            write_sandbox_command_input_request=models.WriteSandboxCommandInputRequest(
+                sequence=sequence,
+                data=data,
+                eof=eof,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PUT",
+            path="/v3/sandboxes/{sandbox_id}/commands/{command_id}/stdin",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.write_sandbox_command_input_request,
+                False,
+                False,
+                "json",
+                models.WriteSandboxCommandInputRequest,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="WriteSandboxCommandInput",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Sandboxes"],
+                extensions={
+                    "x-code-samples": [
+                        {
+                            "label": "Send a line and close standard input",
+                            "lang": "curl",
+                            "source": 'curl --request PUT "$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID/stdin" \\\n  --header "Authorization: Bearer $ORQ_API_KEY" \\\n  --json \'{"sequence":0,"data":"aGVsbG8K","eof":true}\'\n',
+                        }
+                    ]
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.WriteSandboxCommandInputResponse, http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(models.ErrorResponseData, http_res)
             raise models.ErrorResponse(response_data, http_res)
