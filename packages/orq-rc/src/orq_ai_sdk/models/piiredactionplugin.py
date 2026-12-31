@@ -17,6 +17,54 @@ ID = Literal["pii_redaction",]
 r"""PII redaction plugin."""
 
 
+class CustomEntitiesTypedDict(TypedDict):
+    name: str
+    r"""Entity type reported for a match and used in placeholders (<NAME_1>). Upper snake case; must not be a built-in entity type."""
+    pattern: str
+    r"""Regular expression in Python `regex` syntax, matched case-insensitively."""
+    context_keywords: NotRequired[List[str]]
+    r"""Words that must appear near a match for it to count. Empty: the pattern matches on its own."""
+    window: NotRequired[int]
+    r"""Words either side of a match searched for the context keywords. Defaults to 5."""
+
+
+class CustomEntities(BaseModel):
+    name: str
+    r"""Entity type reported for a match and used in placeholders (<NAME_1>). Upper snake case; must not be a built-in entity type."""
+
+    pattern: str
+    r"""Regular expression in Python `regex` syntax, matched case-insensitively."""
+
+    context_keywords: Optional[List[str]] = None
+    r"""Words that must appear near a match for it to count. Empty: the pattern matches on its own."""
+
+    window: Optional[int] = None
+    r"""Words either side of a match searched for the context keywords. Defaults to 5."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["context_keywords", "window"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
 OnFailure = Literal[
     "block",
     "passthrough",
@@ -37,6 +85,8 @@ class PIIRedactionPluginTypedDict(TypedDict):
     r"""Per-entity confidence cutoff overrides in [0,1]. Tunes confidence only and never changes which types are redacted, so every key must also appear in entities."""
     threshold: NotRequired[float]
     r"""Baseline confidence cutoff applied to every entity type without a per-entity override."""
+    custom_entities: NotRequired[List[CustomEntitiesTypedDict]]
+    r"""Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."""
     on_failure: NotRequired[OnFailure]
     r"""Behaviour when detection fails."""
     redact_tool_calls: NotRequired[bool]
@@ -62,6 +112,9 @@ class PIIRedactionPlugin(BaseModel):
     threshold: Optional[float] = None
     r"""Baseline confidence cutoff applied to every entity type without a per-entity override."""
 
+    custom_entities: Optional[List[CustomEntities]] = None
+    r"""Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."""
+
     on_failure: Optional[OnFailure] = None
     r"""Behaviour when detection fails."""
 
@@ -80,6 +133,7 @@ class PIIRedactionPlugin(BaseModel):
                 "entities",
                 "entity_thresholds",
                 "threshold",
+                "custom_entities",
                 "on_failure",
                 "redact_tool_calls",
             ]

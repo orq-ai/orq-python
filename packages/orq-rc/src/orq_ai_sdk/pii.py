@@ -6,7 +6,7 @@ from orq_ai_sdk._hooks import HookContext
 from orq_ai_sdk.types import OptionalNullable, UNSET
 from orq_ai_sdk.utils import get_security_from_env
 from orq_ai_sdk.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Any, Dict, Iterable, List, Mapping, Optional
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Union
 
 
 class Pii(BaseSDK):
@@ -234,6 +234,9 @@ class Pii(BaseSDK):
         regions: Optional[Iterable[str]] = None,
         entities: Optional[Iterable[str]] = None,
         entity_thresholds: Optional[Mapping[str, float]] = None,
+        custom_entities: Optional[
+            Union[Iterable[models.CustomEntity], Iterable[models.CustomEntityTypedDict]]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -273,6 +276,10 @@ class Pii(BaseSDK):
             all when `entities` is empty.
 
             Declarative [0,1] bound mirrors existing constraint on `threshold`.
+        :param custom_entities: Entity types defined on this request only, each a regex plus optional
+            context keywords. Always detected when supplied; a custom name may also
+            appear in `entities`. Up to 10 per request; the detector rejects unsafe
+            patterns.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -300,6 +307,9 @@ class Pii(BaseSDK):
             entities=utils.unmarshal(entities, Optional[List[str]]),
             entity_thresholds=utils.unmarshal(
                 entity_thresholds, Optional[Dict[str, float]]
+            ),
+            custom_entities=utils.get_pydantic_model(
+                custom_entities, Optional[List[models.CustomEntity]]
             ),
         )
 
@@ -384,6 +394,9 @@ class Pii(BaseSDK):
         regions: Optional[Iterable[str]] = None,
         entities: Optional[Iterable[str]] = None,
         entity_thresholds: Optional[Mapping[str, float]] = None,
+        custom_entities: Optional[
+            Union[Iterable[models.CustomEntity], Iterable[models.CustomEntityTypedDict]]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -423,6 +436,10 @@ class Pii(BaseSDK):
             all when `entities` is empty.
 
             Declarative [0,1] bound mirrors existing constraint on `threshold`.
+        :param custom_entities: Entity types defined on this request only, each a regex plus optional
+            context keywords. Always detected when supplied; a custom name may also
+            appear in `entities`. Up to 10 per request; the detector rejects unsafe
+            patterns.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -450,6 +467,9 @@ class Pii(BaseSDK):
             entities=utils.unmarshal(entities, Optional[List[str]]),
             entity_thresholds=utils.unmarshal(
                 entity_thresholds, Optional[Dict[str, float]]
+            ),
+            custom_entities=utils.get_pydantic_model(
+                custom_entities, Optional[List[models.CustomEntity]]
             ),
         )
 
@@ -534,6 +554,9 @@ class Pii(BaseSDK):
         entities: Optional[Iterable[str]] = None,
         entity_thresholds: Optional[Mapping[str, float]] = None,
         mappings: Optional[Mapping[str, str]] = None,
+        custom_entities: Optional[
+            Union[Iterable[models.CustomEntity], Iterable[models.CustomEntityTypedDict]]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -582,6 +605,10 @@ class Pii(BaseSDK):
             appears in `text`, whatever `entities` and `threshold` select. At most
             1000 entries, each value at most 512 characters. With `mappings`, `text`
             is limited to 100,000 characters.
+        :param custom_entities: Entity types defined on this request only, each a regex plus optional
+            context keywords. Always detected when supplied; a custom name may also
+            appear in `entities`. Up to 10 per request; the detector rejects unsafe
+            patterns.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -610,6 +637,9 @@ class Pii(BaseSDK):
                 entity_thresholds, Optional[Dict[str, float]]
             ),
             mappings=utils.unmarshal(mappings, Optional[Dict[str, str]]),
+            custom_entities=utils.get_pydantic_model(
+                custom_entities, Optional[List[models.CustomEntity]]
+            ),
         )
 
         req = self._build_request(
@@ -693,6 +723,9 @@ class Pii(BaseSDK):
         entities: Optional[Iterable[str]] = None,
         entity_thresholds: Optional[Mapping[str, float]] = None,
         mappings: Optional[Mapping[str, str]] = None,
+        custom_entities: Optional[
+            Union[Iterable[models.CustomEntity], Iterable[models.CustomEntityTypedDict]]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -741,6 +774,10 @@ class Pii(BaseSDK):
             appears in `text`, whatever `entities` and `threshold` select. At most
             1000 entries, each value at most 512 characters. With `mappings`, `text`
             is limited to 100,000 characters.
+        :param custom_entities: Entity types defined on this request only, each a regex plus optional
+            context keywords. Always detected when supplied; a custom name may also
+            appear in `entities`. Up to 10 per request; the detector rejects unsafe
+            patterns.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -769,6 +806,9 @@ class Pii(BaseSDK):
                 entity_thresholds, Optional[Dict[str, float]]
             ),
             mappings=utils.unmarshal(mappings, Optional[Dict[str, str]]),
+            custom_entities=utils.get_pydantic_model(
+                custom_entities, Optional[List[models.CustomEntity]]
+            ),
         )
 
         req = self._build_request_async(

@@ -3431,6 +3431,7 @@ if TYPE_CHECKING:
         CurrentDateToolInputType,
         CurrentDateToolInputTypedDict,
     )
+    from .customentity import CustomEntity, CustomEntityTypedDict
     from .datapart import DataPart, DataPartKind, DataPartTypedDict
     from .datapoint import DataPoint, DataPointTypedDict
     from .datapoint1 import Datapoint1, Datapoint1TypedDict
@@ -7859,9 +7860,13 @@ if TYPE_CHECKING:
         PatchAnnotationCellRequest,
         PatchAnnotationCellRequestTypedDict,
     )
+    from .piicustomentity import PiiCustomEntity, PiiCustomEntityTypedDict
+    from .piicustomentity1 import PIICustomEntity1, PIICustomEntity1TypedDict
     from .piiredaction import PiiRedaction, PiiRedactionTypedDict
     from .piiredactionconfig import PiiRedactionConfig, PiiRedactionConfigTypedDict
     from .piiredactionplugin import (
+        CustomEntities,
+        CustomEntitiesTypedDict,
         ID,
         OnFailure,
         PIIRedactionPlugin,
@@ -14143,6 +14148,10 @@ __all__ = [
     "CurrentDateToolInputType",
     "CurrentDateToolInputTypedDict",
     "Custom",
+    "CustomEntities",
+    "CustomEntitiesTypedDict",
+    "CustomEntity",
+    "CustomEntityTypedDict",
     "CustomTool",
     "CustomToolTypedDict",
     "CustomTypedDict",
@@ -18071,6 +18080,8 @@ __all__ = [
     "OutputTypedDict",
     "Owner",
     "OwnerTypedDict",
+    "PIICustomEntity1",
+    "PIICustomEntity1TypedDict",
     "PIIRedactionPlugin",
     "PIIRedactionPluginTypedDict",
     "Pages",
@@ -18107,6 +18118,8 @@ __all__ = [
     "PendingToolCallsTypedDict",
     "PermissionMode",
     "PhotoRealVersion",
+    "PiiCustomEntity",
+    "PiiCustomEntityTypedDict",
     "PiiRedaction",
     "PiiRedactionConfig",
     "PiiRedactionConfigTypedDict",
@@ -24545,6 +24558,8 @@ _dynamic_imports: dict[str, str] = {
     "CurrentDateToolInput": ".currentdatetoolinput",
     "CurrentDateToolInputType": ".currentdatetoolinput",
     "CurrentDateToolInputTypedDict": ".currentdatetoolinput",
+    "CustomEntity": ".customentity",
+    "CustomEntityTypedDict": ".customentity",
     "DataPart": ".datapart",
     "DataPartKind": ".datapart",
     "DataPartTypedDict": ".datapart",
@@ -28449,10 +28464,16 @@ _dynamic_imports: dict[str, str] = {
     "PartDoneEventTypedDict": ".partdoneevent",
     "PatchAnnotationCellRequest": ".patchannotationcellrequest",
     "PatchAnnotationCellRequestTypedDict": ".patchannotationcellrequest",
+    "PiiCustomEntity": ".piicustomentity",
+    "PiiCustomEntityTypedDict": ".piicustomentity",
+    "PIICustomEntity1": ".piicustomentity1",
+    "PIICustomEntity1TypedDict": ".piicustomentity1",
     "PiiRedaction": ".piiredaction",
     "PiiRedactionTypedDict": ".piiredaction",
     "PiiRedactionConfig": ".piiredactionconfig",
     "PiiRedactionConfigTypedDict": ".piiredactionconfig",
+    "CustomEntities": ".piiredactionplugin",
+    "CustomEntitiesTypedDict": ".piiredactionplugin",
     "ID": ".piiredactionplugin",
     "OnFailure": ".piiredactionplugin",
     "PIIRedactionPlugin": ".piiredactionplugin",

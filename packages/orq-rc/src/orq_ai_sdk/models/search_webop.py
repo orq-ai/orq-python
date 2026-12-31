@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .apierror import APIError
+from .piicustomentity1 import PIICustomEntity1, PIICustomEntity1TypedDict
 from dataclasses import dataclass, field
 import httpx
 from orq_ai_sdk.models import OrqError
@@ -44,6 +45,8 @@ class SearchWebPluginsTypedDict(TypedDict):
 
     id: SearchWebID
     r"""Plugin identifier. Must be pii_redaction."""
+    custom_entities: NotRequired[Nullable[List[PIICustomEntity1TypedDict]]]
+    r"""Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."""
     entities: NotRequired[Nullable[List[str]]]
     r"""Entity types to redact, using names supported by the PII detector. Used alone, this is an allowlist; combined with regions, both sets of detectors apply."""
     entity_thresholds: NotRequired[Dict[str, float]]
@@ -63,6 +66,9 @@ class SearchWebPlugins(BaseModel):
 
     id: SearchWebID
     r"""Plugin identifier. Must be pii_redaction."""
+
+    custom_entities: OptionalNullable[List[PIICustomEntity1]] = UNSET
+    r"""Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."""
 
     entities: OptionalNullable[List[str]] = UNSET
     r"""Entity types to redact, using names supported by the PII detector. Used alone, this is an allowlist; combined with regions, both sets of detectors apply."""
@@ -89,6 +95,7 @@ class SearchWebPlugins(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "custom_entities",
                 "entities",
                 "entity_thresholds",
                 "language",
@@ -97,7 +104,7 @@ class SearchWebPlugins(BaseModel):
                 "threshold",
             ]
         )
-        nullable_fields = set(["entities", "regions"])
+        nullable_fields = set(["custom_entities", "entities", "regions"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
