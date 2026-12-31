@@ -6986,6 +6986,10 @@ if TYPE_CHECKING:
         ListMcpGatewayToolsResponse,
         ListMcpGatewayToolsResponseTypedDict,
     )
+    from .listmcpserverconnectionsresponse import (
+        ListMcpServerConnectionsResponse,
+        ListMcpServerConnectionsResponseTypedDict,
+    )
     from .listmcpserversresponse import (
         ListMcpServersResponse,
         ListMcpServersResponseTypedDict,
@@ -7507,6 +7511,16 @@ if TYPE_CHECKING:
         ResourceCatalog,
         ResourceCatalogTypedDict,
     )
+    from .mcpserverconnection import McpServerConnection, McpServerConnectionTypedDict
+    from .mcpserverconnectionlistop import (
+        McpServerConnectionListRequest,
+        McpServerConnectionListRequestTypedDict,
+    )
+    from .mcpserverconnectionrevokeop import (
+        McpServerConnectionRevokeRequest,
+        McpServerConnectionRevokeRequestTypedDict,
+    )
+    from .mcpserverconnectionstatus import McpServerConnectionStatus
     from .mcpserverdeleteop import (
         McpServerDeleteRequest,
         McpServerDeleteRequestTypedDict,
@@ -9008,6 +9022,10 @@ if TYPE_CHECKING:
     from .revokemcpgatewayclientresponse import (
         RevokeMcpGatewayClientResponse,
         RevokeMcpGatewayClientResponseTypedDict,
+    )
+    from .revokemcpserverconnectionresponse import (
+        RevokeMcpServerConnectionResponse,
+        RevokeMcpServerConnectionResponseTypedDict,
     )
     from .rotateauditlogdestinationsecretresponse import (
         RotateAuditLogDestinationSecretResponse,
@@ -17161,6 +17179,8 @@ __all__ = [
     "ListMcpGatewayToolsResponseTypedDict",
     "ListMcpGatewaysResponse",
     "ListMcpGatewaysResponseTypedDict",
+    "ListMcpServerConnectionsResponse",
+    "ListMcpServerConnectionsResponseTypedDict",
     "ListMcpServersResponse",
     "ListMcpServersResponseTypedDict",
     "ListMemoriesResponse",
@@ -17615,6 +17635,13 @@ __all__ = [
     "McpRuntimeLimits",
     "McpRuntimeLimitsTypedDict",
     "McpServer",
+    "McpServerConnection",
+    "McpServerConnectionListRequest",
+    "McpServerConnectionListRequestTypedDict",
+    "McpServerConnectionRevokeRequest",
+    "McpServerConnectionRevokeRequestTypedDict",
+    "McpServerConnectionStatus",
+    "McpServerConnectionTypedDict",
     "McpServerDeleteRequest",
     "McpServerDeleteRequestTypedDict",
     "McpServerGetRequest",
@@ -19161,6 +19188,8 @@ __all__ = [
     "ReviewOutcome",
     "RevokeMcpGatewayClientResponse",
     "RevokeMcpGatewayClientResponseTypedDict",
+    "RevokeMcpServerConnectionResponse",
+    "RevokeMcpServerConnectionResponseTypedDict",
     "Role",
     "RoleToolMessage",
     "RoleUserMessage",
@@ -27679,6 +27708,8 @@ _dynamic_imports: dict[str, str] = {
     "ListMcpGatewaysResponseTypedDict": ".listmcpgatewaysresponse",
     "ListMcpGatewayToolsResponse": ".listmcpgatewaytoolsresponse",
     "ListMcpGatewayToolsResponseTypedDict": ".listmcpgatewaytoolsresponse",
+    "ListMcpServerConnectionsResponse": ".listmcpserverconnectionsresponse",
+    "ListMcpServerConnectionsResponseTypedDict": ".listmcpserverconnectionsresponse",
     "ListMcpServersResponse": ".listmcpserversresponse",
     "ListMcpServersResponseTypedDict": ".listmcpserversresponse",
     "ListMemoriesResponse": ".listmemoriesresponse",
@@ -28103,6 +28134,13 @@ _dynamic_imports: dict[str, str] = {
     "PromptCatalogTypedDict": ".mcpserver",
     "ResourceCatalog": ".mcpserver",
     "ResourceCatalogTypedDict": ".mcpserver",
+    "McpServerConnection": ".mcpserverconnection",
+    "McpServerConnectionTypedDict": ".mcpserverconnection",
+    "McpServerConnectionListRequest": ".mcpserverconnectionlistop",
+    "McpServerConnectionListRequestTypedDict": ".mcpserverconnectionlistop",
+    "McpServerConnectionRevokeRequest": ".mcpserverconnectionrevokeop",
+    "McpServerConnectionRevokeRequestTypedDict": ".mcpserverconnectionrevokeop",
+    "McpServerConnectionStatus": ".mcpserverconnectionstatus",
     "McpServerDeleteRequest": ".mcpserverdeleteop",
     "McpServerDeleteRequestTypedDict": ".mcpserverdeleteop",
     "McpServerGetRequest": ".mcpservergetop",
@@ -29305,6 +29343,8 @@ _dynamic_imports: dict[str, str] = {
     "ReviewOutcome": ".reviewoutcome",
     "RevokeMcpGatewayClientResponse": ".revokemcpgatewayclientresponse",
     "RevokeMcpGatewayClientResponseTypedDict": ".revokemcpgatewayclientresponse",
+    "RevokeMcpServerConnectionResponse": ".revokemcpserverconnectionresponse",
+    "RevokeMcpServerConnectionResponseTypedDict": ".revokemcpserverconnectionresponse",
     "RotateAuditLogDestinationSecretResponse": ".rotateauditlogdestinationsecretresponse",
     "RotateAuditLogDestinationSecretResponseTypedDict": ".rotateauditlogdestinationsecretresponse",
     "RoutingRule": ".routingrule",

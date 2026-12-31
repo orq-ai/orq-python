@@ -45,6 +45,7 @@ if TYPE_CHECKING:
     from orq_ai_sdk.mcpgatewayclients import McpGatewayClients
     from orq_ai_sdk.mcpgatewaypolicies import McpGatewayPolicies
     from orq_ai_sdk.mcpgateways import McpGateways
+    from orq_ai_sdk.mcpserverconnections import McpServerConnections
     from orq_ai_sdk.mcpservers import McpServers
     from orq_ai_sdk.memorystores import MemoryStores
     from orq_ai_sdk.modelcatalog import ModelCatalog
@@ -121,6 +122,7 @@ class Orq(BaseSDK):
     mcp_gateway_clients: "McpGatewayClients"
     mcp_gateway_policies: "McpGatewayPolicies"
     mcp_gateways: "McpGateways"
+    mcp_server_connections: "McpServerConnections"
     mcp_servers: "McpServers"
     model_catalog: "ModelCatalog"
     model_fusions: "ModelFusions"
@@ -193,6 +195,10 @@ class Orq(BaseSDK):
         "mcp_gateway_clients": ("orq_ai_sdk.mcpgatewayclients", "McpGatewayClients"),
         "mcp_gateway_policies": ("orq_ai_sdk.mcpgatewaypolicies", "McpGatewayPolicies"),
         "mcp_gateways": ("orq_ai_sdk.mcpgateways", "McpGateways"),
+        "mcp_server_connections": (
+            "orq_ai_sdk.mcpserverconnections",
+            "McpServerConnections",
+        ),
         "mcp_servers": ("orq_ai_sdk.mcpservers", "McpServers"),
         "model_catalog": ("orq_ai_sdk.modelcatalog", "ModelCatalog"),
         "model_fusions": ("orq_ai_sdk.modelfusions", "ModelFusions"),

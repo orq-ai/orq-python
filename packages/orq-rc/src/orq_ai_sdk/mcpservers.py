@@ -805,7 +805,7 @@ class McpServers(BaseSDK):
     ) -> models.DeleteMcpServerResponse:
         r"""Delete an MCP server
 
-        Deletes an MCP server from the workspace. The response body is empty when the delete succeeds.
+        Deletes an MCP server and its user connections from the workspace. The response body is empty when the delete succeeds.
 
         :param id: Unique identifier of the MCP server.
         :param retries: Override the default retry configuration for this method
@@ -919,7 +919,7 @@ class McpServers(BaseSDK):
     ) -> models.DeleteMcpServerResponse:
         r"""Delete an MCP server
 
-        Deletes an MCP server from the workspace. The response body is empty when the delete succeeds.
+        Deletes an MCP server and its user connections from the workspace. The response body is empty when the delete succeeds.
 
         :param id: Unique identifier of the MCP server.
         :param retries: Override the default retry configuration for this method
