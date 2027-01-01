@@ -9,8 +9,8 @@ sources:
             - "2.0"
     orq-ai-sdk-python:
         sourceNamespace: orq-ai-sdk-python
-        sourceRevisionDigest: sha256:2d79bfcadbcac2aa3c10a611ba46891884ad62337340408c8f556f4e2a8bd6ba
-        sourceBlobDigest: sha256:e4cdfbf6a4df681b3b034af6fda48c6ea6784874035d5513d22454914f811512
+        sourceRevisionDigest: sha256:43c43d8e6d8e2bc253e66c556a761f106b28b5bf7d568c6089e1a13b30cf7a53
+        sourceBlobDigest: sha256:0ed2105e159731ae9053ea807015bb4d06da6d2033e0e127f762e1dd1515e9eb
         tags:
             - latest
             - "2.0"
@@ -25,10 +25,10 @@ targets:
     orq-ai-sdk-python:
         source: orq-ai-sdk-python
         sourceNamespace: orq-ai-sdk-python
-        sourceRevisionDigest: sha256:2d79bfcadbcac2aa3c10a611ba46891884ad62337340408c8f556f4e2a8bd6ba
-        sourceBlobDigest: sha256:e4cdfbf6a4df681b3b034af6fda48c6ea6784874035d5513d22454914f811512
+        sourceRevisionDigest: sha256:43c43d8e6d8e2bc253e66c556a761f106b28b5bf7d568c6089e1a13b30cf7a53
+        sourceBlobDigest: sha256:0ed2105e159731ae9053ea807015bb4d06da6d2033e0e127f762e1dd1515e9eb
         codeSamplesNamespace: orq-ai-sdk-python-code-samples
-        codeSamplesRevisionDigest: sha256:783c0eb9f0ece9f3fd879a64f9f5501756b81648c9f97847b93e1042fabac08f
+        codeSamplesRevisionDigest: sha256:670d41b4de9a5ea5a54f89b2c32e416dd6afb894acdf8b7eef4b538f629a33ec
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
